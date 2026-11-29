@@ -632,3 +632,21 @@ body.bd-folded .bd-board,body.bd-folded .bd-intro{display:none}
 
 /* the caption under the Essential Question picture: normal line spacing (the card shares the .bd-eq name with equations) */
 .bd-card.bd-eq>p{line-height:1.45}
+
+/* ── slide chart (×/÷ powers of 10): Shift component, 5.09.05+ ── */
+.bd-shift-in{margin-top:10px}
+.bd-shiftchart{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;max-width:600px}
+.bd-shiftchart .rowh{display:grid;background:var(--navy)}
+.bd-shiftchart .hd{padding:7px 2px;text-align:center;font:800 12px/1.2 var(--sans);color:#fff;border-right:1px solid rgba(255,255,255,.14)}
+.bd-shiftchart .hd:last-child{border-right:0}
+.bd-shiftchart .hd.t{color:#F2C879} .bd-shiftchart .hd.h{color:#8FE3B4} .bd-shiftchart .hd.th{color:#F4A6C4}
+.bd-shiftchart .rowc{display:grid;position:relative;min-height:64px}
+.bd-shiftchart .cell{position:relative;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.bd-shiftchart .cell:last-child{border-right:0}
+.bd-shiftchart .tok{font:900 clamp(26px,6vw,36px)/1 var(--sans);will-change:transform;color:var(--o)}
+.bd-shiftchart .cell.t .tok{color:var(--t)} .bd-shiftchart .cell.h .tok{color:var(--h)} .bd-shiftchart .cell.th .tok{color:var(--th)}
+.bd-shiftchart .post{position:absolute;top:50%;transform:translateY(-38%);font:900 clamp(26px,6vw,36px)/1 var(--sans);color:var(--ink);pointer-events:none}
+.bd-shiftchart.done{box-shadow:0 0 0 3px rgba(30,122,76,.25)}
+.bd-shiftctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bd-shiftnum{margin-top:12px;font:900 clamp(20px,4.4vw,30px)/1.2 var(--sans);color:var(--ink)}
+.bd-shiftnum b{color:var(--lapis)}

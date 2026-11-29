@@ -973,9 +973,90 @@ window.OAOFrame = window.OAOFrame || (function () {
     OAOFrame.on(function (v) { VIS = OAOFrame.tall() ? { top: v.top, bottom: v.bottom } : null; visCbs.forEach(function (f) { f(); }); });
   })();
 
-  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, Discs: Discs };
+  /* ── slide chart: ×/÷ by 10, 100, 1,000. Digits slide across a FIXED decimal point.
+       Reusable (5.09.05 multiply, 5.09.06 divide): data-op="mul" (default) or "div";
+       data-by="10,100,1000" (one value = that slide is required; several = explore);
+       data-num="0.316"; data-cols optional (left→right place names). ── */
+  var SPLACE = { Thousands: 3, Hundreds: 2, Tens: 1, Ones: 0, Tenths: -1, Hundredths: -2, Thousandths: -3, 'Ten-thousandths': -4 };
+  function splaceClass(e) { return e >= 0 ? 'o' : e === -1 ? 't' : e === -2 ? 'h' : 'th'; }
+  function Shift(host) {
+    var id = host.id, start = host.getAttribute('data-num') || '0';
+    var by = (host.getAttribute('data-by') || '10,100,1000').split(',').map(function (s) { return parseInt(s, 10); });
+    var op = host.getAttribute('data-op') === 'div' ? 'div' : 'mul';
+    var ckeys = (host.getAttribute('data-cols') || (op === 'mul' ? 'Hundreds,Tens,Ones,Tenths,Hundredths,Thousandths' : 'Tens,Ones,Tenths,Hundredths,Thousandths,Ten-thousandths')).split(',');
+    var cols = ckeys.map(function (k) { return { n: k, e: SPLACE[k], c: splaceClass(SPLACE[k]) }; });
+    var st = ST['sh-' + id] || { done: false };
+    function digitsOf(s) {
+      var p = String(s).split('.'), ip = p[0] || '0', fp = p[1] || '', a = [], i;
+      for (i = 0; i < ip.length; i++) a.push({ e: ip.length - 1 - i, d: ip.charAt(i) });
+      for (i = 0; i < fp.length; i++) a.push({ e: -(i + 1), d: fp.charAt(i) });
+      return a;
+    }
+    var gt = 'grid-template-columns:repeat(' + cols.length + ',minmax(0,1fr))';
+    host.innerHTML = '<div class="bd-shift-in">' +
+      '<div class="bd-shiftchart"><div class="rowh" style="' + gt + '">' +
+        cols.map(function (c) { return '<span class="hd ' + c.c + '">' + c.n + '</span>'; }).join('') + '</div>' +
+      '<div class="rowc" style="' + gt + '">' +
+        cols.map(function (c) { return '<span class="cell ' + c.c + '" data-e="' + c.e + '"></span>'; }).join('') +
+        '<span class="post" aria-hidden="true">.</span></div></div>' +
+      '<div class="bd-shiftctrl">' + by.map(function (m) { return '<button type="button" class="bd-btn gold sx" data-m="' + m + '">' + (op === 'div' ? '÷' : '×') + ' ' + m.toLocaleString('en-US') + '</button>'; }).join('') +
+        ' <button type="button" class="bd-btn ghost rs" hidden>↺ Try another</button></div>' +
+      '<div class="bd-shiftnum" aria-live="polite">' + start + '</div><p class="bd-fb" role="status"></p></div>';
+    var cellsRow = $('.rowc', host), numEl = $('.bd-shiftnum', host), fb = $('.bd-fb', host), rs = $('.rs', host), post = $('.post', host);
+    function cells() { return $$('.cell', cellsRow); }
+    function cIndex(e) { for (var i = 0; i < cols.length; i++) if (cols[i].e === e) return i; return -1; }
+    function layoutPost() {
+      var oi = cIndex(0); if (oi < 0) { post.style.display = 'none'; return; }
+      var row = cellsRow.getBoundingClientRect(), cell = cells()[oi].getBoundingClientRect();
+      post.style.left = (cell.right - row.left - 5) + 'px';
+    }
+    function render(toks) {
+      cells().forEach(function (cell) { var t = $('.tok', cell); if (t) t.remove(); });
+      toks.forEach(function (t) { var i = cIndex(t.e); if (i < 0) return; var s = document.createElement('span'); s.className = 'tok'; s.textContent = t.d; cells()[i].appendChild(s); });
+      layoutPost();
+    }
+    function result(m) {
+      var p = String(start).split('.'), ip = p[0] || '0', fp = p[1] || '';
+      var mant = (ip + fp).replace(/^0+(?=\d)/, ''), minE = -fp.length, k = Math.round(Math.log(m) / Math.LN10);
+      var e = op === 'mul' ? minE + k : minE - k, hi = e + mant.length - 1, pe, idx, ch, sb = '';
+      for (pe = Math.max(hi, 0); pe >= Math.min(e, 0); pe--) {
+        idx = hi - pe; ch = (idx >= 0 && idx < mant.length) ? mant.charAt(idx) : '0'; sb += ch;
+        if (pe === 0 && Math.min(e, 0) < 0) sb += '.';
+      }
+      var parts = sb.split('.'); parts[0] = parts[0].replace(/^0+(?=\d)/, ''); if (parts[0] === '') parts[0] = '0';
+      return parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0];
+    }
+    render(digitsOf(start));
+    var busy = false;
+    function slide(m) {
+      if (busy) return; busy = true;
+      var k = Math.round(Math.log(m) / Math.LN10), dir = op === 'mul' ? -1 : 1;
+      var cw = cells()[0].getBoundingClientRect().width;
+      $$('.tok', cellsRow).forEach(function (t) { t.style.transition = 'transform .55s cubic-bezier(.4,0,.2,1)'; t.style.transform = 'translateX(' + (dir * k * cw) + 'px)'; });
+      setTimeout(function () {
+        var res = result(m);
+        render(digitsOf(res));
+        numEl.innerHTML = start + ' ' + (op === 'div' ? '÷' : '×') + ' ' + m.toLocaleString('en-US') + ' = <b>' + res + '</b>';
+        fb.className = 'bd-fb ok';
+        fb.innerHTML = 'Every digit slid ' + k + ' place' + (k > 1 ? 's' : '') + ' to the <b>' + (op === 'mul' ? 'left' : 'right') + '</b>. The point did not move.';
+        rs.hidden = false; busy = false;
+        if (!st.done) { st.done = true; ST['sh-' + id] = st; save(); }
+        host.classList.add('done');
+        host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true }));
+      }, 580);
+    }
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('sx')) slide(+b.getAttribute('data-m'));
+      else if (b.classList.contains('rs')) { $$('.tok', cellsRow).forEach(function (t) { t.style.transition = 'none'; t.style.transform = ''; }); render(digitsOf(start)); numEl.innerHTML = start; fb.className = 'bd-fb'; fb.textContent = ''; rs.hidden = true; }
+    });
+    if ('ResizeObserver' in window) { try { new ResizeObserver(function () { layoutPost(); }).observe(host); } catch (e) {} }
+    setTimeout(layoutPost, 60);
+  }
+
+  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, Discs: Discs, Shift: Shift };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });

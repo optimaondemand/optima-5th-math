@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,'Segoe UI',Arial,sans-serif;background:#FBF6EA;color:#1F2A44}
+.top{position:absolute;left:0;right:0;top:0;height:50px;background:#0E1C42;color:#F3D27A;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-weight:800;font-size:18px;letter-spacing:.03em;z-index:9}
+.top b{color:#fff}
+/* ---- Hemiunu intro/outro scene ---- */
+#hemi{position:absolute;inset:50px 0 0 0;display:none;background:radial-gradient(1200px 500px at 50% -10%,#1a2d5a,#0E1C42)}
+#hemi .pyr{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%}
+#hemi img{position:absolute;right:120px;bottom:120px;height:62%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+#hemi .who{position:absolute;left:70px;top:90px;background:#E9C46A;color:#3a2700;border-radius:999px;padding:8px 22px;font-weight:900;font-size:22px;letter-spacing:.08em}
+/* ---- chart scene ---- */
+#chart{position:absolute;inset:50px 0 0 0;display:none}
+#chart .lead{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:26px;font-weight:900;color:#0E1C42}
+#chart .board{position:absolute;left:340px;top:90px;width:600px;height:260px;border:3px solid #E4D8BF;border-radius:16px;background:#fff;overflow:hidden}
+#chart .hd{position:absolute;top:0;height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;border-right:1px solid rgba(255,255,255,.15)}
+#chart .hdbar{position:absolute;left:0;right:0;top:0;height:46px;background:#0E1C42}
+#chart .post{position:absolute;top:60px;font-size:84px;font-weight:900;color:#1F2A44}
+.tok{position:absolute;top:70px;width:100px;text-align:center;font-size:84px;font-weight:900}
+#chart .res{position:absolute;left:0;right:0;top:372px;text-align:center;font-size:46px;font-weight:900;color:#1f3f8f}
+#chart .note{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:26px;font-weight:800;color:#8a5a00}
+#recap{position:absolute;left:240px;top:120px;width:800px;display:none;text-align:center}
+#recap .r{font-size:44px;font-weight:900;margin:10px 0;color:#1F2A44}
+#recap .r b{color:#1f3f8f}
+#recap .big{margin-top:24px;font-size:30px;font-weight:900;color:#1e7a4c}
+/* caption */
+.cap{position:absolute;left:70px;right:70px;bottom:24px;min-height:64px;background:rgba(14,28,66,.92);color:#fff;border-radius:14px;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 22px;z-index:8}
+</style></head><body>
+<div class="top"><span><b>Lesson 5.09.05</b> &middot; Multiplying Decimals by 10, 100, 1,000</span><span>Master Builders</span></div>
+
+<div id="hemi">
+  <svg class="pyr" viewBox="0 0 1280 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1280" height="400" fill="none"/>
+    <path d="M0 400 L360 120 L720 400 Z" fill="#caa14e" opacity=".85"/>
+    <path d="M360 120 L720 400 L470 400 Z" fill="#9c7a33" opacity=".9"/>
+    <path d="M700 400 L900 230 L1100 400 Z" fill="#b8924a" opacity=".7"/>
+    <line x1="0" y1="400" x2="1280" y2="400" stroke="#6b5323" stroke-width="4"/>
+  </svg>
+  <img src="hemiunu-full.webp" alt="">
+  <div class="who">HEMIUNU</div>
+</div>
+
+<div id="chart">
+  <div class="lead">Multiply a decimal by 10, 100, and 1,000</div>
+  <div class="board" id="board"><div class="hdbar"></div></div>
+  <div class="res" id="res"></div>
+  <div class="note" id="note"></div>
+  <div id="recap">
+    <div class="r">0.316 &times; 10 = <b>3.16</b></div>
+    <div class="r">0.316 &times; 100 = <b>31.6</b></div>
+    <div class="r">0.316 &times; 1,000 = <b>316</b></div>
+    <div class="big">The decimal point never moves &mdash; the digits do.</div>
+  </div>
+</div>
+
+<div class="cap" id="cap"></div>
+
+<script>
+// ---- geometry ----
+var COLS=[['Hundreds','#C8D2E0'],['Tens','#C8D2E0'],['Ones','#C8D2E0'],['Tenths','#F2C879'],['Hundredths','#8FE3B4'],['Thousandths','#F4A6C4']];
+var BX=340, CW=100; // board left, column width (6 cols)
+function xc(i){ return i*CW + CW/2; } // center within board (0..600)
+var TCOL={0:'#5B6478','-1':'#8a5a00','-2':'#1e7a4c','-3':'#b0336a'};
+// base digits of 0.316 : exponent -> {d, baseIdx} ; cols idx: Hundreds0 Tens1 Ones2 Tenths3 Hundredths4 Thousandths5
+var DIG=[{e:0,d:'0',idx:2},{e:-1,d:'3',idx:3},{e:-2,d:'1',idx:4},{e:-3,d:'6',idx:5}];
+
+// ---- timing (video seconds) ----
+var CS=8.4;                   // claire narration start
+var T_POINT=CS+7.2;
+var S10=CS+16.0, E10=S10+0.6;
+var R100=CS+33.28, S100=CS+35.88, E100=S100+0.6;
+var R1000=CS+43.12, S1000=CS+45.68, E1000=S1000+0.6;
+var RECAP=CS+52.4;
+var INTRO_END=7.9, OUTRO_START=74.0;
+
+var CAP=[
+ [1.0,'To feed my gangs, I scale one ration again and again.'],
+ [4.6,'Watch how the digits move.'],
+ [CS+0.0,'This is 0.316 — three tenths, one hundredth, six thousandths.'],
+ [CS+7.2,'The decimal point stays put. It will not move.'],
+ [CS+13.6,'To multiply by 10, every digit slides one place to the left.'],
+ [CS+27.44,'0.316 × 10 = 3.16.'],
+ [CS+33.28,'To multiply by 100, the digits slide two places.'],
+ [CS+40.16,'0.316 × 100 = 31.6.'],
+ [CS+43.12,'To multiply by 1,000, the digits slide three places.'],
+ [CS+50.2,'0.316 × 1,000 = 316.'],
+ [CS+52.4,'When a place is left empty, we write a 0 to hold it.'],
+ [CS+56.32,'The point never moved. The digits slid to larger places.'],
+ [OUTRO_START+0.3,'Good. Now scale a ration of your own.']
+];
+
+var boardEl=document.getElementById('board');
+function buildHeaders(){
+  // header cells + post
+  var h='<div class="hdbar"></div>';
+  for(var i=0;i<6;i++){ h+='<div class="hd" style="left:'+(i*CW)+'px;width:'+CW+'px;color:'+COLS[i][1]+'">'+COLS[i][0]+'</div>'; }
+  boardEl.innerHTML=h;
+  // decimal post between Ones(2) and Tenths(3) -> x=3*CW
+  var p=document.createElement('div'); p.className='post'; p.id='post'; p.textContent='.'; p.style.left=(3*CW-14)+'px'; boardEl.appendChild(p);
+}
+buildHeaders();
+function drawTokens(k){ // k = columns to shift left (fractional ok)
+  // remove old
+  var old=boardEl.querySelectorAll('.tok'); for(var i=0;i<old.length;i++) old[i].remove();
+  DIG.forEach(function(g){
+    if(g.e===0 && g.d==='0' && k>0.4) return; // hide the leading ones-zero once it slides past ones
+    var idx=g.idx - k;
+    var s=document.createElement('div'); s.className='tok'; s.textContent=g.d;
+    s.style.left=(idx*CW)+'px'; s.style.color=TCOL[g.e];
+    boardEl.appendChild(s);
+  });
+}
+
+function setCap(t){
+  var c=''; for(var i=0;i<CAP.length;i++){ if(t>=CAP[i][0]-0.05) c=CAP[i][1]; }
+  if(t<CAP[0][0]-0.05) c='';
+  var el=document.getElementById('cap'); el.textContent=c; el.style.visibility=c?'visible':'hidden';
+}
+
+function render(t){
+  var intro = t < INTRO_END;
+  var outro = t >= OUTRO_START;
+  document.getElementById('hemi').style.display=(intro||outro)?'block':'none';
+  document.getElementById('chart').style.display=(intro||outro)?'none':'block';
+  setCap(t);
+  if(intro||outro){ return; }
+  // chart scene
+  var recap = t>=RECAP;
+  document.getElementById('recap').style.display=recap?'block':'none';
+  document.getElementById('board').style.display=recap?'none':'block';
+  var res=document.getElementById('res'), note=document.getElementById('note');
+  if(recap){ res.textContent=''; note.textContent=''; return; }
+  // compute shift k and result text
+  var k=0, rtext='', ntext='';
+  if(t<S10){ k=0; }
+  else if(t<E10){ k=(t-S10)/0.6; }
+  else if(t<R100){ k=1; rtext='0.316 × 10 = 3.16'; }
+  else if(t<S100){ k=0; }
+  else if(t<E100){ k=(t-S100)/0.6*2; }
+  else if(t<R1000){ k=2; rtext='0.316 × 100 = 31.6'; }
+  else if(t<S1000){ k=0; }
+  else if(t<E1000){ k=(t-S1000)/0.6*3; }
+  else { k=3; rtext='0.316 × 1,000 = 316'; }
+  if(t>=T_POINT && t<S10) ntext='The point stays between the ones and the tenths.';
+  drawTokens(k);
+  res.textContent=rtext;
+  note.textContent=ntext;
+}
+window.render=render;
+render(0);
+</script></body></html>

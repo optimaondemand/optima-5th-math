@@ -986,6 +986,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     var ckeys = (host.getAttribute('data-cols') || (op === 'mul' ? 'Hundreds,Tens,Ones,Tenths,Hundredths,Thousandths' : 'Tens,Ones,Tenths,Hundredths,Thousandths,Ten-thousandths')).split(',');
     var cols = ckeys.map(function (k) { return { n: k, e: SPLACE[k], c: splaceClass(SPLACE[k]) }; });
     var st = ST['sh-' + id] || { done: false };
+    // readout only: 1,500 reads like the lesson text. digitsOf() still gets the raw string.
+    function grp(v) { var q = String(v).split('.'); q[0] = q[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return q.join('.'); }
     function digitsOf(s) {
       var p = String(s).split('.'), ip = p[0] || '0', fp = p[1] || '', a = [], i;
       for (i = 0; i < ip.length; i++) a.push({ e: ip.length - 1 - i, d: ip.charAt(i) });
@@ -1001,7 +1003,7 @@ window.OAOFrame = window.OAOFrame || (function () {
         '<span class="post" aria-hidden="true">.</span></div></div>' +
       '<div class="bd-shiftctrl">' + by.map(function (m) { return '<button type="button" class="bd-btn gold sx" data-m="' + m + '">' + (op === 'div' ? '÷' : '×') + ' ' + m.toLocaleString('en-US') + '</button>'; }).join('') +
         ' <button type="button" class="bd-btn ghost rs" hidden>↺ Try another</button></div>' +
-      '<div class="bd-shiftnum" aria-live="polite">' + start + '</div><p class="bd-fb" role="status"></p></div>';
+      '<div class="bd-shiftnum" aria-live="polite">' + grp(start) + '</div><p class="bd-fb" role="status"></p></div>';
     var cellsRow = $('.rowc', host), numEl = $('.bd-shiftnum', host), fb = $('.bd-fb', host), rs = $('.rs', host), post = $('.post', host);
     function cells() { return $$('.cell', cellsRow); }
     function cIndex(e) { for (var i = 0; i < cols.length; i++) if (cols[i].e === e) return i; return -1; }
@@ -1024,6 +1026,9 @@ window.OAOFrame = window.OAOFrame || (function () {
         if (pe === 0 && Math.min(e, 0) < 0) sb += '.';
       }
       var parts = sb.split('.'); parts[0] = parts[0].replace(/^0+(?=\d)/, ''); if (parts[0] === '') parts[0] = '0';
+      // a converted measure often lands on a trailing zero (340 / 100). 3.40 and 3.4 are the same
+      // number, and OAO never requires trailing zeros, so trim them off the fractional part.
+      if (parts.length > 1) { parts[1] = parts[1].replace(/0+$/, ''); if (parts[1] === '') parts.length = 1; }
       return parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0];
     }
     render(digitsOf(start));
@@ -1036,7 +1041,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       setTimeout(function () {
         var res = result(m);
         render(digitsOf(res));
-        numEl.innerHTML = start + ' ' + (op === 'div' ? '÷' : '×') + ' ' + m.toLocaleString('en-US') + ' = <b>' + res + '</b>';
+        numEl.innerHTML = grp(start) + ' ' + (op === 'div' ? '÷' : '×') + ' ' + m.toLocaleString('en-US') + ' = <b>' + grp(res) + '</b>';
         fb.className = 'bd-fb ok';
         fb.innerHTML = 'Every digit slid ' + k + ' place' + (k > 1 ? 's' : '') + ' to the <b>' + (op === 'mul' ? 'left' : 'right') + '</b>. The point did not move.';
         rs.hidden = false; busy = false;
@@ -1048,7 +1053,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     host.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.classList.contains('sx')) slide(+b.getAttribute('data-m'));
-      else if (b.classList.contains('rs')) { $$('.tok', cellsRow).forEach(function (t) { t.style.transition = 'none'; t.style.transform = ''; }); render(digitsOf(start)); numEl.innerHTML = start; fb.className = 'bd-fb'; fb.textContent = ''; rs.hidden = true; }
+      else if (b.classList.contains('rs')) { $$('.tok', cellsRow).forEach(function (t) { t.style.transition = 'none'; t.style.transform = ''; }); render(digitsOf(start)); numEl.innerHTML = grp(start); fb.className = 'bd-fb'; fb.textContent = ''; rs.hidden = true; }
     });
     if ('ResizeObserver' in window) { try { new ResizeObserver(function () { layoutPost(); }).observe(host); } catch (e) {} }
     setTimeout(layoutPost, 60);

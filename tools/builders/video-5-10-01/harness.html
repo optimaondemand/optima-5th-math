@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:N;src:local("Nunito"),local("Segoe UI"),local("Arial")}
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;
+    font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:
+    radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900;letter-spacing:.2px}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #vesp{position:absolute;left:38px;bottom:0;width:300px;opacity:0;transition:none}
+  #vesp img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;
+    box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;padding:26px 30px;box-sizing:border-box}
+  #lead{font-size:30px;font-weight:900;text-align:center;margin:2px 0 14px}
+  #board{position:relative;margin:0 auto;width:600px;height:264px}
+  .hd{position:absolute;top:0;width:132px;text-align:center;font-size:13px;font-weight:900;
+    letter-spacing:.7px;text-transform:uppercase;padding:7px 0;border-radius:8px}
+  .hd.o{background:#EEF1F7;color:#4A5468}
+  .hd.t{background:#FBF1DA;color:#8A6A1F}
+  .hd.h{background:#E6F4EC;color:#1E6B45}
+  .hd.th{background:#FBE8EF;color:#9C2D5C}
+  .row{position:absolute;left:0;width:600px;height:54px}
+  .cl{position:absolute;width:132px;text-align:center;font-size:40px;font-weight:900;line-height:54px}
+  .cl.o{color:#2A3550}.cl.t{color:#B0841F}.cl.h{color:#1E7A4C}.cl.th{color:#B0336A}
+  .cl.dim{opacity:.22}
+  .cl.zero{color:#8A93A6}
+  .carry{position:absolute;width:132px;text-align:center;font-size:19px;font-weight:900;color:#C7922C;opacity:0}
+  #pt{position:absolute;left:132px;width:0;border-left:3px dotted #C7922C;top:34px;height:214px;opacity:0}
+  #rule{position:absolute;left:4px;width:592px;height:4px;background:#0E1C42;border-radius:2px;top:198px;
+    transform:scaleX(0);transform-origin:left center}
+  #plus{position:absolute;left:-26px;top:142px;font-size:34px;font-weight:900;color:#5B6478;opacity:0}
+  #glow{position:absolute;width:132px;height:54px;border-radius:10px;background:#FFF3D6;opacity:0;z-index:-1}
+  #note{position:absolute;left:30px;right:30px;bottom:66px;text-align:center;font-size:21px;
+    font-weight:800;color:#1E6B45;min-height:28px}
+  #big{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:36px;font-weight:900;
+    color:#0E1C42;opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;
+    font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Adding Decimals to the Thousandths<small>LESSON 5.10.01 &middot; UNIT 10 &middot; THE COLOSSEUM</small></div>
+<div id="vesp"><img src="vespasian-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead">2.456 + 1.278</div>
+  <div id="board">
+    <div class="hd o"  style="left:0px">Ones</div>
+    <div class="hd t"  style="left:148px">Tenths</div>
+    <div class="hd h"  style="left:304px">Hundredths</div>
+    <div class="hd th" style="left:460px">Thousandths</div>
+    <div id="glow"></div>
+    <div id="pt"></div>
+    <div id="plus">+</div>
+    <div class="row" id="rc" style="top:44px"></div>
+    <div class="row" id="rA" style="top:86px"></div>
+    <div class="row" id="rB" style="top:140px"></div>
+    <div id="rule"></div>
+    <div class="row" id="rS" style="top:206px"></div>
+  </div>
+  <div id="note"></div>
+  <div id="big"></div>
+</div></div>
+<div id="cap"></div>
+<div id="prog"></div>
+<script>
+var CS = 7.6;                       // when Claire starts, in video time
+var COLX = [0,148,304,460];         // column left offsets
+var $ = function(s){return document.querySelector(s)};
+
+/* ---- the two problems, as Claire teaches them ---- */
+var P1 = { a:[2,4,5,6], b:[1,2,7,8], sum:[3,7,3,4], carry:[0,1,1,0], lead:'2.456 + 1.278' };
+var P2 = { a:[7,3,0,0], b:[0,8,2,5], sum:[8,1,2,5], carry:[1,0,0,0], lead:'7.3 + 0.825',
+           pad:[false,false,true,true] };   // the two zeros written into 7.300
+
+function setRow(id, digits, opts){
+  opts = opts || {};
+  var el = $('#'+id); el.innerHTML='';
+  var cls=['o','t','h','th'];
+  for (var k=0;k<4;k++){
+    if (opts.upto!=null && k>opts.upto) continue;
+    if (digits[k]==null) continue;
+    var d=document.createElement('div');
+    d.className='cl '+cls[k]+(opts.dim?' dim':'')+((opts.zeros&&opts.zeros[k])?' zero':'');
+    d.style.left=COLX[k]+'px'; d.textContent=digits[k];
+    el.appendChild(d);
+  }
+}
+function setCarry(carry, upto){
+  var el=$('#rc'); el.innerHTML='';
+  for (var k=0;k<4;k++){
+    if (!carry[k]) continue;
+    if (upto!=null && k<upto) continue;        // carries appear as we move left
+    var d=document.createElement('div'); d.className='carry'; d.style.left=COLX[k]+'px';
+    d.textContent='1'; d.style.opacity=1; el.appendChild(d);
+  }
+}
+function glow(k, on){ var g=$('#glow'); g.style.opacity=on?1:0; if(on) g.style.left=COLX[k]+'px'; g.style.top='86px'; g.style.height='162px'; }
+function note(s){ $('#note').textContent=s||''; }
+function cap(s){ $('#cap').textContent=s||''; }
+function big(s){ var b=$('#big'); b.textContent=s||''; b.style.opacity=s?1:0; }
+
+/* Claire's sentences, keyed to her own word timings (seconds into her narration) */
+var CAPS = [
+ [0.0,  'This cart holds 2.456 measures of sand. This one holds 1.278.'],
+ [7.5,  'The tally takes one number.'],
+ [9.9,  'First, line up the points.'],
+ [12.1, 'Now every place meets its own kind.'],
+ [22.7, 'Start at the smallest place.'],
+ [25.0, '6 thousandths and 8 make 14.'],
+ [28.1, 'Fourteen will not fit in one place — trade 10 thousandths for 1 hundredth, and carry it.'],
+ [34.6, 'Now the hundredths. 5 and 7 make 12, and the carried 1 makes 13.'],
+ [40.8, 'Trade again: 10 hundredths for 1 tenth, and 3 hundredths stay.'],
+ [45.9, 'The tenths. 4 and 2 make 6, and the carried 1 makes 7.'],
+ [51.1, 'Nothing to trade there.'],
+ [52.6, 'The ones. 2 and 1 make 3.'],
+ [55.8, 'Bring the point straight down.'],
+ [57.7, '2.456 plus 1.278 is 3.734.'],
+ [64.4, 'Now one where the numbers are different lengths.'],
+ [67.2, '7.3 plus 0.825.'],
+ [71.0, 'Write 7.3 as 7.300 so both reach the thousandths.'],
+ [77.1, 'The zeros only hold the empty places.'],
+ [80.0, 'Add from the smallest place: 5 thousandths, 2 hundredths …'],
+ [84.4, '… then 3 and 8 make 11 tenths. Trade 10 tenths for 1 one.'],
+ [89.6, 'And 7 plus the carried 1 make 8.'],
+ [92.4, 'The answer is 8.125.'],
+ [95.6, 'Check the size.'],
+ [96.9, '7.3 is a little over 7 and 0.825 a little under 1 …'],
+ [103.4,'… so just over 8 is sensible.']
+];
+
+function render(t){
+  $('#prog').style.width = Math.min(100, t/T*100) + '%';
+  var vesp = (t < CS - 0.2) || (t > OUTRO - 0.3);
+  $('#vesp').style.opacity = vesp ? 1 : 0;
+
+  var c = t - CS;                                     // time inside Claire's narration
+  if (c < 0){ cap('Vespasian'); setRow('rA',[null,null,null,null]); setRow('rB',[null,null,null,null]);
+              setRow('rS',[null,null,null,null]); setCarry([0,0,0,0]); $('#rule').style.transform='scaleX(0)';
+              $('#pt').style.opacity=0; $('#plus').style.opacity=0; glow(0,false); note(''); big(''); return; }
+
+  var line=''; for (var i=0;i<CAPS.length;i++) if (c >= CAPS[i][0]) line = CAPS[i][1];
+  cap(line);
+
+  var P = (c < 64.4) ? P1 : P2;
+  $('#lead').textContent = P.lead;
+
+  // ---- problem 1 ----
+  if (c < 64.4){
+    setRow('rA', P1.a);
+    setRow('rB', c >= 1.0 ? P1.b : [null,null,null,null]);
+    $('#plus').style.opacity = c >= 1.0 ? 1 : 0;
+    $('#pt').style.opacity   = c >= 9.9 ? 1 : 0;
+    $('#rule').style.transform = 'scaleX(' + (c >= 12.1 ? 1 : 0) + ')';
+    var upto = null, car = [0,0,0,0];
+    if (c >= 25.0) upto = 3;                    // thousandths
+    if (c >= 28.1) car[2] = 1;
+    if (c >= 34.6) upto = 2;
+    if (c >= 40.8) car[1] = 1;
+    if (c >= 45.9) upto = 1;
+    if (c >= 52.6) upto = 0;
+    glow(upto == null ? 0 : upto, c >= 22.7 && c < 57.7);
+    setCarry(car);
+    if (upto == null) setRow('rS', [null,null,null,null]);
+    else {
+      var shown = [null,null,null,null];
+      for (var k = 3; k >= upto; k--) shown[k] = P1.sum[k];
+      setRow('rS', shown);
+    }
+    note(c >= 28.1 && c < 34.6 ? 'trade 10 thousandths → 1 hundredth'
+       : c >= 40.8 && c < 45.9 ? 'trade 10 hundredths → 1 tenth'
+       : c >= 51.1 && c < 52.6 ? 'nothing to trade' : '');
+    big(c >= 57.7 ? '2.456 + 1.278 = 3.734' : '');
+    return;
+  }
+
+  // ---- problem 2 ----
+  var z = c >= 71.0;                                   // the two zeros are written in
+  setRow('rA', [7,3, z?0:null, z?0:null], { zeros:[0,0,1,1] });
+  setRow('rB', P2.b);
+  $('#plus').style.opacity = 1;
+  $('#pt').style.opacity   = 1;
+  $('#rule').style.transform = 'scaleX(1)';
+  var u2 = null, car2 = [0,0,0,0];
+  if (c >= 80.0) u2 = 2;                               // 5 thousandths, 2 hundredths
+  if (c >= 84.4) { u2 = 1; car2[0] = 1; }              // 11 tenths, trade
+  if (c >= 89.6) u2 = 0;
+  glow(u2 == null ? 3 : u2, c >= 80.0 && c < 92.4);
+  setCarry(car2);
+  if (u2 == null) setRow('rS', [null,null,null,null]);
+  else { var s2=[null,null,null,null]; for (var j=3;j>=u2;j--) s2[j]=P2.sum[j]; setRow('rS', s2); }
+  note(c >= 71.0 && c < 80.0 ? 'the zeros only hold the empty places'
+     : c >= 84.4 && c < 89.6 ? 'trade 10 tenths → 1 one' : '');
+  big(c >= 92.4 ? '7.3 + 0.825 = 8.125' : '');
+}
+var T = 117.24, OUTRO = 114.08;
+render(0);
+</script></body></html>

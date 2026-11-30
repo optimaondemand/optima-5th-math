@@ -71,8 +71,35 @@ window.OAOFrame = window.OAOFrame || (function () {
     '<rect x="76" y="46" width="5" height="54" rx="2" fill="#7a5a2a"/><rect x="74.5" y="52" width="8" height="3" fill="#c9a35a"/><rect x="74.5" y="62" width="8" height="3" fill="#c9a35a"/><rect x="74.5" y="72" width="8" height="3" fill="#c9a35a"/>' + // cubit rod
     '</svg>';
 
+  /* ── Vespasian (an illustration; the real portrait bust is in the museum section) ── */
+  var VESP = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Vespasian">' +
+    '<rect width="100" height="100" fill="#d8c3a5"/><circle cx="50" cy="50" r="46" fill="#e8dcc6"/>' +
+    '<path d="M16 100c3-21 15-31 34-32s31 11 34 32z" fill="#f6f1e6"/>' +
+    '<path d="M22 100c6-14 17-21 28-21s22 7 28 21" fill="none" stroke="#8c2b2b" stroke-width="6"/>' +
+    '<path d="M43 60h16v15H43z" fill="#c08a5e"/>' +
+    '<path d="M35 41c0-15 8-24 20-24 10 0 16 7 17 16l3 6-4 2c1 10-4 19-12 22-7 2-13 0-17-5-5-5-7-11-7-17z" fill="#d09a6e"/>' +
+    '<path d="M34 34c1-13 9-20 21-20 10 0 17 5 19 13-7-5-16-6-25-3-7 2-12 6-15 10z" fill="#9c9389"/>' +
+    '<ellipse cx="62" cy="38" rx="3.3" ry="2" fill="#fff"/><circle cx="63" cy="38" r="1.5" fill="#2b2620"/>' +
+    '<path d="M57 33q5-2 10 1" stroke="#2b2620" stroke-width="1.7" fill="none"/>' +
+    '<path d="M63 53q4 1 7-1" stroke="#8a4a2a" stroke-width="1.8" fill="none"/>' +
+    '<path d="M40 48q3 3 7 2" stroke="#a8713f" stroke-width="1.2" fill="none"/>' +
+    '<rect x="72" y="58" width="19" height="25" rx="2" fill="#c8a86a" stroke="#7a5a2a" stroke-width="2"/>' +
+    '<path d="M76 65h11M76 70h11M76 75h7" stroke="#6b5120" stroke-width="1.4"/>' +
+    '</svg>';
+
+  /* ── the guide, by unit ─────────────────────────── */
+  var GUIDES = {
+    9: { name: 'Hemiunu', role: 'Master builder', fallback: HEMI,
+         guideAlt: 'Hemiunu, the master builder, holding his measuring rod',
+         askAria: 'Ask Hemiunu for help', cardAria: 'Hemiunu’s help' },
+    10: { name: 'Vespasian', role: 'Emperor and master builder', fallback: VESP,
+         guideAlt: 'Vespasian, the emperor who began the Colosseum, holding his tally tablet',
+         askAria: 'Ask Vespasian for help', cardAria: 'Vespasian’s help' }
+  };
+  function G() { return GUIDES[CFG.unit || 9] || GUIDES[9]; }
+
   function IMGS() { return window.BD_IMG || {}; }
-  function face(alt) { var I = IMGS(); return I.face ? '<img src="' + I.face + '" alt="' + (alt || '') + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%">' : HEMI; }
+  function face(alt) { var I = IMGS(); return I.face ? '<img src="' + I.face + '" alt="' + (alt || '') + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%">' : G().fallback; }
   /* ── hero dust + stones ─────────────────────────── */
   function heroDust() {
     var c = $('.bd-hero .dust'); if (!c || reduced) return;
@@ -99,19 +126,20 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   /* ═══ the build site: shared drawing ═════════════════════
      stage 0 empty · 1 staked · 2–9 rising · 10 finished.  Pyramid in two-face view. */
-  var STAGES = [
+  /* Unit 9 runs eight teaching days (no Concept Check, no Summative): 0 empty, 1 staked, 2-8 rising, 9 finished. */
+  var PY_STAGES = [
     ['Day 0', 'Empty plateau'], ['5.09.01', 'Base staked'], ['5.09.02', 'First layer'], ['5.09.03', 'Lower layers'], ['5.09.04', 'Passages framed'],
-    ['Check', 'Halfway up'], ['5.09.05', 'Upper layers'], ['5.09.06', 'White casing'], ['5.09.07', 'Casing polished'], ['5.09.08', 'Capstone'], ['Finale', 'Finished']];
-  var HGT = [0, 0, .08, .2, .33, .5, .7, .84, .93, 1, 1], CAS = [0, 0, 0, 0, 0, 0, 0, .3, .8, .97, 1];
+    ['5.09.05', 'Upper layers'], ['5.09.06', 'White casing'], ['5.09.07', 'Casing polished'], ['5.09.08', 'Capstone'], ['Finale', 'Finished']];
+  var PY_HGT = [0, 0, .10, .24, .40, .56, .72, .86, .96, 1], PY_CAS = [0, 0, 0, 0, 0, 0, .3, .7, .95, 1];
   var Lp = [300, 372], Rp = [640, 392], Bp = [770, 334], Kp = [430, 318], Ap = [535, 96];
   function lerp(p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
   function pts(a) { return a.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
-  function drawSite(svg, stage, o) {
+  function drawPyramid(svg, stage, o) {
     o = o || {}; svg.innerHTML = '';
     svg.setAttribute('viewBox', '0 0 1000 440');
     var defs = NS('defs', {}, svg);
     var sky = NS('linearGradient', { id: o.id + 'sky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    var dawn = stage >= 10;
+    var dawn = stage >= 9;
     [[0, dawn ? '#3b4f9c' : '#5b79c4'], [.55, dawn ? '#f2a35e' : '#cfe0f5'], [1, dawn ? '#ffd9a0' : '#f4ead2']].forEach(function (s) { NS('stop', { offset: s[0], 'stop-color': s[1] }, sky); });
     var sand = NS('linearGradient', { id: o.id + 'sand', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     NS('stop', { offset: 0, 'stop-color': '#e6c88e' }, sand); NS('stop', { offset: 1, 'stop-color': '#c9a066' }, sand);
@@ -122,7 +150,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     for (var i = 0; i < 14; i++) { var x = 30 + i * 72 + (i % 3) * 9; NS('path', { d: 'M' + x + ' 262 v-16 m0 0 l-8 4 m8 -4 l8 4 m-8 -4 l-5 -5 m5 5 l5 -5', stroke: '#3f6b4b', 'stroke-width': 2, fill: 'none', opacity: .8 }, svg); }
     NS('path', { d: 'M0 276 C250 262 600 290 1000 268 L1000 440 L0 440Z', fill: 'url(#' + o.id + 'sand)' }, svg);
     var g = NS('g', { class: 'pyr' }, svg);
-    var h = HGT[stage], cas = CAS[stage];
+    var h = PY_HGT[stage], cas = PY_CAS[stage];
     if (stage >= 1) {
       // leveled base pad
       NS('polygon', { points: pts([lerp(Lp, Kp, -.06).map(function (v, i) { return v + (i ? 8 : -14); }), [Rp[0] + 6, Rp[1] + 12], [Bp[0] + 18, Bp[1] + 2], [Kp[0], Kp[1] - 6]]), fill: '#ead6a8', opacity: .9 }, g);
@@ -139,9 +167,9 @@ window.OAOFrame = window.OAOFrame || (function () {
         NS('polyline', { points: pts([lerp(Lp, Ap, t), lerp(Rp, Ap, t), lerp(Bp, Ap, t)]), fill: 'none', stroke: lc, 'stroke-width': 1.2 }, g); }
       if (top < .96) NS('polygon', { points: pts([lerp(Lp, Ap, top), lerp(Rp, Ap, top), lerp(Bp, Ap, top), lerp(Kp, Ap, top)]), fill: '#ecd29c', stroke: 'rgba(110,75,30,.5)' }, g);
       if (stage >= 4 && cas < .8) NS('rect', { x: 476, y: 300, width: 14, height: 18, fill: '#3a2a12', transform: 'skewY(3)' }, g);
-      if (stage >= 9) { NS('polygon', { points: pts([lerp(Lp, Ap, .965), lerp(Rp, Ap, .965), Ap]), fill: '#e8b923' }, g); NS('polygon', { points: pts([lerp(Rp, Ap, .965), lerp(Bp, Ap, .965), Ap]), fill: '#b8860b' }, g); }
-      if (stage >= 10) { var rg = NS('radialGradient', { id: o.id + 'gl' }, defs); NS('stop', { offset: 0, 'stop-color': '#fff6c8', 'stop-opacity': .95 }, rg); NS('stop', { offset: 1, 'stop-color': '#fff6c8', 'stop-opacity': 0 }, rg); NS('circle', { cx: Ap[0], cy: Ap[1] + 6, r: 40, fill: 'url(#' + o.id + 'gl)', class: 'glint' }, g); }
-      if (stage >= 10) NS('polygon', { points: pts([Rp, Bp, [Bp[0] + 120, Bp[1] + 70], [Rp[0] + 60, Rp[1] + 30]]), fill: 'rgba(90,60,30,.16)' }, g);
+      if (stage >= 8) { NS('polygon', { points: pts([lerp(Lp, Ap, .965), lerp(Rp, Ap, .965), Ap]), fill: '#e8b923' }, g); NS('polygon', { points: pts([lerp(Rp, Ap, .965), lerp(Bp, Ap, .965), Ap]), fill: '#b8860b' }, g); }
+      if (stage >= 9) { var rg = NS('radialGradient', { id: o.id + 'gl' }, defs); NS('stop', { offset: 0, 'stop-color': '#fff6c8', 'stop-opacity': .95 }, rg); NS('stop', { offset: 1, 'stop-color': '#fff6c8', 'stop-opacity': 0 }, rg); NS('circle', { cx: Ap[0], cy: Ap[1] + 6, r: 40, fill: 'url(#' + o.id + 'gl)', class: 'glint' }, g); }
+      if (stage >= 9) NS('polygon', { points: pts([Rp, Bp, [Bp[0] + 120, Bp[1] + 70], [Rp[0] + 60, Rp[1] + 30]]), fill: 'rgba(90,60,30,.16)' }, g);
     }
     if (stage === 1 || o.stakes) {
       var cords = NS('polygon', { points: pts([Lp, Rp, Bp, Kp]), fill: 'none', stroke: '#6b3d12', 'stroke-width': 2.4, class: 'cord' }, g);
@@ -154,51 +182,166 @@ window.OAOFrame = window.OAOFrame || (function () {
       });
     }
     // little workers for a human scale (not on thumbnails)
-    if (!o.thumb && stage >= 2 && stage < 10) for (var w = 0; w < 6; w++) { var q = lerp(Lp, Rp, .15 + w * .14); NS('g', { transform: 'translate(' + (q[0] + 4) + ',' + (q[1] + 22) + ')' }, svg).innerHTML = '<circle r="3" cy="-14" fill="#5a3418"/><path d="M0 -11 v8 m0 0 l-3 7 m3 -7 l3 7 m-6 -12 h6" stroke="#5a3418" stroke-width="2"/>'; }
+    if (!o.thumb && stage >= 2 && stage < 9) for (var w = 0; w < 6; w++) { var q = lerp(Lp, Rp, .15 + w * .14); NS('g', { transform: 'translate(' + (q[0] + 4) + ',' + (q[1] + 22) + ')' }, svg).innerHTML = '<circle r="3" cy="-14" fill="#5a3418"/><path d="M0 -11 v8 m0 0 l-3 7 m3 -7 l3 7 m-6 -12 h6" stroke="#5a3418" stroke-width="2"/>'; }
     return svg;
   }
+
+  /* ═══ Unit 10: the Colosseum ═════════════════════════════
+     stage 0 lake drained · 1 oval staked · 2-8 rising · 9 finished.
+     Seeded from the header skyline's data-unit="10" group: elliptical arcade wall, three arch rows, awning masts. */
+  var CO_STAGES = [
+    ['Day 0', 'Lake drained'], ['5.10.01', 'Oval staked'], ['5.10.02', 'Foundation ring'], ['5.10.03', 'Piers cut'], ['5.10.04', 'First arcade'],
+    ['5.10.05', 'Second arcade'], ['5.10.06', 'Corridors vaulted'], ['5.10.07', 'Top storey'], ['5.10.08', 'Velarium rigged'], ['Finale', 'Finished']];
+  var CO_HGT = [0, 0, .08, .18, .36, .56, .72, .88, 1, 1];
+  var Ccx = 500, Ccy = 318, Crx = 332, Cry = 102, CH = 212;
+  var Cstk = [[Ccx - Crx, Ccy], [Ccx + Crx, Ccy], [Ccx, Ccy + Cry], [Ccx, Ccy - Cry]];
+  function ell(cx, cy, rx, ry, half, sweepTop) {
+    return 'M' + (cx - rx) + ' ' + cy + ' A' + rx + ' ' + ry + ' 0 0 ' + (half === 'back' ? 1 : 0) + ' ' + (cx + rx) + ' ' + cy;
+  }
+  function band(half, H) {
+    var f = half === 'back' ? 1 : 0, b = half === 'back' ? 0 : 1;
+    return 'M' + (Ccx - Crx) + ' ' + Ccy + ' A' + Crx + ' ' + Cry + ' 0 0 ' + f + ' ' + (Ccx + Crx) + ' ' + Ccy +
+           ' L' + (Ccx + Crx) + ' ' + (Ccy - H) + ' A' + Crx + ' ' + Cry + ' 0 0 ' + b + ' ' + (Ccx - Crx) + ' ' + (Ccy - H) + ' Z';
+  }
+  function drawColosseum(svg, stage, o) {
+    o = o || {}; svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 1000 440');
+    var defs = NS('defs', {}, svg), dusk = stage >= 9;
+    var sky = NS('linearGradient', { id: o.id + 'csky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [[0, dusk ? '#2f4a86' : '#6d8fc8'], [.55, dusk ? '#e8925c' : '#d6e3f3'], [1, dusk ? '#ffd79a' : '#efe6d4']].forEach(function (c) { NS('stop', { offset: c[0], 'stop-color': c[1] }, sky); });
+    NS('rect', { width: 1000, height: 440, fill: 'url(#' + o.id + 'csky)' }, svg);
+    NS('circle', { cx: dusk ? 830 : 170, cy: dusk ? 240 : 78, r: dusk ? 44 : 28, fill: dusk ? '#ffe9b4' : '#fff8e2', opacity: .95 }, svg);
+    // the Roman hills behind, then the drained lake bed
+    NS('path', { d: 'M0 250 C140 214 250 244 370 228 C520 208 650 244 790 224 C880 212 950 232 1000 222 L1000 268 L0 272Z', fill: '#8a9a78', opacity: .75 }, svg);
+    var grd = NS('linearGradient', { id: o.id + 'cgr', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    NS('stop', { offset: 0, 'stop-color': '#c7b291' }, grd); NS('stop', { offset: 1, 'stop-color': '#a08a66' }, grd);
+    NS('path', { d: 'M0 268 C260 254 620 288 1000 262 L1000 440 L0 440Z', fill: 'url(#' + o.id + 'cgr)' }, svg);
+    if (stage === 0) NS('ellipse', { cx: Ccx, cy: Ccy, rx: Crx + 20, ry: Cry + 14, fill: '#7f9a92', opacity: .35 }, svg);
+    var g = NS('g', { class: 'colo' }, svg);
+    var h = CO_HGT[stage] * CH;
+    if (stage >= 1) NS('ellipse', { cx: Ccx, cy: Ccy, rx: Crx + 16, ry: Cry + 11, fill: '#d9c7a2', opacity: .9 }, g);
+    if (stage === 3) for (var pi = 0; pi < 16; pi++) {          // travertine piers cut and stood, before the first arcade
+      var tp = (12 + pi * 10.4) * Math.PI / 180;
+      var px = Ccx + Crx * Math.cos(Math.PI - tp), py = Ccy + Cry * Math.sin(tp);
+      NS('rect', { x: px - 5, y: py - 30, width: 10, height: 30, fill: '#cbb286', stroke: '#8a6f44', 'stroke-width': 1.4 }, g);
+    }
+    if (h > 0) {
+      NS('path', { d: band('back', h), fill: '#b89a6b' }, g);                       // far wall, seen from inside
+      // the open bowl: the rim walkway, the seating banks sloping in, then the arena floor
+      var ry2 = Ccy - h, ain = .40, aoff = Cry * .34;
+      NS('ellipse', { cx: Ccx, cy: ry2, rx: Crx, ry: Cry, fill: '#cdb485' }, g);
+      for (var sb = 0; sb < 26; sb++) {
+        var ts = sb * (360 / 26) * Math.PI / 180;
+        var ox = Ccx + Crx * Math.cos(ts), oy = ry2 + Cry * Math.sin(ts);
+        var ix = Ccx + Crx * ain * Math.cos(ts), iy = ry2 + aoff + Cry * ain * Math.sin(ts);
+        NS('path', { d: 'M' + ox + ' ' + oy + ' L' + ix + ' ' + iy, stroke: 'rgba(120,95,55,.30)', 'stroke-width': 1.4 }, g);
+      }
+      [.78, .58].forEach(function (t) {
+        NS('ellipse', { cx: Ccx, cy: ry2 + aoff * (1 - t), rx: Crx * (ain + (1 - ain) * t), ry: Cry * (ain + (1 - ain) * t), fill: 'none', stroke: 'rgba(120,95,55,.28)', 'stroke-width': 1.6 }, g);
+      });
+      NS('ellipse', { cx: Ccx, cy: ry2 + aoff, rx: Crx * ain, ry: Cry * ain, fill: '#e6d7b4', stroke: 'rgba(110,88,50,.55)', 'stroke-width': 2 }, g);
+      NS('path', { d: band('front', h), fill: '#ddc593' }, g);                      // near wall, outer face
+      // arch rows on the near wall, one row per finished storey
+      var rows = Math.min(3, Math.floor(h / (CH / 3.2))), rh = h / 3.05;
+      for (var r = 0; r < rows; r++) {
+        for (var a = 0; a < 16; a++) {
+          var th = (12 + a * 10.4) * Math.PI / 180;
+          var x = Ccx + Crx * Math.cos(Math.PI - th), yb = Ccy + Cry * Math.sin(th);
+          var w = 15 * Math.max(.45, Math.sin(th)), top = yb - rh * (r + 1) + 7, bot = yb - rh * r - 5;
+          if (bot - top < 12) continue;
+          NS('path', { d: 'M' + (x - w) + ' ' + bot + ' V' + (top + w * .9) + ' Q' + x + ' ' + (top - w * .5) + ' ' + (x + w) + ' ' + (top + w * .9) + ' V' + bot + 'Z', fill: '#6d5736', opacity: .82 }, g);
+        }
+        NS('path', { d: 'M' + (Ccx - Crx) + ' ' + (Ccy - rh * (r + 1)) + ' A' + Crx + ' ' + Cry + ' 0 0 0 ' + (Ccx + Crx) + ' ' + (Ccy - rh * (r + 1)), fill: 'none', stroke: 'rgba(120,95,55,.45)', 'stroke-width': 2.5 }, g);
+      }
+      // the top rim
+      NS('path', { d: 'M' + (Ccx - Crx) + ' ' + (Ccy - h) + ' A' + Crx + ' ' + Cry + ' 0 0 0 ' + (Ccx + Crx) + ' ' + (Ccy - h), fill: 'none', stroke: '#8a6f44', 'stroke-width': 3 }, g);
+      if (stage >= 8) {                                                              // awning masts and the velarium
+        for (var m = 0; m < 11; m++) {
+          var tm = (8 + m * 16.4) * Math.PI / 180, mx = Ccx + Crx * Math.cos(Math.PI - tm), my = Ccy + Cry * Math.sin(tm) - h;
+          NS('path', { d: 'M' + mx + ' ' + my + ' v-22', stroke: '#6b5027', 'stroke-width': 3 }, g);
+          if (stage >= 9) NS('path', { d: 'M' + mx + ' ' + (my - 20) + ' Q' + ((mx + Ccx) / 2) + ' ' + (my - 30) + ' ' + Ccx + ' ' + (Ccy - h + Cry * .34), fill: 'none', stroke: '#e8d9b4', 'stroke-width': 1.8, opacity: .7 }, g);
+        }
+        if (stage >= 9) NS('ellipse', { cx: Ccx, cy: Ccy - h + Cry * .34, rx: Crx * .40, ry: Cry * .40, fill: '#f3e7c6', opacity: .5 }, g);
+      }
+    }
+    if (stage === 1 || o.stakes) {
+      var cord = NS('ellipse', { cx: Ccx, cy: Ccy, rx: Crx, ry: Cry, fill: 'none', stroke: '#6b3d12', 'stroke-width': 2.6, class: 'cord' }, g);
+      if (!o.static) { var L = 1500; cord.setAttribute('stroke-dasharray', L); cord.setAttribute('stroke-dashoffset', o.drawCords ? 0 : L); }
+      NS('path', { d: 'M' + (Ccx - Crx) + ' ' + Ccy + ' H' + (Ccx + Crx) + ' M' + Ccx + ' ' + (Ccy - Cry) + ' V' + (Ccy + Cry), stroke: '#fff', 'stroke-width': 1.5, 'stroke-dasharray': '6 6', opacity: .6, class: 'ghost' }, g);
+      Cstk.forEach(function (pt, i) {
+        var st = NS('g', { class: 'stake', 'data-i': i, transform: 'translate(' + pt[0] + ',' + pt[1] + ')' }, g);
+        NS('circle', { cx: 6, cy: -14, r: 24, fill: 'transparent' }, st);
+        NS('rect', { x: -3, y: -30, width: 6, height: 32, fill: '#7a4b1b' }, st);
+        NS('path', { d: 'M3 -30 l16 6 -16 6z', fill: '#8c2b2b' }, st);
+      });
+    }
+    if (!o.thumb && stage >= 2 && stage < 9) for (var w2 = 0; w2 < 6; w2++) {
+      var tw = (24 + w2 * 26) * Math.PI / 180, wx = Ccx + (Crx + 34) * Math.cos(Math.PI - tw), wy = Ccy + (Cry + 24) * Math.sin(tw);
+      NS('g', { transform: 'translate(' + wx + ',' + wy + ')' }, svg).innerHTML = '<circle r="3" cy="-14" fill="#4a3318"/><path d="M0 -11 v8 m0 0 l-3 7 m3 -7 l3 7 m-6 -12 h6" stroke="#4a3318" stroke-width="2"/>';
+    }
+    return svg;
+  }
+
+  /* ── the build site, by unit ─────────────────────── */
+  var SITES = {
+    9: { draw: drawPyramid, stages: PY_STAGES, days: 8, last: 9, name: 'the Great Pyramid',
+         peek: 'Peek at the finished pyramid', lastLab: 'The last day of Unit 9',
+         stakeAria: 'Drive corner stake ', stakeTodo: 'Tap each corner flag to drive its stake',
+         stakeDone: 'All four corners are set. The cords pull the square tight.',
+         stakeLab: 'Day 1 done: the base is staked.',
+         ghost: function (i, n) { return lerp(Lp, Rp, .14 + i * (.72 / Math.max(1, n - 1))); } },
+    10: { draw: drawColosseum, stages: CO_STAGES, days: 8, last: 9, name: 'the Colosseum',
+         peek: 'Peek at the finished Colosseum', lastLab: 'The last day of Unit 10',
+         stakeAria: 'Drive marker ', stakeTodo: 'Tap each flag to drive its marker into the lake bed',
+         stakeDone: 'Both axes are marked. The cord pulls the oval true.',
+         stakeLab: 'Day 1 done: the oval is staked.',
+         ghost: function (i, n) { var th = (26 + i * (128 / Math.max(1, n - 1))) * Math.PI / 180;
+           return [Ccx + Crx * Math.cos(Math.PI - th), Ccy + Cry * Math.sin(th) - 8]; } }
+  };
+  function S() { return SITES[CFG.unit || 9] || SITES[9]; }
+  function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
 
   function site() {
     var host = $('#bd-site'); if (!host) return;
     var DAY = CFG.day || 1;
     if (DAY > 1) return siteDay(host, DAY);
-    var svg = NS('svg', { role: 'img', 'aria-label': 'The building site of the Great Pyramid' }, $('.svgbox', host));
+    var svg = NS('svg', { role: 'img', 'aria-label': 'The building site of ' + S().name }, $('.svgbox', host));
     var done = ST.stakes || [];
     drawSite(svg, 1, { id: 'main', drawCords: done.length === 4 });
     var lab = $('.lab', host), btn = $('#bd-reveal'), msg = $('#bd-site-msg');
     function mark() {
-      $$('.stake', svg).forEach(function (s) { var i = +s.getAttribute('data-i'); s.style.cursor = 'pointer'; s.setAttribute('tabindex', 0); s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Drive corner stake ' + (i + 1));
+      $$('.stake', svg).forEach(function (s) { var i = +s.getAttribute('data-i'); s.style.cursor = 'pointer'; s.setAttribute('tabindex', 0); s.setAttribute('role', 'button'); s.setAttribute('aria-label', S().stakeAria + (i + 1));
         s.style.opacity = done.indexOf(i) >= 0 ? 1 : .35; });
-      msg.textContent = done.length < 4 ? 'Tap each corner flag to drive its stake (' + done.length + ' of 4).' : 'All four corners are set. The cords pull the square tight.';
+      msg.textContent = done.length < 4 ? S().stakeTodo + ' (' + done.length + ' of 4).' : S().stakeDone;
     }
     function drive(i) {
       if (done.indexOf(i) >= 0) return; done.push(i); ST.stakes = done; save();
       var s = $('.stake[data-i="' + i + '"]', svg), tr = s.getAttribute('transform');
       tween(380, function (t) { s.setAttribute('transform', tr + ' translate(0,' + (-24 * (1 - t)) + ')'); });
       mark();
-      if (done.length === 4) { var c = $('.cord', svg); tween(1600, function (t) { c.setAttribute('stroke-dashoffset', 1500 * (1 - t)); }, function () { lab.classList.add('done'); $('#bd-day').textContent = 'Day 1 done: the base is staked.'; }); }
+      if (done.length === 4) { var c = $('.cord', svg); tween(1600, function (t) { c.setAttribute('stroke-dashoffset', 1500 * (1 - t)); }, function () { lab.classList.add('done'); $('#bd-day').textContent = S().stakeLab; }); }
     }
     svg.addEventListener('click', function (e) { var s = e.target.closest('.stake'); if (s) drive(+s.getAttribute('data-i')); });
     svg.addEventListener('keydown', function (e) { var s = e.target.closest('.stake'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); drive(+s.getAttribute('data-i')); } });
     mark();
     // the unit reel
     var reel = $('.bd-reel', host);
-    for (var k = 1; k <= 10; k++) {
+    for (var k = 1; k <= S().last; k++) {
       var f = el('figure', k === 1 ? 'now' : (k > 1 ? 'lock' : '')); var sv = NS('svg', { 'aria-hidden': 'true' }, f);
       drawSite(sv, k, { id: 'r' + k, thumb: true, static: true, drawCords: true });
-      f.appendChild(el('figcaption', '', STAGES[k][0] + '<br>' + STAGES[k][1])); reel.appendChild(f);
+      f.appendChild(el('figcaption', '', S().stages[k][0] + '<br>' + S().stages[k][1])); reel.appendChild(f);
     }
-    btn && btn.addEventListener('click', function () { var on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Back to today' : 'Peek at the finished pyramid'; drawSite(svg, on ? 10 : 1, { id: 'main', drawCords: done.length === 4 }); lab.querySelector('b').textContent = on ? 'The last day of Unit 9' : 'Day 1 of 10'; mark(); });
+    btn && btn.addEventListener('click', function () { var on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Back to today' : S().peek; drawSite(svg, on ? S().last : 1, { id: 'main', drawCords: done.length === 4 }); lab.querySelector('b').textContent = on ? S().lastLab : 'Day 1 of ' + S().days; mark(); });
   }
 
   /* day 2+: tap the ghost blocks to finish today's stage */
   function siteDay(host, DAY) {
-    var svg = NS('svg', { role: 'img', 'aria-label': 'The building site of the Great Pyramid, day ' + DAY }, $('.svgbox', host));
+    var svg = NS('svg', { role: 'img', 'aria-label': 'The building site of ' + S().name + ', day ' + DAY }, $('.svgbox', host));
     var N = 4, done = ST.blocks || [], lab = $('.lab', host), btn = $('#bd-reveal'), msg = $('#bd-site-msg'), D = CFG.site || {};
     function ghosts() {
       $$('.gblk', svg).forEach(function (n) { n.remove(); });
       if (done.length >= N) return;
-      for (var i = 0; i < N; i++) { var q = lerp(Lp, Rp, .14 + i * .22), on = done.indexOf(i) >= 0;
+      for (var i = 0; i < N; i++) { var q = S().ghost(i, N), on = done.indexOf(i) >= 0;
         var gb = NS('g', { class: 'gblk', 'data-i': i, transform: 'translate(' + q[0] + ',' + (q[1] - 6) + ')', tabindex: 0, role: 'button', 'aria-label': 'Set block ' + (i + 1), style: 'cursor:pointer' }, svg);
         NS('rect', { x: -26, y: -26, width: 52, height: 26, rx: 2, fill: on ? '#d8b06d' : 'rgba(255,255,255,.55)', stroke: on ? '#8a6417' : '#fff', 'stroke-width': 2, 'stroke-dasharray': on ? '' : '5 4' }, gb);
         if (!on) NS('text', { x: 0, y: -8, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'tap' }, gb); }
@@ -213,10 +356,10 @@ window.OAOFrame = window.OAOFrame || (function () {
     svg.addEventListener('keydown', function (e) { var g = e.target.closest('.gblk'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); set(+g.getAttribute('data-i')); } });
     draw();
     var reel = $('.bd-reel', host);
-    for (var k = 1; k <= 10; k++) { var f = el('figure', k === DAY ? 'now' : (k > DAY ? 'lock' : '')); var sv = NS('svg', { 'aria-hidden': 'true' }, f);
-      drawSite(sv, k, { id: 'r' + k, thumb: true, static: true, drawCords: true }); f.appendChild(el('figcaption', '', STAGES[k][0] + '<br>' + STAGES[k][1])); reel.appendChild(f); }
-    btn && btn.addEventListener('click', function () { var on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Back to today' : 'Peek at the finished pyramid';
-      if (on) { drawSite(svg, 10, { id: 'main', static: true }); } else draw(); lab.querySelector('b').textContent = on ? 'The last day of Unit 9' : 'Day ' + DAY + ' of 10'; });
+    for (var k = 1; k <= S().last; k++) { var f = el('figure', k === DAY ? 'now' : (k > DAY ? 'lock' : '')); var sv = NS('svg', { 'aria-hidden': 'true' }, f);
+      drawSite(sv, k, { id: 'r' + k, thumb: true, static: true, drawCords: true }); f.appendChild(el('figcaption', '', S().stages[k][0] + '<br>' + S().stages[k][1])); reel.appendChild(f); }
+    btn && btn.addEventListener('click', function () { var on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Back to today' : S().peek;
+      if (on) { drawSite(svg, S().last, { id: 'main', static: true }); } else draw(); lab.querySelector('b').textContent = on ? S().lastLab : 'Day ' + DAY + ' of ' + S().days; });
   }
 
   /* ═══ the builder's window ═══════════════════════════════ */
@@ -228,7 +371,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       (IMGS().walk || IMGS().full ? '<img class="bd-walk" src="' + (IMGS().walk || IMGS().full) + '" alt="">' : '') +
       '<div class="bd-close" role="dialog" aria-modal="false"><div class="im"></div><div class="tx"></div><button class="x" type="button">Close ✕</button></div>' +
       '<div class="bd-play"><button type="button">▶ Step into the window</button></div></div>' +
-      '<div class="bd-talk"><div class="bd-face">' + face('Hemiunu') + '</div><div class="bd-say" aria-live="polite"><div class="who">Hemiunu · master builder</div><div class="line"></div><div class="extra"></div>' +
+      '<div class="bd-talk"><div class="bd-face">' + face(G().name) + '</div><div class="bd-say" aria-live="polite"><div class="who">' + G().name + ' · ' + G().role.toLowerCase() + '</div><div class="line"></div><div class="extra"></div>' +
       '<div class="bd-ctrls"><button class="bd-btn ghost back" type="button">◀ Back</button><button class="bd-btn next" type="button">Next ▶</button><span class="bd-count"></span></div></div></div>';
     var snd = new Audio(), sndOn = ST.voice !== false;
     var cam = $('.bd-cam', host), close = $('.bd-close', host), line = $('.line', host), extra = $('.extra', host), next = $('.next', host), back = $('.back', host), count = $('.bd-count', host);
@@ -584,11 +727,11 @@ window.OAOFrame = window.OAOFrame || (function () {
   }
   function predictionBack() {
     var box = $('#bd-predict-back'); if (!box) return;
-    if (CFG.predict) { var P = CFG.predict, sh = function () { box.style.display = 'grid'; box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>Hemiunu:</b> ' + P.html(ST[P.key || 'w1-predict']) + '</div>'; };
+    if (CFG.predict) { var P = CFG.predict, sh = function () { box.style.display = 'grid'; box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + P.html(ST[P.key || 'w1-predict']) + '</div>'; };
       document.addEventListener('bd-done', function (e) { if (e.target.id === P.on || (e.target.closest && e.target.closest('#' + P.on))) sh(); }); document.addEventListener('bd-check', function () { setTimeout(function () { if (P.onSteps && stepsDone(P.onSteps)) sh(); }, 80); });
       if ((ST['disc-' + P.on] && ST['disc-' + P.on].done) || (P.onSteps && ST['st-' + P.onSteps] === -1)) sh(); return; }
     function show() { var p = ST['w1-predict']; var map = { one: 'one digit', two: 'two digits', three: 'three digits', ns: 'you weren’t sure yet' };
-      box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>Hemiunu:</b> ' + (p ? (p === 'ns' ? 'Before you zoomed, you weren’t sure. ' : 'Before you zoomed, you thought we would need ' + map[p] + ' after the point. ') : '') + 'You needed <b>three</b>: 2 tenths, 5 hundredths and 3 thousandths. What do you think now: why did it take three zooms?</div>'; }
+      box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + (p ? (p === 'ns' ? 'Before you zoomed, you weren’t sure. ' : 'Before you zoomed, you thought we would need ' + map[p] + ' after the point. ') : '') + 'You needed <b>three</b>: 2 tenths, 5 hundredths and 3 thousandths. What do you think now: why did it take three zooms?</div>'; }
     document.addEventListener('bd-done', function (e) { if (e.target.id === 'zoom-north') { box.style.display = 'grid'; show(); } });
     if (ST['zoom-north'] && ST['zoom-north'].done) { box.style.display = 'grid'; show(); }
   }
@@ -626,7 +769,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     $$('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { var p = $(b.getAttribute('data-pop')); var o = p.classList.toggle('open'); b.setAttribute('aria-expanded', o); }); });
     var mo = $('#bd-motion'); mo && mo.addEventListener('click', function () { var on = mo.getAttribute('aria-pressed') !== 'true'; mo.setAttribute('aria-pressed', on); $('b', mo).textContent = on ? 'on' : 'off'; document.body.classList.toggle('bd-still', !on); });
     var wi = $('#bd-wins'); wi && wi.addEventListener('click', function () { var on = wi.getAttribute('aria-pressed') !== 'true'; wi.setAttribute('aria-pressed', on); $('b', wi).textContent = on ? 'ON' : 'OFF'; $$('.bd-win').forEach(function (w) { w.closest('.bd-sec').hidden = !on; }); });
-    var g = $('#bd-guide'); if (g) { if (IMGS().full) { g.classList.remove('ph'); g.classList.add('full'); g.innerHTML = '<img src="' + IMGS().full + '" alt="Hemiunu, the master builder, holding his measuring rod">'; } else g.innerHTML = HEMI; }
+    var g = $('#bd-guide'); if (g) { if (IMGS().full) { g.classList.remove('ph'); g.classList.add('full'); g.innerHTML = '<img src="' + IMGS().full + '" alt="' + G().guideAlt + '">'; } else g.innerHTML = G().fallback; }
   }
   function stepsDone(id) { var g = $('.bd-steps[data-id="' + id + '"]'); return g && g.classList.contains('all'); }
   var JOBS = (CFG.jobs || ['s1', 's2b', 's3', 's4', 's5', 's6', 's7', 'j8']).map(function (id) { return id === 'j8' ? function () { return $$('#j8 .bd-ans').every(function (e) { return e.classList.contains('ok'); }) && $$('#j8 .bd-sel').every(function (e) { return e.classList.contains('ok'); }) && ($('#prove') || {}).value && $('#prove').value.trim().length > 15; } : function () { return stepsDone(id); }; });
@@ -660,11 +803,11 @@ window.OAOFrame = window.OAOFrame || (function () {
   }
 
 
-  /* ── Hemiunu helper: when scrolling stops he appears beside the work in view (never in two places at once) ── */
+  /* ── the guide's helper: when scrolling stops he appears beside the work in view (never in two places at once) ── */
   function helper(spots) {
     var I = IMGS(); if (!I.full) return;
-    var h = el('div', 'bd-helper'); h.innerHTML = '<button type="button" class="who" aria-label="Ask Hemiunu for help"><img class="stand" src="' + I.full + '" alt=""><img class="facei" src="' + (I.face || I.full) + '" alt=""><span class="ask">Ask me</span></button>';
-    var card = el('div', 'bd-hcard'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Hemiunu\u2019s help'); card.hidden = true;
+    var h = el('div', 'bd-helper'); h.innerHTML = '<button type="button" class="who" aria-label="' + G().askAria + '"><img class="stand" src="' + I.full + '" alt=""><img class="facei" src="' + (I.face || I.full) + '" alt=""><span class="ask">Ask me</span></button>';
+    var card = el('div', 'bd-hcard'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', G().cardAria); card.hidden = true;
     document.body.appendChild(h); document.body.appendChild(card);
     var who = $('.who', h), cur = null, t = null, wrap = $('.wrap');
     function lane() { var room = (innerWidth - wrap.getBoundingClientRect().width) / 2; h.classList.toggle('lane', room >= 150); }
@@ -683,7 +826,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     function onScroll() { if (h.classList.contains('lane')) h.classList.remove('show'); clearTimeout(t); t = setTimeout(settle, 450); }
     function open() {
       var s = cur || spot().s;
-      card.innerHTML = '<div class="hd"><span class="f">' + face('') + '</span><div><b>Hemiunu</b><small>Master builder</small></div><button type="button" class="x" aria-label="Close">✕</button></div><p class="tip">' + s.say + '</p>' +
+      card.innerHTML = '<div class="hd"><span class="f">' + face('') + '</span><div><b>' + G().name + '</b><small>' + G().role + '</small></div><button type="button" class="x" aria-label="Close">✕</button></div><p class="tip">' + s.say + '</p>' +
         ((s.ask || []).length ? '<div class="askme">Ask me</div>' + s.ask.map(function (a) { return '<details><summary>' + a.q + '</summary><p>' + a.a + '</p></details>'; }).join('') : '');
       card.hidden = false; if (tallFrame() && VIS && !h.classList.contains('lane')) settle(); $('.x', card).addEventListener('click', close); $('.x', card).focus({ preventScroll: true });
     }
@@ -807,7 +950,8 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   /* ── place-value discs: a chart Ones | Tenths | Hundredths | Thousandths; add, take away, break 1 into 10, trade 10 for 1 ── */
   var DCOL = [{ n: 'ones', N: 'Ones', c: 'o', lab: '1', v: 1000 }, { n: 'tenths', N: 'Tenths', c: 't', lab: '0.1', v: 100 }, { n: 'hundredths', N: 'Hundredths', c: 'h', lab: '0.01', v: 10 }, { n: 'thousandths', N: 'Thousandths', c: 'th', lab: '0.001', v: 1 }];
-  function dval(c) { var t = c[0] * 1000 + c[1] * 100 + c[2] * 10 + c[3], w = Math.floor(t / 1000), f = String(t % 1000).padStart(3, '0'); return w + '.' + f; }
+  /* never show a trailing zero: 1.050 reads as 1.05, 2.000 reads as 2 (OAO rule; same fix as Shift.result, 30 Nov 2026) */
+  function dval(c) { var t = c[0] * 1000 + c[1] * 100 + c[2] * 10 + c[3], w = Math.floor(t / 1000), f = String(t % 1000).padStart(3, '0').replace(/0+$/, ''); return f ? w + '.' + f : String(w); }
   function Discs(host) {
     var id = host.id, T = (host.getAttribute('data-target') || '').split(',').filter(Boolean).map(Number), S0 = (host.getAttribute('data-start') || '0,0,0,0').split(',').map(Number);
     var show = host.getAttribute('data-mode') === 'show', trade = host.hasAttribute('data-trade'), tonly = host.hasAttribute('data-tradeonly'), unit = host.getAttribute('data-unit') || '';
@@ -827,8 +971,13 @@ window.OAOFrame = window.OAOFrame || (function () {
       });
       if (show) return;
       var small = c.every(function (v, k) { return k === 0 ? v < 10 : v < 10; });
-      num.innerHTML = small ? '<span class="d o">' + c[0] + '</span>.' + [1, 2, 3].map(function (k) { return '<span class="d ' + DCOL[k].c + '">' + c[k] + '</span>'; }).join('') + (unit ? '<span class="u">' + unit + '</span>' : '')
+      var last = 3; while (last > 0 && c[last] === 0) last--;
+      /* On a trade-only chart the number stays hidden while a place still holds ten or more:
+         the student has to do the trading before the answer appears (audit, 30 Nov 2026). */
+      num.innerHTML = small ? '<span class="d o">' + c[0] + '</span>' + (last > 0 ? '.' : '') + [1, 2, 3].filter(function (k) { return k <= last; }).map(function (k) { return '<span class="d ' + DCOL[k].c + '">' + c[k] + '</span>'; }).join('') + (unit ? '<span class="u">' + unit + '</span>' : '')
+        : tonly ? '<span class="d wait">?</span><small class="wt">A place is holding ten or more. Trade first.</small>'
         : '<span class="d">' + dval(c) + '</span>' + (unit ? '<span class="u">' + unit + '</span>' : '');
+      num.setAttribute('aria-label', small ? 'The chart reads ' + dval(c) : 'Not yet a number: a place is holding ten or more.');
       var ok = T.length === 4 && T.every(function (v, k) { return c[k] === v; }), pre = 0;
       for (var k = 0; k < 4 && T.length === 4; k++) { if (c[k] === T[k]) pre = k + 1; else break; }
       DCOL.forEach(function (_, k) { host.classList.toggle('c' + k, pre > k); });
@@ -1059,7 +1208,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     setTimeout(layoutPost, 60);
   }
 
-  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, Discs: Discs, Shift: Shift };
+  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift };
   document.addEventListener('DOMContentLoaded', function () {
     shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
@@ -1072,7 +1221,7 @@ window.OAOFrame = window.OAOFrame || (function () {
    1. a key line under the header: hand = you can click it · 🔊 listen · 👉 do this now · 🔒 opens next;
    2. a small hand inside every button; buttons press down; "JOB 1" / "Do" labels are plain text, not pills;
    3. a bouncing hand on the tool the current step uses (gone on the first touch);
-   4. "▶ Start here": a drawer at the very top with Hemiunu's how-to video (Opti) and a Show-me-around tour;
+   4. "▶ Start here": a drawer at the very top with the how-to video (Opti) and a Show-me-around tour;
    5. a Continue button at the end of the Warm-Up; tabs, Next station and Continue go to the top of the lesson
       inside Canvas too (the lesson sits in a tall iframe, so the Canvas page is what scrolls).
    Nothing new uses position:fixed (in Canvas's tall iframe it would land at the bottom of the lesson). */
@@ -1127,8 +1276,18 @@ window.OAOFrame = window.OAOFrame || (function () {
     var box = host || step;
     /* a disc chart: the hand goes on + in the column the step names (#d2.c1 = tenths), never on − (audit, 10 Nov 2026) */
     var plus = $$('button.pl', box).filter(shown); if (plus.length) { var cm = /\.c(\d)$/.exec(need || ''); return plus[cm ? +cm[1] : 0] || plus[0]; }
+    /* a trade-only disc chart (adding): the hand goes on an ENABLED Trade button, smallest place first,
+       or on the column the step names (#d4.c3 = thousandths). Never on a disabled control (audit, 30 Nov 2026). */
+    var live = function (b) { return shown(b) && !b.disabled; };
+    var bun = $$('button.bun', box).filter(live);
+    if (bun.length) {
+      var cb = /\.c(\d)$/.exec(need || '');
+      if (cb) { var col = $('.col[data-k="' + cb[1] + '"] button.bun', box); if (col && live(col)) return col; }
+      return bun[bun.length - 1];
+    }
+    var brk = $$('button.brk', box).filter(live); if (brk.length) return brk[0];
     var list = ['.bd-rsvg', '.bd-zsvg', 'svg[tabindex]', '[role=application]', '[role=slider]', '[role=button]', '[tabindex="0"]', 'button:not(.hint):not(.bd-tipbtn)'];
-    for (var i = 0; i < list.length; i++) { var t = $$(list[i], box).filter(shown)[0]; if (t) return t; }
+    for (var i = 0; i < list.length; i++) { var t = $$(list[i], box).filter(function (e) { return shown(e) && !e.disabled; })[0]; if (t) return t; }
     return null;
   }
   function place(h) {
@@ -1172,7 +1331,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       ['.bd-step.now .bd-stephd', 'The <b>gold box</b> tells you what to do now. Do one step at a time. The next step opens when you finish.'],
       ['.bd-hand', 'The <b>bouncing hand</b> shows you where to click first.'],
       ['.bd-step.now .hint, button.hint', 'Stuck? Press <b>💡 Hint</b>.'],
-      ['.bd-helper .who', 'You can ask Hemiunu, too. Click him for a tip about the part you are on.'],
+      ['.bd-helper .who', 'You can ask ' + G().name + ', too. Click him for a tip about the part you are on.'],
       ['.bd-cont', 'Done with the Warm-Up? Press <b>Continue</b>. The page goes back to the top for you.'],
       ['.bd-prog', 'This bar fills up as you finish your jobs. You are ready. Let\'s build!']
     ].map(function (s) { return { n: vis(s[0]), t: s[1] }; }).filter(function (s) { return s.n; });

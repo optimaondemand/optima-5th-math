@@ -27,7 +27,10 @@ open(D+'/preview-%s.html'%LID,'w').write(pre)
 import hashlib
 _A=os.path.join(D,'..','..','assets','builders')
 VER=hashlib.md5((open(_A+'/bd.js',encoding='utf8').read()+open(_A+'/bd.css',encoding='utf8').read()).encode('utf8')).hexdigest()[:8] if os.path.exists(_A+'/bd.js') else '0'
-rep=re.sub(r'\{\{IMG:([^}]+)\}\}',lambda m:'images/builders/'+m.group(1),re.sub(r'\{\{VID:([^}]+)\}\}',lambda m:'assets/video/'+m.group(1),src)).replace("audio: 'hemiunu","audio: 'audio/builders/hemiunu").replace('{{CSS}}','<link rel="stylesheet" href="assets/builders/bd.css?v=%s">'%VER).replace('{{JS}}','<script src="assets/builders/bd.js?v=%s"></script>'%VER)
+rep=re.sub(r'\{\{IMG:([^}]+)\}\}',lambda m:'images/builders/'+m.group(1),re.sub(r'\{\{VID:([^}]+)\}\}',lambda m:'assets/video/'+m.group(1),src))
+# any guide's clips live in audio/builders/ (hemiunu-*, vespasian-*, ...); don't double-prefix
+rep=re.sub(r"audio: '(?!audio/)([a-z]+-)", r"audio: 'audio/builders/\1", rep)
+rep=rep.replace('{{CSS}}','<link rel="stylesheet" href="assets/builders/bd.css?v=%s">'%VER).replace('{{JS}}','<script src="assets/builders/bd.js?v=%s"></script>'%VER)
 open(D+'/repo-%s.html'%LID,'w').write(rep)
 open(D+'/repo-bd.js','w').write(js)
 print(len(pre)//1024,'KB preview', N[0],'boxes')

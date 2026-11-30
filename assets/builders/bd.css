@@ -650,3 +650,7 @@ body.bd-folded .bd-board,body.bd-folded .bd-intro{display:none}
 .bd-shiftctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .bd-shiftnum{margin-top:12px;font:900 clamp(20px,4.4vw,30px)/1.2 var(--sans);color:var(--ink)}
 .bd-shiftnum b{color:var(--lapis)}
+
+/* trade-only disc chart: the number is withheld until every place holds nine or fewer */
+.bd-num .d.wait{color:#B08A3E;letter-spacing:0}
+.bd-num .wt{display:block;font:600 12px/1.3 Nunito,Arial,sans-serif;color:#7A6A45;margin-top:2px}

@@ -1391,7 +1391,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     });
     document.addEventListener('bd-check', function () { setTimeout(cue, 60); });
     document.addEventListener('bd-done', function () { setTimeout(cue, 90); });
-    addEventListener('resize', function () { requestAnimationFrame(function () { $$('.bd-hand').forEach(place); }); });
+    /* resize also comes from onestep-math.js every time it opens a part (Next, a row, Back), so run the full cue here:
+       it re-places hands that exist and adds the hand on a step that has just come into view (30 Nov 2026). */
+    addEventListener('resize', function () { requestAnimationFrame(cue); });
     setTimeout(cue, 300); setTimeout(cue, 1500);
   }
   if (document.readyState === 'complete') setTimeout(init, 150); else window.addEventListener('load', function () { setTimeout(init, 150); });

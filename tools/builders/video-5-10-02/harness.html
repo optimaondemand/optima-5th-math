@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:N;src:local("Nunito"),local("Segoe UI"),local("Arial")}
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;
+    font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:
+    radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900;letter-spacing:.2px}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #vesp{position:absolute;left:38px;bottom:0;width:300px;opacity:0;transition:none}
+  #vesp img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;
+    box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;padding:26px 30px;box-sizing:border-box}
+  #lead{font-size:30px;font-weight:900;text-align:center;margin:2px 0 14px}
+  #board{position:relative;margin:0 auto;width:600px;height:264px}
+  .hd{position:absolute;top:0;width:132px;text-align:center;font-size:13px;font-weight:900;
+    letter-spacing:.7px;text-transform:uppercase;padding:7px 0;border-radius:8px}
+  .hd.o{background:#EEF1F7;color:#4A5468}
+  .hd.t{background:#FBF1DA;color:#8A6A1F}
+  .hd.h{background:#E6F4EC;color:#1E6B45}
+  .hd.th{background:#FBE8EF;color:#9C2D5C}
+  .row{position:absolute;left:0;width:600px;height:54px}
+  .cl{position:absolute;width:132px;text-align:center;font-size:40px;font-weight:900;line-height:54px}
+  .cl.o{color:#2A3550}.cl.t{color:#B0841F}.cl.h{color:#1E7A4C}.cl.th{color:#B0336A}
+  .cl.dim{opacity:.22}
+  .cl.zero{color:#8A93A6}
+  .carry{position:absolute;width:132px;text-align:center;font-size:19px;font-weight:900;color:#C7922C;opacity:0}
+  #pt{position:absolute;left:132px;width:0;border-left:3px dotted #C7922C;top:34px;height:214px;opacity:0}
+  #rule{position:absolute;left:4px;width:592px;height:4px;background:#0E1C42;border-radius:2px;top:198px;
+    transform:scaleX(0);transform-origin:left center}
+  #plus{position:absolute;left:-26px;top:142px;font-size:34px;font-weight:900;color:#5B6478;opacity:0}
+  #glow{position:absolute;width:132px;height:54px;border-radius:10px;background:#FFF3D6;opacity:0;z-index:-1}
+  #note{position:absolute;left:30px;right:30px;bottom:66px;text-align:center;font-size:21px;
+    font-weight:800;color:#1E6B45;min-height:28px}
+  #big{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:36px;font-weight:900;
+    color:#0E1C42;opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;
+    font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+  .cl.was{opacity:.45;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#C7922C}
+  .carry{font-size:22px}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Subtracting Decimals<small>LESSON 5.10.02 &middot; UNIT 10 &middot; THE COLOSSEUM</small></div>
+<div id="vesp"><img src="vespasian-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead">6.152 &minus; 2.387</div>
+  <div id="board">
+    <div class="hd o"  style="left:0px">Ones</div>
+    <div class="hd t"  style="left:148px">Tenths</div>
+    <div class="hd h"  style="left:304px">Hundredths</div>
+    <div class="hd th" style="left:460px">Thousandths</div>
+    <div id="glow"></div>
+    <div id="pt"></div>
+    <div id="plus">&minus;</div>
+    <div class="row" id="rc" style="top:44px"></div>
+    <div class="row" id="rA" style="top:86px"></div>
+    <div class="row" id="rB" style="top:140px"></div>
+    <div id="rule"></div>
+    <div class="row" id="rS" style="top:206px"></div>
+  </div>
+  <div id="note"></div>
+  <div id="big"></div>
+</div></div>
+<div id="cap"></div>
+<div id="prog"></div>
+<script>
+var CS = 7.6;
+var COLX = [0,148,304,460];
+var $ = function(s){return document.querySelector(s)};
+function setRow(id, digits, opts){
+  opts = opts || {}; var el = $('#'+id); el.innerHTML=''; var cls=['o','t','h','th'];
+  for (var k=0;k<4;k++){ if (digits[k]==null) continue;
+    var d=document.createElement('div');
+    d.className='cl '+cls[k]+((opts.was&&opts.was[k])?' was':'')+((opts.zeros&&opts.zeros[k])?' zero':'');
+    d.style.left=COLX[k]+'px'; d.textContent=digits[k]; el.appendChild(d); }
+}
+function setNew(nw){ var el=$('#rc'); el.innerHTML='';
+  for (var k=0;k<4;k++){ if (nw[k]==null) continue; var d=document.createElement('div'); d.className='carry';
+    d.style.left=COLX[k]+'px'; d.textContent=nw[k]; d.style.opacity=1; el.appendChild(d); } }
+function glow(k, on){ var g=$('#glow'); g.style.opacity=on?1:0; if(on) g.style.left=COLX[k]+'px'; g.style.top='86px'; g.style.height='162px'; }
+function note(s){ $('#note').textContent=s||''; }
+function cap(s){ $('#cap').textContent=s||''; }
+function big(s){ var b=$('#big'); b.textContent=s||''; b.style.opacity=s?1:0; }
+var CAPS = [
+ [0.0,  'Let’s subtract 6.152 minus 2.387 on the place-value chart.'],
+ [6.88, 'Line up the points, then start at the smallest place.'],
+ [10.8, 'Two thousandths take away seven? Not enough.'],
+ [14.48,'Break one hundredth into ten thousandths.'],
+ [17.68,'Twelve take away seven leaves five.'],
+ [20.64,'Four hundredths take away eight? Not enough again.'],
+ [24.24,'Break one tenth into ten hundredths.'],
+ [27.28,'Fourteen take away eight is six.'],
+ [30.0, 'The tenths place is empty, so break one one into ten tenths.'],
+ [35.12,'Ten take away three is seven.'],
+ [37.6, 'Five ones take away two is three.'],
+ [40.56,'The answer is 3.765.'],
+ [44.16,'Now a harder one: 9.04 minus 3.267.'],
+ [50.0, 'The top number stops at hundredths, so give it its places:'],
+ [54.08,'9.04 is the same as 9.040.'],
+ [59.12,'Zero thousandths take away seven.'],
+ [61.72,'Break a hundredth into ten thousandths.'],
+ [64.56,'Ten take away seven is three.'],
+ [67.04,'Three hundredths take away six? Not enough, and the tenths place is empty.'],
+ [72.48,'So break one one into ten tenths,'],
+ [75.44,'then one of those tenths into ten hundredths.'],
+ [78.72,'Thirteen take away six is seven.'],
+ [81.44,'Nine tenths take away two is seven.'],
+ [84.36,'Eight ones take away three is five.'],
+ [87.2, 'The answer is 5.773.'],
+ [90.48,'Check the size: nine take away a bit more than three should be a bit under six.'],
+ [96.48,'It is.']
+];
+function shownDiff(diff, steps, c){ var s=[null,null,null,null]; steps.forEach(function(x){ if(c>=x[0]) s[x[1]]=diff[x[1]]; }); return s; }
+function render(t){
+  $('#prog').style.width = Math.min(100, t/T*100) + '%';
+  $('#vesp').style.opacity = ((t < CS - 0.2) || (t > OUTRO - 0.3)) ? 1 : 0;
+  var c = t - CS;
+  if (c < 0){ cap('Vespasian'); ['rA','rB','rS'].forEach(function(r){setRow(r,[null,null,null,null]);}); setNew([null,null,null,null]);
+    $('#rule').style.transform='scaleX(0)'; $('#pt').style.opacity=0; $('#plus').style.opacity=0; glow(0,false); note(''); big(''); return; }
+  var line=''; for (var i=0;i<CAPS.length;i++) if (c >= CAPS[i][0]) line = CAPS[i][1];
+  cap(line);
+  if (c < 44.16){
+    $('#lead').innerHTML = '6.152 &minus; 2.387';
+    var top=[6,1,5,2], nw=[null,null,null,null], was=[0,0,0,0];
+    if (c>=14.48){ nw[2]=4; nw[3]=12; was[2]=1; was[3]=1; }
+    if (c>=24.24){ nw[1]=0; nw[2]=14; was[1]=1; }
+    if (c>=30.0){ nw[0]=5; nw[1]=10; was[0]=1; }
+    setRow('rA', top, {was:was}); setNew(nw);
+    setRow('rB', c>=1.0 ? [2,3,8,7] : [null,null,null,null]);
+    $('#plus').style.opacity = c>=1.0?1:0; $('#pt').style.opacity = c>=6.88?1:0;
+    $('#rule').style.transform='scaleX('+(c>=8.2?1:0)+')';
+    setRow('rS', shownDiff([3,7,6,5],[[17.68,3],[27.28,2],[35.12,1],[37.6,0]],c));
+    var g = c>=37.6?0 : c>=30.0?1 : c>=20.64?2 : 3;
+    glow(g, c>=10.8 && c<40.56);
+    note(c>=14.48&&c<17.68 ? 'break 1 hundredth → 10 thousandths' : c>=24.24&&c<27.28 ? 'break 1 tenth → 10 hundredths' : c>=30.0&&c<35.12 ? 'break 1 one → 10 tenths' : '');
+    big(c>=40.56 ? '6.152 − 2.387 = 3.765' : '');
+    return;
+  }
+  $('#lead').innerHTML = '9.04 &minus; 3.267';
+  var z = c>=54.08, top2=[9,0,4,z?0:null], nw2=[null,null,null,null], was2=[0,0,0,0];
+  if (c>=61.72){ nw2[2]=3; nw2[3]=10; was2[2]=1; was2[3]=1; }
+  if (c>=72.48){ nw2[0]=8; nw2[1]=10; was2[0]=1; was2[1]=1; }
+  if (c>=75.44){ nw2[1]=9; nw2[2]=13; }
+  setRow('rA', top2, {was:was2, zeros:[0,0,0,1]}); setNew(nw2);
+  setRow('rB', [3,2,6,7]); $('#plus').style.opacity=1; $('#pt').style.opacity=1; $('#rule').style.transform='scaleX(1)';
+  setRow('rS', shownDiff([5,7,7,3],[[64.56,3],[78.72,2],[81.44,1],[84.36,0]],c));
+  var g2 = c>=84.36?0 : c>=81.44?1 : c>=67.04?2 : 3;
+  glow(g2, c>=59.12 && c<87.2);
+  note(c>=50.0&&c<59.12 ? 'give the top number its places: 9.04 = 9.040'
+     : c>=61.72&&c<64.56 ? 'break 1 hundredth → 10 thousandths'
+     : c>=72.48&&c<75.44 ? 'tenths empty: break 1 one → 10 tenths'
+     : c>=75.44&&c<78.72 ? 'then 1 tenth → 10 hundredths'
+     : c>=90.48 ? 'about 9 − 3 = 6, and 5.773 is a bit under 6 ✓' : '');
+  big(c>=87.2 ? '9.04 − 3.267 = 5.773' : '');
+}
+var T = 111.99, OUTRO = 105.75;
+render(0);
+</script></body></html>

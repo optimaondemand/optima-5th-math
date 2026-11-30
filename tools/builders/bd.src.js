@@ -955,10 +955,12 @@ window.OAOFrame = window.OAOFrame || (function () {
   function Discs(host) {
     var id = host.id, T = (host.getAttribute('data-target') || '').split(',').filter(Boolean).map(Number), S0 = (host.getAttribute('data-start') || '0,0,0,0').split(',').map(Number);
     var show = host.getAttribute('data-mode') === 'show', trade = host.hasAttribute('data-trade'), tonly = host.hasAttribute('data-tradeonly'), unit = host.getAttribute('data-unit') || '';
+    /* data-sub: a take-away chart (subtracting). No + buttons; − and Break 1 into 10 do the work (5.10.02, 30 Nov 2026). */
+    var sub = host.hasAttribute('data-sub'); if (sub) trade = true;
     var st = show ? { c: S0.slice() } : (ST['disc-' + id] || { c: S0.slice() }), c = st.c;
     host.innerHTML = '<div class="bd-dmat" role="group" aria-label="Place-value chart with discs">' + DCOL.map(function (d, k) {
       return '<div class="col ' + d.c + '" data-k="' + k + '"><div class="hd">' + d.N + (k === 0 ? '<b class="pt" aria-hidden="true">•</b>' : '') + '</div><div class="pile" aria-live="polite"></div>' +
-        (show ? '' : '<div class="ctl">' + (tonly ? '' : '<button type="button" class="mn" aria-label="Take away one ' + d.lab + ' disc">−</button><button type="button" class="pl" aria-label="Add one ' + d.lab + ' disc">+</button>') + '</div>' +
+        (show ? '' : '<div class="ctl">' + (tonly ? '' : '<button type="button" class="mn" aria-label="Take away one ' + d.lab + ' disc">−</button>' + (sub ? '' : '<button type="button" class="pl" aria-label="Add one ' + d.lab + ' disc">+</button>')) + '</div>' +
           (trade ? '<div class="tr">' + (k < 3 ? '<button type="button" class="brk">Break 1 into 10 ▸</button>' : '') + (k > 0 ? '<button type="button" class="bun">◂ Trade 10 for 1</button>' : '') + '</div>' : '')) + '</div>';
     }).join('') + '</div>' + (show ? '' : '<div class="bd-dout"><div class="bd-num" aria-live="polite"></div><p class="bd-fb" role="status"></p></div>');
     var num = $('.bd-num', host), fb = $('.bd-fb', host);
@@ -982,7 +984,9 @@ window.OAOFrame = window.OAOFrame || (function () {
       for (var k = 0; k < 4 && T.length === 4; k++) { if (c[k] === T[k]) pre = k + 1; else break; }
       DCOL.forEach(function (_, k) { host.classList.toggle('c' + k, pre > k); });
       var over = -1; if (T.length === 4) for (var j = 0; j < 4; j++) if (c[j] > T[j] && !trade) { over = j; break; }
-      fb.className = 'bd-fb' + (ok ? ' ok' : ''); fb.textContent = ok ? (host.getAttribute('data-ok') || 'That matches.') : over >= 0 ? 'Too many ' + DCOL[over].n + '. Take one away.' : '';
+      var short = -1; if (sub && T.length === 4 && !ok) for (var q = 3; q >= 0; q--) { if (c[q] !== T[q]) { if (c[q] < T[q]) short = q; break; } }
+      fb.className = 'bd-fb' + (ok ? ' ok' : ''); fb.textContent = ok ? (host.getAttribute('data-ok') || 'That matches.') : over >= 0 ? 'Too many ' + DCOL[over].n + '. Take one away.' : short > 0 ? 'Not enough ' + DCOL[short].n + ' to take away. Break 1 from the place to the left.' : '';
+      host._c = c; host._T = T;
       if (ok !== !!st.done) { st.done = ok; }
       host.classList.toggle('done', ok);
       ST['disc-' + id] = st; save();
@@ -1274,6 +1278,16 @@ window.OAOFrame = window.OAOFrame || (function () {
   function target(step) {
     var need = step.getAttribute('data-need'), host = need ? $(need.split('.')[0]) : null;
     var box = host || step;
+    /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
+       that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
+    if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
+      var sc = host._c, sT = host._T;
+      for (var q = 3; q >= 0; q--) if (sc[q] !== sT[q]) {
+        if (sc[q] > sT[q]) { var mb = $('.col[data-k="' + q + '"] button.mn', host); if (mb && !mb.disabled) return mb; }
+        else for (var j = q - 1; j >= 0; j--) if (sc[j] > 0) { var bb = $('.col[data-k="' + j + '"] button.brk', host); if (bb && !bb.disabled) return bb; }
+        break;
+      }
+    }
     /* a disc chart: the hand goes on + in the column the step names (#d2.c1 = tenths), never on − (audit, 10 Nov 2026) */
     var plus = $$('button.pl', box).filter(shown); if (plus.length) { var cm = /\.c(\d)$/.exec(need || ''); return plus[cm ? +cm[1] : 0] || plus[0]; }
     /* a trade-only disc chart (adding): the hand goes on an ENABLED Trade button, smallest place first,

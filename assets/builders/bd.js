@@ -952,7 +952,79 @@ window.OAOFrame = window.OAOFrame || (function () {
   var DCOL = [{ n: 'ones', N: 'Ones', c: 'o', lab: '1', v: 1000 }, { n: 'tenths', N: 'Tenths', c: 't', lab: '0.1', v: 100 }, { n: 'hundredths', N: 'Hundredths', c: 'h', lab: '0.01', v: 10 }, { n: 'thousandths', N: 'Thousandths', c: 'th', lab: '0.001', v: 1 }];
   /* never show a trailing zero: 1.050 reads as 1.05, 2.000 reads as 2 (OAO rule; same fix as Shift.result, 30 Nov 2026) */
   function dval(c) { var t = c[0] * 1000 + c[1] * 100 + c[2] * 10 + c[3], w = Math.floor(t / 1000), f = String(t % 1000).padStart(3, '0').replace(/0+$/, ''); return f ? w + '.' + f : String(w); }
+  /* data-groups="n": a sharing chart (dividing a decimal by a whole number, 5.10.05, 30 Nov 2026).
+     The chart starts with the dividend (data-start). Each place has Share ▸ (deal the largest equal amount into every tray,
+     the leftover stays) and Break 1 into 10 ▸ (trade a leftover down). A place cannot be shared while a place to its left
+     still has a leftover. Trays show each group's share; data-target = one group's digits. Stage classes on the host:
+     .sh0–.sh3 (that place shared), .lo (a leftover is waiting), .done. The button to press now carries .cue. */
+  var PL1 = ['one', 'tenth', 'hundredth', 'thousandth'];
+  function pl(n, k) { return n + ' ' + PL1[k] + (n === 1 ? '' : 's'); }
+  function Share(host) {
+    var id = host.id, n = Math.max(2, Math.min(9, +host.getAttribute('data-groups') || 2)), T = (host.getAttribute('data-target') || '').split(',').filter(Boolean).map(Number), S0 = (host.getAttribute('data-start') || '0,0,0,0').split(',').map(Number);
+    var unit = host.getAttribute('data-unit') || '', gn = host.getAttribute('data-gname') || 'group', gns = host.getAttribute('data-gnames') || gn + 's';
+    var st = ST['disc-' + id] || {}; if (!st.c || !st.g || !st.sh) st = { c: S0.slice(), g: [0, 0, 0, 0], sh: [0, 0, 0, 0] };
+    var c = st.c, g = st.g, sh = st.sh, last = 3; while (last > 0 && S0[last] === 0 && T[last] === 0) last--;
+    host.classList.add('bd-share');
+    host.innerHTML = '<div class="bd-dmat" role="group" aria-label="Place-value chart: the amount to share into ' + n + ' equal ' + gns + '">' + DCOL.map(function (d, k) {
+      return '<div class="col ' + d.c + '" data-k="' + k + '"><div class="hd">' + d.N + (k === 0 ? '<b class="pt" aria-hidden="true">•</b>' : '') + '</div><div class="pile" aria-live="polite"></div>' +
+        '<div class="tr"><button type="button" class="shr">Share ' + d.N.toLowerCase() + ' ▾</button>' + (k < 3 ? '<button type="button" class="brk">Break 1 into 10 ▸</button>' : '') + '</div></div>';
+    }).join('') + '</div><div class="bd-trays" role="group" aria-label="' + n + ' ' + gns + '">' + Array.apply(null, Array(n)).map(function (_, i) {
+      return '<div class="tray"><div class="tn">' + gn.charAt(0).toUpperCase() + gn.slice(1) + ' ' + (i + 1) + '</div><div class="tg">' + DCOL.map(function (d) { return '<span class="tp ' + d.c + '"></span>'; }).join('') + '</div><div class="tv"></div></div>';
+    }).join('') + '</div><div class="bd-dout"><div class="bd-num" aria-live="polite"></div><p class="bd-fb" role="status"></p></div>';
+    var num = $('.bd-num', host), fb = $('.bd-fb', host), msg = '';
+    function left(k) { for (var j = 0; j < k; j++) if (c[j] > 0) return j; return -1; }
+    function nextCue() {
+      for (var k = 0; k <= 3; k++) {
+        if (sh[k] && c[k] > 0) return k < 3 ? ['brk', k] : null;
+        if (!sh[k] && (c[k] > 0 || k <= last)) return ['shr', k];
+      }
+      return null;
+    }
+    function draw(pop) {
+      $$('.col', host).forEach(function (col, k) {
+        var d = DCOL[k], p = $('.pile', col);
+        p.innerHTML = Array.apply(null, Array(Math.min(c[k], 20))).map(function (_, i) { return '<i class="dk ' + d.c + (pop === k && i === c[k] - 1 ? ' pop' : '') + '">' + d.lab + '</i>'; }).join('') + (c[k] > 20 ? '<small>+' + (c[k] - 20) + '</small>' : '');
+        p.setAttribute('aria-label', c[k] + ' ' + d.lab + ' discs left to share');
+        $('.brk', col) && ($('.brk', col).disabled = c[k] === 0);
+        $('.shr', col).disabled = !!sh[k] && c[k] < n;
+        col.classList.toggle('shared', !!sh[k]);
+      });
+      $$('.tray', host).forEach(function (tr) {
+        $$('.tp', tr).forEach(function (sp, k) { sp.innerHTML = Array.apply(null, Array(Math.min(g[k], 12))).map(function () { return '<i class="dk ' + DCOL[k].c + '">' + DCOL[k].lab + '</i>'; }).join('') + (g[k] > 12 ? '<small>+' + (g[k] - 12) + '</small>' : ''); });
+        $('.tv', tr).innerHTML = (sh.some(Boolean) ? dval(g) + (unit ? '<span class="u">' + unit + '</span>' : '') : '');
+      });
+      var rest = c.some(function (v) { return v > 0; });
+      num.innerHTML = '<small class="wt">Left to share: </small><span class="d">' + dval(c) + '</span>' + (unit ? '<span class="u">' + unit + '</span>' : '');
+      var ok = T.length === 4 && !rest && T.every(function (v, k) { return g[k] === v; }) && sh.slice(0, last + 1).every(Boolean);
+      if (ok) $$('.tr button', host).forEach(function (bt) { bt.disabled = true; });
+      for (var k = 0; k < 4; k++) host.classList.toggle('sh' + k, !!sh[k]);
+      host.classList.toggle('lo', rest && sh.some(Boolean));
+      fb.className = 'bd-fb' + (ok ? ' ok' : '');
+      fb.textContent = ok ? (host.getAttribute('data-ok') || ('Each ' + gn + ' gets ' + dval(g) + unit + '. Nothing is left over.')) : msg;
+      $$('.cue', host).forEach(function (b) { b.classList.remove('cue'); });
+      var nc = ok ? null : nextCue(); if (nc) { var cb = $('.col[data-k="' + nc[1] + '"] .' + nc[0], host); if (cb) cb.classList.add('cue'); }
+      st.done = ok; host.classList.toggle('done', ok);
+      host._c = c; host._g = g; host._T = T;
+      ST['disc-' + id] = st; save();
+    }
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled || !host.contains(b)) return; var k = +b.closest('.col').getAttribute('data-k'), pop = k;
+      if (b.classList.contains('shr')) {
+        var j = left(k);
+        if (j >= 0) { msg = pl(c[j], j) + ' still left over. Do not throw ' + (c[j] === 1 ? 'it' : 'them') + ' away: break ' + (c[j] === 1 ? 'it' : 'them') + ' into ' + pl(c[j] * 10, j + 1) + ' first, or a ' + gn + ' comes up short.'; draw(); return; }
+        var q = Math.floor(c[k] / n), had = c[k];
+        g[k] += q; c[k] -= q * n; sh[k] = 1;
+        msg = q === 0 ? (had === 0 ? 'No ' + DCOL[k].n + ' to share: each ' + gn + ' gets 0 ' + DCOL[k].n + '. Write 0 in the ' + DCOL[k].n + ' place so it is not skipped.' : pl(had, k) + ' cannot be shared into ' + n + ' ' + gns + ': each gets 0 ' + DCOL[k].n + '. Write 0 there, then break ' + (had === 1 ? 'it' : 'them') + ' into ' + pl(had * 10, k + 1) + '.')
+          : 'Each ' + gn + ' gets ' + pl(q, k) + '. ' + (c[k] ? pl(c[k], k) + ' left over: break ' + (c[k] === 1 ? 'it' : 'them') + ' into ' + pl(c[k] * 10, k + 1) + '.' : 'Nothing left over in the ' + DCOL[k].n + '.');
+        if (c[k] && k === 3) msg = pl(c[k], k) + ' left over and no smaller place on this chart.';
+      } else if (b.classList.contains('brk')) { c[k]--; c[k + 1] += 10; pop = k + 1; msg = '1 ' + PL1[k] + ' = 10 ' + PL1[k + 1] + 's. Now there are ' + pl(c[k + 1], k + 1) + ' to share.'; }
+      else return;
+      draw(pop); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true }));
+    });
+    draw();
+  }
   function Discs(host) {
+    if (host.hasAttribute('data-groups')) return Share(host);
     var id = host.id, T = (host.getAttribute('data-target') || '').split(',').filter(Boolean).map(Number), S0 = (host.getAttribute('data-start') || '0,0,0,0').split(',').map(Number);
     var show = host.getAttribute('data-mode') === 'show', trade = host.hasAttribute('data-trade'), tonly = host.hasAttribute('data-tradeonly'), unit = host.getAttribute('data-unit') || '';
     /* data-sub: a take-away chart (subtracting). No + buttons; − and Break 1 into 10 do the work (5.10.02, 30 Nov 2026). */
@@ -1381,6 +1453,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     var box = host || step;
     /* Place the point (5.10.04): the piece marks the thing to press now with .cue */
     if (host && host.classList.contains('bd-point')) { var cu = $('.cue', host); if (cu && shown(cu)) return cu; }
+    /* a sharing chart (5.10.05): the piece marks Share or Break with .cue */
+    if (host && host.classList.contains('bd-share')) { var cs = $('.cue', host); if (cs && shown(cs)) return cs; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -1417,7 +1491,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -1425,7 +1499,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (getComputedStyle(g).position === 'static') g.style.position = 'relative';
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
-      function gone() { st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
+      function gone() { if (t.closest('.bd-share')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

@@ -680,3 +680,28 @@ body.bd-folded .bd-board,body.bd-folded .bd-intro{display:none}
 .bd-point .pt-out .bd-shiftnum{margin-top:10px}
 @media (max-width:520px){.bd-point-in{padding:10px}.bd-point .x{margin:0 4px}.bd-point .gap{width:12px}}
 details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none;padding:8px 12px;display:flex;align-items:center;gap:6px;min-height:40px}details.bd-look>summary::-webkit-details-marker{display:none}details.bd-look>summary::after{content:'Show';margin-left:auto;font-size:13px;font-weight:700;color:#1b2a5a;background:#fff;border:1.5px solid #c9d1e6;border-radius:999px;padding:2px 12px}details.bd-look[open]>summary::after{content:'Hide'}details.bd-look>p{margin:0;padding:0 12px 10px}
+/* sharing chart: data-groups (5.10.05) */
+.bd-share .tr .shr{border-color:#2f5d9e;background:#eaf2ff;color:#173a6b}
+.bd-share .col.shared .hd::after{content:" ✓";color:#1f7a45}
+.bd-trays{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bd-trays .tray{border:2px dashed #b9a27a;border-radius:12px;background:#fffaf0;padding:6px}
+.bd-trays .tn{font:900 12px var(--sans);color:#6b4f1d;text-transform:uppercase;letter-spacing:.06em}
+.bd-trays .tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;min-height:34px;margin:4px 0}
+.bd-trays .tp{display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start;justify-content:center;border-radius:6px;padding:2px 0}
+.bd-trays .tp.o{background:#f3f4f7}.bd-trays .tp.t{background:#fbf3dc}.bd-trays .tp.h{background:#e8f6ee}.bd-trays .tp.th{background:#fdf0f5}
+.bd-trays .tp .dk{width:20px;height:20px;font-size:6px}
+.bd-trays .tp small{font:800 10px var(--sans)}
+.bd-trays .tv{font:900 18px var(--sans);color:#14213D;text-align:center;min-height:22px}
+.bd-trays .tv .u,.bd-share .bd-num .u{font-size:.8em;margin-left:2px}
+.bd-share .bd-num .wt{font:700 13px var(--sans);color:var(--ink2)}
+@media (max-width:560px){.bd-trays{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.bd-trays .tp .dk{width:15px;height:15px;font-size:5px}}
+/* written division: quotient digits above their places, the point above the point (5.10.05) */
+.bd-ldiv{border-collapse:collapse;margin:6px 0 4px;font:900 26px var(--sans);color:#14213D}
+.bd-ldiv td{min-width:1.3em;height:1.5em;padding:2px 4px;text-align:center;vertical-align:middle}
+.bd-ldiv td.pt{min-width:.5em;padding:0;color:#C7922C}
+.bd-ldiv tr.dv td.br{border-top:3px solid #14213D}
+.bd-ldiv tr.dv td.ds{padding-right:10px;position:relative}
+.bd-ldiv tr.dv td.br:nth-child(2){border-left:3px solid #14213D;border-top-left-radius:0 0;box-shadow:inset 3px 0 0 #14213D}
+.bd-ldiv tr.q input.bd-ans{width:1.9em;min-width:0;padding:2px 0;text-align:center;font:900 22px var(--sans)}
+.bd-ldiv.sm{font-size:20px}.bd-ldiv.sm td{height:1.3em}
+@media (max-width:560px){.bd-ldiv{font-size:21px}.bd-ldiv tr.q input.bd-ans{width:1.7em;font-size:18px}}

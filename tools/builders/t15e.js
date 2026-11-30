@@ -17,7 +17,7 @@ const place=async(id,P,zeros,wrong)=>{await hand(id+' place');if(wrong!=null){aw
 await p.evaluate(()=>{const k='g5bd-5-10-04';const s=JSON.parse(localStorage.getItem(k)||'{}');s['w1-predict']='b';localStorage.setItem(k,JSON.stringify(s));});
 await p.reload();await p.waitForTimeout(1000);
 await p.locator('#j1').scrollIntoViewIfNeeded();await hand('j1 est');
-await fill('#j1',['28']);await hide('p1');await fill('#j1',['2,546']);await count('p1',true);await place('p1',2,0,3);
+await hide('p1');await fill('#j1',['2,546']);await fill('#j1',['28']);await count('p1',true);await place('p1',2,0,3);
 console.log('predict before box:',await p.locator('#bd-predict-back').isVisible());
 await fill('#j1',['25.46']);console.log('predict:',(await p.locator('#bd-predict-back').textContent()).slice(0,160));
 await p.locator('#j1').screenshot({path:'shots/e-j1.png'});

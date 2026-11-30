@@ -640,6 +640,7 @@ body.bd-folded .bd-board,body.bd-folded .bd-intro{display:none}
 .bd-shiftchart .hd{padding:7px 2px;text-align:center;font:800 12px/1.2 var(--sans);color:#fff;border-right:1px solid rgba(255,255,255,.14)}
 .bd-shiftchart .hd:last-child{border-right:0}
 .bd-shiftchart .hd.t{color:#F2C879} .bd-shiftchart .hd.h{color:#8FE3B4} .bd-shiftchart .hd.th{color:#F4A6C4}
+@media (max-width:520px){.bd-shiftchart .hd{font-size:10px;padding:6px 0;letter-spacing:-.3px}} /* long place names wrap at the soft hyphen on a phone (5.10.03) */
 .bd-shiftchart .rowc{display:grid;position:relative;min-height:64px}
 .bd-shiftchart .cell{position:relative;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center}
 .bd-shiftchart .cell:last-child{border-right:0}

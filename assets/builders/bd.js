@@ -580,8 +580,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     var isDec = /\./.test(String(ans)), near = function (p, q) { return Math.abs(p - q) < 1e-9; };
     if (isDec) {
       var pl = (String(ans).split('.')[1] || '').length, unit = ['tenths', 'hundredths', 'thousandths'][pl - 1] || 'thousandths', ord = ['1st', '2nd', '3rd'][pl - 1] || '3rd', P10 = Math.pow(10, pl);
-      if (String(x).replace(/0/g, '') === String(a).replace(/0/g, '') && !near(x, a)) return 'Check for an empty place. It needs a 0 to hold it.' + (h ? ' ' + h : '');
-      if (near(x, a * P10)) return 'That counts the ' + unit + '. Now write it as a decimal: ' + Math.round(a * P10) + ' ' + unit + ' = 0.___ . The last digit goes in the ' + ord + ' place after the point.';
+      if (String(x).replace(/0/g, '') === String(a).replace(/0/g, '') && x > a) return 'Check for an empty place. It needs a 0 to hold it.' + (h ? ' ' + h : '');
+      if (near(x, a * P10) && a < 1) return 'That counts the ' + unit + '. Now write it as a decimal: ' + Math.round(a * P10) + ' ' + unit + ' = 0.___ . The last digit goes in the ' + ord + ' place after the point.';
       if (near(x, a * 10)) return a < 0.1 ? 'Too big by 10 times. Is there a 0 in the tenths place?' : 'Too big by 10 times. Check where the point goes: ' + unit + ' are the ' + ord + ' place after the point.';
       if (near(x, a / 10)) return 'Too small by 10 times. You have one zero too many.';
       if (near(x, a * 100) || near(x, a * 1000)) return 'Check the places. ' + unit.charAt(0).toUpperCase() + unit.slice(1) + ' are the ' + ord + ' place after the point.';
@@ -729,7 +729,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     var box = $('#bd-predict-back'); if (!box) return;
     if (CFG.predict) { var P = CFG.predict, sh = function () { box.style.display = 'grid'; box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + P.html(ST[P.key || 'w1-predict']) + '</div>'; };
       document.addEventListener('bd-done', function (e) { if (e.target.id === P.on || (e.target.closest && e.target.closest('#' + P.on))) sh(); }); document.addEventListener('bd-check', function () { setTimeout(function () { if (P.onSteps && stepsDone(P.onSteps)) sh(); }, 80); });
-      if ((ST['disc-' + P.on] && ST['disc-' + P.on].done) || (P.onSteps && ST['st-' + P.onSteps] === -1)) sh(); return; }
+      if ((ST['disc-' + P.on] && ST['disc-' + P.on].done) || (ST['sh-' + P.on] && ST['sh-' + P.on].done) || (P.onSteps && ST['st-' + P.onSteps] === -1)) sh(); return; }
     function show() { var p = ST['w1-predict']; var map = { one: 'one digit', two: 'two digits', three: 'three digits', ns: 'you weren’t sure yet' };
       box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + (p ? (p === 'ns' ? 'Before you zoomed, you weren’t sure. ' : 'Before you zoomed, you thought we would need ' + map[p] + ' after the point. ') : '') + 'You needed <b>three</b>: 2 tenths, 5 hundredths and 3 thousandths. What do you think now: why did it take three zooms?</div>'; }
     document.addEventListener('bd-done', function (e) { if (e.target.id === 'zoom-north') { box.style.display = 'grid'; show(); } });
@@ -1127,14 +1127,14 @@ window.OAOFrame = window.OAOFrame || (function () {
   })();
 
   /* ── slide chart: ×/÷ by 10, 100, 1,000. Digits slide across a FIXED decimal point.
-       Reusable (5.09.05 multiply, 5.09.06 divide): data-op="mul" (default) or "div";
+       Reusable (5.09.05 multiply, 5.09.06 divide, 5.10.03 × 0.1 / × 0.01): data-op="mul" (default) or "div";
        data-by="10,100,1000" (one value = that slide is required; several = explore);
        data-num="0.316"; data-cols optional (left→right place names). ── */
   var SPLACE = { Thousands: 3, Hundreds: 2, Tens: 1, Ones: 0, Tenths: -1, Hundredths: -2, Thousandths: -3, 'Ten-thousandths': -4 };
   function splaceClass(e) { return e >= 0 ? 'o' : e === -1 ? 't' : e === -2 ? 'h' : 'th'; }
   function Shift(host) {
     var id = host.id, start = host.getAttribute('data-num') || '0';
-    var by = (host.getAttribute('data-by') || '10,100,1000').split(',').map(function (s) { return parseInt(s, 10); });
+    var by = (host.getAttribute('data-by') || '10,100,1000').split(',').map(function (s) { return parseFloat(s); });  // 0.1 and 0.01 allowed (5.10.03)
     var op = host.getAttribute('data-op') === 'div' ? 'div' : 'mul';
     var ckeys = (host.getAttribute('data-cols') || (op === 'mul' ? 'Hundreds,Tens,Ones,Tenths,Hundredths,Thousandths' : 'Tens,Ones,Tenths,Hundredths,Thousandths,Ten-thousandths')).split(',');
     var cols = ckeys.map(function (k) { return { n: k, e: SPLACE[k], c: splaceClass(SPLACE[k]) }; });
@@ -1150,7 +1150,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     var gt = 'grid-template-columns:repeat(' + cols.length + ',minmax(0,1fr))';
     host.innerHTML = '<div class="bd-shift-in">' +
       '<div class="bd-shiftchart"><div class="rowh" style="' + gt + '">' +
-        cols.map(function (c) { return '<span class="hd ' + c.c + '">' + c.n + '</span>'; }).join('') + '</div>' +
+        cols.map(function (c) { return '<span class="hd ' + c.c + '">' + c.n.replace(/(Hundred|housand)ths/, '$1&shy;ths') + '</span>'; }).join('') + '</div>' +  // soft hyphen: long names wrap on a phone
       '<div class="rowc" style="' + gt + '">' +
         cols.map(function (c) { return '<span class="cell ' + c.c + '" data-e="' + c.e + '"></span>'; }).join('') +
         '<span class="post" aria-hidden="true">.</span></div></div>' +
@@ -1192,16 +1192,21 @@ window.OAOFrame = window.OAOFrame || (function () {
       var cw = cells()[0].getBoundingClientRect().width;
       $$('.tok', cellsRow).forEach(function (t) { t.style.transition = 'transform .55s cubic-bezier(.4,0,.2,1)'; t.style.transform = 'translateX(' + (dir * k * cw) + 'px)'; });
       setTimeout(function () {
-        var res = result(m);
+        show(m);
+      }, 580);
+    }
+    function show(m) {
+        var k = Math.round(Math.log(m) / Math.LN10), res = result(m);
         render(digitsOf(res));
         numEl.innerHTML = grp(start) + ' ' + (op === 'div' ? '÷' : '×') + ' ' + m.toLocaleString('en-US') + ' = <b>' + grp(res) + '</b>';
         fb.className = 'bd-fb ok';
-        fb.innerHTML = 'Every digit slid ' + k + ' place' + (k > 1 ? 's' : '') + ' to the <b>' + (op === 'mul' ? 'left' : 'right') + '</b>. The point did not move.';
+        // × 0.1 / × 0.01 give k < 0: the digits slide right (5.10.03). Same for ÷ 0.1 the other way.
+        var nk = Math.abs(k), left = (op === 'mul') === (k > 0);
+        fb.innerHTML = 'Every digit slid ' + nk + ' place' + (nk > 1 ? 's' : '') + ' to the <b>' + (left ? 'left' : 'right') + '</b>. The point did not move.';
         rs.hidden = false; busy = false;
-        if (!st.done) { st.done = true; ST['sh-' + id] = st; save(); }
+        st.done = true; st.m = m; ST['sh-' + id] = st; save();
         host.classList.add('done');
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true }));
-      }, 580);
     }
     host.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -1210,6 +1215,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     });
     if ('ResizeObserver' in window) { try { new ResizeObserver(function () { layoutPost(); }).observe(host); } catch (e) {} }
     setTimeout(layoutPost, 60);
+    // back on the page after a reload: show the finished slide again so the step and its job stay done (5.10.03)
+    if (st.done) { if (st.m && by.indexOf(st.m) >= 0) show(st.m); else host.classList.add('done'); }
   }
 
   window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift };

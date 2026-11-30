@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900;letter-spacing:.2px}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #vesp{position:absolute;left:38px;bottom:0;width:300px;opacity:0}
+  #vesp img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;padding:26px 30px;box-sizing:border-box}
+  #lead{font-size:30px;font-weight:900;text-align:center;margin:2px 0 14px}
+  #board{position:relative;margin:0 auto;width:700px;height:250px}
+  .hd{position:absolute;top:0;width:132px;text-align:center;font-size:13px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;padding:7px 0;border-radius:8px}
+  .hd.o{background:#EEF1F7;color:#4A5468}.hd.t{background:#FBF1DA;color:#8A6A1F}.hd.h{background:#E6F4EC;color:#1E6B45}.hd.th{background:#FBE8EF;color:#9C2D5C}
+  .tok{position:absolute;width:132px;text-align:center;font-size:46px;font-weight:900;line-height:60px;color:#0E1C42}
+  .ghost{color:#0E1C42;opacity:.2;font-size:34px;line-height:44px}
+  .zero{color:#8A93A6}
+  #pt{position:absolute;width:12px;height:12px;border-radius:50%;background:#C7922C;top:182px;left:274px}
+  #ptline{position:absolute;left:279px;top:38px;height:200px;border-left:3px dotted #C7922C;opacity:.55}
+  .lab{position:absolute;left:-58px;font-size:14px;font-weight:800;color:#5B6478}
+  #note{position:absolute;left:30px;right:30px;bottom:66px;text-align:center;font-size:21px;font-weight:800;color:#1E6B45;min-height:28px}
+  #big{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:34px;font-weight:900;color:#0E1C42;opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+  #arrow{position:absolute;top:118px;height:4px;background:#C7922C;border-radius:2px;opacity:0}
+  #arrow:after{content:"";position:absolute;right:-10px;top:-7px;border-left:12px solid #C7922C;border-top:9px solid transparent;border-bottom:9px solid transparent}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Multiplying by 0.1 or 0.01<small>LESSON 5.10.03 &middot; UNIT 10 &middot; THE COLOSSEUM</small></div>
+<div id="vesp"><img src="vespasian-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div>
+  <div id="board">
+    <div class="hd o" style="left:0px">Tens</div><div class="hd o" style="left:142px">Ones</div><div class="hd t" style="left:284px">Tenths</div><div class="hd h" style="left:426px">Hundredths</div><div class="hd th" style="left:568px">Thousandths</div>
+    <div id="ptline"></div>
+    <div class="lab" style="top:52px">start</div><div class="lab" style="top:150px">now</div>
+    <div id="ghosts"></div><div id="arrow"></div><div id="toks"></div><div id="pt"></div>
+  </div>
+  <div id="note"></div><div id="big"></div>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var CS=7.8, T=132.78, OUTRO=125.65, COLX=[0,142,284,426,568];
+var $=function(s){return document.querySelector(s)};
+var CAPS=[[0,'When we multiply by 0.1 or 0.01, the digits stay the same.'],[6.56,'Only their places change.'],[8.8,'Let’s multiply 78 by 0.1 on the place-value chart.'],
+[13.68,'Multiplying by 0.1 takes one tenth.'],[17.6,'That is the same as dividing into 10 equal parts, so the number gets smaller.'],[23.52,'Every digit slides one place to the right.'],
+[26.64,'7 tens become 7 ones.'],[29.52,'8 ones become 8 tenths.'],[32.24,'The point does not move.'],[34.56,'78 times 0.1 is 7.8, the same answer as 78 divided by 10.'],
+[41.92,'Now 78 times 0.01.'],[45.36,'One hundredth is one tenth of a tenth.'],[48.48,'It is smaller still, so every digit slides two places to the right.'],
+[53.52,'7 tens become 7 tenths.'],[56.24,'8 ones become 8 hundredths.'],[58.96,'The ones place gets a 0.'],[61.28,'78 times 0.01 is 0.78, the same answer as 78 divided by 100.'],
+[69.68,'Now a harder one: 8.3 times 0.01.'],[74.72,'Two places to the right again, and watch for empty places.'],[78.64,'8 ones become 8 hundredths.'],[81.28,'3 tenths become 3 thousandths.'],
+[84.0,'The tenths place is empty, so it gets a 0, and so does the ones place.'],[89.04,'8.3 times 0.01 is 0.083.'],[94.64,'Check the size: 8.3 is a little more than 8, and one hundredth of 8 is 0.08.'],
+[102.28,'So the answer should be a little more than 0.08.'],[106.48,'It is.'],[107.6,'So remember: one place to the right for 0.1, two places to the right for 0.01, and the point stays where it is.']];
+// each example: lead, start digits [digit,col], moves [digit index, toCol, t0, t1], zeros [col, t]
+var EX=[
+ {t0:0,   t1:41.92, lead:'78 × 0.1', dig:[[7,0],[8,1]], mv:[[0,1,26.64,27.7],[1,2,29.52,30.6]], z:[], big:[34.56,'78 × 0.1 = 7.8 = 78 ÷ 10'], arrow:[23.52,26.6,1]},
+ {t0:41.92,t1:69.68, lead:'78 × 0.01', dig:[[7,0],[8,1]], mv:[[0,2,53.52,54.8],[1,3,56.24,57.5]], z:[[1,58.96]], big:[61.28,'78 × 0.01 = 0.78 = 78 ÷ 100'], arrow:[48.48,53.4,2]},
+ {t0:69.68,t1:999,  lead:'8.3 × 0.01', dig:[[8,1],[3,2]], mv:[[0,3,78.64,79.9],[1,4,81.28,82.5]], z:[[2,84.0],[1,87.3]], big:[89.04,'8.3 × 0.01 = 0.083'], arrow:[74.72,78.5,2]}];
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/T*100)+'%';
+  $('#vesp').style.opacity=((t<CS-0.2)||(t>OUTRO-0.3))?1:0;
+  var c=t-CS, g=$('#ghosts'), k=$('#toks'); g.innerHTML=''; k.innerHTML='';
+  if(c<0){$('#cap').textContent='Vespasian';$('#lead').textContent='';$('#note').textContent='';$('#big').style.opacity=0;$('#arrow').style.opacity=0;return;}
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});$('#cap').textContent=line;
+  if(c<8.8){$('#lead').textContent='× 0.1   or   × 0.01';$('#note').textContent='the digits stay the same · only their places change';$('#big').style.opacity=0;$('#arrow').style.opacity=0;return;}
+  var e=EX.filter(function(x){return c>=x.t0&&c<x.t1;})[0]||EX[2];
+  $('#lead').textContent=e.lead;
+  e.dig.forEach(function(d){var s=document.createElement('div');s.className='tok ghost';s.style.left=COLX[d[1]]+'px';s.style.top='46px';s.textContent=d[0];g.appendChild(s);});
+  e.dig.forEach(function(d,i){var col=d[1];e.mv.forEach(function(m){if(m[0]===i){col=d[1]+(m[1]-d[1])*ease((c-m[2])/(m[3]-m[2]));}});
+    var s=document.createElement('div');s.className='tok';s.style.left=(col*142)+'px';s.style.top='140px';s.textContent=d[0];k.appendChild(s);});
+  e.z.forEach(function(z){if(c>=z[1]){var s=document.createElement('div');s.className='tok zero';s.style.left=COLX[z[0]]+'px';s.style.top='140px';s.textContent='0';k.appendChild(s);}});
+  var a=$('#arrow'),on=c>=e.arrow[0]&&c<e.arrow[1];a.style.opacity=on?1:0;a.style.left='300px';a.style.width=(e.arrow[2]*142-20)+'px';
+  var n='';
+  if(c>=17.6&&c<23.52)n='one tenth = 10 equal parts → smaller';
+  else if(c>=23.52&&c<41.92)n=c>=32.24?'the point does not move':'every digit slides 1 place right';
+  else if(c>=45.36&&c<48.48)n='one hundredth = one tenth of a tenth';
+  else if(c>=48.48&&c<61.28)n=c>=58.96?'the ones place gets a 0':'every digit slides 2 places right';
+  else if(c>=74.72&&c<89.04)n=c>=84?'empty places get a 0':'2 places right · watch for empty places';
+  else if(c>=94.64&&c<107.6)n='8.3 is a little more than 8 · 8 × 0.01 = 0.08 · so a little more than 0.08 ✓';
+  else if(c>=107.6)n='× 0.1 → 1 place right   ·   × 0.01 → 2 places right   ·   the point stays';
+  $('#note').textContent=n;
+  var b=$('#big');b.textContent=e.big[1];b.style.opacity=c>=e.big[0]?1:0;
+}
+render(0);
+</script></body></html>

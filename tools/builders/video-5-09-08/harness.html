@@ -1,0 +1,158 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,'Segoe UI',Arial,sans-serif;background:#FBF6EA;color:#1F2A44}
+.top{position:absolute;left:0;right:0;top:0;height:50px;background:#0E1C42;color:#F3D27A;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-weight:800;font-size:18px;letter-spacing:.03em;z-index:9}
+.top b{color:#fff}
+#hemi{position:absolute;inset:50px 0 0 0;display:none;background:radial-gradient(1200px 500px at 50% -10%,#1a2d5a,#0E1C42)}
+#hemi .pyr{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%}
+#hemi img{position:absolute;right:120px;bottom:120px;height:62%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+#hemi .who{position:absolute;left:70px;top:90px;background:#E9C46A;color:#3a2700;border-radius:999px;padding:8px 22px;font-weight:900;font-size:22px;letter-spacing:.08em}
+#chart{position:absolute;inset:50px 0 0 0;display:none}
+#chart .lead{position:absolute;left:0;right:0;top:16px;text-align:center;font-size:30px;font-weight:900;color:#0E1C42}
+#path{position:absolute;left:40px;right:40px;top:62px;height:116px;display:flex;gap:12px}
+#path .s{flex:1;border:2px solid #E4D8BF;border-radius:12px;background:#fff;padding:10px 8px;opacity:.45;transition:none}
+#path .s.on{opacity:1;border-color:#C7922C;box-shadow:0 0 0 3px rgba(199,146,44,.25)}
+#path .s .k{font-size:13px;font-weight:900;letter-spacing:.06em;color:#8a5a00;text-align:center}
+#path .s .v{margin-top:8px;font-size:25px;font-weight:900;color:#0E1C42;text-align:center;line-height:1.2}
+#chart .board{position:absolute;left:300px;top:200px;width:660px;height:230px;border:3px solid #E4D8BF;border-radius:16px;background:#fff;overflow:hidden}
+#chart .hd{position:absolute;top:0;height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;border-right:1px solid rgba(255,255,255,.15);text-align:center;line-height:1.05}
+#chart .hdbar{position:absolute;left:0;right:0;top:0;height:44px;background:#0E1C42}
+#chart .post{position:absolute;top:52px;font-size:74px;font-weight:900;color:#1F2A44}
+.tok{position:absolute;top:60px;width:110px;text-align:center;font-size:70px;font-weight:900}
+#chart .res{position:absolute;left:0;right:0;top:446px;text-align:center;font-size:44px;font-weight:900;color:#1f3f8f}
+#chart .note{position:absolute;left:0;right:0;top:506px;text-align:center;font-size:24px;font-weight:800;color:#8a5a00}
+#recap{position:absolute;left:180px;top:120px;width:920px;display:none;text-align:center}
+#recap .r{font-size:34px;font-weight:900;margin:12px 0;color:#1F2A44}
+#recap .r b{color:#1f3f8f}
+#recap .big{margin-top:26px;font-size:29px;font-weight:900;color:#1e7a4c}
+.cap{position:absolute;left:70px;right:70px;bottom:22px;min-height:62px;background:rgba(14,28,66,.92);color:#fff;border-radius:14px;font-size:29px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 22px;z-index:8}
+</style></head><body>
+<div class="top"><span><b>Lesson 5.09.08</b> &middot; Mental Calculation</span><span>Master Builders</span></div>
+
+<div id="hemi">
+  <svg class="pyr" viewBox="0 0 1280 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1280" height="400" fill="none"/>
+    <path d="M0 400 L360 120 L720 400 Z" fill="#caa14e" opacity=".85"/>
+    <path d="M360 120 L720 400 L470 400 Z" fill="#9c7a33" opacity=".9"/>
+    <path d="M700 400 L900 230 L1100 400 Z" fill="#b8924a" opacity=".7"/>
+    <line x1="0" y1="400" x2="1280" y2="400" stroke="#6b5323" stroke-width="4"/>
+  </svg>
+  <img src="hemiunu-full.webp" alt="">
+  <div class="who">HEMIUNU</div>
+</div>
+
+<div id="chart">
+  <div class="lead" id="lead">0.07 &times; 60</div>
+  <div id="path"></div>
+  <div class="board" id="board"><div class="hdbar"></div></div>
+  <div class="res" id="res"></div>
+  <div class="note" id="note"></div>
+  <div id="recap">
+    <div class="r">0.07 &times; 60 &nbsp;&rarr;&nbsp; 7 hundredths &times; 6 = 42 hundredths &nbsp;&rarr;&nbsp; &times; 10 = <b>4.2</b></div>
+    <div class="r">4.8 &divide; 600 &nbsp;&rarr;&nbsp; 48 tenths &divide; 6 = 8 tenths &nbsp;&rarr;&nbsp; &divide; 100 = <b>0.008</b></div>
+    <div class="big">Name the unit &middot; split the number &middot; work the small one &middot; then slide.</div>
+  </div>
+</div>
+
+<div class="cap" id="cap"></div>
+
+<script>
+var CW=110;
+var SETS={
+  a:{cols:[['Hundreds','#F0B27A'],['Tens','#E8A0A0'],['Ones','#C8D2E0'],['Tenths','#F2C879'],['Hundredths','#8FE3B4'],['Thousandths','#F4A6C4']],
+     post:3, lead:2, dig:[{d:'4',idx:3,col:'#8a5a00'},{d:'2',idx:4,col:'#1e7a4c'}], dir:-1, zeros:[]},
+  b:{cols:[['Tens','#E8A0A0'],['Ones','#C8D2E0'],['Tenths','#F2C879'],['Hundredths','#8FE3B4'],['Thousandths','#F4A6C4'],['Ten-thousandths','#D9B3E6']],
+     post:2, lead:1, dig:[{d:'8',idx:2,col:'#8a5a00'}], dir:1, zeros:[2,3]}
+};
+var STEPS={
+  a:[['NAME THE UNIT','0.07 =<br>7 hundredths'],['SPLIT THE NUMBER','60 =<br>6 &times; 10'],['WORK THE SMALL ONE','7 &times; 6 = 42<br>hundredths = 0.42'],['THEN SLIDE','0.42 &times; 10<br>= 4.2']],
+  b:[['NAME THE UNIT','4.8 =<br>48 tenths'],['SPLIT THE NUMBER','600 =<br>6 &times; 100'],['WORK THE SMALL ONE','48 &divide; 6 = 8<br>tenths = 0.8'],['THEN SLIDE','0.8 &divide; 100<br>= 0.008']]
+};
+
+var CS=9.2;
+var A1=CS+5.84, A2=CS+16.52, A3=CS+21.69, A4=CS+29.48, A_S=CS+31.97, A_SE=A_S+0.7;
+var B0=CS+43.88, B1=CS+46.00, B2=CS+53.21, B3=CS+56.76, B4=CS+62.19, B_S=CS+64.60, B_SE=B_S+0.7;
+var RECAP=CS+71.06;
+var INTRO_END=9.0, OUTRO_START=92.41;
+
+var CAP=[
+ [1.0,'My scribes reach for a chart to count sixty baskets.'],
+ [5.0,'Watch how it is done in the head.'],
+ [CS+0.00,'Find 0.07 &times; 60 without writing anything down.'],
+ [CS+5.84,'First, name the unit.'],
+ [CS+8.08,'0.07 is 7 hundredths.'],
+ [CS+11.64,'Counting in hundredths turns it into a whole number you know.'],
+ [CS+16.52,'Next, split the 60.'],
+ [CS+18.84,'Sixty is 6 &times; 10.'],
+ [CS+21.69,'Now the easy part.'],
+ [CS+23.26,'7 hundredths &times; 6 is 42 hundredths, which is 0.42.'],
+ [CS+29.48,'Last, multiply by 10.'],
+ [CS+31.97,'Every digit slides one place left: 0.42 becomes 4.2.'],
+ [CS+38.61,'So 0.07 &times; 60 is 4.2.'],
+ [CS+43.88,'Division works the same way.'],
+ [CS+46.00,'For 4.8 &divide; 600, name the unit: 4.8 is 48 tenths.'],
+ [CS+53.21,'Split the 600 into 6 &times; 100.'],
+ [CS+56.76,'48 tenths &divide; 6 is 8 tenths, or 0.8.'],
+ [CS+62.19,'Then &divide; 100: the digits slide two places right, 0.8 becomes 0.008.'],
+ [CS+71.06,'Check the size at the end.'],
+ [CS+72.87,'0.07 is a little less than 0.1, and 0.1 &times; 60 is 6 &mdash; so 4.2 is sensible.'],
+ [OUTRO_START+0.3,'Good. Now reckon the day&rsquo;s orders without the chart.']
+];
+
+var boardEl=document.getElementById('board'), pathEl=document.getElementById('path');
+var curSet=null;
+function buildBoard(key){
+  if(curSet===key) return; curSet=key;
+  var S=SETS[key], h='<div class="hdbar"></div>';
+  for(var i=0;i<6;i++){ h+='<div class="hd" style="left:'+(i*CW)+'px;width:'+CW+'px;color:'+S.cols[i][1]+'">'+S.cols[i][0]+'</div>'; }
+  boardEl.innerHTML=h;
+  var p=document.createElement('div'); p.className='post'; p.id='post'; p.textContent='.'; p.style.left=(S.post*CW-13)+'px'; boardEl.appendChild(p);
+  var l=''; for(var j=0;j<4;j++){ l+='<div class="s" data-i="'+j+'"><div class="k">'+STEPS[key][j][0]+'</div><div class="v">'+STEPS[key][j][1]+'</div></div>'; }
+  pathEl.innerHTML=l;
+}
+function lightPath(n){ var ss=pathEl.querySelectorAll('.s'); for(var i=0;i<ss.length;i++){ if(i<n) ss[i].classList.add('on'); else ss[i].classList.remove('on'); } }
+function cell(d,idx,col,faint){ if(idx<0||idx>5) return; var s=document.createElement('div'); s.className='tok'; s.textContent=d; s.style.left=(idx*CW)+'px'; s.style.color=faint?'#9aa3b2':col; boardEl.appendChild(s); }
+function drawTokens(key,k,showZeros,showLead){
+  var S=SETS[key];
+  var old=boardEl.querySelectorAll('.tok'); for(var i=0;i<old.length;i++) old[i].remove();
+  if(showLead) cell('0', S.lead, '#9aa3b2', true);
+  S.dig.forEach(function(g){ cell(g.d, g.idx + S.dir*k, g.col); });
+  if(showZeros) S.zeros.forEach(function(z){ cell('0', z, '#9aa3b2', true); });
+}
+function setCap(t){
+  var c=''; for(var i=0;i<CAP.length;i++){ if(t>=CAP[i][0]-0.05) c=CAP[i][1]; }
+  if(t<CAP[0][0]-0.05) c='';
+  var el=document.getElementById('cap'); el.innerHTML=c; el.style.visibility=c?'visible':'hidden';
+}
+function render(t){
+  var intro=t<INTRO_END, outro=t>=OUTRO_START;
+  document.getElementById('hemi').style.display=(intro||outro)?'block':'none';
+  document.getElementById('chart').style.display=(intro||outro)?'none':'block';
+  setCap(t);
+  if(intro||outro) return;
+  var recap=t>=RECAP;
+  document.getElementById('recap').style.display=recap?'block':'none';
+  boardEl.style.display=recap?'none':'block';
+  pathEl.style.display=recap?'none':'flex';
+  var res=document.getElementById('res'), note=document.getElementById('note'), lead=document.getElementById('lead');
+  if(recap){ res.textContent=''; note.textContent=''; lead.innerHTML='The reckoner&rsquo;s path'; return; }
+  var key = t<B0 ? 'a' : 'b';
+  buildBoard(key);
+  var k=0, rtext='', ntext='', n=0;
+  if(key==='a'){
+    lead.innerHTML='0.07 &times; 60';
+    n = t>=A4?4 : t>=A3?3 : t>=A2?2 : t>=A1?1 : 0;
+    if(t<A_S) k=0; else if(t<A_SE) k=(t-A_S)/0.7; else { k=1; rtext='0.07 × 60 = 4.2'; }
+    if(t>=A_SE) ntext='42 hundredths, ten times larger, is 4 and 2 tenths.';
+    drawTokens('a',k,false, t<A_SE);
+  } else {
+    lead.innerHTML='4.8 &divide; 600';
+    n = t>=B4?4 : t>=B3?3 : t>=B2?2 : t>=B1?1 : 0;
+    if(t<B_S) k=0; else if(t<B_SE) k=(t-B_S)/0.7*2; else { k=2; rtext='4.8 ÷ 600 = 0.008'; }
+    if(t>=B_SE) ntext='Each empty place after the point takes a 0.';
+    drawTokens('b',k, t>=B_SE, true);
+  }
+  lightPath(n);
+  res.textContent=rtext; note.textContent=ntext;
+}
+window.render=render; render(0);
+</script></body></html>

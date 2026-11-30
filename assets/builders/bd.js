@@ -36,7 +36,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 /* OAO Grade 5 Math · Master Builders layer engine (bd-) · draft v0.1 (Nov 2026)
    - hero dust, museum lightbox
    - builder's window: camera moves across real public-domain art, hotspots, close-up cards, measure tags,
-     a saved prediction, written "Your job" + go button
+     a saved prediction, written "Your job" (no go button: Job 1 sits on another tab)
    - surveyor's zoom: a number line from one meter down to thousandths, ten equal parts at every level
    - thousandths block: one hundredth opens into ten thousandths
    - build site: the unit's building, stage by stage (shared drawing for the reel)
@@ -424,7 +424,7 @@ window.OAOFrame = window.OAOFrame || (function () {
             box.appendChild(b); });
           extra.appendChild(box);
         }
-        if (L.task) { extra.appendChild(el('div', 'bd-your', '<b class="k">Your job</b>' + L.task.text + '<div style="margin-top:8px"><a class="bd-btn gold" href="' + L.task.go + '" style="text-decoration:none;display:inline-block">' + L.task.label + ' ↓</a></div>')); }
+        if (L.task) { extra.appendChild(el('div', 'bd-your', '<b class="k">Your job</b>' + L.task.text)); }
       });
       gate();
     }
@@ -580,10 +580,10 @@ window.OAOFrame = window.OAOFrame || (function () {
     var isDec = /\./.test(String(ans)), near = function (p, q) { return Math.abs(p - q) < 1e-9; };
     if (isDec) {
       var pl = (String(ans).split('.')[1] || '').length, unit = ['tenths', 'hundredths', 'thousandths'][pl - 1] || 'thousandths', ord = ['1st', '2nd', '3rd'][pl - 1] || '3rd', P10 = Math.pow(10, pl);
-      if (String(x).replace(/0/g, '') === String(a).replace(/0/g, '') && x > a) return 'Check for an empty place. It needs a 0 to hold it.' + (h ? ' ' + h : '');
+      if (String(x).replace(/0/g, '') === String(a).replace(/0/g, '') && x > a && String(x).replace('.', '').replace(/^0+/, '') !== String(a).replace('.', '').replace(/^0+/, '')) return 'Check for an empty place. It needs a 0 to hold it.' + (h ? ' ' + h : '');
       if (near(x, a * P10) && a < 1) return 'That counts the ' + unit + '. Now write it as a decimal: ' + Math.round(a * P10) + ' ' + unit + ' = 0.___ . The last digit goes in the ' + ord + ' place after the point.';
       if (near(x, a * 10)) return a < 0.1 ? 'Too big by 10 times. Is there a 0 in the tenths place?' : 'Too big by 10 times. Check where the point goes: ' + unit + ' are the ' + ord + ' place after the point.';
-      if (near(x, a / 10)) return 'Too small by 10 times. You have one zero too many.';
+      if (near(x, a / 10)) return String(x).replace(/^0\.0*|\./g, '') === String(a).replace(/^0\.0*|\./g, '') && !/^0\.0/.test(String(x)) ? 'Too small by 10 times. The point is one place too far left: count the places after the point again.' : 'Too small by 10 times. You have one zero too many.';
       if (near(x, a * 100) || near(x, a * 1000)) return 'Check the places. ' + unit.charAt(0).toUpperCase() + unit.slice(1) + ' are the ' + ord + ' place after the point.';
     }
     if (/denominator/.test(lab)) {
@@ -729,7 +729,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     var box = $('#bd-predict-back'); if (!box) return;
     if (CFG.predict) { var P = CFG.predict, sh = function () { box.style.display = 'grid'; box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + P.html(ST[P.key || 'w1-predict']) + '</div>'; };
       document.addEventListener('bd-done', function (e) { if (e.target.id === P.on || (e.target.closest && e.target.closest('#' + P.on))) sh(); }); document.addEventListener('bd-check', function () { setTimeout(function () { if (P.onSteps && stepsDone(P.onSteps)) sh(); }, 80); });
-      if ((ST['disc-' + P.on] && ST['disc-' + P.on].done) || (ST['sh-' + P.on] && ST['sh-' + P.on].done) || (P.onSteps && ST['st-' + P.onSteps] === -1)) sh(); return; }
+      if ((ST['disc-' + P.on] && ST['disc-' + P.on].done) || (ST['sh-' + P.on] && ST['sh-' + P.on].done) || (ST['pt-' + P.on] && ST['pt-' + P.on].s >= 3) || (P.onSteps && ST['st-' + P.onSteps] === -1)) sh(); return; }
     function show() { var p = ST['w1-predict']; var map = { one: 'one digit', two: 'two digits', three: 'three digits', ns: 'you weren’t sure yet' };
       box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + (p ? (p === 'ns' ? 'Before you zoomed, you weren’t sure. ' : 'Before you zoomed, you thought we would need ' + map[p] + ' after the point. ') : '') + 'You needed <b>three</b>: 2 tenths, 5 hundredths and 3 thousandths. What do you think now: why did it take three zooms?</div>'; }
     document.addEventListener('bd-done', function (e) { if (e.target.id === 'zoom-north') { box.style.display = 'grid'; show(); } });
@@ -1219,9 +1219,103 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (st.done) { if (st.m && by.indexOf(st.m) >= 0) show(st.m); else host.classList.add('done'); }
   }
 
-  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift };
+  /* ── Place the point (5.10.04): multiply as whole numbers, count the places after the points, put the point in.
+     data-a / data-b = the factors, data-est = the estimate (optional), data-unit = a unit after the answer.
+     Stage classes on the host drive the steps: .s1 points hidden · .s2 places counted · .done point placed.
+     The current thing to press carries .cue, so the bouncing hand lands on it. ── */
+  function Point(host) {
+    var id = host.id, A = host.getAttribute('data-a'), B = host.getAttribute('data-b'), est = host.getAttribute('data-est'), unit = host.getAttribute('data-unit') || '';
+    function places(s) { return (String(s).split('.')[1] || '').length; }
+    var P = places(A) + places(B), W = String(parseInt(A.replace('.', ''), 10) * parseInt(B.replace('.', ''), 10));
+    var st = ST['pt-' + id] || { s: 0, tap: [], z: 0 };
+    function grp(v) { var q = String(v).split('.'); q[0] = q[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return q.join('.'); }
+    function wholeOf(s) { return String(parseInt(String(s).replace('.', ''), 10)); }
+    function result() {
+      var d = W; while (d.length < P) d = '0' + d;
+      var ip = d.slice(0, d.length - P).replace(/^0+(?=\d)/, '') || '0', fp = d.slice(d.length - P).replace(/0+$/, '');
+      return fp ? ip + '.' + fp : ip;
+    }
+    // every digit of both factors is a tile; k = its index across both factors; after = digits after the point
+    var facs = [A, B].map(function (f, n) { var p = f.split('.'), ip = p[0], fp = p[1] || '', t = [];
+      for (var i = 0; i < ip.length; i++) t.push({ d: ip.charAt(i), after: false });
+      for (var j = 0; j < fp.length; j++) t.push({ d: fp.charAt(j), after: true });
+      return { f: f, t: t, ip: ip.length, n: n }; });
+    var K = 0; facs.forEach(function (f) { f.t.forEach(function (t) { t.k = K++; }); });
+    function facHtml(f) {
+      return '<span class="fac" aria-label="' + f.f + '">' + f.t.map(function (t, i) {
+        return (i === f.ip ? '<span class="pp" aria-hidden="true">.</span>' : '') + '<button type="button" class="dg' + (t.after ? ' af' : '') + '" data-k="' + t.k + '" aria-label="digit ' + t.d + (t.after ? ', after the point' : ', before the point') + '">' + t.d + '</button>';
+      }).join('') + '</span>';
+    }
+    host.innerHTML = '<div class="bd-point-in"><div class="pt-row pt-facs">' + facHtml(facs[0]) + '<span class="x" aria-hidden="true">&#215;</span>' + facHtml(facs[1]) + '</div>' +
+      '<div class="pt-ctl"><button type="button" class="bd-btn gold hide">Hide the points</button></div>' +
+      '<p class="pt-whole" hidden></p>' +
+      '<p class="pt-count" hidden aria-live="polite"></p>' +
+      '<div class="pt-row pt-prod" role="group" aria-label="The whole-number product. Tap where the point goes." hidden></div>' +
+      '<div class="pt-out"><div class="bd-shiftnum" aria-live="polite"></div><p class="bd-fb" role="status"></p></div></div>';
+    var fb = $('.bd-fb', host), out = $('.bd-shiftnum', host), prod = $('.pt-prod', host), cnt = $('.pt-count', host), whole = $('.pt-whole', host), hide = $('.hide', host);
+    function tapped(n) { return facs[n].t.filter(function (t) { return t.after && st.tap.indexOf(t.k) >= 0; }).length; }
+    function say(msg, ok) { fb.className = 'bd-fb' + (ok ? ' ok' : ''); fb.innerHTML = msg || ''; }
+    function draw(msg, ok) {
+      host.classList.toggle('s1', st.s >= 1); host.classList.toggle('s2', st.s >= 2); host.classList.toggle('done', st.s >= 3);
+      $$('.cue', host).forEach(function (e) { e.classList.remove('cue'); });
+      hide.hidden = st.s >= 1;
+      $$('.dg', host).forEach(function (b) { var k = +b.getAttribute('data-k'), on = st.tap.indexOf(k) >= 0; b.classList.toggle('on', on); b.disabled = st.s !== 1; b.setAttribute('aria-pressed', on); });
+      if (st.s >= 1) { whole.hidden = false; whole.innerHTML = 'Without the points: <b>' + wholeOf(A) + ' &#215; ' + wholeOf(B) + '</b>'; }
+      if (st.s >= 1) { cnt.hidden = false; var a0 = tapped(0), b0 = tapped(1);
+        cnt.innerHTML = 'Places after the point: <b>' + a0 + '</b> in ' + A + ' + <b>' + b0 + '</b> in ' + B + ' = <b>' + (a0 + b0) + '</b>' + (st.s >= 2 ? ' &#10003;' : ''); }
+      if (st.s === 0) hide.classList.add('cue');
+      if (st.s === 1) { var nx = $$('.dg.af', host).filter(function (b) { return st.tap.indexOf(+b.getAttribute('data-k')) < 0; })[0]; if (nx) nx.classList.add('cue'); }
+      prod.hidden = st.s < 2;
+      if (st.s >= 2) {
+        var digs = (new Array(st.z + 1)).join('0') + W, n = digs.length, h = '';
+        if (st.s < 3) {
+          h = '<button type="button" class="bd-btn ghost sm z" aria-label="Put a placeholder zero in front">+ 0</button>';
+          for (var i = 0; i < n; i++) h += '<button type="button" class="gap" data-r="' + (n - i) + '" aria-label="Put the point here, with ' + (n - i) + ' digits after it"></button><span class="pd' + (i < st.z ? ' zz' : '') + '">' + digs.charAt(i) + '</span>';
+          h += '<button type="button" class="gap" data-r="0" aria-label="Put the point at the end, with no digits after it"></button>';
+          prod.innerHTML = '<span class="lbl">' + grp(W) + ' &#8594;</span>' + h;
+          prod.classList.add('cue');
+        } else {
+          var r = result(), ones = r.charAt(0) === '0' && digs.length <= P;
+          var dd = digs.slice(0, n - P), ff = digs.slice(n - P);
+          prod.innerHTML = '<span class="lbl">' + grp(W) + ' &#8594;</span>' + (ones ? '<span class="pd auto" title="A 0 in the ones place">0</span>' : '') + dd.split('').map(function (c, i) { return '<span class="pd' + (i < st.z ? ' zz' : '') + '">' + c + '</span>'; }).join('') +
+            '<span class="pp in">.</span>' + ff.split('').map(function (c, i) { return '<span class="pd' + (i + dd.length < st.z ? ' zz' : '') + '">' + c + '</span>'; }).join('');
+          out.innerHTML = A + ' &#215; ' + B + ' = <b>' + r + '</b>' + unit;
+        }
+      }
+      if (msg != null) say(msg, ok);
+      else if (st.s >= 3) say((st.z ? 'The zero' + (st.z > 1 ? 's hold' : ' holds') + ' the empty place' + (st.z > 1 ? 's' : '') + '. ' : '') + P + ' place' + (P > 1 ? 's' : '') + ' after the point, ' + P + ' in the product.' + (est ? ' Your estimate was about ' + est + ', and ' + result() + ' is close to it.' : ''), true);
+      ST['pt-' + id] = st; save();
+    }
+    // every stage change tells the step list (it listens for bd-done), so the next step opens at once
+    function fire() { host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); }
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled || st.s >= 3) return;
+      if (b.classList.contains('hide')) { st.s = 1; draw('Multiply ' + wholeOf(A) + ' &#215; ' + wholeOf(B) + ' as whole numbers. Then tap every digit that sat after a point.'); fire(); }
+      else if (b.classList.contains('dg')) {
+        var k = +b.getAttribute('data-k'), t = null; facs.forEach(function (f) { f.t.forEach(function (q) { if (q.k === k) t = q; }); });
+        if (!t.after) { draw('That digit sat before the point. Count only the digits after it.'); return; }
+        if (st.tap.indexOf(k) < 0) st.tap.push(k);
+        var all = tapped(0) + tapped(1) === P;
+        if (all) { st.s = 2; draw('The factors have ' + P + ' place' + (P > 1 ? 's' : '') + ' after the point in all, so the product needs ' + P + '. Tap where the point goes, counting ' + P + ' digit' + (P > 1 ? 's' : '') + ' from the right.'); fire(); }
+        else { draw(''); fire(); }
+      }
+      else if (b.classList.contains('z')) {
+        if (st.z >= P) { draw('That is enough zeros. Now tap where the point goes.'); return; }
+        st.z++; draw('A placeholder zero holds an empty place. Count ' + P + ' digits from the right again.'); fire();
+      }
+      else if (b.classList.contains('gap')) {
+        var r = +b.getAttribute('data-r'), n = W.length + st.z;
+        if (r === P) { st.s = 3; draw(null); fire(); return; }
+        if (r === n && n < P) draw('There are only ' + n + ' digit' + (n > 1 ? 's' : '') + ', but the product needs ' + P + ' places after the point. Press + 0 to put a placeholder zero in front.');
+        else draw('That leaves ' + r + ' digit' + (r === 1 ? '' : 's') + ' after the point. The factors have ' + P + ' places after the point in all, so count ' + P + ' digit' + (P > 1 ? 's' : '') + ' from the right.');
+      }
+    });
+    draw(st.s ? undefined : '');
+  }
+
+  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -1285,6 +1379,8 @@ window.OAOFrame = window.OAOFrame || (function () {
   function target(step) {
     var need = step.getAttribute('data-need'), host = need ? $(need.split('.')[0]) : null;
     var box = host || step;
+    /* Place the point (5.10.04): the piece marks the thing to press now with .cue */
+    if (host && host.classList.contains('bd-point')) { var cu = $('.cue', host); if (cu && shown(cu)) return cu; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -1320,6 +1416,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     $$('.bd-steps').forEach(function (g) {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
+      /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
+      if (old && old._st === st && old._t && old._t.closest('.bd-point') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;

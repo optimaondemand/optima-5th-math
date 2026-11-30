@@ -342,6 +342,7 @@
           <p class="bd-eq">3 m 40 cm = 340 cm = [[n:3.4~100 cm make 1 m, so divide by 100. The digits slide two places right: 340 becomes 3.4.]] m</p>
         </div>
       </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
     </div>
   </section>
 
@@ -583,7 +584,10 @@ window.BD_IMG = { face: '{{IMG:hemiunu-face.webp}}', full: '{{IMG:hemiunu-full.w
 window.BD_CFG = {
   key: 'g5bd-5-09-07', day: 7,
   jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
-  site: { todo: 'Tap each block to set the casing stones', doneMsg: 'The north face is smooth, and every measure on the board reads in one unit.', doneLab: 'Day 7 done: the casing stones are set.' }
+  site: { todo: 'Tap each block to set the casing stones', doneMsg: 'The north face is smooth, and every measure on the board reads in one unit.', doneLab: 'Day 7 done: the casing stones are set.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought the cord was 3.4 m', b: 'you thought the cord was 3.04 m', c: 'you thought the cord was 34 m', ns: '' };
+    return (p && p !== 'ns' ? 'Before you slid anything, ' + map[p] + '. ' : '') + '100 cm make 1 m, so 340 cm &#247; 100 = <b>3.4 m</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '40 cm is 4 tenths of a meter, not 4 hundredths. 3.04 m is 3 m 4 cm.' : p === 'c' ? '34 m is ten times as long as the cord.' : 'The cord is a little more than 3 m, so 3.4 m fits.'); } }
 };
 window.BD_INIT = [function () {
   var IMG = { plan: '{{IMG:g5b-lepsius-plan.jpg}}' };

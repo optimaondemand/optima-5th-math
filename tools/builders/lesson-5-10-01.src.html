@@ -337,6 +337,7 @@
           <p class="bd-eq">0.6 + 0.45 = [[n:1.05~Ten tenths make one whole. That leaves 1 one, 0 tenths and 5 hundredths: 1.05.]]</p>
         </div>
       </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
     </div>
   </section>
 
@@ -587,7 +588,7 @@ window.BD_IMG = { face: '{{IMG:vespasian-face.webp}}', full: '{{IMG:vespasian-fu
 window.BD_CFG = {
   key: 'g5bd-5-10-01', unit: 10, day: 1,
   jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
-  predict: { on: 'd1', html: function (p) {
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
     var map = { a: 'you thought it would be 1.05', b: 'you thought it would be 0.105', c: 'you thought it would be 1.5', ns: '' };
     return (p && p !== 'ns' ? 'Before you traded, ' + map[p] + '. ' : '') + 'Ten tenths make one whole, so 0.6 + 0.45 is <b>1.05</b>. ' + (p === 'a' ? 'You had it.' : 'The 5 hundredths never moved &#8212; only the tenths needed trading.'); } }
 };

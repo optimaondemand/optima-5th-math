@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5.09.08 Mental Calculation · Master Builders</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/builders/bd.css?v=5241c7fc">
+<link rel="stylesheet" href="assets/builders/bd.css?v=3f876291">
 </head>
 <body>
 <div class="bd-prog" aria-label="Progress"><span class="k">🏛️ HEMIUNU'S PYRAMID</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
@@ -339,6 +339,7 @@
           <p class="bd-eq">0.4 &#215; 30 = <input class="bd-ans" id="a1" data-a="12" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="4 tenths &#215; 3 = 12 tenths, which is 1.2. Then &#215; 10 slides the digits one place left: 12."> measures</p>
         </div>
       </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
     </div>
   </section>
 
@@ -582,7 +583,10 @@ window.BD_IMG = { face: 'images/builders/hemiunu-face.webp', full: 'images/build
 window.BD_CFG = {
   key: 'g5bd-5-09-08', day: 8,
   jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
-  site: { todo: 'Tap each block to square the last course', doneMsg: 'The chamber is closed and the course is square. The reckoning was done in your head.', doneLab: 'Day 8 done: the last course is square.' }
+  site: { todo: 'Tap each block to square the last course', doneMsg: 'The chamber is closed and the course is square. The reckoning was done in your head.', doneLab: 'Day 8 done: the last course is square.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought 12 measures', b: 'you thought 1.2 measures', c: 'you thought 120 measures', ns: '' };
+    return (p && p !== 'ns' ? 'Before you reckoned it, ' + map[p] + '. ' : '') + '4 tenths &#215; 3 = 12 tenths, which is 1.2, and &#215; 10 makes it <b>12 measures</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '1.2 measures is only 3 baskets. Thirty baskets is ten times that.' : p === 'c' ? '120 would mean each basket held 4 whole measures. They hold 4 tenths.' : 'Thirty baskets of a little under half a measure is about 12.'); } }
 };
 window.BD_INIT = [function () {
   var IMG = { photo: 'images/builders/g5b-beato-photo.jpg' };
@@ -652,7 +656,7 @@ window.BD_INIT = [function () {
 </script>
 
 
-<script src="assets/builders/bd.js?v=5241c7fc"></script>
+<script src="assets/builders/bd.js?v=3f876291"></script>
 <script>
 /* Read aloud chip opens the Optima read-aloud player and starts it */
 (function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;

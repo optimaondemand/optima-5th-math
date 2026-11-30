@@ -655,3 +655,27 @@ body.bd-folded .bd-board,body.bd-folded .bd-intro{display:none}
 /* trade-only disc chart: the number is withheld until every place holds nine or fewer */
 .bd-num .d.wait{color:#B08A3E;letter-spacing:0}
 .bd-num .wt{display:block;font:600 12px/1.3 Nunito,Arial,sans-serif;color:#7A6A45;margin-top:2px}
+/* Place the point (5.10.04): factors as digit tiles, hide the points, count the places, drop the point into the product */
+.bd-point-in{margin-top:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;max-width:600px}
+.bd-point .pt-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:900 clamp(26px,6vw,36px)/1 var(--sans);color:var(--ink)}
+.bd-point .fac{display:inline-flex;align-items:center;gap:2px;padding:4px 6px;border-radius:10px;background:var(--gold3)}
+.bd-point .x{margin:0 8px;color:var(--ink2)}
+.bd-point .dg{font:inherit;min-width:1.05em;padding:4px 2px;border:2px solid transparent;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.bd-point .dg:disabled{cursor:default;opacity:1}
+.bd-point.s1:not(.s2) .dg:not(:disabled):hover{border-color:var(--gold2)}
+.bd-point .dg.on{background:#f9d9e6;border-color:var(--th);color:var(--th)}
+.bd-point .pp{color:var(--gold);transition:opacity .4s}
+.bd-point.s1 .fac .pp{opacity:.25;text-decoration:line-through}
+.bd-point .pt-ctl{margin-top:10px}
+.bd-point .pt-whole,.bd-point .pt-count{margin:10px 0 0;font-size:17px}
+.bd-point .pt-prod{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.bd-point .pt-prod .lbl{font-size:.55em;color:var(--ink2);margin-right:6px}
+.bd-point .pd{min-width:.7em;text-align:center}
+.bd-point .pd.zz,.bd-point .pd.auto{color:var(--th)}
+.bd-point .pp.in{color:var(--gold);margin:0 1px}
+.bd-point .gap{width:16px;height:1.1em;padding:0;border:0;border-radius:6px;background:repeating-linear-gradient(180deg,var(--gold2) 0 4px,transparent 4px 8px) center/3px 100% no-repeat;cursor:pointer}
+.bd-point .gap:hover,.bd-point .gap:focus-visible{background:var(--gold3);box-shadow:inset 0 0 0 2px var(--gold)}
+.bd-point .z{font-size:15px;margin-right:6px}
+.bd-point.done .bd-point-in{box-shadow:0 0 0 3px rgba(30,122,76,.25)}
+.bd-point .pt-out .bd-shiftnum{margin-top:10px}
+@media (max-width:520px){.bd-point-in{padding:10px}.bd-point .x{margin:0 4px}.bd-point .gap{width:12px}}

@@ -338,6 +338,7 @@
           <p class="bd-eq">36 ÷ 10 = [[n:3.6~The digits slide one place right: 36 becomes 3.6.]] measures each.</p>
         </div>
       </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
     </div>
   </section>
 
@@ -574,7 +575,10 @@ window.BD_IMG = { face: '{{IMG:hemiunu-face.webp}}', full: '{{IMG:hemiunu-full.w
 window.BD_CFG = {
   key: 'g5bd-5-09-06', day: 6,
   jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
-  site: { todo: 'Tap each block to raise the next course', doneMsg: 'The next course is raised, and every share is measured.', doneLab: 'Day 6 done: the next course is up.' }
+  site: { todo: 'Tap each block to raise the next course', doneMsg: 'The next course is raised, and every share is measured.', doneLab: 'Day 6 done: the next course is up.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought each worker would get 3.6 measures', b: 'you thought each worker would get 0.36 measure', c: 'you thought each worker would get 360 measures', ns: '' };
+    return (p && p !== 'ns' ? 'Before you slid anything, ' + map[p] + '. ' : '') + 'Every digit slid one place right: 3 tens became 3 ones and 6 ones became 6 tenths, so 36 &#247; 10 = <b>3.6 measures</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '0.36 slides two places. That is 36 &#247; 100.' : p === 'c' ? '360 slides left, the way &#215; 10 does. One share is smaller than the whole store.' : 'One share of ten is smaller than the whole store.'); } }
 };
 window.BD_INIT = [function () {
   var IMG = { work: '{{IMG:g5b-rekhmire-builders.jpg}}' };

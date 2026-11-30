@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5.09.05 Multiplying Decimals by 10, 100, and 1,000 · Master Builders</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/builders/bd.css?v=5241c7fc">
+<link rel="stylesheet" href="assets/builders/bd.css?v=3f876291">
 </head>
 <body>
 <div class="bd-prog" aria-label="Progress"><span class="k">🏛️ HEMIUNU'S PYRAMID</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
@@ -337,6 +337,7 @@
           <p class="bd-eq">0.6 × 10 = <input class="bd-ans" id="a1" data-a="6" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 6 tenths slide one place left and become 6 ones."> sacks for the file.</p>
         </div>
       </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
     </div>
   </section>
 
@@ -572,7 +573,10 @@ window.BD_IMG = { face: 'images/builders/hemiunu-face.webp', full: 'images/build
 window.BD_CFG = {
   key: 'g5bd-5-09-05', day: 5,
   jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
-  site: { todo: 'Tap each block to raise the next course', doneMsg: 'The next course is raised, and every gang is fed.', doneLab: 'Day 5 done: the next course is up.' }
+  site: { todo: 'Tap each block to raise the next course', doneMsg: 'The next course is raised, and every gang is fed.', doneLab: 'Day 5 done: the next course is up.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought the file would need 6 sacks', b: 'you thought the file would need 0.60 sack', c: 'you thought the file would need 0.06 sack', ns: '' };
+    return (p && p !== 'ns' ? 'Before you slid anything, ' + map[p] + '. ' : '') + 'Every digit slid one place left: 6 tenths became 6 ones, so 0.6 &#215; 10 = <b>6 sacks</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '0.60 is still 0.6: nothing moved. Ten workers need ten times one ration.' : p === 'c' ? '0.06 slides the digit right, the way &#247; 10 does. Ten workers need more than one worker.' : 'Ten rations are ten times one ration, so the number gets bigger.'); } }
 };
 window.BD_INIT = [function () {
   var IMG = { work: 'images/builders/g5b-rekhmire-builders.jpg' };
@@ -642,7 +646,7 @@ window.BD_INIT = [function () {
 </script>
 
 
-<script src="assets/builders/bd.js?v=5241c7fc"></script>
+<script src="assets/builders/bd.js?v=3f876291"></script>
 <script>
 /* Read aloud chip opens the Optima read-aloud player and starts it */
 (function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #vesp{position:absolute;left:38px;bottom:0;width:300px;opacity:0}
+  #vesp img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;padding:22px 34px;box-sizing:border-box}
+  .row{display:flex;align-items:center;gap:14px;min-height:62px;opacity:0;transition:none}
+  .k{width:150px;font-size:15px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#5B6478}
+  .v{font-size:40px;font-weight:900;display:flex;align-items:center}
+  .v.sm{font-size:30px}
+  .pt{color:#C7922C}.pt.gone{opacity:.18}
+  .af{border-radius:8px;padding:0 4px;border:3px solid transparent}
+  .af.on{background:#f9d9e6;border-color:#b0336a;color:#b0336a}
+  .tile{display:inline-block;min-width:34px;text-align:center}
+  .z{color:#b0336a}
+  .gapdot{display:inline-block;width:14px;text-align:center;color:#C7922C}
+  .ok{color:#1E6B45}
+  #recap{position:absolute;left:34px;right:34px;top:22px;bottom:22px;display:none;font-size:30px;font-weight:900;line-height:1.55}
+  #recap li{opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Multiplying by a Decimal<small>LESSON 5.10.04 &middot; UNIT 10 &middot; THE COLOSSEUM</small></div>
+<div id="vesp"><img src="vespasian-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="rows">
+    <div class="row" id="rF"><span class="k">Multiply</span><span class="v" id="fac"></span></div>
+    <div class="row" id="rE"><span class="k">Estimate</span><span class="v sm" id="est"></span></div>
+    <div class="row" id="rW"><span class="k">Hide the points</span><span class="v sm" id="whole"></span></div>
+    <div class="row" id="rC"><span class="k">Count places</span><span class="v sm" id="cnt"></span></div>
+    <div class="row" id="rP"><span class="k">Place the point</span><span class="v" id="prod"></span></div>
+    <div class="row" id="rK"><span class="k">Check the size</span><span class="v sm ok" id="chk"></span></div>
+  </div>
+  <ol id="recap"><li>Estimate first.</li><li>Hide the points: multiply as whole numbers.</li><li>Count the places after the point in <u>both</u> factors.</li><li>Not enough digits? Put a placeholder 0 in front.</li><li>Check the size against the estimate.</li></ol>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:8.3,T:128.08,OUTRO:121.42};
+var $=function(s){return document.querySelector(s)};
+var CAPS=[[0,'To multiply by a decimal, we multiply as whole numbers first, then put the point where it belongs.'],[7.04,'Let’s find 5.9 times 3.3.'],[10.8,'First, estimate.'],[12.72,'5.9 is about 6, and 3.3 is about 3, so the answer should be about 18.'],
+[21.2,'Now hide the points and multiply 59 times 33.'],[25.8,'That is 1,947.'],[29.36,'Next, count the places after the point in both factors.'],[33.36,'5.9 has one. 3.3 has one.'],
+[37.52,'That makes two, so the product needs two places after the point.'],[42.24,'Count two digits from the right and put the point there: 19.47.'],[48.0,'Check the size: 19.47 is close to our estimate of 18, so the point is in the right place.'],
+[56.0,'Now a harder one: 0.3 times 0.19.'],[61.12,'Estimate first. 0.19 is about 0.2, and 0.3 times 0.2 is 0.06.'],[71.12,'Hide the points: 3 times 19 is 57.'],[75.36,'Count the places: one in 0.3 and two in 0.19 make three.'],
+[81.84,'But 57 has only two digits, so we put a placeholder zero in front.'],[87.44,'Now count three digits from the right and put the point there.'],[91.12,'The ones place gets a 0 too: 0.057.'],[96.16,'Check the size: 0.057 is close to 0.06.'],
+[102.16,'So remember: estimate, multiply as whole numbers, count the places in both factors, fill empty places with zeros, and check the size.']];
+/* fac: [whole part, digits after point]; times are seconds into Claire's track */
+var EX=[
+ {t0:7.04,t1:56.0,f:[['5','9'],['3','3']],est:[[12.72,'5.9 ≈ 6, 3.3 ≈ 3'],[18.08,'6 × 3 = 18']],hide:21.2,whole:'59 × 33',wp:[25.8,'= 1,947'],
+  cnt:[[33.36,0],[35.52,1]],cntTot:37.52,P:2,digs:'1947',prodAt:42.24,zeroAt:null,ptAt:45.76,ones:false,chk:[48.0,'19.47 is close to 18 ✓']},
+ {t0:56.0,t1:102.16,f:[['0','3'],['0','19']],est:[[62.64,'0.19 ≈ 0.2'],[66.4,'0.3 × 0.2 = 0.06']],hide:71.12,whole:'3 × 19',wp:[74.16,'= 57'],
+  cnt:[[76.8,0],[78.8,1]],cntTot:80.96,P:3,digs:'57',prodAt:81.84,zeroAt:85.52,ptAt:89.8,ones:92.4,chk:[96.16,'0.057 is close to 0.06 ✓']}];
+function show(id,on){$(id).style.opacity=on?1:0;}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#vesp').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;
+  if(c<0){$('#cap').textContent='Vespasian: An arcade is a row of arches. To cover each bay, we need its area. Claire shows you how.';['#rF','#rE','#rW','#rC','#rP','#rK'].forEach(function(r){show(r,0)});$('#recap').style.display='none';$('#rows').style.display='block';return;}
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(t>=TL.OUTRO)line='Vespasian: Multiply as whole numbers, count the places, then check the size. Your turn.';$('#cap').textContent=line;
+  if(c>=102.16){$('#rows').style.display='none';$('#recap').style.display='block';[].forEach.call(document.querySelectorAll('#recap li'),function(li,i){li.style.opacity=c>=[102.6,103.64,106.24,108.72,111.04][i]?1:0;});return;}
+  $('#rows').style.display='block';$('#recap').style.display='none';
+  if(c<7.04){['#rE','#rW','#rC','#rP','#rK'].forEach(function(r){show(r,0)});show('#rF',1);$('#fac').innerHTML='<span>whole numbers first, then the point</span>';$('#fac').style.fontSize='28px';return;}
+  $('#fac').style.fontSize='';
+  var e=c<56?EX[0]:EX[1], on0=0,on1=0;
+  e.cnt.forEach(function(q){if(c>=q[0]){if(q[1]===0)on0=1;else on1=1;}});
+  var hid=c>=e.hide;
+  function fh(f,on){return '<span>'+f[0]+'</span><span class="pt'+(hid?' gone':'')+'">.</span><span class="af'+(on?' on':'')+'">'+f[1]+'</span>';}
+  show('#rF',1);$('#fac').innerHTML=fh(e.f[0],on0)+'<span style="margin:0 16px;color:#5B6478">×</span>'+fh(e.f[1],on1);
+  var es='';e.est.forEach(function(q){if(c>=q[0])es+=(es?'  →  ':'')+q[1];});show('#rE',!!es);$('#est').textContent=es;
+  show('#rW',hid);$('#whole').textContent=e.whole+(c>=e.wp[0]?' '+e.wp[1]:'');
+  var p0=e.f[0][1].length,p1=e.f[1][1].length;
+  show('#rC',on0||on1);$('#cnt').textContent=(on0?p0:'?')+' + '+(on1?p1:'?')+(c>=e.cntTot?' = '+e.P+' places':'');
+  show('#rP',c>=e.prodAt);
+  var d=e.digs, z=(e.zeroAt!=null&&c>=e.zeroAt)?1:0, h='';
+  var all=(z?'0':'')+d, n=all.length, ptOn=c>=e.ptAt;
+  if(ptOn&&e.ones!==false&&c>=e.ones)h+='<span class="tile z">0</span>';
+  for(var i=0;i<n;i++){ if(ptOn&&i===n-e.P)h+='<span class="gapdot">.</span>'; h+='<span class="tile'+(z&&i===0?' z':'')+'">'+all[i]+'</span>'; }
+  $('#prod').innerHTML=h;
+  show('#rK',c>=e.chk[0]);$('#chk').textContent=e.chk[1];
+}
+render(0);
+</script></body></html>

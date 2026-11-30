@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5.10.02 Subtracting Decimals · Master Builders</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/builders/bd.css?v=5241c7fc">
+<link rel="stylesheet" href="assets/builders/bd.css?v=3f876291">
 </head>
 <body>
 <div class="bd-prog" aria-label="Progress"><span class="k">🏛️ VESPASIAN'S COLOSSEUM</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
@@ -337,6 +337,7 @@
           <p class="bd-eq">1.1 &#8722; 0.37 = <input class="bd-ans" id="a1" data-a="0.73" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Break 1 tenth into 10 hundredths: 10 &#8722; 7 = 3 hundredths. Break the 1 one into 10 tenths: 10 &#8722; 3 = 7 tenths. That leaves 0.73."> m</p>
         </div>
       </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
     </div>
   </section>
 
@@ -589,7 +590,7 @@ window.BD_CFG = {
   key: 'g5bd-5-10-02', unit: 10, day: 2,
   jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
   site: { todo: 'Tap each stretch to lay it in the foundation ring', doneMsg: 'The ring is dug, squared and laid all the way round.', doneLab: 'Day 2 done: the foundation ring is laid.' },
-  predict: { on: 'd1', html: function (p) {
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
     var map = { a: 'you thought 0.73 m would be left', b: 'you thought 1.27 m would be left', c: 'you thought 1.73 m would be left', ns: '' };
     return (p && p !== 'ns' ? 'Before you broke anything, ' + map[p] + '. ' : '') + 'Break a tenth, then the one, and 1.1 &#8722; 0.37 leaves <b>0.73 m</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '1.27 comes from taking the smaller digit from the bigger one in each place. The cord can only get shorter.' : p === 'c' ? '1.73 forgets that the one was broken into tenths, so it is no longer there.' : 'Every cord gets shorter as it is used, so the answer had to be less than 1.1.'); } }
 };
@@ -663,7 +664,7 @@ window.BD_INIT = [function () {
 
 
 
-<script src="assets/builders/bd.js?v=5241c7fc"></script>
+<script src="assets/builders/bd.js?v=3f876291"></script>
 <script>
 /* Read aloud chip opens the Optima read-aloud player and starts it */
 (function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;

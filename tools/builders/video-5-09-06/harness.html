@@ -1,0 +1,137 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,'Segoe UI',Arial,sans-serif;background:#FBF6EA;color:#1F2A44}
+.top{position:absolute;left:0;right:0;top:0;height:50px;background:#0E1C42;color:#F3D27A;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-weight:800;font-size:18px;letter-spacing:.03em;z-index:9}
+.top b{color:#fff}
+#hemi{position:absolute;inset:50px 0 0 0;display:none;background:radial-gradient(1200px 500px at 50% -10%,#1a2d5a,#0E1C42)}
+#hemi .pyr{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%}
+#hemi img{position:absolute;right:120px;bottom:120px;height:62%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+#hemi .who{position:absolute;left:70px;top:90px;background:#E9C46A;color:#3a2700;border-radius:999px;padding:8px 22px;font-weight:900;font-size:22px;letter-spacing:.08em}
+#chart{position:absolute;inset:50px 0 0 0;display:none}
+#chart .lead{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:26px;font-weight:900;color:#0E1C42}
+#chart .board{position:absolute;left:300px;top:90px;width:660px;height:260px;border:3px solid #E4D8BF;border-radius:16px;background:#fff;overflow:hidden}
+#chart .hd{position:absolute;top:0;height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;border-right:1px solid rgba(255,255,255,.15);text-align:center;line-height:1.05}
+#chart .hdbar{position:absolute;left:0;right:0;top:0;height:46px;background:#0E1C42}
+#chart .post{position:absolute;top:60px;font-size:84px;font-weight:900;color:#1F2A44}
+.tok{position:absolute;top:70px;width:110px;text-align:center;font-size:80px;font-weight:900}
+#chart .res{position:absolute;left:0;right:0;top:372px;text-align:center;font-size:46px;font-weight:900;color:#1f3f8f}
+#chart .note{position:absolute;left:0;right:0;top:440px;text-align:center;font-size:26px;font-weight:800;color:#8a5a00}
+#recap{position:absolute;left:240px;top:120px;width:800px;display:none;text-align:center}
+#recap .r{font-size:42px;font-weight:900;margin:10px 0;color:#1F2A44}
+#recap .r b{color:#1f3f8f}
+#recap .big{margin-top:24px;font-size:30px;font-weight:900;color:#1e7a4c}
+.cap{position:absolute;left:70px;right:70px;bottom:24px;min-height:64px;background:rgba(14,28,66,.92);color:#fff;border-radius:14px;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 22px;z-index:8}
+</style></head><body>
+<div class="top"><span><b>Lesson 5.09.06</b> &middot; Dividing Decimals by 10, 100, 1,000</span><span>Master Builders</span></div>
+
+<div id="hemi">
+  <svg class="pyr" viewBox="0 0 1280 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1280" height="400" fill="none"/>
+    <path d="M0 400 L360 120 L720 400 Z" fill="#caa14e" opacity=".85"/>
+    <path d="M360 120 L720 400 L470 400 Z" fill="#9c7a33" opacity=".9"/>
+    <path d="M700 400 L900 230 L1100 400 Z" fill="#b8924a" opacity=".7"/>
+    <line x1="0" y1="400" x2="1280" y2="400" stroke="#6b5323" stroke-width="4"/>
+  </svg>
+  <img src="hemiunu-full.webp" alt="">
+  <div class="who">HEMIUNU</div>
+</div>
+
+<div id="chart">
+  <div class="lead">Divide a decimal by 10, 100, and 1,000</div>
+  <div class="board" id="board"><div class="hdbar"></div></div>
+  <div class="res" id="res"></div>
+  <div class="note" id="note"></div>
+  <div id="recap">
+    <div class="r">52.8 &divide; 10 = <b>5.28</b></div>
+    <div class="r">52.8 &divide; 100 = <b>0.528</b></div>
+    <div class="r">52.8 &divide; 1,000 = <b>0.0528</b></div>
+    <div class="big">The decimal point never moves &mdash; the digits do.</div>
+  </div>
+</div>
+
+<div class="cap" id="cap"></div>
+
+<script>
+// 6 columns: Tens Ones Tenths Hundredths Thousandths Ten-thousandths  (idx 0..5)
+var COLS=[['Tens','#C8D2E0'],['Ones','#C8D2E0'],['Tenths','#F2C879'],['Hundredths','#8FE3B4'],['Thousandths','#F4A6C4'],['Ten-thousandths','#D9B3E6']];
+var CW=110; // 6*110 = 660 board width
+// 52.8 -> 5 Tens(idx0), 2 Ones(idx1), 8 Tenths(idx2). Division slides RIGHT (idx + k).
+var DIG=[{d:'5',idx:0,col:'#5B6478'},{d:'2',idx:1,col:'#5B6478'},{d:'8',idx:2,col:'#8a5a00'}];
+var POSTIDX=2; // decimal post sits between Ones(1) and Tenths(2)
+
+// ---- timing (video seconds) ----
+var CS=8.4;                        // claire narration start
+var T_POINT_S=CS+6.24, T_POINT_E=CS+11.88;
+var S10=CS+16.4,  E10=S10+0.6;
+var R100=CS+32.0, S100=CS+34.16, E100=S100+0.6;
+var R1000=CS+44.0, S1000=CS+47.6, E1000=S1000+0.6;
+var RECAP=CS+57.2;
+var INTRO_END=8.2, OUTRO_START=74.8;
+
+var CAP=[
+ [1.0,'A full store of grain must be shared among my workers.'],
+ [4.6,'Watch how the digits move the other way.'],
+ [CS+0.0,'This is 52.8 — five tens, two ones, eight tenths.'],
+ [CS+6.24,'The decimal point sits here. It will not move.'],
+ [CS+12.24,'To divide by 10, every digit slides one place to the right.'],
+ [CS+25.68,'52.8 ÷ 10 = 5.28.'],
+ [CS+30.56,'To divide by 100, the digits slide two places.'],
+ [CS+37.44,'We read 0.528. A zero holds the ones place.'],
+ [CS+43.76,'To divide by 1,000, the digits slide three places.'],
+ [CS+48.24,'52.8 ÷ 1,000 = 0.0528. Zeros hold the empty places.'],
+ [CS+57.2,'The point never moved. The digits slid to smaller places.'],
+ [OUTRO_START+0.3,'Good. Now share a store of your own.']
+];
+
+var boardEl=document.getElementById('board');
+function buildHeaders(){
+  var h='<div class="hdbar"></div>';
+  for(var i=0;i<6;i++){ h+='<div class="hd" style="left:'+(i*CW)+'px;width:'+CW+'px;color:'+COLS[i][1]+'">'+COLS[i][0]+'</div>'; }
+  boardEl.innerHTML=h;
+  var p=document.createElement('div'); p.className='post'; p.id='post'; p.textContent='.'; p.style.left=(POSTIDX*CW-14)+'px'; boardEl.appendChild(p);
+}
+buildHeaders();
+function cell(d,idx,col){ var s=document.createElement('div'); s.className='tok'; s.textContent=d; s.style.left=(idx*CW)+'px'; s.style.color=col; boardEl.appendChild(s); }
+function drawTokens(k){
+  var old=boardEl.querySelectorAll('.tok'); for(var i=0;i<old.length;i++) old[i].remove();
+  DIG.forEach(function(g){ cell(g.d, g.idx + k, g.col); });
+  // placeholder zeros in emptied integer places (ones, then tenths) as digits slide right
+  if(k>1.5) cell('0', 1, '#9aa3b2');   // ones place: 0.528 and 0.0528
+  if(k>2.5) cell('0', 2, '#9aa3b2');   // tenths place: 0.0528
+}
+
+function setCap(t){
+  var c=''; for(var i=0;i<CAP.length;i++){ if(t>=CAP[i][0]-0.05) c=CAP[i][1]; }
+  if(t<CAP[0][0]-0.05) c='';
+  var el=document.getElementById('cap'); el.textContent=c; el.style.visibility=c?'visible':'hidden';
+}
+
+function render(t){
+  var intro = t < INTRO_END;
+  var outro = t >= OUTRO_START;
+  document.getElementById('hemi').style.display=(intro||outro)?'block':'none';
+  document.getElementById('chart').style.display=(intro||outro)?'none':'block';
+  setCap(t);
+  if(intro||outro){ return; }
+  var recap = t>=RECAP;
+  document.getElementById('recap').style.display=recap?'block':'none';
+  document.getElementById('board').style.display=recap?'none':'block';
+  var res=document.getElementById('res'), note=document.getElementById('note');
+  if(recap){ res.textContent=''; note.textContent=''; return; }
+  var k=0, rtext='', ntext='';
+  if(t<S10){ k=0; }
+  else if(t<E10){ k=(t-S10)/0.6; }
+  else if(t<R100){ k=1; rtext='52.8 ÷ 10 = 5.28'; }
+  else if(t<S100){ k=0; }
+  else if(t<E100){ k=(t-S100)/0.6*2; }
+  else if(t<R1000){ k=2; rtext='52.8 ÷ 100 = 0.528'; }
+  else if(t<S1000){ k=0; }
+  else if(t<E1000){ k=(t-S1000)/0.6*3; }
+  else { k=3; rtext='52.8 ÷ 1,000 = 0.0528'; }
+  if(t>=T_POINT_S && t<T_POINT_E) ntext='The point stays between the ones and the tenths.';
+  drawTokens(k);
+  res.textContent=rtext;
+  note.textContent=ntext;
+}
+window.render=render;
+render(0);
+</script></body></html>

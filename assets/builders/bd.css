@@ -679,3 +679,4 @@ body.bd-folded .bd-board,body.bd-folded .bd-intro{display:none}
 .bd-point.done .bd-point-in{box-shadow:0 0 0 3px rgba(30,122,76,.25)}
 .bd-point .pt-out .bd-shiftnum{margin-top:10px}
 @media (max-width:520px){.bd-point-in{padding:10px}.bd-point .x{margin:0 4px}.bd-point .gap{width:12px}}
+details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none;padding:8px 12px;display:flex;align-items:center;gap:6px;min-height:40px}details.bd-look>summary::-webkit-details-marker{display:none}details.bd-look>summary::after{content:'Show';margin-left:auto;font-size:13px;font-weight:700;color:#1b2a5a;background:#fff;border:1.5px solid #c9d1e6;border-radius:999px;padding:2px 12px}details.bd-look[open]>summary::after{content:'Hide'}details.bd-look>p{margin:0;padding:0 12px 10px}

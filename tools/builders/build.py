@@ -14,6 +14,12 @@ def tok(m):
     if k=='fr':
         a,c=v.split(':'); return '<span class="bd-fr">'+inp(a,'numerator',h)+'<i></i>'+inp(c,'denominator',h)+'</span>'
 src=re.sub(r'\[\[((?:n|fr):[^\]]*?)\]\]',tok,src)
+# Standing rules (Porter, 30 Nov 2026), enforced here so every new lesson gets them:
+# 1) "What am I looking at?" is always a closed drawer, even if the source writes the old <p class="bd-look">.
+src=re.sub(r'<p class="bd-look">\s*(\S+)\s*<b>What am I looking at\?</b>\s*(.*?)</p>',lambda m:'<details class="bd-look"><summary>%s <b>What am I looking at?</b></summary><p>%s</p></details>'%(m.group(1),m.group(2)),src,flags=re.S)
+# 2) every builders lesson links 2-3 of its 4th-grade math tools inline (olt-nudge); stop the build if they are missing.
+_nn=src.count('class="olt-nudge"')
+if _nn<2: sys.exit('STOP: %s has %d inline math-tool links (olt-nudge); add 2-3 for the tools tagged to this lesson (see docs/01-lesson-standard.md).'%(LID,_nn))
 src=re.sub(r'<span class="frs">([^/<]+)/([^<]+)</span>',lambda m:'<span class="bd-frs"><span>%s</span><span>%s</span></span>'%(m.group(1),m.group(2)),src)
 css=open(D+'/bd.css').read(); js=open(D+'/bd.src.js').read().replace('__CREW__',open(D+'/crew.json').read())
 def b64(f): return ('data:image/webp;base64,' if f.endswith('.webp') else 'data:image/jpeg;base64,')+base64.b64encode(open(D+'/images/builders/'+f,'rb').read()).decode()

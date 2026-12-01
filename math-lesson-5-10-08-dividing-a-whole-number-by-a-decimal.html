@@ -1,93 +1,34 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Optima Academy Online — Grade 5 Math Lesson 5.10.08</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
-*{box-sizing:border-box;margin:0;padding:0} body{font-family:'Nunito','Century Gothic',Verdana,sans-serif;background:#F0F2F8;color:#0E1C42;line-height:1.6}.page-wrap{max-width:920px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(14,28,66,.08)}
-.progress-wrap{position:sticky;top:0;z-index:200;background:#0E1C42;padding:8px 20px 10px;display:flex;align-items:center;gap:14px}.progress-label{font-size:12px;color:#F5C518;font-weight:800;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}.progress-track{flex:1;height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#B87333,#2DB87A,#F5C518);border-radius:10px;transition:width .4s}.progress-pct{font-size:13px;color:#F5C518;font-weight:800;min-width:36px;text-align:right}
-.header{background:#0E1C42;border-bottom:6px solid #55C8E8;padding:20px 28px 18px;position:relative;overflow:hidden}.header::after{content:'';position:absolute;bottom:6px;left:0;right:0;height:3px;background:linear-gradient(90deg,#55C8E8,#7FD8F0,#55C8E8)}.header-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}.header-logo{width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}.header-logo img{width:48px;height:38px;display:block}.header-org{font-size:22px;color:#fff;font-weight:800;line-height:1.15}.header-sub{font-size:11px;color:#55C8E8;letter-spacing:.5px}.header-title{font-family:'Lora',Georgia,serif;font-size:28px;color:#fff;font-weight:700;line-height:1.2;margin-bottom:10px}.header-title em{color:#A0E8DA;font-style:italic}.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(85,200,232,.15);border:1.5px solid rgba(85,200,232,.35);border-radius:28px;padding:6px 16px}.header-badge-icon{font-size:22px}.header-badge-text{font-size:18px;color:#fff;font-weight:800}
-.quote-strip{background:linear-gradient(135deg,#FFF8F0,#FFF3DC);border-bottom:2px solid #F5E6C8;padding:14px 28px;text-align:center}.quote-strip-text{font-family:'Lora',Georgia,serif;font-size:16px;font-style:italic;color:#5A4A3A;line-height:1.6}.quote-strip-attr{font-size:11px;color:#7A88A8;font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}.info-strip{display:flex;flex-wrap:wrap;background:#fff;border-bottom:2px solid #E2E8F4}.info-cell{flex:1;min-width:150px;padding:12px 16px;border-right:1px solid #E2E8F4;display:flex;align-items:center;gap:10px}.info-cell:last-child{border-right:none}.info-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.info-label{font-size:10px;color:#7A88A8;text-transform:uppercase;letter-spacing:.5px;font-weight:700}.info-value{font-size:16px;color:#0E1C42;font-weight:800;line-height:1.2}.info-detail{font-size:11px;color:#3A4A6B;line-height:1.3}.explorer-strip{display:flex;align-items:center;gap:16px;padding:12px 28px;background:linear-gradient(135deg,#1A2340,#0E1C42);border-bottom:3px solid #B87333}.explorer-compass{font-size:28px;flex-shrink:0}.explorer-mission-label{font-size:10px;color:#F5C518;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:2px}.explorer-mission-text{font-size:15px;color:#fff;font-weight:700;line-height:1.3}
-.intro-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 28px 4px}.intro-card{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04)}.intro-card-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid}.intro-card-head-icon{width:40px;height:40px;border-radius:50%;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.intro-card-head-label{font-size:10px;color:#7A88A8;text-transform:uppercase;letter-spacing:.8px;font-weight:700}.intro-card-head-title{font-size:18px;color:#0E1C42;font-weight:800;line-height:1.2}.intro-card-body{padding:14px 18px}.intro-card-body p{font-size:15px;color:#3A4A6B;line-height:1.65;margin-bottom:8px}.obj-line{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:#0E1C42;line-height:1.55;margin-bottom:8px}.obj-icon{flex-shrink:0;font-size:17px}.theme-question .intro-card-head{background:#FFF8E6;border-color:#F5E6C8}.theme-question .intro-card-head-icon{background:#F5C518}.theme-objectives .intro-card-head{background:#FFF3DC;border-color:#E6C09A}.theme-objectives .intro-card-head-icon{background:#B87333}.need-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 28px 18px}.need-strip-label{font-size:13px;color:#3A4A6B;font-weight:700;white-space:nowrap}.need-chip{display:inline-flex;align-items:center;gap:5px;background:#E3F8ED;border:1.5px solid #B8E8CF;border-radius:20px;padding:5px 12px;font-size:13px;color:#0E1C42;font-weight:700}
-.tab-bar{position:sticky;top:38px;z-index:100;background:#fff;border-bottom:3px solid #E2E8F4;display:flex;overflow-x:auto;box-shadow:0 -4px 0 0 #0E1C42}.tab-btn{flex:1;min-width:130px;padding:12px 8px 11px;background:transparent;border:none;border-bottom:4px solid transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:#7A88A8;cursor:pointer;transition:all .2s;white-space:nowrap;line-height:1.3;text-align:center}.tab-btn:hover{color:#0E1C42;background:#FFF8F0}.tab-btn.active{color:#0E1C42;border-bottom-color:#B87333;background:#fff}.tab-panel{display:none;padding:24px 28px 36px}.tab-panel.active{display:block}
-/* ═══ VIDEO PLACEHOLDER ═══ */
-.video-placeholder-wrap {
-  display: none;
-  border-radius: 14px; overflow: hidden; margin: 0 0 18px;
-  border: 2px dashed rgba(107,63,160,0.4);
-  background: linear-gradient(135deg, #0E1C42, #1A2D5A);
-}
-.video-placeholder-inner {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 28px 20px;
-}
-.video-placeholder-inner .vp-icon { font-size: 34px; margin-bottom: 6px; }
-.video-placeholder-inner .vp-label {
-  font-size: 10px; color: #F5C518; text-transform: uppercase;
-  letter-spacing: 2px; font-weight: 800; margin-bottom: 4px;
-}
-.video-placeholder-inner .vp-title {
-  font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 8px;
-}
-.video-placeholder-inner .vp-slot {
-  font-family: monospace; font-size: 11px; color: #6B3FA0;
-  background: rgba(107,63,160,0.15);
-  padding: 3px 10px; border-radius: 4px;
-}
-.video-placeholder-inner .vp-notes {
-  font-size: 12px; color: rgba(255,255,255,0.8); font-style: italic;
-  margin-top: 10px; text-align: left; padding: 10px 12px;
-  background: rgba(0,0,0,0.25); border-radius: 6px; border-left: 3px solid #6B3FA0;
-}
-.activity{background:#fff;border:2px solid #E2E8F4;border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04)}.activity.bl-violet{border-left:6px solid #6B3FA0}.activity.bl-green{border-left:6px solid #2DB87A}.activity.bl-yellow{border-left:6px solid #F5C518}.activity.bl-orange{border-left:6px solid #E07B39}.activity.bl-slate{border-left:6px solid #3A6B9A}.activity.bl-navy{border-left:6px solid #0E1C42}.activity.bl-bronze{border-left:6px solid #B87333}.activity-head{display:flex;align-items:center;gap:12px;padding:14px 20px 14px 18px;border-bottom:1.5px solid #E2E8F4}.activity-num{width:38px;height:38px;border-radius:14px;color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}.activity-title{font-size:19px;color:#0E1C42;font-weight:800;line-height:1.2}.activity-sub{font-size:12px;color:#7A88A8}.activity-time{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;margin-left:auto}.activity-body{padding:18px 22px}.activity-body p{font-size:17px;color:#3A4A6B;line-height:1.75;margin-bottom:12px}.callout{border-radius:14px;padding:16px 18px;display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.callout-icon{font-size:28px;flex-shrink:0;margin-top:2px}.callout p{font-size:16px;color:#0E1C42;line-height:1.65;margin:0}.callout-info{background:#EAF8FD;border:2px solid #D6F2FB}.callout-think{background:#FFF8E6;border:2px solid #F5E6C8}.callout-tip{background:#E3F8ED;border:2px solid #B8E8CF}.key-concept{background:#FFF8F0;border:2px solid #E6C09A;border-radius:14px;padding:16px 18px;margin-bottom:14px}.key-concept-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:8px}.key-concept p{font-size:15px;color:#0E1C42;line-height:1.7;margin-bottom:6px}.socratic-box{background:linear-gradient(135deg,#FFF8F0,#FFF3DC);border:2px solid #E6C09A;border-radius:14px;padding:16px 18px;margin-bottom:14px}.socratic-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}.socratic-q{font-size:16px;color:#0E1C42;line-height:1.7;font-style:italic;margin-bottom:8px}.journal-label{font-size:13px;color:#3A4A6B;font-weight:700;margin:10px 0 4px;display:flex;align-items:center;gap:6px}.journal-box,.answer-box{width:100%;min-height:80px;border:2px solid #E2E8F4;border-radius:12px;padding:12px 14px;font-family:'Nunito',sans-serif;font-size:15px;color:#0E1C42;resize:vertical;transition:border-color .2s;line-height:1.6}.answer-box{min-height:auto;resize:none}.journal-box:focus,.answer-box:focus{outline:none;border-color:#B87333;box-shadow:0 0 0 3px rgba(184,115,51,.12)}.saved-dot{width:8px;height:8px;border-radius:50%;background:#E2E8F4;display:inline-block;transition:background .3s}.saved-dot.saved{background:#2DB87A}.check-btn,.purple-btn,.green-btn,.orange-btn,.bronze-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:10px}.check-btn{background:#3A6B9A}.purple-btn{background:#6B3FA0}.green-btn{background:#2DB87A}.orange-btn{background:#E07B39}.bronze-btn{background:#B87333}.reveal-box,.feedback-branch{display:none;background:#E3F8ED;border:2px solid #B8E8CF;border-radius:12px;padding:14px 16px;margin-top:10px;font-size:15px;color:#0E1C42;line-height:1.6;font-weight:600}.reveal-box.show,.feedback-branch.show{display:block}.feedback-retry{background:#FFF0E6;border:2px solid #F5C8A0}.task-box{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;padding:16px 18px;margin-bottom:14px}.task-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-bottom:10px}.q-block{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;padding:14px 18px;margin-bottom:14px}.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#B87333;color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}.q-text{font-size:16px;color:#0E1C42;line-height:1.65;margin-bottom:4px}.gathered-box{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;margin-top:24px}.gathered-head{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0E1C42,#1A2D5A);padding:18px 22px}.gathered-head-icon{font-size:32px}.gathered-head-label{font-size:11px;color:#F5C518;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}.gathered-head-title{font-size:18px;color:#fff;font-weight:800}.gathered-body{padding:16px 22px}.gathered-output{width:100%;min-height:180px;border:2px solid #E2E8F4;border-radius:12px;padding:14px;font-family:'Courier New',monospace;font-size:13px;color:#0E1C42;resize:vertical;background:#FAFBFF}.gathered-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tab-next-wrap{text-align:center;padding:24px 0 8px}.tab-transition-voice{font-family:'Lora',Georgia,serif;font-size:15px;font-style:italic;color:#5A4A3A;margin-bottom:12px;line-height:1.6}.tab-next-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B87333,#D4943A);color:#fff;border:none;border-radius:28px;padding:13px 28px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 14px rgba(184,115,51,.3);transition:all .2s}.turn-in-card{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04);margin-top:18px}.turn-in-header{display:flex;align-items:center;gap:14px;background:#EAF8FD;padding:18px 22px;border-bottom:2px solid #D6F2FB}.turn-in-header-icon{font-size:36px}.turn-in-header-label{font-size:11px;color:#1A6B8E;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}.turn-in-header-title{font-family:'Lora',Georgia,serif;font-size:22px;color:#0E1C42;font-weight:700}.turn-in-body{padding:18px 22px 20px}.turn-in-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#FAFBFF;border:1.5px solid #E2E8F4;border-radius:12px;cursor:pointer;transition:.2s;margin-bottom:10px}.turn-in-item.checked{background:#E3F8ED;border-color:#B8E8CF}.turn-in-check{width:26px;height:26px;border-radius:8px;border:2px solid #D8CCF0;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}.turn-in-item.checked .turn-in-check{background:#2DB87A;border-color:#2DB87A;color:#fff}.footer{background:#0E1C42;border-top:4px solid #55C8E8;padding:18px 28px;text-align:center}.footer-main{font-size:14px;color:#fff;margin-bottom:4px}.footer-main span{color:#55C8E8;font-weight:700}.footer-sub{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:2px}.footer-copy{font-size:11px;color:rgba(255,255,255,.3)}
-.vocab-section{background:#fff;border:2px solid #E6C09A;border-left:6px solid #B87333;border-radius:18px;padding:18px 20px 20px;margin:0 0 20px;box-shadow:0 2px 10px rgba(14,28,66,.04)}.vocab-section-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.vocab-section-icon{width:42px;height:42px;border-radius:50%;color:#fff;background:#B87333;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}.vocab-section-label{font-size:11px;color:#B87333;text-transform:uppercase;letter-spacing:.9px;font-weight:900;margin-bottom:3px}.vocab-section-title{font-size:21px;color:#0E1C42;font-weight:900;line-height:1.2}.vocab-section-directions{font-size:15px;color:#3A4A6B;line-height:1.55;font-weight:700;margin:0 0 14px}.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}.flip-card{perspective:900px;height:180px;cursor:pointer}.flip-card-inner{position:relative;width:100%;height:100%;transition:transform .5s ease;transform-style:preserve-3d}.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}.flip-card-front,.flip-card-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 18px;text-align:center;border:2px solid #E2E8F4;box-shadow:0 2px 10px rgba(14,28,66,.06)}.flip-card-front{background:#FAFBFF;border-top:5px solid #B87333}.flip-card-front .fc-emoji{font-size:30px;margin-bottom:8px}.flip-card-front .fc-word{font-size:22px;font-weight:900;color:#0E1C42;margin-bottom:6px;line-height:1.15}.flip-card-front .fc-tap{font-size:11px;color:#B87333;font-weight:900;letter-spacing:.6px;text-transform:uppercase}.flip-card-back{background:linear-gradient(145deg,#0E1C42,#1A2D5A);border-color:#0E1C42;transform:rotateY(180deg)}.flip-card-back .fc-word-back{font-size:11px;color:#55C8E8;text-transform:uppercase;letter-spacing:1px;font-weight:900;margin-bottom:8px}.flip-card-back .fc-def{font-size:15px;color:#fff;line-height:1.5;font-weight:700}.flip-card-back .fc-tap-back{font-size:11px;color:rgba(255,255,255,.55);margin-top:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
-.bubble-row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;align-items:flex-start}.bubble{display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;max-width:340px;background:#fff;border:2px solid #E2E8F4;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(14,28,66,.05);position:relative}.bubble.atlas{border-left:5px solid #55C8E8;background:linear-gradient(135deg,#fff,#F4F8FC)}.bubble.hazel{border-left:5px solid #F5C518;background:linear-gradient(135deg,#fff,#FEFBEB)}.bubble.felix{border-left:5px solid #2DB87A;background:linear-gradient(135deg,#fff,#F4FBF7)}.bubble.cora{border-left:5px solid #E07B39;background:linear-gradient(135deg,#fff,#FFF8F0)}.bubble-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;font-family:'Lora',Georgia,serif}.bubble.atlas .bubble-avatar{background:#55C8E8;color:#0E1C42}.bubble.hazel .bubble-avatar{background:#F5C518;color:#0E1C42}.bubble.felix .bubble-avatar{background:#2DB87A}.bubble.cora .bubble-avatar{background:#E07B39}.bubble-name{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px;color:#B87333}.bubble-text{font-size:14.5px;color:#0E1C42;line-height:1.5;font-weight:600;font-family:'Lora',Georgia,serif;font-style:italic}
-.notice-wonder-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.notice-wonder-box{background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px 14px;min-height:98px}.notice-wonder-box h4{font-size:13px;color:#B87333;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}.visual-equation{font-size:28px;font-weight:900;text-align:center;color:#0E1C42;background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px;margin:10px 0}.strategy-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.strategy-chip{border:2px solid #E2E8F4;background:#fff;border-radius:999px;padding:10px 14px;font-family:'Nunito',sans-serif;font-weight:900;color:#0E1C42;cursor:pointer;transition:.18s}.strategy-chip.selected{border-color:#2DB87A;background:#E3F8ED}
-/* Unit 10 tactile models */.place-rows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.place-row{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;overflow:hidden;min-height:124px}.place-row h4{background:#5A3A24;color:#fff;text-align:center;padding:8px;font-size:12px;text-transform:uppercase}.tray{padding:10px;min-height:80px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;justify-content:center}.piece{width:24px;height:24px;border-radius:8px;background:#D4943A;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}.piece.whole{width:42px;height:42px;background:#B87333}.piece.tenth{background:#D4943A}.piece.hundredth{background:#55C8E8}.piece.thousandth{background:#C9B6FF}.piece.remove{opacity:.35;outline:3px dashed #E07B39}.model-readout{background:#0E1C42;color:#fff;border-radius:16px;padding:14px;text-align:center;margin:14px 0}.model-readout .big-num{font-family:'Lora',Georgia,serif;font-size:34px;font-weight:800;letter-spacing:1px}.algorithm-box{border:2px solid #E2E8F4;background:#FAFBFF;border-radius:16px;padding:14px;font-family:'Courier New',monospace;font-size:23px;line-height:1.45;text-align:right;margin:12px 0}.digit-mat{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.digit-col{border:2px solid #E2E8F4;border-radius:14px;background:#FAFBFF;text-align:center;min-height:95px;overflow:hidden}.digit-col h4{background:#5A3A24;color:#fff;font-size:11px;padding:7px}.digit-val{font-size:30px;font-weight:900;color:#B87333;padding:14px}.shrink-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:16px;padding:18px;margin:12px 0}.bar-shell{height:48px;border:3px solid #5A3A24;border-radius:14px;background:#fff;overflow:hidden}.bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#B87333,#D4943A);transition:width .65s}.area-model{display:grid;grid-template-columns:1.4fr .45fr;grid-template-rows:1.2fr .45fr;width:min(680px,100%);height:340px;border:3px solid #5A3A24;margin:16px auto}.area-cell{border:2px solid #5A3A24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;cursor:pointer;padding:10px}.area-cell.done{box-shadow:inset 0 0 0 5px rgba(45,184,122,.35)}.a1{background:#FFF3DC}.a2{background:#F5D5AA}.a3{background:#EAF8FD}.a4{background:#F0E8FF}.partials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.partial{border:2px solid #E2E8F4;background:#FAFBFF;border-radius:12px;padding:10px;text-align:center;font-weight:900;font-size:13px}#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10000}.page-feedback{display:none;margin:12px 0;padding:12px 14px;border-radius:12px;border:2px solid #F5E6C8;background:#FFF8F0;color:#0E1C42;font-weight:800;line-height:1.45}.page-feedback.show{display:block}.page-feedback.good{background:#E3F8ED;border-color:#B8E8CF}.page-feedback.warn{background:#FFF3DC;border-color:#F5E6C8}@media(max-width:720px){.intro-2col,.place-rows,.digit-mat,.vocab-grid{grid-template-columns:1fr}.tab-panel{padding:20px 18px}.activity-head{align-items:flex-start}.activity-time{display:none}.header-title{font-size:24px}.notice-wonder-grid{grid-template-columns:1fr}.partials{grid-template-columns:1fr}.area-model{height:280px}}
-/* ═══════ STANDARDS TOGGLE BAR ═══════ */
-.standards-toggle-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1a2a3a,#1e3448);padding:10px 28px;cursor:pointer;user-select:none;border-bottom:1px solid rgba(85,200,232,.12);}
-.standards-toggle-bar:hover{background:linear-gradient(135deg,#1e3044,#23394d);}
-.standards-toggle-label{font-size:12px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;font-weight:700;display:flex;align-items:center;gap:8px;}
-.standards-toggle-arrow{font-size:10px;color:rgba(255,255,255,.35);transition:transform .25s ease;}
-.standards-toggle-bar.open .standards-toggle-arrow{transform:rotate(180deg);}
-.standards-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#14212e;border-bottom:1px solid rgba(85,200,232,.08);}
-.standards-panel.open{max-height:200px;}
-.standards-panel-inner{display:flex;gap:32px;padding:14px 28px 16px;flex-wrap:wrap;}
-.standards-group{display:flex;flex-direction:column;gap:6px;}
-.standards-group-label{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;font-weight:700;}
-.standards-codes{font-size:12px;color:rgba(255,255,255,.65);line-height:1.7;font-weight:500;}
-.standards-codes .fl-code{color:#80CBC4;}
-.standards-codes .tx-code{color:#FFD54F;}
-.footer-standards{font-size:10px;color:rgba(255,255,255,.3);margin-top:6px;letter-spacing:.3px;}
-</style>
-<style id="fluencyStyles">
-.fluency-box{background:#fff;border:2px solid #F5C518;border-radius:18px;overflow:hidden;margin-bottom:22px;font-family:'Nunito',sans-serif}
-.fluency-head{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#F5C518,#E8B723);padding:14px 20px;flex-wrap:wrap}
-.fluency-head-icon{font-size:26px;line-height:1}
-.fluency-head-label{font-size:10px;color:#0E1C42;font-weight:800;text-transform:uppercase;letter-spacing:0.5px}
-.fluency-head-title{font-size:15px;color:#0E1C42;font-weight:800}
-.fluency-timer-ui{margin-left:auto;display:flex;align-items:center;gap:10px}
-.fluency-timer-display{font-size:20px;font-weight:800;color:#0E1C42;min-width:52px;text-align:center}
-.fluency-start-btn{background:#0E1C42;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer}
-.fluency-start-btn:disabled{opacity:0.55;cursor:default}
-.fluency-body{padding:16px 20px}
-.fluency-instructions{font-size:13px;color:#4A5568;margin:0 0 12px}
-.fluency-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.fluency-item{display:flex;align-items:center;gap:6px;background:#FAFBFF;border:1.5px solid #E2E8F4;border-radius:10px;padding:8px 10px;flex-wrap:wrap}
-.fluency-item.fluency-correct{border-color:#2DB87A;background:#EAFBF3}
-.fluency-item.fluency-wrong{border-color:#E07B39;background:#FDF1E9}
-.fluency-q{font-size:13px;font-weight:700;color:#0E1C42;white-space:normal}
-.fluency-input{width:64px;border:1.5px solid #CBD5E8;border-radius:6px;padding:4px;font-size:14px;text-align:center;font-family:'Nunito',sans-serif}
-.fluency-input:disabled{background:#F0F2F8}
-.fluency-check-btn{background:#2DB87A;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer}
-.fluency-check-btn:disabled{opacity:0.55;cursor:default}
-.fluency-result{margin-top:10px;font-size:14px;color:#0E1C42;font-weight:700}
-.vfrac{display:inline-flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.05;vertical-align:middle;margin:0 2px}
-.vfrac .vf-num{padding:0 3px;border-bottom:1.5px solid #0E1C42}
-.vfrac .vf-den{padding:0 3px}
-</style><style>.mini-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#B87333;margin:3px}.strip-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.strip-group{border:2px solid #E2E8F4;border-radius:14px;padding:10px;background:#FAFBFF;min-height:150px}.strip-group h4{font-size:13px;text-transform:uppercase;color:#B87333;margin-bottom:8px}.dot-area{min-height:100px}.bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.algorithm-box{font-family:'Courier New',monospace;background:#0E1C42;color:#fff;border-radius:14px;padding:16px;min-height:130px;line-height:1.7;font-weight:800}.scoop-bars{display:grid;gap:8px;margin:14px 0}.scoop-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:8px}.scoop-bar span{height:24px;border-radius:5px;background:#B87333;opacity:.8}.scoop-line{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.scoop-chunk{background:#FFF3DC;border:2px solid #E6C09A;border-radius:10px;padding:8px 10px;font-weight:900}.long-strip{background:#EAF8FD;border:2px solid #D6F2FB;border-radius:14px;padding:18px;font-weight:900;text-align:center;width:100%}@media(max-width:720px){.strip-groups,.bridge-grid{grid-template-columns:1fr}}</style></head><body data-lesson-key="g5-5.10.08" id="pageTop"><div class="page-wrap"><div class="progress-wrap"><span class="progress-label">📐 Lesson Progress</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-pct" id="progressPct">0%</span></div><div class="header"><div class="header-brand"><div class="header-logo"><img alt="Optima Academy" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"/></div><div><div class="header-org">Optima Academy Online</div><div class="header-sub">An Education Experience Company</div></div></div><div class="header-title"><em>Dividing a Whole Number by a Decimal</em></div><div class="header-badge"><span class="header-badge-icon">🦉</span><span class="header-badge-text">Lesson 5.10.08</span></div></div><div class="quote-strip"><div class="quote-strip-text">"Scaling the dividend and divisor keeps the same number of scoops."</div><div class="quote-strip-attr">Decimal Operations Big Idea</div></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.10.08 Dividing a Whole Number by a Decimal · Master Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/builders/bd.css?v=a2cb2b2c">
+</head>
+<body>
+<div class="bd-prog" aria-label="Progress"><span class="k">🏛️ VESPASIAN'S COLOSSEUM</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
+<div class="wrap">
 
+<header class="bd-head">
+  <svg class="bd-skyline" viewBox="0 0 1300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="bdsheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="bdskm"><rect width="1300" height="200" fill="#fff"/></mask></defs><path class="ground" d="M0 190 H1300"/><g class="bld" data-unit="9"><path d="M30 190 L120 52 L210 190"/><path d="M120 52 L150 190" class="t"/><path class="t" d="M40 175 L200 175"/><path class="t" d="M50 160 L190 160"/><path class="t" d="M59 145 L181 145"/><path class="t" d="M69 130 L171 130"/><path class="t" d="M79 115 L161 115"/><path class="t" d="M89 100 L151 100"/><path class="t" d="M98 85 L142 85"/><path class="t" d="M108 70 L132 70"/><path d="M200 190 L240 130 L280 190" class="t"/></g><g class="bld" data-unit="10"><path d="M300 190 V96 Q395 80 490 96 V190"/><path class="t" d="M300 162 Q395 148 490 162"/><path class="t" d="M300 132 Q395 118 490 132"/><path class="t" d="M300 104 Q395 90 490 104"/><path class="t" d="M306 190 V176 Q314 166 322 176 V190"/><path class="t" d="M330 190 V176 Q338 166 346 176 V190"/><path class="t" d="M353 190 V176 Q361 166 369 176 V190"/><path class="t" d="M376 190 V176 Q384 166 392 176 V190"/><path class="t" d="M400 190 V176 Q408 166 416 176 V190"/><path class="t" d="M424 190 V176 Q432 166 440 176 V190"/><path class="t" d="M447 190 V176 Q455 166 463 176 V190"/><path class="t" d="M470 190 V176 Q478 166 486 176 V190"/><path class="t" d="M306 162 V146 Q314 136 322 146 V162"/><path class="t" d="M330 162 V146 Q338 136 346 146 V162"/><path class="t" d="M353 162 V146 Q361 136 369 146 V162"/><path class="t" d="M376 162 V146 Q384 136 392 146 V162"/><path class="t" d="M400 162 V146 Q408 136 416 146 V162"/><path class="t" d="M424 162 V146 Q432 136 440 146 V162"/><path class="t" d="M447 162 V146 Q455 136 463 146 V162"/><path class="t" d="M470 162 V146 Q478 136 486 146 V162"/><path class="t" d="M306 132 V118 Q314 108 322 118 V132"/><path class="t" d="M330 132 V118 Q338 108 346 118 V132"/><path class="t" d="M353 132 V118 Q361 108 369 118 V132"/><path class="t" d="M376 132 V118 Q384 108 392 118 V132"/><path class="t" d="M400 132 V118 Q408 108 416 118 V132"/><path class="t" d="M424 132 V118 Q432 108 440 118 V132"/><path class="t" d="M447 132 V118 Q455 108 463 118 V132"/><path class="t" d="M470 132 V118 Q478 108 486 118 V132"/><path class="t" d="M460 96 V84 L470 86 L478 78 L490 82 V96"/></g><g class="bld" data-unit="11"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><g class="bld" data-unit="12"><path d="M600 190 V74 H740 V190"/><path class="t" d="M600 74 V66 H740 V74"/><path class="t" d="M602 66 V58 H607 V66"/><path class="t" d="M612 66 V58 H617 V66"/><path class="t" d="M622 66 V58 H627 V66"/><path class="t" d="M632 66 V58 H637 V66"/><path class="t" d="M642 66 V58 H647 V66"/><path class="t" d="M652 66 V58 H657 V66"/><path class="t" d="M662 66 V58 H667 V66"/><path class="t" d="M672 66 V58 H677 V66"/><path class="t" d="M682 66 V58 H687 V66"/><path class="t" d="M692 66 V58 H697 V66"/><path class="t" d="M702 66 V58 H707 V66"/><path class="t" d="M712 66 V58 H717 V66"/><path class="t" d="M722 66 V58 H727 V66"/><path class="t" d="M732 66 V58 H737 V66"/><path class="t" d="M612 128 V96 Q618 86 624 96 V128"/><path class="t" d="M633 128 V96 Q639 86 645 96 V128"/><path class="t" d="M654 128 V96 Q660 86 666 96 V128"/><path class="t" d="M675 128 V96 Q681 86 687 96 V128"/><path class="t" d="M696 128 V96 Q702 86 708 96 V128"/><path class="t" d="M717 128 V96 Q723 86 729 96 V128"/><path class="t" d="M600 140 H740"/><path class="t" d="M664 190 V160 Q670 152 676 160 V190"/></g><g class="bld" data-unit="13"><path d="M760 190 H960 M766 184 H954 M772 178 H948"/><path d="M776 92 H944 V104 H776 Z"/><path d="M772 92 L860 62 L948 92 Z"/><path class="t" d="M784 104 V178 M793 104 V178"/><path class="t" d="M806 104 V178 M816 104 V178"/><path class="t" d="M829 104 V178 M838 104 V178"/><path class="t" d="M852 104 V178 M860 104 V178"/><path class="t" d="M874 104 V178 M883 104 V178"/><path class="t" d="M896 104 V178 M906 104 V178"/><path class="t" d="M919 104 V178 M928 104 V178"/><path class="t" d="M942 104 V178 M950 104 V178"/></g><g class="bld" data-unit="14"><path d="M975 190 Q1010 150 1040 158 T1110 132"/><path d="M975 178 Q1010 138 1040 146 T1110 120"/><path class="t" d="M1040 146 V112 H1072 V140"/><path class="t" d="M1040 112 V104 H1046 V112 M1052 112 V104 H1060 V112 M1066 112 V104 H1072 V112"/><path class="t" d="M1050 140 V128 Q1056 120 1062 128 V140"/><path class="t" d="M980 174 V168 H986 V174"/><path class="t" d="M994 164 V158 H1000 V164"/><path class="t" d="M1008 154 V148 H1014 V154"/><path class="t" d="M1022 148 V142 H1028 V148"/><path class="t" d="M1036 144 V138 H1042 V144"/><path class="t" d="M1050 140 V134 H1056 V140"/><path class="t" d="M1064 132 V126 H1070 V132"/><path class="t" d="M1078 124 V118 H1084 V124"/><path class="t" d="M1092 118 V112 H1098 V118"/></g><g class="bld" data-unit="15"><path d="M1150 190 V120 H1250 V190"/><path d="M1168 120 Q1168 90 1200 74 Q1232 90 1232 120"/><path d="M1200 74 V58"/><circle cx="1200" cy="56" r="2.5"/><path class="t" d="M1186 190 V146 Q1200 128 1214 146 V190"/><path class="t" d="M1150 132 H1250"/><path d="M1123 190 V92 H1133 V190"/><path class="t" d="M1121 92 Q1128 80 1135 92 M1128 82 V76 M1121 120 H1135 M1121 150 H1135"/><path d="M1267 190 V92 H1277 V190"/><path class="t" d="M1265 92 Q1272 80 1279 92 M1272 82 V76 M1265 120 H1279 M1265 150 H1279"/><path class="t" d="M1150 120 Q1158 104 1166 120"/><path class="t" d="M1234 120 Q1242 104 1250 120"/></g></svg>
+  <svg class="bd-herob" viewBox="292 68 206 130" aria-hidden="true"><g class="bld now"><path d="M300 190 V96 Q395 80 490 96 V190"/><path class="t" d="M300 162 Q395 148 490 162"/><path class="t" d="M300 132 Q395 118 490 132"/><path class="t" d="M300 104 Q395 90 490 104"/><path class="t" d="M306 190 V176 Q314 166 322 176 V190"/><path class="t" d="M330 190 V176 Q338 166 346 176 V190"/><path class="t" d="M353 190 V176 Q361 166 369 176 V190"/><path class="t" d="M376 190 V176 Q384 166 392 176 V190"/><path class="t" d="M400 190 V176 Q408 166 416 176 V190"/><path class="t" d="M424 190 V176 Q432 166 440 176 V190"/><path class="t" d="M447 190 V176 Q455 166 463 176 V190"/><path class="t" d="M470 190 V176 Q478 166 486 176 V190"/><path class="t" d="M306 162 V146 Q314 136 322 146 V162"/><path class="t" d="M330 162 V146 Q338 136 346 146 V162"/><path class="t" d="M353 162 V146 Q361 136 369 146 V162"/><path class="t" d="M376 162 V146 Q384 136 392 146 V162"/><path class="t" d="M400 162 V146 Q408 136 416 146 V162"/><path class="t" d="M424 162 V146 Q432 136 440 146 V162"/><path class="t" d="M447 162 V146 Q455 136 463 146 V162"/><path class="t" d="M470 162 V146 Q478 136 486 146 V162"/><path class="t" d="M306 132 V118 Q314 108 322 118 V132"/><path class="t" d="M330 132 V118 Q338 108 346 118 V132"/><path class="t" d="M353 132 V118 Q361 108 369 118 V132"/><path class="t" d="M376 132 V118 Q384 108 392 118 V132"/><path class="t" d="M400 132 V118 Q408 108 416 118 V132"/><path class="t" d="M424 132 V118 Q432 108 440 118 V132"/><path class="t" d="M447 132 V118 Q455 108 463 118 V132"/><path class="t" d="M470 132 V118 Q478 108 486 118 V132"/><path class="t" d="M460 96 V84 L470 86 L478 78 L490 82 V96"/></g><path class="ground" d="M292 190 H500"/></svg>
+  <div class="bd-brand"><img alt="" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"><div><b>Optima Academy Online</b><small>An Education Experience Company</small></div></div>
+  <h1 class="bd-title">Dividing a Whole Number by a Decimal</h1>
+  <div class="bd-chips">
+    <span class="bd-chip lead">Lesson 5.10.08 · Unit 10 · Lesson 8</span>
+    <button type="button" class="bd-chip" id="bd-read">🔊 Read aloud</button>
+    <button type="button" class="bd-chip" data-pop="#bd-std" aria-expanded="false">Standards ▾</button>
+    <button type="button" class="bd-chip" id="bd-wins" aria-pressed="true">🏛️ Builder's windows <b>ON</b></button>
+    <button type="button" class="bd-chip" id="bd-motion" aria-pressed="true">✨ Motion: <b>on</b></button>
+  </div>
+  <div class="bd-pop" id="bd-std"><b>MA.5.NSO.2.4</b> Explore the multiplication and division of multi-digit numbers with decimals to the hundredths using estimation, models and strategies.<br><small>Dimensions Math 5B, Chapter 10, Lesson 8 · Dividing a Whole Number by a Decimal · MTR.2.1 · MTR.5.1 · TEKS 5.3.F · 5.3.G</small></div>
+</header>
 <!-- ═══════════════════════════════════════════════════════════════════════
      OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
      ═══════════════════════════════════════════════════════════════════════ -->
-<div id="optima-read-aloud">
+<div id="optima-read-aloud" hidden>
 <style>
     #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
     #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
@@ -286,168 +227,490 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<!-- ═══════════ STANDARDS ALIGNMENT ═══════════ -->
-<div class="standards-toggle-bar" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open');">
-  <span class="standards-toggle-label">Standards Alignment</span>
-  <span class="standards-toggle-arrow">&#9660;</span>
-</div>
-<div class="standards-panel">
-  <div class="standards-panel-inner">
-    <div class="standards-group">
-      <div class="standards-group-label">Florida B.E.S.T.</div>
-      <div class="standards-codes"><span class="fl-code">MA.5.NSO.2.4</span> &middot; <span class="fl-code">MTR.2.1</span> &middot; <span class="fl-code">MTR.5.1</span></div>
+
+<!-- the site board: the unit's title page -->
+<div class="bd-board" aria-label="Unit 10 title page: The Colosseum">
+ <div class="bd-stage">
+  <div class="bd-board-in">
+    <div class="bd-pg">
+      <figure class="bd-plate"><div class="ph" role="img" aria-label="An etching of the Colosseum seen from above, showing the whole oval" style="background-image:url(images/builders/g5c-piranesi-birdseye.jpg)"></div><figcaption>The Colosseum from above, etched by Giovanni Battista Piranesi in 1776</figcaption></figure>
     </div>
-    <div class="standards-group">
-      <div class="standards-group-label">Texas TEKS</div>
-      <div class="standards-codes"><span class="tx-code">5.3.F</span> &middot; <span class="tx-code">5.3.G</span></div>
+    <div class="bd-pg r">
+      <div class="bd-band" aria-hidden="true"></div>
+      <div class="bd-chap">Unit 10 &#183; Master Builders</div>
+      <div class="bd-chap-t">The Colosseum</div>
+      <p class="bd-chap-s">Rome, Italy &#183; about 1,950 years ago</p>
+      <svg class="bd-blue" viewBox="0 0 360 150" role="img" aria-label="A blueprint sketch of the Colosseum's oval with its long axis measured at 189 meters and its short axis at 156 meters">
+        <g class="grid"><path d="M0 30H360M0 60H360M0 90H360M0 120H360M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150"/></g>
+        <ellipse class="ink draw" pathLength="1" cx="180" cy="66" rx="112" ry="44" fill="none"/>
+        <ellipse class="ink draw d2" pathLength="1" cx="180" cy="66" rx="46" ry="18" fill="none"/>
+        <path class="ink draw d2" pathLength="1" d="M68 66 H292 M180 22 V110"/>
+        <g class="dim"><path d="M68 124 V136 M292 124 V136 M74 130 H286"/><path d="M74 130 l8 -4 v8z M286 130 l-8 -4 v8z" class="fillink"/>
+          <rect x="142" y="121" width="76" height="18" rx="3" fill="#fbf4e3"/><text x="180" y="134.5" text-anchor="middle">189 m long</text></g>
+        <g class="dim"><rect x="296" y="57" width="60" height="18" rx="3" fill="#fbf4e3"/><text x="326" y="70.5" text-anchor="middle">156 m wide</text></g>
+      </svg>
+      <div class="bd-today"><span class="seal"><b>Day 8</b></span><div><small>Today&#8217;s job with Vespasian</small><b>Rig the velarium and count the seats &#183; Divide by a decimal</b></div></div>
+      <div class="bd-band b" aria-hidden="true"></div>
     </div>
   </div>
+
+  <div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-c-plan.jpg" alt=""></span><span class="cap">The plan of the Colosseum</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-c-view.jpg" alt=""></span><span class="cap">The arcade wall</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-c-crane.jpg" alt=""></span><span class="cap">A Roman lifting wheel</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-c-interior.jpg" alt=""></span><span class="cap">Inside the oval</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-c-stone.jpg" alt=""></span><span class="cap">Travertine stone</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div>
+  <button type="button" class="bd-cover" aria-label="Open the book: Master Builders, Unit 10, The Colosseum">
+    <span class="front">
+      <svg class="frame" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="14" y="14" width="372" height="492" rx="6" fill="none" stroke="url(#bdg)" stroke-width="3"/>
+        <rect x="26" y="26" width="348" height="468" rx="4" fill="none" stroke="url(#bdg)" stroke-width="1.2"/>
+        <defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".45" stop-color="#c9952e"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs>
+        <g fill="url(#bdg)"><path id="bdcorner" d="M26 26h46l-6 6H32v34l-6 6z M40 40c14 0 22 8 22 22-8-4-14-10-22-22z M40 40c0 14 8 22 22 22-4-8-10-14-22-22z"/>
+          <use href="#bdcorner" transform="translate(400 0) scale(-1 1)"/><use href="#bdcorner" transform="translate(0 520) scale(1 -1)"/><use href="#bdcorner" transform="translate(400 520) scale(-1 -1)"/></g>
+      </svg>
+      <span class="kick">Master Builders</span>
+      <span class="medal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#bdg)" stroke-width="3"/><circle cx="60" cy="60" r="48" fill="none" stroke="url(#bdg)" stroke-width="1"/>
+        <g stroke="url(#bdg)" stroke-width="1.6"><path d="M60 22v10M60 88v10M22 60h10M88 60h10M33 33l7 7M80 80l7 7M87 33l-7 7M40 80l-7 7"/></g>
+        <ellipse cx="60" cy="62" rx="34" ry="22" fill="url(#bdg)"/><ellipse cx="60" cy="62" rx="14" ry="9" fill="#7a5412" opacity=".55"/><path d="M26 62a34 22 0 0 0 68 0" fill="none" stroke="#5a3d0c" stroke-width="1" opacity=".6"/><path d="M34 50h52M38 74h44" stroke="#5a3d0c" stroke-width="1" opacity=".5"/></svg></span>
+      <span class="ttl">The<br>Colosseum</span>
+      <span class="sub">Unit 10 &#183; Rome, Italy</span>
+      <span class="tap">Tap to open &#10022;</span>
+    </span>
+    <span class="back" aria-hidden="true"></span>
+  </button>
+ </div>
+  <div class="bd-guide ph" id="bd-guide" title="Placeholder: Vespasian guide picture (from ChatGPT)"></div>
 </div>
-  <div class="info-strip"><div class="info-cell"><div class="info-icon" style="background:#FFF3DC;">🧭</div><div><div class="info-label">Unit</div><div class="info-value">Unit 10</div><div class="info-detail">The Four Operations of Decimals</div></div></div><div class="info-cell"><div class="info-icon" style="background:#E3F8ED;">📅</div><div><div class="info-label">Lesson</div><div class="info-value">5.10.08</div><div class="info-detail">Scooper-to-Algorithm Bridge</div></div></div><div class="info-cell"><div class="info-icon" style="background:#EAF0FF;">📐</div><div><div class="info-label">Standard</div><div class="info-value">MA.5.NSO.2.4</div><div class="info-detail">Decimal operations</div></div></div><div class="info-cell"><div class="info-icon" style="background:#FFF8E6;">🔢</div><div><div class="info-label">Focus</div><div class="info-value">Divide by a Decimal</div><div class="info-detail">MTR.2.1 · MTR.5.1</div></div></div></div><div class="explorer-strip"><span class="explorer-compass">🧭</span><div><div class="explorer-mission-label">Today's Mission</div><div class="explorer-mission-text">Use a decimal scooper to see why multiplying both numbers by 10 can make the divisor whole.</div></div></div><div class="intro-2col"><div class="intro-card theme-question"><div class="intro-card-head"><div class="intro-card-head-icon">❓</div><div><div class="intro-card-head-label">Essential Question</div><div class="intro-card-head-title">Why can we change a decimal divisor into a whole-number divisor?</div></div></div><div class="intro-card-body"><p>Today you will divide by a decimal such as 0.3. The model shows the scoops first. Then the algorithm shows a faster way to count those same scoops.</p></div></div><div class="intro-card theme-objectives"><div class="intro-card-head"><div class="intro-card-head-icon">🎯</div><div><div class="intro-card-head-label">Today's Objectives</div><div class="intro-card-head-title">You will…</div></div></div><div class="intro-card-body"><div class="obj-line"><span class="obj-icon">🧱</span><span><strong>Rename</strong> both numbers in tenths.</span></div><div class="obj-line"><span class="obj-icon">🧮</span><span><strong>Count</strong> how many scoops of the divisor fit.</span></div><div class="obj-line"><span class="obj-icon">💬</span><span><strong>Connect</strong> the model to the written division.</span></div></div></div></div><div class="need-strip"><span class="need-strip-label">You'll need:</span><span class="need-chip">📓 Math Journal</span><span class="need-chip">✏️ Pencil</span><span class="need-chip">🧮 Place-value thinking</span></div><div class="tab-bar" id="tabBar"><button class="tab-btn active" data-tab="warmup" onclick="switchTab('warmup')">🔍 Warm-Up</button><button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📐 Learn</button><button class="tab-btn" data-tab="assignment" onclick="switchTab('assignment')">🌟 Show What You Know</button></div><div class="tab-panel active" id="tab-warmup">
-<!-- ═══ INTRODUCTION VIDEO ═══ -->
-<div class="video-placeholder-wrap">
+
+
+
+
+<div class="bd-intro">
+  <div class="bd-card bd-eq">
+    <span class="bd-k">Essential Question</span>
+    <h3>How can we divide by a decimal like 0.6 using division we already know?</h3>
+    <svg viewBox="0 0 440 170" role="img" aria-label="141 divided by 0.6. Both numbers are multiplied by 10: 141 becomes 1,410 and 0.6 becomes 6. 1,410 divided by 6 is 235, the same answer as 141 divided by 0.6." style="width:100%;max-width:400px">
+      <g font-family="Nunito,Arial,sans-serif" font-weight="900">
+        <text x="40" y="46" font-size="30" fill="#0E1C42">141 &#247; 0.6</text>
+        <g fill="#C7922C" font-size="14"><path d="M70 60 V104" stroke="#C7922C" stroke-width="3"/><path d="M63 98 l7 10 7 -10z"/><text x="80" y="88">&#215; 10</text>
+          <path d="M160 60 V104" stroke="#C7922C" stroke-width="3"/><path d="M153 98 l7 10 7 -10z"/><text x="170" y="88">&#215; 10</text></g>
+        <text x="40" y="140" font-size="30" fill="#0E1C42">1,410 &#247; 6 = 235</text>
+        <text x="20" y="164" font-size="12" fill="#1e7a4c">Both numbers &#215; 10. The divisor is whole, and the answer stays the same.</text>
+      </g>
+    </svg>
+    <p style="margin:4px 0 0">141 is 1,410 tenths and 0.6 is 6 tenths. Counting how many 6 tenths fit in 1,410 tenths is the same as 1,410 &#247; 6. So we multiply both numbers by the same 10 or 100 until the divisor is a whole number, then divide as usual.</p>
+  </div>
+  <div class="bd-card bd-obj">
+    <span class="bd-k">Today's Objectives</span>
+    <h3>You will&#8230;</h3>
+    <ul>
+      <li><b>Multiply</b> both numbers by the same 10 or 100 so the divisor becomes a whole number.</li>
+      <li><b>Divide</b> as usual, and check that the answer is bigger than the number you started with.</li>
+      <li><b>Explain</b> why multiplying only one of the numbers, or undoing the &#215; 10 at the end, gives a wrong count.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="bd-tabs" role="tablist" aria-label="Lesson sections">
+  <button class="bd-tab" role="tab" data-tab="warmup" aria-selected="true">&#128269; Warm-Up <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="learn" aria-selected="false">&#128208; Lesson <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="swyk" aria-selected="false">&#127775; Show What You Know <span class="ck">&#10003;</span></button>
+</div>
+
+<main>
+<div class="bd-panel tab-panel" data-panel="warmup">
+  <div class="video-placeholder-wrap" style="display:none">
 <!-- slot: g5math-10-08 -->
-<div class="video-placeholder-inner">
-  <span class="vp-icon">&#x1F3AC;</span>
-  <div class="vp-label">Introduction Video</div>
-  <div class="vp-title">Optima Academy Online — Grade 5 Math Lesson 5.10.08</div>
-  <div class="vp-slot">g5math-10-08</div>
-  <div class="vp-notes">
-    <strong>Teacher recording notes:</strong> Introduction video for this lesson.
+  </div>
+  <section class="bd-sec" id="w1">
+    <h2><span class="n">WARM-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win1"></div>
+  </section>
+
+  <section class="bd-sec" id="j1">
+    <h2><span class="n">JOB 1</span> Think: how many seats in half a row? <span class="bd-kind">&#128296; Do</span></h2>
+    <div class="bd-card bd-job">
+      <p class="bd-story">Half of one row of seats runs <b>186 m</b> around the oval. Each seat is <b>0.4 m</b> wide. The clerk must know how many people half a row holds, so he asks: how many 0.4 m seats fit in 186 m? That is 186 &#247; 0.4.</p>
+      <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Two place-value charts. The first shows one seat, 0.4 m. The second shows the half row, 186 m. Pressing &#215; 10 on both measures them in tenths of a meter. Then a written division frame, the same one you used on Days 5 and 6.</p></details>
+      <div class="bd-steps" data-id="s1">
+        <div class="bd-step" data-t="Count the seat in tenths. Press &#215; 10 on 0.4." data-need="#m1" data-keep>
+          <div class="bd-shift" id="m1" data-op="mul" data-num="0.4" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+        </div>
+        <div class="bd-step" data-t="How many tenths of a meter wide is one seat?">
+          <p class="bd-eq">0.4 m = <input class="bd-ans" id="a1" data-a="4" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="0.4 is 4 tenths. On the chart, &#215; 10 slid the 4 from the tenths place into the ones place: 4."> tenths of a meter</p>
+        </div>
+        <div class="bd-step" data-t="Measure the half row in tenths too. Press &#215; 10 on 186." data-need="#m2" data-keep>
+          <div class="bd-shift" id="m2" data-op="mul" data-num="186" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+        </div>
+        <div class="bd-step" data-t="How many tenths of a meter long is the half row?">
+          <p class="bd-eq">186 m = <input class="bd-ans" id="a2" data-a="1860" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Each meter is 10 tenths, so 186 m is 186 &#215; 10 tenths. Every digit slid one place left, and the ones place got a 0: 1,860."> tenths of a meter</p>
+        </div>
+        <div class="bd-step" data-t="Now divide as usual: how many 4s fit in 1,860?">
+          <button type="button" class="bd-tipbtn" data-who="felix" data-tip="1 thousand will not share into 4 groups, so start with 18 hundreds."></button>
+          <table class="bd-ldiv" aria-label="Written division: 1,860 divided by 4"><tr class="q"><td></td><td></td><td><input class="bd-ans" id="a3" data-a="4" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="1 thousand will not share into 4 groups, so look at 18 hundreds. 18 &#247; 4 = 4, with 2 hundreds left over."></td><td><input class="bd-ans" id="a4" data-a="6" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 2 hundreds left over are 20 tens. 20 + 6 = 26 tens, and 26 &#247; 4 = 6, with 2 tens left over."></td><td><input class="bd-ans" id="a5" data-a="5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 2 tens left over are 20 ones. 20 + 0 = 20 ones, and 20 &#247; 4 = 5."></td></tr><tr class="dv"><td class="ds">4</td><td class="br">1</td><td class="br">8</td><td class="br">6</td><td class="br">0</td></tr></table>
+        </div>
+        <div class="bd-step" data-t="Write how many seats half a row holds.">
+          <p class="bd-eq">186 &#247; 0.4 = 1,860 &#247; 4 = <input class="bd-ans" id="a6" data-a="465" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both numbers were multiplied by 10, so the answer did not change. 1,860 tenths hold 465 seats of 4 tenths: 465 seats."> seats</p>
+        </div>
+      </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=decgrid&amp;st=1" target="_blank" rel="noopener" title="Open the Decimal Grid: shade 4 tenths of one whole to see one seat."><span aria-hidden="true">&#129518;</span> Try the <b>Decimal Grid</b> <span aria-hidden="true">&#8599;</span></a></div>
+    </div>
+  </section>
+
+  <section class="bd-sec">
+    <details class="bd-mdet"><summary><span class="ic">&#127963;&#65039;</span><span class="tx"><b>From the museum</b><small>Inside the Colosseum in 1832, painted by Thomas Cole &#183; a look-closely hunt &#183; optional</small></span><span class="op">Open</span></summary>
+      <div class="bd-gallery" id="museum"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bd-panel" data-panel="learn" hidden>
+  <nav class="bd-path" aria-label="Lesson stations"><button type="button" data-st="1">1 &#183; Learn it</button><button type="button" data-st="2">2 &#183; Fix the mix-ups</button><button type="button" data-st="3">3 &#183; On your own</button></nav>
+
+  <div class="bd-station" data-st="1">
+    <div class="bd-say2"><span class="f" data-face></span><p>Three stops today. First, learn to make a decimal divisor like 0.6 into a whole number: multiply both numbers by the same 10 or 100, then divide as usual. Next, fix three seat counts my clerks got wrong. A wrong count means we sell too many places or too few. Then count the rope ties and stitches that finish the awning.</p></div>
+    <section class="bd-sec" id="learn">
+      <h2><span class="n">LEARN IT</span> Make the divisor whole, then divide</h2>
+      <div class="bd-video"><video controls preload="metadata" playsinline poster="assets/video/g5math-10-08-learn-poster.jpg" src="assets/video/g5math-10-08-learn.mp4" aria-label="Video: Vespasian and Claire divide 141 by 0.6 by multiplying both numbers by 10, then divide 7 by 0.04 by multiplying both by 100 and check the size"></video></div>
+      <div class="bd-card bd-crewcard">
+        <h3>&#128101; Math Crew: four ways to see 141 &#247; 0.6</h3>
+        <div class="bd-crew">
+          <div class="bd-mate" data-who="atlas">I count tenths. 141 is 1,410 tenths and 0.6 is 6 tenths. How many 6 tenths fit in 1,410 tenths? 1,410 &#247; 6 = 235.</div>
+          <div class="bd-mate" data-who="felix">I press &#215; 10 on both numbers. Every digit slides one place left: 0.6 becomes 6 and 141 becomes 1,410. Then I divide as usual.</div>
+          <div class="bd-mate" data-who="hazel">I check by multiplying back: 235 &#215; 6 = 1,410, so 235 &#215; 0.6 = 141. It works.</div>
+          <div class="bd-mate" data-who="cora">I check the size. 0.6 is less than 1, so more than 141 pieces fit. 235 is bigger than 141, so it makes sense.</div>
+        </div>
+        <p class="q">&#9999;&#65039; Which Crew way is most like yours? Why?</p>
+        <textarea class="bd-w" id="crew-w" aria-label="Which Crew way is most like yours? Why?"></textarea>
+      </div>
+    </section>
+    <section class="bd-sec" id="j2">
+      <h2><span class="n">JOB 2</span> Your Turn: the wide seats <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-say2"><span class="f" data-face></span><p>The seats nearest the arena are wider, <b>0.5 m</b>, for senators. One stretch of them, between two stairways, is <b>65.5 m</b> long. How many senators sit there? 0.5 is not a whole number, so first multiply both numbers by 10. Then divide as usual.</p></div>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Two charts: one seat, 0.5 m, and the stretch, 65.5 m. Press &#215; 10 on both. Then a written division frame.</p></details>
+        <div class="bd-steps" data-id="s2">
+          <div class="bd-step" data-t="0.5 has one place after the point. What do we multiply both numbers by?">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="One place after the point means tenths. 10 tenths make 1, so &#215; 10 turns 5 tenths into 5."></button>
+            <p class="bd-eq">To make 0.5 a whole number, multiply both numbers by <select class="bd-sel" data-a="10" data-hint="0.5 is 5 tenths. &#215; 10 slides the 5 into the ones place, so 0.5 becomes 5. Multiply 65.5 by the same 10." aria-label="Multiply both numbers by what?"><option value="">?</option><option>10</option><option>100</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Press &#215; 10 on the seat, 0.5." data-need="#m3" data-keep>
+            <div class="bd-shift" id="m3" data-op="mul" data-num="0.5" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Press the same &#215; 10 on the stretch, 65.5." data-need="#m4" data-keep>
+            <div class="bd-shift" id="m4" data-op="mul" data-num="65.5" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Write the new division. Both numbers were multiplied by 10.">
+            <p class="bd-eq">65.5 &#247; 0.5 is the same as <input class="bd-ans" id="a7" data-a="655" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="65.5 &#215; 10: every digit slides one place left. 6 tens become 6 hundreds, 5 ones become 5 tens, 5 tenths become 5 ones: 655."> &#247; <input class="bd-ans" id="a8" data-a="5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="0.5 &#215; 10: the 5 slides from the tenths into the ones: 5."></p>
+          </div>
+          <div class="bd-step" data-t="Divide as usual.">
+            <table class="bd-ldiv" aria-label="Written division: 655 divided by 5"><tr class="q"><td></td><td><input class="bd-ans" id="a9" data-a="1" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="6 hundreds shared into 5 groups is 1 hundred each, with 1 hundred left over."></td><td><input class="bd-ans" id="a10" data-a="3" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 1 hundred left over is 10 tens. 10 + 5 = 15 tens, and 15 &#247; 5 = 3, with nothing left over."></td><td><input class="bd-ans" id="a11" data-a="1" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="5 ones &#247; 5 = 1."></td></tr><tr class="dv"><td class="ds">5</td><td class="br">6</td><td class="br">5</td><td class="br">5</td></tr></table>
+          </div>
+          <div class="bd-step" data-t="Write how many senators sit in the stretch.">
+            <p class="bd-eq">65.5 &#247; 0.5 = <input class="bd-ans" id="a12" data-a="131" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="655 &#247; 5 = 131. Both numbers were multiplied by 10, so the answer stays 131. Check: 131 seats of 0.5 m is 65.5 m."> senators</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-rules">
+      <h3>&#128208; Vespasian&#8217;s Rules for dividing by a decimal</h3>
+      <table class="bd-ldiv sm" aria-hidden="true"><tr class="q"><td></td><td></td><td>2</td><td>3</td><td>5</td></tr><tr class="dv"><td class="ds">6</td><td class="br">1</td><td class="br">4</td><td class="br">1</td><td class="br">0</td></tr></table>
+      <ul>
+        <li>Look at the divisor. <b>0.6</b> has one place after the point, so multiply by <b>10</b>. <b>0.04</b> has two places, so multiply by <b>100</b>.</li>
+        <li>Multiply <b>both</b> numbers by the <b>same</b> 10 or 100. On the chart, every digit of both numbers slides left the same number of places.</li>
+        <li>Now the divisor is a whole number. Divide as usual: 141 &#247; 0.6 = 1,410 &#247; 6 = <b>235</b>.</li>
+        <li>That answer is already the answer. Do not divide it by 10 again.</li>
+        <li>Check the size: the divisor is less than 1, so the answer is <b>bigger</b> than the number you started with.</li>
+      </ul>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="2">Next station: Fix the mix-ups &#8594;</button>
+  </div>
+
+  <div class="bd-station" data-st="2" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Rufus multiplied only 0.4 by 10. Livia multiplied the two numbers by different amounts. Quintus got the right count, then divided it by 10 again. Each count is 10 times too small or too big, so the clerk would sell the wrong number of places. Study the solved one first, then fix each.</p></div>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: 123 &#247; 0.2, shown two ways</h3>
+      <p class="bd-mini">Already solved. Read both ways, then fix the mix-ups.</p>
+      <div class="bd-two">
+        <div><b>Way 1: multiply both by 10</b><p>0.2 has one place after the point, so multiply both numbers by 10. On the chart every digit slides one place left: 0.2 becomes 2, and 123 becomes 1,230. Now divide as usual: 1,230 &#247; 2 = <b>615</b>.</p></div>
+        <div><b>Way 2: count in tenths</b><p>123 is 1,230 tenths. 0.2 is 2 tenths. How many 2 tenths fit in 1,230 tenths? 1,230 &#247; 2 = <b>615</b>.</p><p>Both ways give 615. Multiplying both numbers by 10 is the same as counting both of them in tenths.</p></div>
+      </div>
+    </div>
+    <section class="bd-sec" id="j3">
+      <h2><span class="n">JOB 3</span> Multiply both, not just one <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Rufus the tallyman counts seats <b>0.4 m</b> wide in a stretch <b>178 m</b> long. He made 0.4 into 4 and left 178 as it was. He wrote: <span class="bd-wrong">178 &#247; 0.4 = 178 &#247; 4 = 44.5</span> Is he right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Two charts: the seat, 0.4 m, and the stretch, 178 m. Rufus pressed &#215; 10 only on the seat. Press it on both.</p></details>
+        <div class="bd-steps" data-id="s3">
+          <div class="bd-step" data-t="Rufus did this part. Press &#215; 10 on the seat, 0.4." data-need="#m5" data-keep>
+            <div class="bd-shift" id="m5" data-op="mul" data-num="0.4" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Rufus skipped this part. Press the same &#215; 10 on 178." data-need="#m6" data-keep>
+            <div class="bd-shift" id="m6" data-op="mul" data-num="178" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Compare the right way with Rufus&#8217;s way.">
+            <button type="button" class="bd-tipbtn" data-who="cora" data-tip="Check the size. 0.4 is less than 1, so more than 178 seats fit. 44.5 is far less than 178."></button>
+            <p class="bd-eq"><b>Right:</b> 178 &#247; 0.4 = 1,780 &#247; 4 = <input class="bd-ans" id="a13" data-a="445" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both numbers &#215; 10: 1,780 &#247; 4. 17 hundreds &#247; 4 = 4, with 1 left over. 18 tens &#247; 4 = 4, with 2 left over. 20 ones &#247; 4 = 5. That gives 445."> seats</p>
+            <p class="bd-eq"><b>Rufus&#8217;s:</b> 178 &#247; 4 counts pieces 4 m long, not seats 0.4 m wide. A 4 m piece is 10 seats wide, so his count is 10 times too small: 44.5 seats would fill only one tenth of the stretch.</p>
+          </div>
+          <div class="bd-step" data-t="Two more. Multiply both numbers by 10, then divide.">
+            <p class="bd-eq">159 &#247; 0.6 = <input class="bd-ans" id="a14" data-a="265" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,590 &#247; 6. 15 hundreds &#247; 6 = 2, with 3 left over. 39 tens &#247; 6 = 6, with 3 left over. 30 ones &#247; 6 = 5. That gives 265."> &#160;&#160; 148 &#247; 0.8 = <input class="bd-ans" id="a15" data-a="185" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,480 &#247; 8. 14 hundreds &#247; 8 = 1, with 6 left over. 68 tens &#247; 8 = 8, with 4 left over. 40 ones &#247; 8 = 5. That gives 185."></p>
+          </div>
+        </div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=pvcards&amp;st=1" target="_blank" rel="noopener" title="Open the Place-Value Cards: build 178, then 1,780, and see every digit move one place left."><span aria-hidden="true">&#129518;</span> Try the <b>Place-Value Cards</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j4">
+      <h2><span class="n">JOB 4</span> The same 10 or 100 for both <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Livia the clerk counts stitches <b>0.04 m</b> apart along a canvas edge <b>102 m</b> long. She multiplied 0.04 by 100 to get 4, but 102 only by 10. She wrote: <span class="bd-wrong">102 &#247; 0.04 = 1,020 &#247; 4 = 255</span> Is she right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>A chart showing 0.04. It has two places after the point, so it needs &#215; 100 to become a whole number. Then 102 must be multiplied by the same 100.</p></details>
+        <div class="bd-steps" data-id="s4">
+          <div class="bd-step" data-t="Make the divisor whole. Press &#215; 100 on 0.04." data-need="#m7" data-keep>
+            <div class="bd-shift" id="m7" data-op="mul" data-num="0.04" data-by="100" data-cols="Hundreds,Tens,Ones,Tenths,Hundredths"></div>
+          </div>
+          <div class="bd-step" data-t="0.04 was multiplied by 100. Multiply 102 by the same 100.">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="&#215; 100 slides every digit two places left. 102 needs two zeros after it."></button>
+            <p class="bd-eq">102 &#215; 100 = <input class="bd-ans" id="a16" data-a="10200" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="&#215; 100 slides every digit two places left: 1 hundred becomes 1 ten thousand, 2 ones become 2 hundreds, and the tens and ones get zeros: 10,200."></p>
+          </div>
+          <div class="bd-step" data-t="Compare the right way with Livia&#8217;s way.">
+            <p class="bd-eq"><b>Right:</b> 102 &#247; 0.04 = 10,200 &#247; 4 = <input class="bd-ans" id="a17" data-a="2550" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="10,200 &#247; 4: 10 thousands &#247; 4 = 2, with 2 left over. 22 hundreds &#247; 4 = 5, with 2 left over. 20 tens &#247; 4 = 5. 0 ones &#247; 4 = 0. That gives 2,550."> stitches</p>
+            <p class="bd-eq"><b>Livia&#8217;s:</b> she multiplied 0.04 by 100 but 102 only by 10, so 1,020 &#247; 4 is a different problem. It counts the stitches for only one tenth of the edge. Her count is 10 times too small, and nine tenths of the edge would have no stitches.</p>
+          </div>
+          <div class="bd-step" data-t="Two more. Count the places after the point first, then multiply both by the same 10 or 100.">
+            <p class="bd-eq">119 &#247; 0.02 = <input class="bd-ans" id="a18" data-a="5950" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="0.02 has two places after the point, so both &#215; 100: 11,900 &#247; 2. 11 thousands &#247; 2 = 5, with 1 left over. 19 hundreds &#247; 2 = 9, with 1 left over. 10 tens &#247; 2 = 5. 0 ones &#247; 2 = 0. That gives 5,950."></p>
+            <p class="bd-eq">For 182 &#247; 0.4, multiply both by <select class="bd-sel" data-a="10" data-hint="0.4 has only one place after the point, so &#215; 10 makes it 4. &#215; 100 would make it 40, and you would have to multiply 182 by 100 too." aria-label="Multiply both numbers by what?"><option value="">?</option><option>10</option><option>100</option></select>. &#160; 182 &#247; 0.4 = <input class="bd-ans" id="a19" data-a="455" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,820 &#247; 4. 18 hundreds &#247; 4 = 4, with 2 left over. 22 tens &#247; 4 = 5, with 2 left over. 20 ones &#247; 4 = 5. That gives 455."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j5">
+      <h2><span class="n">JOB 5</span> Do not undo the &#215; 10 <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Quintus counts seats <b>0.6 m</b> wide in a stretch <b>171 m</b> long. He multiplied both numbers by 10 and found 1,710 &#247; 6. Then he said, &#8220;I multiplied by 10, so I must divide the answer by 10.&#8221; He wrote: <span class="bd-wrong">171 &#247; 0.6 = 28.5</span> Is he right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Two charts, the seat and the stretch. Press &#215; 10 on both, the way Quintus did. Then divide 1,710 by 6 in the frame and look at the size of the answer.</p></details>
+        <div class="bd-steps" data-id="s5">
+          <div class="bd-step" data-t="Press &#215; 10 on the seat, 0.6." data-need="#m8" data-keep>
+            <div class="bd-shift" id="m8" data-op="mul" data-num="0.6" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Press &#215; 10 on the stretch, 171." data-need="#m9" data-keep>
+            <div class="bd-shift" id="m9" data-op="mul" data-num="171" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Divide 1,710 by 6.">
+            <table class="bd-ldiv" aria-label="Written division: 1,710 divided by 6"><tr class="q"><td></td><td></td><td><input class="bd-ans" id="a20" data-a="2" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="1 thousand will not share into 6 groups, so look at 17 hundreds. 17 &#247; 6 = 2, with 5 hundreds left over."></td><td><input class="bd-ans" id="a21" data-a="8" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 5 hundreds left over are 50 tens. 50 + 1 = 51 tens, and 51 &#247; 6 = 8, with 3 tens left over."></td><td><input class="bd-ans" id="a22" data-a="5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 3 tens left over are 30 ones. 30 &#247; 6 = 5."></td></tr><tr class="dv"><td class="ds">6</td><td class="br">1</td><td class="br">7</td><td class="br">1</td><td class="br">0</td></tr></table>
+          </div>
+          <div class="bd-step" data-t="Compare the right way with Quintus&#8217;s way.">
+            <button type="button" class="bd-tipbtn" data-who="atlas" data-tip="171 m is 1,710 tenths, and 0.6 m is 6 tenths. 1,710 &#247; 6 already counts the seats. There is nothing to undo."></button>
+            <p class="bd-eq"><b>Right:</b> 171 &#247; 0.6 = <input class="bd-ans" id="a23" data-a="285" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="1,710 &#247; 6 = 285. Both numbers were multiplied by 10, so the answer is the same as 171 &#247; 0.6. Do not divide it again: 285 seats."> seats</p>
+            <p class="bd-eq"><b>Quintus&#8217;s:</b> the &#215; 10 went on both numbers, so it never changed the answer. Dividing 285 by 10 made his count 10 times too small: 28.5 seats 0.6 m wide fill only one tenth of the 171 m stretch. Check the size: 0.6 is less than 1, so the answer must be bigger than 171.</p>
+          </div>
+          <div class="bd-step" data-t="Two more. Multiply both by 10, divide, and keep the answer.">
+            <p class="bd-eq">115 &#247; 0.2 = <input class="bd-ans" id="a24" data-a="575" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,150 &#247; 2. 11 hundreds &#247; 2 = 5, with 1 left over. 15 tens &#247; 2 = 7, with 1 left over. 10 ones &#247; 2 = 5. That gives 575, bigger than 115."> &#160;&#160; 164 &#247; 0.8 = <input class="bd-ans" id="a25" data-a="205" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,640 &#247; 8. 16 hundreds &#247; 8 = 2. 4 tens &#247; 8 = 0, with 4 left over: write the 0. 40 ones &#247; 8 = 5. That gives 205, bigger than 164."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="3">Next station: On your own &#8594;</button>
+  </div>
+
+  <div class="bd-station" data-st="3" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Now finish the awning yourself. The sailors from the navy at Misenum cut 177 m of rope into ties 0.6 m long to lash the canvas to the masts. Too few ties, and a panel of canvas flaps loose over the crowd. Then they stitch a hem 113 m long, one stitch every 0.05 m.</p></div>
+    <section class="bd-sec" id="j6">
+      <h2><span class="n">JOB 6</span> Rig the velarium <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">The sailors have <b>177 m</b> of rope to cut into ties <b>0.6 m</b> long. Then they stitch <b>113 m</b> of canvas hem, one stitch every <b>0.05 m</b>.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Two charts, the tie and the rope. Press &#215; 10 on both. Then a written division frame for the ties, and boxes for the stitches.</p></details>
+        <div class="bd-steps" data-id="s6">
+          <div class="bd-step" data-t="Estimate first. Will there be more ties or fewer than 177?">
+            <button type="button" class="bd-tipbtn" data-who="cora" data-tip="Each tie is shorter than 1 m, so more than one tie comes out of every meter of rope."></button>
+            <p class="bd-eq">There will be <select class="bd-sel" data-a="more than 177" data-hint="A tie is 0.6 m, less than 1 m, so every meter of rope makes more than one tie. 177 m makes more than 177 ties." aria-label="Will there be more or fewer than 177 ties?"><option value="">?</option><option>fewer than 177</option><option>exactly 177</option><option>more than 177</option></select> ties.</p>
+          </div>
+          <div class="bd-step" data-t="Press &#215; 10 on the tie, 0.6." data-need="#m10" data-keep>
+            <div class="bd-shift" id="m10" data-op="mul" data-num="0.6" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Press the same &#215; 10 on the rope, 177." data-need="#m11" data-keep>
+            <div class="bd-shift" id="m11" data-op="mul" data-num="177" data-by="10" data-cols="Thousands,Hundreds,Tens,Ones,Tenths"></div>
+          </div>
+          <div class="bd-step" data-t="Divide 1,770 by 6.">
+            <table class="bd-ldiv" aria-label="Written division: 1,770 divided by 6"><tr class="q"><td></td><td></td><td><input class="bd-ans" id="a26" data-a="2" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="1 thousand will not share into 6 groups, so look at 17 hundreds. 17 &#247; 6 = 2, with 5 hundreds left over."></td><td><input class="bd-ans" id="a27" data-a="9" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 5 hundreds left over are 50 tens. 50 + 7 = 57 tens, and 57 &#247; 6 = 9, with 3 tens left over."></td><td><input class="bd-ans" id="a28" data-a="5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The 3 tens left over are 30 ones. 30 &#247; 6 = 5."></td></tr><tr class="dv"><td class="ds">6</td><td class="br">1</td><td class="br">7</td><td class="br">7</td><td class="br">0</td></tr></table>
+          </div>
+          <div class="bd-step" data-t="Write how many ties the sailors cut.">
+            <p class="bd-eq">177 &#247; 0.6 = <input class="bd-ans" id="a29" data-a="295" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="1,770 &#247; 6 = 295, and both numbers were multiplied by 10, so 177 &#247; 0.6 = 295 ties. More than 177, as your estimate said."> ties</p>
+          </div>
+          <div class="bd-step" data-t="Now the stitches. 0.05 has two places after the point.">
+            <button type="button" class="bd-tipbtn" data-who="felix" data-tip="Two places after the point: &#215; 100 on both. 0.05 becomes 5, and 113 gets two zeros."></button>
+            <p class="bd-eq">Multiply both numbers by <select class="bd-sel" data-a="100" data-hint="0.05 is 5 hundredths. Only &#215; 100 slides the 5 into the ones place. Multiply 113 by the same 100." aria-label="Multiply both numbers by what?"><option value="">?</option><option>10</option><option>100</option></select>: &#160; 113 &#215; 100 = <input class="bd-ans" id="a30" data-a="11300" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="&#215; 100 slides every digit two places left, and the tens and ones get zeros: 11,300."> &#160; and &#160; 0.05 &#215; 100 = <input class="bd-ans" id="a31" data-a="5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="&#215; 100 slides the 5 two places left, from the hundredths into the ones: 5."></p>
+          </div>
+          <div class="bd-step" data-t="Write how many stitches the hem needs.">
+            <p class="bd-eq">113 &#247; 0.05 = 11,300 &#247; 5 = <input class="bd-ans" id="a32" data-a="2260" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="11,300 &#247; 5: 11 thousands &#247; 5 = 2, with 1 left over. 13 hundreds &#247; 5 = 2, with 3 left over. 30 tens &#247; 5 = 6. 0 ones &#247; 5 = 0. That gives 2,260."> stitches</p>
+            <p class="bd-eq">Is that bigger than 113? <select class="bd-sel" data-a="Yes" data-hint="2,260 is much bigger than 113. A stitch every 0.05 m means 20 stitches in every meter." aria-label="Is the answer bigger than 113?"><option value="">?</option><option>Yes</option><option>No</option></select></p>
+          </div>
+        </div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=discs&amp;st=1" target="_blank" rel="noopener" title="Open the Number Discs: share 1,770 into 6 groups, breaking hundreds into tens as you go."><span aria-hidden="true">&#129518;</span> Try the <b>Number Discs</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: why 177 &#247; 0.6 and 1,770 &#247; 6 give the same answer</h3>
+      <p>Measure the rope in tenths of a meter. 177 m of rope is <b>1,770 tenths</b> of a meter. One tie, 0.6 m, is <b>6 tenths</b> of a meter.</p>
+      <p>It is the same rope and the same ties, only counted in smaller units. So the number of ties is the same: 1,770 &#247; 6 = <b>295</b>. Multiplying both numbers by 10 never changes the answer. Multiplying only one of them would measure the rope and the ties in different units, and the count would come out 10 times wrong.</p>
+    </div>
+    <section class="bd-sec" id="j7">
+      <h2><span class="n">JOB 7</span> Which problem is the same? <span class="bd-kind">&#9999;&#65039; Write</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Rufus says <b>139 &#247; 0.5</b> is the same as 139 &#247; 5. Livia says it is the same as 13,900 &#247; 5. Find the whole-number problem that really has the same answer, then explain.</p>
+        <div class="bd-steps" data-id="s7">
+          <div class="bd-step" data-t="Pick the problem with the same answer, then solve it.">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="0.5 needs &#215; 10 to become 5. Then 139 needs the same &#215; 10."></button>
+            <p class="bd-eq">139 &#247; 0.5 has the same answer as <select class="bd-sel" data-a="1,390 &#247; 5" data-hint="0.5 &#215; 10 = 5, so 139 must be multiplied by the same 10: 1,390. Rufus multiplied only 0.5, and Livia multiplied 139 by 100." aria-label="Which problem has the same answer?"><option value="">?</option><option>139 &#247; 5</option><option>1,390 &#247; 5</option><option>13,900 &#247; 5</option></select>. &#160; 139 &#247; 0.5 = <input class="bd-ans" id="a33" data-a="278" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="1,390 &#247; 5: 13 hundreds &#247; 5 = 2, with 3 left over. 39 tens &#247; 5 = 7, with 4 left over. 40 ones &#247; 5 = 8. That gives 278."></p>
+          </div>
+          <div class="bd-step" data-t="Explain why it has to be the same 10 for both." data-keep>
+            <p class="q">&#9999;&#65039; Why do you multiply both numbers by the same 10, and not just one of them? Use the seats, the rope or the chart in your answer.</p>
+            <textarea class="bd-w" id="why01" aria-label="Why do you multiply both numbers by the same 10?"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-onepic">
+      <h3>&#128444;&#65039; The whole lesson in one picture</h3>
+      <table class="bd-ldiv sm" aria-hidden="true"><tr class="q"><td></td><td></td><td>5</td></tr><tr class="dv"><td class="ds">2</td><td class="br">1</td><td class="br">0</td></tr></table>
+      <p class="big">1 &#247; 0.2 asks how many 2 tenths fit in 1 whole. 1 whole is 10 tenths, so it is the same as 10 &#247; 2 = 5. To divide by a decimal, multiply both numbers by the same 10 or 100 until the divisor is a whole number, then divide as usual. Keep that answer: it is bigger than the number you started with.</p>
+      <p class="q">&#9999;&#65039; Put the big idea in your own words. Use a number of your own.</p>
+      <textarea class="bd-w" id="onepic" aria-label="The big idea in your own words"></textarea>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="swyk">Go to Show What You Know &#8594;</button>
   </div>
 </div>
+<div class="bd-panel" data-panel="swyk" hidden>
+  <section class="bd-sec" id="j8">
+    <h2><span class="n">JOB 8</span> Show what you know</h2>
+    <div class="bd-card bd-job">
+      <p class="bd-mini">Remember: multiply both numbers by the same 10 or 100 until the divisor is a whole number. Then divide as usual, and keep the answer. It is bigger than the number you started with.</p>
+      <p class="bd-eq"><b>1.</b> 121 &#247; 0.2 = <input class="bd-ans" id="a34" data-a="605" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,210 &#247; 2. 12 hundreds &#247; 2 = 6. 1 ten &#247; 2 = 0, with 1 left over: write the 0. 10 ones &#247; 2 = 5. That gives 605."></p>
+      <p class="bd-eq"><b>2.</b> 109 &#247; 0.05 = <input class="bd-ans" id="a35" data-a="2180" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="0.05 has two places after the point, so both &#215; 100: 10,900 &#247; 5. 10 thousands &#247; 5 = 2. 9 hundreds &#247; 5 = 1, with 4 left over. 40 tens &#247; 5 = 8. 0 ones &#247; 5 = 0. That gives 2,180."></p>
+      <p class="bd-eq"><b>3.</b> Another half row is 196 m long, with seats 0.8 m wide. How many seats does it hold? <input class="bd-ans" id="a36" data-a="245" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Both &#215; 10: 1,960 &#247; 8. 19 hundreds &#247; 8 = 2, with 3 left over. 36 tens &#247; 8 = 4, with 4 left over. 40 ones &#247; 8 = 5. That gives 245 seats."> seats</p>
+      <p class="q" style="margin-top:14px"><b>Prove it.</b> Rufus says 124 &#247; 0.5 = 24.8, because he worked out 124 &#247; 5. Explain what he did wrong and what the answer should be.</p>
+      <textarea class="bd-w" id="prove" aria-label="Prove it: is 124 divided by 0.5 equal to 24.8?"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="w3">
+    <h2><span class="n">WRAP-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win3"></div>
+  </section>
+  <section class="bd-sec" id="bd-site">
+    <h2><span class="n">END OF DAY 8</span> The build site</h2>
+    <div class="bd-site"><div class="lab"><b>Day 8 of 8</b><span id="bd-day">Rig the velarium and count the seats.</span></div><div class="svgbox"></div></div>
+    <p id="bd-site-msg" class="bd-fb" role="status"></p>
+    <button class="bd-btn ghost" id="bd-reveal" type="button" aria-pressed="false">Peek at the finished Colosseum</button>
+    <div class="bd-reel" aria-label="The eight build days of Unit 10"></div>
+  </section>
+  <section class="bd-sec" id="journal">
+    <h2><span class="n">TURN IN</span> Your work</h2>
+    <div class="bd-card">
+      <ol class="bd-turnin"><li>Finish Jobs 1&#8211;8.</li><li>Press <b>Gather my work</b>, then <b>Copy</b>.</li><li>Open this lesson's assignment in Canvas, paste, and Submit.</li></ol>
+      <button type="button" class="bd-btn" id="gather">Gather my work</button> <button type="button" class="bd-btn ghost" id="copy">Copy</button> <button type="button" class="bd-btn ghost" id="print">Print or save as PDF</button>
+      <textarea class="bd-w" id="gathered" readonly aria-label="Your gathered work" style="margin-top:10px;min-height:140px"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="bd-next">
+    <h2><span class="n">COMING UP NEXT</span> Lesson 5.11.01 &#183; Measuring Angles</h2>
+    <div class="bd-card"><p style="margin:0">That is the last day at the Colosseum: the awning is rigged and every row is counted. Next you travel to Pisa, in Italy, to a bell tower that leans, and you start Unit 11 by measuring angles.</p></div>
+  </section>
 </div>
-
-<div class="fluency-box" data-timed="true">
-<div class="fluency-head">
-<div class="fluency-head-icon">⏳</div>
-<div><div class="fluency-head-label">TIMED FLUENCY CHECK</div><div class="fluency-head-title">Mixed Fraction Check — Three Minutes</div></div>
-<div class="fluency-timer-ui"><span class="fluency-timer-display" id="fluencyTimerDisplay">3 minutes</span><button class="fluency-start-btn" id="fluencyStartBtn" onclick="fluencyStart()">Start 3 minutes Check</button></div>
+</main>
+  <footer class="bd-foot"><details><summary>Picture credits and sources</summary>
+    <b>Pictures</b> (all public domain, CC0 or free of known copyright restrictions, from Wikimedia Commons):
+    <ul>
+      <li><i>Veduta dell&#8217;Anfiteatro Flavio, detto il Colosseo</i> (the Colosseum from above), Giovanni Battista Piranesi, 1776 &#183; Statens Museum for Kunst (public domain)</li>
+      <li><i>Interior of the Colosseum, Rome</i>, Thomas Cole, 1832 (public domain)</li>
+      <li>Portrait bust of Vespasian, 1st century AD &#183; Venice National Archaeological Museum, photograph by Didier Descouens (public domain)</li>
+      <li>Vespasian began the Colosseum about AD 72. He died in AD 79, and his son Titus opened it in AD 80; Domitian finished the top story. It was built largely by enslaved people and by prisoners taken in the war in Judaea, and paid for with that war&#8217;s spoils.</li>
+      <li>People sat on rows of stone and wooden benches, with the best seats, for senators, nearest the arena. Estimates of how many people the Colosseum held run from about 50,000 to 80,000. Sailors from the Roman navy at Misenum rigged the canvas awning, the velarium, from masts on the top story. The measures in this lesson are made up for practice.</li>
+    </ul>
+    Aligned to Dimensions Math 5B, Chapter 10, Lesson 8.
+  </details></footer>
 </div>
-<div class="fluency-body">
-<p class="fluency-instructions">Unit check — Quarter 3 timed fluency. Click Start, then answer as many as you can in 3 minutes. Answers lock in automatically when time is up.</p>
-<div class="fluency-grid" id="fluencyGrid">
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span> = <span class="vfrac"><span class="vf-num">?</span><span class="vf-den">4</span></span></span><input autocomplete="off" class="fluency-input" data-answer="2" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">2</span><span class="vf-den">3</span></span> = <span class="vfrac"><span class="vf-num">4</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">3</span><span class="vf-den">4</span></span> = <span class="vfrac"><span class="vf-num">?</span><span class="vf-den">8</span></span></span><input autocomplete="off" class="fluency-input" data-answer="6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">3</span></span> = <span class="vfrac"><span class="vf-num">2</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">3</span><span class="vf-den">5</span></span> = <span class="vfrac"><span class="vf-num">6</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="10" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span> = <span class="vfrac"><span class="vf-num">5</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="10" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">2</span><span class="vf-den">6</span></span> = <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="3" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">5</span><span class="vf-den">10</span></span> = <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="2" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">4</span></span> = <span class="vfrac"><span class="vf-num">2</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="8" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">3</span><span class="vf-den">4</span></span> = <span class="vfrac"><span class="vf-num">6</span><span class="vf-den">?</span></span></span><input autocomplete="off" class="fluency-input" data-answer="8" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">4</span></span></span><input autocomplete="off" class="fluency-input" data-answer="3/4" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">3</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">6</span></span></span><input autocomplete="off" class="fluency-input" data-answer="1/2" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">2</span><span class="vf-den">3</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">6</span></span></span><input autocomplete="off" class="fluency-input" data-answer="5/6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">3</span><span class="vf-den">4</span></span> - <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span></span><input autocomplete="off" class="fluency-input" data-answer="1/4" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">5</span><span class="vf-den">6</span></span> - <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">3</span></span></span><input autocomplete="off" class="fluency-input" data-answer="1/2" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">3</span></span></span><input autocomplete="off" class="fluency-input" data-answer="5/6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">3</span><span class="vf-den">4</span></span> × 8</span><input autocomplete="off" class="fluency-input" data-answer="6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">2</span><span class="vf-den">3</span></span> × 6</span><input autocomplete="off" class="fluency-input" data-answer="4" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span> × <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">3</span></span></span><input autocomplete="off" class="fluency-input" data-answer="1/6" disabled="" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q"><span class="vfrac"><span class="vf-num">3</span><span class="vf-den">4</span></span> × <span class="vfrac"><span class="vf-num">2</span><span class="vf-den">3</span></span></span><input autocomplete="off" class="fluency-input" data-answer="1/2" disabled="" inputmode="text" type="text"/></div>
-</div>
-<button class="fluency-check-btn" disabled="" id="fluencyCheckBtn" onclick="fluencyCheck()">Check My Answers</button>
-<div class="fluency-result" id="fluencyResult"></div>
-</div>
-<textarea class="journal-box" data-label="Fluency Warm-Up (Mixed Fraction Check — Three Minutes)" id="fluencyJournal" readonly="" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"></textarea>
-</div>
-<div class="activity bl-yellow"><div class="activity-head"><div class="activity-num" style="background:#F5C518;color:#0E1C42;">🤔</div><div><div class="activity-title">Think About It</div><div class="activity-sub">Notice first. Then predict.</div></div></div><div class="activity-body"><div class="callout callout-think"><span class="callout-icon">🧠</span><p>How many groups of 0.3 fit in 2.4? Think of 24 tenths and 3 tenths.</p></div><div class="visual-equation">2.4 ÷ 0.3</div><div class="notice-wonder-grid"><div class="notice-wonder-box"><h4>🔍 I Notice…</h4><textarea class="journal-box" data-label="Warm-Up — Notice" id="notice" oninput="autoSave(this,'dot-notice')"></textarea></div><div class="notice-wonder-box"><h4>❓ I Wonder…</h4><textarea class="journal-box" data-label="Warm-Up — Wonder" id="wonder" oninput="autoSave(this,'dot-wonder')"></textarea></div></div><p><strong>Guess first:</strong> Predict: will the quotient be 6, 8, 10, or another number?</p><div class="strategy-chip-row"><button class="strategy-chip" onclick="markStrategy(this)">The answer will be larger.</button><button class="strategy-chip" onclick="markStrategy(this)">The answer will be smaller.</button><button class="strategy-chip" onclick="markStrategy(this)">The answer will stay close.</button></div><div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=discs&amp;st=1" target="_blank" rel="noopener" title="Open the Number Discs to build the number and trade between places."><span aria-hidden="true">🧮</span> Try the <b>Number Discs</b> <span aria-hidden="true">↗</span></a></div><div class="journal-label">✏️ My prediction <span class="saved-dot" id="dot-predict"></span></div><textarea class="journal-box" data-label="Warm-Up — Prediction" id="prediction" oninput="autoSave(this,'dot-predict')"></textarea></div></div><div class="tab-next-wrap"><p class="tab-transition-voice">You warmed up your decimal thinking. Now build the new operation with a model.</p><button class="tab-next-btn" onclick="switchTab('learn')">Continue to 📐 Learn →</button></div></div><div class="tab-panel" id="tab-learn"><div class="vocab-section"><div class="vocab-section-head"><div class="vocab-section-icon">📚</div><div><div class="vocab-section-label">Daily Vocabulary</div><div class="vocab-section-title">Tap to Build Today’s Math Language</div></div></div><p class="vocab-section-directions">Tap each card to flip it. Read the word, then read the meaning. You will use these words in today’s models and explanations.</p><div class="vocab-grid"><div class="flip-card fc-color-1" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">➗</div><div class="fc-word">divisor</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">divisor</div><div class="fc-def">the size of the group or scoop in a division problem</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-2" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">↔️</div><div class="fc-word">scale</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">scale</div><div class="fc-def">to multiply both numbers by the same amount</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-3" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">🟰</div><div class="fc-word">equivalent division</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">equivalent division</div><div class="fc-def">a division problem with the same quotient</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-4" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">🔟</div><div class="fc-word">tenths</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">tenths</div><div class="fc-def">10 equal parts of one whole</div><div class="fc-tap-back">tap to flip back</div></div></div></div></div></div><div class="activity bl-bronze"><div class="activity-head"><div class="activity-num" style="background:#B87333;">↔️</div><div><div class="activity-title">Centerpiece: Scooper-to-Algorithm Bridge</div><div class="activity-sub">Count 0.3-sized scoops, then scale the written problem.</div></div></div><div class="activity-body"><p><strong>What to do:</strong> Click through the model. You will see 2.4 as 24 tenths, then scoop groups of 3 tenths.</p><div class="bridge-grid"><div class="task-box"><div class="task-label">Scooper Model</div><p id="scoopBridgeMove">2.4 is the same as 24 tenths. Each scoop is 0.3, or 3 tenths.</p><div class="scoop-line" id="scoopLine"></div></div><div class="task-box"><div class="task-label">Written Bridge</div><div class="algorithm-box" id="scaleAlg">2.4 ÷ 0.3<br/>Think in tenths.</div></div></div><button class="green-btn" onclick="nextScale()">Next Step</button><button class="orange-btn" onclick="resetScale()">Reset</button><div class="reveal-box" id="scaleFb"></div><div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=decgrid&amp;st=1" target="_blank" rel="noopener" title="Open the Decimal Grid to shade tenths and hundredths and see the decimal."><span aria-hidden="true">🧮</span> Try the <b>Decimal Grid</b> <span aria-hidden="true">↗</span></a></div><div class="journal-label">✏️ Why does 2.4 ÷ 0.3 have the same quotient as 24 ÷ 3? <span class="saved-dot" id="dot-model"></span></div><textarea class="journal-box" data-label="Learn — Explain scaling 2.4 ÷ 0.3 to 24 ÷ 3" id="modelExplain" oninput="autoSave(this,'dot-model')"></textarea></div></div><div class="key-concept"><div class="key-concept-label">📐 What You Just Saw</div><p><strong>When both numbers are measured in tenths, the divisor can become a whole number.</strong></p><p>2.4 is 24 tenths. 0.3 is 3 tenths. So 2.4 ÷ 0.3 asks, “How many groups of 3 tenths fit in 24 tenths?” That is the same count as 24 ÷ 3.</p></div><div class="activity bl-violet"><div class="activity-head"><div class="activity-num" style="background:#6B3FA0;">👥</div><div><div class="activity-title">Math Crew — What Do They Think?</div><div class="activity-sub">Four ways to think about the same model.</div></div></div><div class="activity-body"><div class="bubble-row"><div class="bubble atlas"><div class="bubble-avatar">A</div><div><div class="bubble-name">Atlas — pattern spotter</div><div class="bubble-text">“I change both numbers to the same size pieces before I divide.”</div></div></div><div class="bubble felix"><div class="bubble-avatar">F</div><div><div class="bubble-name">Felix — method tester</div><div class="bubble-text">“I check by multiplying: 8 groups of 0.3 is 2.4.”</div></div></div></div><div class="bubble-row"><div class="bubble hazel"><div class="bubble-avatar">H</div><div><div class="bubble-name">Hazel — visual thinker</div><div class="bubble-text">“I picture 24 small tenths grouped into scoops of 3 tenths.”</div></div></div><div class="bubble cora"><div class="bubble-avatar">C</div><div><div class="bubble-name">Cora — precise explainer</div><div class="bubble-text">“Scaling both numbers by 10 keeps the quotient the same because the size relationship stays the same.”</div></div></div></div></div></div><div class="tab-next-wrap"><p class="tab-transition-voice">You saw the model and named the math. Now try a few carefully chosen problems.</p><button class="tab-next-btn" onclick="switchTab('assignment')">Continue to 🌟 Show What You Know →</button></div></div><div class="tab-panel" id="tab-assignment"><div class="activity bl-navy"><div class="activity-head"><div class="activity-num" style="background:#0E1C42;">📬</div><div><div class="activity-title">Show What You Know</div><div class="activity-sub">Two focused checks.</div></div></div><div class="activity-body"><div class="q-block"><p class="q-text"><span class="q-num">1</span>Solve <strong>5.4 ÷ 0.9</strong> by scaling both numbers.</p><textarea class="journal-box" data-label="Show What You Know — 5.4 ÷ 0.9" id="swyk1" oninput="autoSave(this,'dot-s1')"></textarea></div><div class="q-block"><p class="q-text"><span class="q-num">2</span>A student changes 6.3 ÷ 0.7 into 63 ÷ 0.7. Explain why that changes the problem, and fix it.</p><textarea class="journal-box" data-label="Show What You Know — Fix scaling mistake" id="swyk2" oninput="autoSave(this,'dot-s2')"></textarea></div><div class="activity bl-slate" style="margin-top:18px;border-left-color:#55C8E8;"><div class="activity-head"><div class="activity-num" style="background:#55C8E8;color:#0E1C42;">🗺️</div><div><div class="activity-title">Connection Forward: What Comes Next</div><div class="activity-sub">Keep the model in your toolkit.</div></div></div><div class="activity-body"><p>Next unit you will use these decimal operations in new contexts. Keep asking what the model is counting, sharing, or measuring.</p></div></div><div class="gathered-box"><div class="gathered-head"><div class="gathered-head-icon">📋</div><div><div class="gathered-head-label">Your Math Journal</div><div class="gathered-head-title">All Answers from Today</div></div></div><div class="gathered-body"><textarea class="gathered-output" id="gatheredOutput" readonly="">Click "Gather My Answers" to collect your work.</textarea><div class="gathered-actions"><button class="purple-btn" onclick="gatherAnswers()">📋 Gather My Answers</button><button class="green-btn" onclick="copyAnswers()">Copy All Answers</button><button class="check-btn" onclick="downloadJournal()">Download My Math Journal</button></div></div></div><div class="turn-in-card"><div class="turn-in-header"><div class="turn-in-header-icon">✅</div><div><div class="turn-in-header-label">Turn-In Checklist</div><div class="turn-in-header-title">Ready to Submit?</div></div></div><div class="turn-in-body"><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I completed the Show What You Know checks.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I explained my thinking with place-value words.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I reviewed my gathered Math Journal answers.</span></div></div></div></div></div></div><div class="footer"><div class="footer-main">🏫 <span>Optima Academy Online</span></div><div class="footer-sub">Math · Grade 5 · 5.10.08</div><div class="footer-standards">FL: MA.5.NSO.2.4, MTR.2.1, MTR.5.1 &middot; TX: 5.3.F, 5.3.G</div>
-<div class="footer-copy">© 2025 Optima Academy Online</div></div></div><canvas id="confettiCanvas"></canvas><script>
-const STORE_PREFIX=document.body.dataset.lessonKey||'g5-unit10';
-function showPageFeedback(message,type){var panel=document.querySelector('.tab-panel.active')||document.querySelector('.page-wrap')||document.body;var box=panel.querySelector(':scope > .page-feedback');if(!box){box=document.createElement('div');box.className='page-feedback';panel.insertBefore(box,panel.firstChild);}box.className='page-feedback show '+(type||'warn');box.innerHTML=message;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function switchTab(tab){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.tab===tab){b.classList.add('active');b.classList.add('visited')}});updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
-function updateProgress(){const tabs=['warmup','learn','assignment'];let active=[...document.querySelectorAll('.tab-btn')].findIndex(b=>b.classList.contains('active'));let pct=Math.round(((active+1)/tabs.length)*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressPct').textContent=pct+'%'}
-function autoSave(el,dotId){localStorage.setItem(STORE_PREFIX+'-'+el.id,el.value);let dot=document.getElementById(dotId);if(dot){dot.classList.add('saved');setTimeout(()=>dot.classList.remove('saved'),900)}updateProgress()}
-function restoreJournals(){document.querySelectorAll('textarea[data-label],input[data-label],select[data-label]').forEach(t=>{let v=localStorage.getItem(STORE_PREFIX+'-'+t.id);if(v!==null)t.value=v})}
-function gatherAnswers(){let out=document.querySelector('.header-title').innerText+'\n\n';document.querySelectorAll('textarea[data-label],input[data-label],select[data-label]').forEach(t=>{out+=t.dataset.label+'\n'+(t.value.trim()||'[No answer yet]')+'\n\n'});document.getElementById('gatheredOutput').value=out}
-function copyAnswers(){gatherAnswers();navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('gatheredOutput').value);showPageFeedback('Your answers were copied.','good')}
-function downloadJournal(){gatherAnswers();let text=document.getElementById('gatheredOutput').value;let blob=new Blob([text],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(STORE_PREFIX+'-journal.txt');a.click();URL.revokeObjectURL(a.href)}
-function toggleCheck(item){item.classList.toggle('checked');const check=item.querySelector('.turn-in-check');if(check)check.textContent=item.classList.contains('checked')?'✓':'';const items=[...document.querySelectorAll('.turn-in-item')];const allChecked=items.length>0&&items.every(x=>x.classList.contains('checked'));if(allChecked&&!window._turnInConfettiFired){window._turnInConfettiFired=true;fireConfetti()}if(!allChecked){window._turnInConfettiFired=false}}
-function markStrategy(btn){btn.classList.toggle('selected')}
-function showBranch(id,type,msg){let el=document.getElementById(id);if(!el)return;el.className='reveal-box show '+(type==='retry'?'feedback-retry':'');el.innerHTML=msg;if(type!=='retry')fireConfetti(40)}
-function fireConfetti(){var canvas=document.getElementById('confettiCanvas');if(!canvas)return;var ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;var particles=[];var colors=['#55C8E8','#D4943A','#2DB87A','#F5C518','#E07B39'];var emojis=['✖️','➖','➗','🟰','➕','🧠','🤔','🧮'];for(var i=0;i<90;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,r:Math.random()*6+3,c:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-.5)*4,vy:Math.random()*3+2,rot:Math.random()*360,rv:(Math.random()-.5)*8,type:'rect'})}for(var j=0;j<12;j++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,emoji:emojis[Math.floor(Math.random()*emojis.length)],size:Math.random()*14+24,vx:(Math.random()-.5)*3,vy:Math.random()*2.5+1.5,rot:Math.random()*360,rv:(Math.random()-.5)*5,type:'emoji'})}var frames=0;function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(function(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);if(p.type==='emoji'){ctx.font=p.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.emoji,0,0)}else{ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r)}ctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.vy+=0.04});frames++;if(frames<180){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,canvas.width,canvas.height)}}animate()}
-window.addEventListener('DOMContentLoaded',()=>{restoreJournals();updateProgress();if(typeof initLesson==='function')initLesson()});
-
-let sstep=0;const sdata=[['Cut 2.4 into 24 tenths. The scoop size is 3 tenths.','2.4 ÷ 0.3<br>= 24 tenths ÷ 3 tenths'],['Group the 24 tenths into scoops of 3 tenths.','24 ÷ 3'],['There are 8 full scoops.','24 ÷ 3 = 8'],['So 2.4 ÷ 0.3 = 8.','2.4 ÷ 0.3 = 24 ÷ 3 = 8']];function drawScoops(showGroups){let html='';for(let i=0;i<8;i++){html+='<div class="scoop-chunk">0.3</div>'}document.getElementById('scoopLine').innerHTML=showGroups?html:'<div class="long-strip">24 tenths total</div>'}function nextScale(){if(sstep>=sdata.length)sstep=0;const d=sdata[sstep++];document.getElementById('scoopBridgeMove').textContent=d[0];document.getElementById('scaleAlg').innerHTML=d[1];drawScoops(sstep>=2);if(sstep===4){let f=document.getElementById('scaleFb');f.classList.add('show');f.innerHTML='<strong>2.4 ÷ 0.3 = 8.</strong> Multiplying both numbers by 10 changed tenths into whole counts, but the number of scoops stayed the same.';fireConfetti()}}function resetScale(){sstep=0;document.getElementById('scoopBridgeMove').textContent='2.4 is the same as 24 tenths. Each scoop is 0.3, or 3 tenths.';document.getElementById('scaleAlg').innerHTML='2.4 ÷ 0.3<br>Think in tenths.';document.getElementById('scaleFb').classList.remove('show');drawScoops(false)}function initLesson(){drawScoops(false)}</script>
-<script id="fluencyScript">
-(function(){
-var FLUENCY_TIMED = true;
-var FLUENCY_TITLE = "Mixed Fraction Check — Three Minutes";
-var FLUENCY_SECONDS = 180;
-var fluencyInterval = null;
-var fluencySecondsLeft = FLUENCY_SECONDS;
-
-function fluencyFmt(s){
-  if(s < 60) return s + 's';
-  var m = Math.floor(s/60), r = s%60;
-  return r === 0 ? (m + 'm') : (m + 'm ' + r + 's');
-}
-
-window.fluencyStart = function(){
-  if(!FLUENCY_TIMED) return;
-  var grid = document.getElementById('fluencyGrid');
-  if(!grid) return;
-  grid.querySelectorAll('.fluency-input').forEach(function(i){ i.disabled = false; });
-  var btn = document.getElementById('fluencyStartBtn');
-  if(btn){ btn.disabled = true; btn.textContent = 'Timer Running\u2026'; }
-  var checkBtn = document.getElementById('fluencyCheckBtn');
-  if(checkBtn) checkBtn.disabled = false;
-  fluencySecondsLeft = FLUENCY_SECONDS;
-  fluencyUpdateDisplay();
-  fluencyInterval = setInterval(function(){
-    fluencySecondsLeft--;
-    fluencyUpdateDisplay();
-    if(fluencySecondsLeft <= 0){
-      clearInterval(fluencyInterval);
-      grid.querySelectorAll('.fluency-input').forEach(function(i){ i.disabled = true; });
-      window.fluencyCheck();
-    }
-  }, 1000);
+<script>
+window.BD_IMG = { face: 'images/builders/vespasian-face.webp', full: 'images/builders/vespasian-full.webp', walk: 'images/builders/vespasian-block.webp' };
+window.BD_CFG = {
+  key: 'g5bd-5-10-08', unit: 10, day: 8,
+  jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
+  site: { todo: 'Tap each mast to rig the awning', doneMsg: 'The awning is rigged over the seats, and the Colosseum is finished.', doneLab: 'Day 8 done: the velarium is rigged.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought half a row holds 465 seats', b: 'you thought half a row holds 46.5 seats', c: 'you thought half a row holds 4,650 seats', ns: '' };
+    return (p && p !== 'ns' ? 'Before you pressed anything, ' + map[p] + '. ' : '') + 'In tenths of a meter, the half row is 1,860 and one seat is 4, so 186 &#247; 0.4 = 1,860 &#247; 4 = <b>465 seats</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '46.5 is 186 &#247; 4: that counts pieces 4 m long, not seats 0.4 m wide. Those seats would fill only one tenth of the half row.' : p === 'c' ? '4,650 comes from multiplying 186 by 100 but 0.4 only by 10. The two numbers need the same &#215; 10.' : 'A seat is less than 1 m wide, so the count has to be bigger than 186.'); } }
 };
-
-function fluencyUpdateDisplay(){
-  var el = document.getElementById('fluencyTimerDisplay');
-  if(el) el.textContent = fluencyFmt(fluencySecondsLeft);
-}
-
-function fluencyNormalize(s){
-  return (s||'').trim().toLowerCase().replace(/,/g,'').replace(/\s+/g,' ');
-}
-
-window.fluencyCheck = function(){
-  if(fluencyInterval){ clearInterval(fluencyInterval); fluencyInterval = null; }
-  var items = document.querySelectorAll('#fluencyGrid .fluency-item');
-  var correct = 0, attempted = 0, total = items.length;
-  var lines = [];
-  items.forEach(function(item){
-    var input = item.querySelector('.fluency-input');
-    var qText = item.querySelector('.fluency-q').textContent;
-    var given = (input.value || '').trim();
-    var ans = input.dataset.answer;
-    var ok = given !== '' && fluencyNormalize(given) === fluencyNormalize(ans);
-    if(given !== '') attempted++;
-    item.classList.remove('fluency-correct','fluency-wrong');
-    if(ok){ correct++; item.classList.add('fluency-correct'); }
-    else if(given !== ''){ item.classList.add('fluency-wrong'); }
-    lines.push(qText + '  answer: ' + ans + '   [answered: ' + (given || 'blank') + ']' + (ok ? ' \u2713' : (given ? ' \u2717' : '')));
+window.BD_INIT = [function () {
+  var IMG = { air: 'images/builders/g5c-piranesi-birdseye.jpg' };
+  var siteSvg = '<svg class="sitesvg" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"></svg>';
+  BD.Win(document.getElementById('win1'), {
+    id: 'w1', title: 'Rome, Day 8', tag: 'Window 1 of 2',
+    teaser: 'Press play. Today is the last day.',
+    scenes: [
+      { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The build site, day 8 (illustration)' },
+      { id: 'air', img: IMG.air, ar: 1200 / 817, cap: 'The Colosseum from above &#183; Giovanni Battista Piranesi, 1776 (public domain)' }
+    ],
+    lines: [
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w1-01.mp3', cam: [0, 0, 1], say: 'Builder. Day eight, the last day. Today we rig the awning and count the seats.' },
+      { scene: 'air', audio: 'audio/builders/vespasian-08-w1-02.mp3', cam: [0.25, 0.1, 1.4], say: 'Piranesi drew this from high above, about seventeen hundred years after today. Tap the glowing rings, where the rows of seats run around the oval.',
+        hot: [{ x: 0.65, y: 0.3, label: 'The seat rings', close: { img: IMG.air, fit: '320%', pos: '65% 30%', title: 'Where the seats were', text: 'These sloping vaults ring the whole oval, one above another. Rows of seats sat on top of them, so every ring of vaults held rings of seats. The benches themselves are long gone.', credit: 'Detail, Piranesi&#8217;s view of the Colosseum, 1776 (public domain)' } }] },
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w1-03.mp3', cam: [0, 0, 1], say: 'Enslaved men and prisoners from the war in Judaea did much of this work. They did not choose it. My son Titus will open it.' },
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w1-04.mp3', cam: [0, 0, 1], say: 'Half of one row of seats runs one hundred eighty-six meters, and each seat is four tenths of a meter wide. The clerk must know how many people half a row holds.' },
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w1-05.mp3', cam: [0, 0, 1], say: 'How many seats four tenths of a meter wide fit in one hundred eighty-six meters?',
+        tags: [{ x: 0.42, y: 0.8, text: '186 &#247; 0.4' }],
+        choice: { prompt: 'Half a row holds:', opts: [{ id: 'a', text: '465 seats' }, { id: 'b', text: '46.5 seats' }, { id: 'c', text: '4,650 seats' }, { id: 'ns', text: 'I&#8217;m not sure yet' }] } },
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w1-06.mp3', cam: [0, 0, 1], say: 'Four tenths is not a whole number, so count in tenths. The seat is four tenths, and the row is eighteen hundred sixty tenths: both times ten. Divide eighteen hundred sixty by four. Begin.',
+        task: { text: 'Count how many 0.4 m seats fit in half a row, 186 m long.' } }
+    ]
   });
-  var pct = total ? Math.round((correct/total)*100) : 0;
-  var timeStr = FLUENCY_TIMED ? (' in ' + fluencyFmt(FLUENCY_SECONDS - fluencySecondsLeft)) : '';
-  var summary = 'Fluency Warm-Up \u2014 ' + FLUENCY_TITLE + '\n' + correct + ' / ' + total + ' correct (' + pct + '%)' + timeStr + '\n\n' + lines.join('\n');
-  var j = document.getElementById('fluencyJournal');
-  if(j) j.value = summary;
-  var resEl = document.getElementById('fluencyResult');
-  if(resEl) resEl.innerHTML = correct + ' / ' + total + ' correct (' + pct + '%)' + timeStr;
-  var checkBtn = document.getElementById('fluencyCheckBtn');
-  if(checkBtn) checkBtn.disabled = true;
-  var startBtn = document.getElementById('fluencyStartBtn');
-  if(startBtn) startBtn.textContent = 'Done';
-};
-})();
+  BD.Win(document.getElementById('win3'), {
+    id: 'w3', title: 'Rome, end of Day 8', tag: 'Window 2 of 2',
+    teaser: 'Press play. The Colosseum is finished.',
+    scenes: [ { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The build site, end of day 8 (illustration)' } ],
+    lines: [
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w3-01.mp3', cam: [0, 0, 1], say: 'The awning is rigged, every row is counted, and the Colosseum is finished.' },
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w3-02.mp3', cam: [0.15, 0.25, 1.3], say: 'You multiplied both numbers by the same ten or hundred until the divisor was whole, then divided as usual. Multiplying only one would count a different row.' },
+      { scene: 'site', audio: 'audio/builders/vespasian-08-w3-03.mp3', cam: [0, 0, 1], say: 'Next you travel to Pisa, in Italy, to a tower that leans, and you measure angles. Thank you, builder.',
+        task: { text: 'Rig the awning to finish Day 8.' } }
+    ]
+  });
+  var s = document.querySelector('#win1 .sitesvg'); BD.drawSite(s, 7, { id: 'win', static: true });
+  s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  var s3 = document.querySelector('#win3 .sitesvg'); BD.drawSite(s3, 9, { id: 'win3s', static: true });
+  s3.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  BD.Museum(document.getElementById('museum'), {
+    id: 'mus108', img: 'images/builders/g5c-cole-interior.jpg', alt: 'A painting of the inside of the ruined Colosseum in warm evening light. Rows of arches run around the far side, a tall cross stands on the arena floor, small shrines line the edge, and broken stone blocks lie on the ground.',
+    title: 'Inside the Colosseum, 1832', meta: 'Interior of the Colosseum, Rome, Thomas Cole, 1832 &#183; public domain',
+    intro: 'Thomas Cole painted this in 1832, more than 1,700 years after the Colosseum opened. Move the magnifier over the painting. Can you find all four?',
+    finds: [
+      { x: 0.3, y: 0.55, name: 'Where the seats were', say: 'Broken sloping vaults run around the inside. The rows of seats you counted today sat on top of vaults like these. The benches themselves are long gone.' },
+      { x: 0.85, y: 0.42, name: 'The top story', say: 'Small square windows high on the right belong to the top story you set on Day 7. The awning masts stood along it.' },
+      { x: 0.51, y: 0.72, name: 'A tall cross', say: 'Long after the Colosseum stopped being used, a cross was set up in the middle of the arena floor. Cole painted it there.' },
+      { x: 0.47, y: 0.76, name: 'A small shrine', say: 'Small shrines stand around the edge of the arena. They were added about 80 years before Cole painted this.' }],
+    done: 'You found them all! The seats are gone, but the vaults that held them still ring the oval.'
+  });
+  BD.helper([
+    { sel: '.bd-head', say: 'Day eight, builder, the last one. Start with the window.', ask: [{ q: 'What is today&#8217;s job?', a: 'Rig the awning and count the seats: divide a whole number by a decimal like 0.4.' }] },
+    { sel: '#w1', say: 'Press play. Tap the glowing seat rings.', ask: [{ q: 'Who did the building?', a: 'Mostly enslaved men and prisoners from the war in Judaea. They did not choose the work.' }] },
+    { sel: '#j1', say: 'Press &#215; 10 on the seat first: 0.4 m is 4 tenths of a meter.', ask: [{ q: 'Why multiply both by 10?', a: 'It measures the seat and the row in tenths of a meter: 4 tenths and 1,860 tenths. Same row, same seats, so 1,860 &#247; 4 gives the same count as 186 &#247; 0.4.' }] },
+    { sel: '#museum', say: 'Move the magnifier slowly. Find where the seats were first.', ask: [] },
+    { sel: '#learn', say: 'Watch Claire divide 141 by 0.6, then 7 by 0.04.', ask: [{ q: 'When do I use &#215; 100?', a: 'When the divisor has two places after the point, like 0.04. &#215; 100 makes it 4. Then multiply the other number by 100 too.' }] },
+    { sel: '#j2', say: 'Press &#215; 10 on both numbers before you divide.', ask: [{ q: 'Does the point in 65.5 matter?', a: 'Yes. &#215; 10 slides every digit of 65.5 one place left, so it becomes 655. Then 655 &#247; 5.' }] },
+    { sel: '#j3', say: 'Rufus changed only 0.4. Change 178 too.', ask: [{ q: 'How can I tell Rufus is wrong?', a: 'The seats are less than 1 m wide, so more than 178 of them fit. 44.5 is smaller than 178.' }] },
+    { sel: '#j4', say: 'Count the places after the point in 0.04.', ask: [{ q: 'What did Livia do?', a: 'She multiplied 0.04 by 100 but 102 only by 10. Both need the same 100: 10,200 &#247; 4 = 2,550.' }] },
+    { sel: '#j5', say: 'Divide 1,710 by 6. Then look at the size.', ask: [{ q: 'Why not divide by 10 at the end?', a: 'The &#215; 10 went on both numbers, so it never changed the answer. 285 is already the count.' }] },
+    { sel: '#j6', say: 'Estimate first: more ties than meters, or fewer?', ask: [{ q: 'Why &#215; 100 for the stitches?', a: '0.05 has two places after the point. Only &#215; 100 makes it a whole number, 5.' }] },
+    { sel: '#j7', say: 'Pick the problem that keeps the answer the same. Then tell me why.', ask: [] },
+    { sel: '#j8', say: 'You have done all of this today. Take your time.', ask: [] },
+    { sel: '#w3', say: 'Press play. The Colosseum is finished.', ask: [] },
+    { sel: '#bd-site', say: 'Rig the awning on the masts.', ask: [{ q: 'What happens next?', a: 'Unit 11: a leaning bell tower in Pisa, Italy, and measuring angles.' }] }
+  ]);
+}];
 </script>
-<!-- Video Manifest Loader -->
+
+<script src="assets/builders/bd.js?v=a2cb2b2c"></script>
+<script>
+/* Read aloud chip opens the Optima read-aloud player and starts it */
+(function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;
+c.addEventListener('click',function(){if(box.hidden){box.hidden=false;var p=document.getElementById('ora-play');if(p&&!p.disabled)p.click();}else{var s=document.getElementById('ora-stop');if(s&&!s.disabled)s.click();box.hidden=true;}c.setAttribute('aria-pressed',String(!box.hidden));});})();
+</script>
+<!-- Video Manifest Loader (welcome video slot g5math-10-08) -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   fetch('https://raw.githubusercontent.com/bbirchum1/optima-5th-math/main/video-manifest.json?v=' + Date.now())
@@ -474,54 +737,8 @@ document.addEventListener('DOMContentLoaded', function() {
     .catch(function(err) { console.warn('Video manifest load failed:', err); });
 });
 </script>
-<!-- OAO copy fix -->
-<script>
-(function(){
-  function say(text, ok){
-    var btn = document.querySelector('[onclick*="copyAnswers"]');
-    var box = document.getElementById('oaoCopyStatus');
-    if(!box){
-      box = document.createElement('p');
-      box.id = 'oaoCopyStatus';
-      box.setAttribute('role','status');
-      box.setAttribute('aria-live','polite');
-      box.style.cssText = 'margin:10px 0 0;padding:10px 14px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.5;';
-      var anchor = btn ? (btn.parentNode || btn) : document.getElementById('gatheredOutput');
-      if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(box, anchor.nextSibling); } else { document.body.appendChild(box); }
-    }
-    box.textContent = text;
-    box.style.background = ok ? '#E3F8ED' : '#FFF8E6';
-    box.style.border = ok ? '2px solid #B8E8CF' : '2px solid #F5E6C8';
-    box.style.color = '#0E1C42';
-  }
-  window.copyAnswers = function(){
-    var out = document.getElementById('gatheredOutput');
-    var text = '';
-    try { var r = gatherAnswers(); text = (typeof r === 'string' && r) ? r : ''; } catch(e) {}
-    if(!text && out) text = out.value || '';
-    if(out && !out.value && text) out.value = text;
-    function fallback(){
-      var ok = false;
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly','');
-        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
-        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch(e) { ok = false; }
-      if(ok){ say('Copied! Now paste your answers where your teacher asked you to turn them in.', true); }
-      else {
-        if(out){ out.focus(); out.select(); }
-        say('Your answers are highlighted in the box above. Press Ctrl + C (or Command + C on a Mac) to copy them.', false);
-      }
-    }
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){ say('Copied! Now paste your answers where your teacher asked you to turn them in.', true); }, fallback);
-    } else { fallback(); }
-  };
-})();
-</script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="https://optimaondemand.github.io/optima-4th-math/manipulatives/lesson-tools.js" defer></script>
-</body></html>
+
+</body>
+</html>

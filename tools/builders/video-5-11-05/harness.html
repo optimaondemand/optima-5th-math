@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  #note{position:absolute;left:26px;top:58px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:460px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Classifying Quadrilaterals<small>LESSON 5.11.05 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:9.2,T:82.79,OUTRO:71.43};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire checks a door panel and a marble lozenge. Watch the set square slide along the ruler to test for parallel sides.';
+var VC='Galileo: Check parallel sides, equal sides and square corners, then put the shape in the smallest box it fits. Every box around it holds it too. Your turn.';
+var CAPS=[[0,'Here is a bronze door panel.'],[2.4,'First the sides.'],[4.16,'Put the set square on the bottom side, hold the ruler against its other edge, and slide the set square up.'],[11.04,'Its edge lies right along the top side, so the top and bottom are parallel.'],[16.32,'Slide it from the right side, and it lands right along the left side: parallel too.'],[21.92,'Now the corners: the set square fits all four exactly.'],[26.6,'The ruler reads 4.4 centimeters and 2.3 centimeters, so the sides are not all equal.'],[34.0,'The panel is a rectangle.'],[36.03,'It goes in the Rectangles box, and the boxes around it say it is also a parallelogram, a trapezoid, and a quadrilateral.'],[45.12,'Now a marble lozenge.'],[47.36,'Both pairs of its sides are parallel, and every side is 3.6 centimeters, but its corners are not square.'],[55.52,'Four equal sides make a rhombus, so it goes in Rhombuses, not in Squares.']];
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=Math.PI/180,K=62;
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function pt(p,d,r){return [p[0]+r*Math.cos(d*R),p[1]-r*Math.sin(d*R)]}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function poly(V,fill){E('path',{d:'M'+V.map(function(v){return v[0].toFixed(1)+' '+v[1].toFixed(1)}).join(' L')+'Z',fill:fill||'#e8dcc0',stroke:'#14213D','stroke-width':4,'stroke-linejoin':'round'});V.forEach(function(v){E('circle',{cx:v[0],cy:v[1],r:5,fill:'#C7922C'})});}
+function txt(x,y,t,sz,col,anc){E('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':sz,'font-weight':900,fill:col||'#14213D',stroke:'#FAFBFF','stroke-width':5,'paint-order':'stroke',text:t});}
+/* a set square: square corner at p, one edge along math angle a, the other along a+90 */
+function sq(p,a,op){var L=118,q1=pt(p,a,L),q2=pt(p,a+90,L),i0=pt(pt(p,a,18),a+90,18),i1=pt(pt(p,a,L-50),a+90,18),i2=pt(pt(p,a,18),a+90,L-50);
+  E('path',{d:'M'+p+' L'+q1+' L'+q2+'Z M'+i0+' L'+i1+' L'+i2+'Z','fill-rule':'evenodd',fill:'rgba(170,215,240,.85)',stroke:'#2b5d8a','stroke-width':2.5,opacity:op==null?1:op});
+  var m1=pt(p,a,14),m2=pt(m1,a+90,14),m3=pt(p,a+90,14);E('path',{d:'M'+m1+' L'+m2+' L'+m3,fill:'none',stroke:'#2b5d8a','stroke-width':2,opacity:op==null?1:op});}
+/* a ruler lying from p along math angle a, its body on the left of that direction when side=1 */
+function ruler(p,a,len,side,op,mark){var q=pt(p,a,len),n=a+(side>0?90:-90),q2=pt(q,n,34),p2=pt(p,n,34),g=E('g',{opacity:op==null?1:op});
+  E('path',{d:'M'+p+' L'+q+' L'+q2+' L'+p2+'Z',fill:'rgba(250,236,190,.95)',stroke:'#8a6417','stroke-width':2},g);
+  for(var m=0;m<=len/K*10;m++){var u=m*K/10,a0=pt(p,a,u),a1=pt(a0,n,m%10===0?15:m%5===0?10:6);E('path',{d:'M'+a0+' L'+a1,stroke:'#3a2700','stroke-width':m%10===0?1.6:1},g);}
+  if(mark!=null){var c=pt(p,a,mark*K);E('circle',{cx:c[0],cy:c[1],r:10,fill:'none',stroke:'#1e7a4c','stroke-width':3.5},g);}}
+function arrows(a,b,n,col){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;
+  for(var i=0;i<n;i++){var cx=mx+ux*(i*12-(n-1)*6),cy=my+uy*(i*12-(n-1)*6);E('path',{d:'M'+(cx-ux*10-uy*8)+' '+(cy-uy*10+ux*8)+' L'+cx+' '+cy+' L'+(cx-ux*10+uy*8)+' '+(cy-uy*10-ux*8),fill:'none',stroke:col||'#1e7a4c','stroke-width':4,'stroke-linecap':'round'});}}
+function tick(a,b,col){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;E('path',{d:'M'+(mx-uy*9)+' '+(my+ux*9)+' l'+(uy*18)+' '+(-ux*18),stroke:col||'#b03a2e','stroke-width':3.5});}
+function sqmark(p,a){var m1=pt(p,a,16),m2=pt(m1,a+90,16),m3=pt(p,a+90,16);E('path',{d:'M'+m1+' L'+m2+' L'+m3,fill:'none',stroke:'#1e7a4c','stroke-width':3});}
+/* the family diagram, right side */
+var FX=520,FY=86;
+function fam(hi,card,cross){var B={Q:[0,0,320,330],T:[28,34,316,326],P:[56,68,312,322],R:[84,104,236,316],H:[166,104,308,316]},F={Q:'#f6f1e4',T:'#eef3e2',P:'#e4eef5',R:'rgba(242,214,160,.6)',H:'rgba(205,190,235,.6)'},L={Q:'Quadrilaterals',T:'Trapezoids',P:'Parallelograms',R:'Rectangles',H:'Rhombuses'};
+  ['Q','T','P','R','H'].forEach(function(k){var b=B[k],on=hi&&hi.indexOf(k)>=0;E('rect',{x:FX+b[0],y:FY+b[1],width:b[2]-b[0],height:b[3]-b[1],rx:12,fill:F[k],stroke:on?'#1e7a4c':'#5a6680','stroke-width':on?5:2});});
+  E('rect',{x:FX+166,y:FY+104,width:70,height:212,fill:'none',stroke:'#5a6680','stroke-width':2,'stroke-dasharray':'6 4'});
+  [['Q',6,18],['T',34,52],['P',62,86],['R',90,122],['H',237,122]].forEach(function(l){E('text',{x:FX+l[1],y:FY+l[2],'font-size':12,'font-weight':900,fill:'#14213D',text:L[l[0]]});});
+  E('text',{x:FX+201,y:FY+142,'text-anchor':'middle','font-size':12.5,'font-weight':900,fill:'#1e7a4c',text:'Squares'});
+  if(card){var c=card;E('rect',{x:c[0]-34,y:c[1]-24,width:68,height:48,rx:8,fill:'#fffdf6',stroke:'#1e7a4c','stroke-width':3});
+    if(c[2]==='re')E('path',{d:'M'+(c[0]-22)+' '+(c[1]+12)+' h44 v-24 h-44 Z',fill:'#e8dcc0',stroke:'#14213D','stroke-width':2});
+    else E('path',{d:'M'+(c[0]-24)+' '+(c[1]+12)+' h28 l20 -24 h-28 Z',fill:'#e8dcc0',stroke:'#14213D','stroke-width':2});}
+  if(cross){E('path',{d:'M'+(FX+189)+' '+(FY+200)+' l24 24 m0 -24 l-24 24',stroke:'#b03a2e','stroke-width':5,'stroke-linecap':'round'});}
+}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  $('#note').textContent='';
+  if(c<45.12){
+    $('#lead').innerHTML='A bronze door panel <span class="x">three checks</span>';
+    var A=[110,330],B=[110+4.4*K,330],C=[110+4.4*K,330-2.3*K],D=[110,330-2.3*K];
+    poly([A,B,C,D],'#d9c39a');
+    var hi=null,card=null;
+    if(c>=34){hi=['R'];card=[FX+125,FY+250,'re'];if(c>=40.9)hi.push('P');if(c>=42.1)hi.push('T');if(c>=43.5)hi.push('Q');}
+    fam(c>=34?hi:null,c>=36.6?[lerp([FX+125,FY+400],[FX+125,FY+250],seg(c,36.1,37.2))[0],lerp([FX+125,FY+400],[FX+125,FY+250],seg(c,36.1,37.2))[1],'re']:null);
+    // first pair: set square on the bottom side, ruler against its left edge, slide up
+    if(c>=4.16&&c<16.32){var up=seg(c,9.1,10.8)*(2.3*K),p=[A[0],A[1]-up];
+      ruler(lerp([A[0]-160,A[1]+40],[A[0],A[1]+30],seg(c,6.6,8.2)),90,230,1,seg(c,6.4,7.0));
+      sq(lerp([A[0]+120,A[1]+90],p,seg(c,4.3,5.6)),0);
+      $('#note').textContent=c<9?'set square on the bottom side, ruler against its other edge':'slide it along the ruler, without turning';}
+    if(c>=11.04){arrows(A,B,1);arrows(D,C,1);if(c<16.32)$('#note').textContent='the edge lies right along the top: parallel';}
+    // second pair: set square on the right side, ruler below, slide left
+    if(c>=16.32&&c<21.92){var lf=seg(c,17.6,19.4)*(4.4*K),p2=[B[0]-lf,B[1]];
+      ruler([B[0]+40,B[1]],180,330,1,seg(c,16.3,16.9));sq(p2,90);$('#note').textContent='from the right side, slide toward the left side';}
+    if(c>=19.4){arrows(B,C,2);arrows(A,D,2);}
+    // corners
+    if(c>=21.92&&c<26.6){var V=[A,B,C,D],ang=[0,90,180,270];for(var i=0;i<4;i++){if(c>=22.4+i*0.9)sqmark(V[i],ang[i]);}var k=Math.min(3,Math.floor((c-22.4)/0.9));if(k>=0)sq(V[k],ang[k],.9);$('#note').textContent='four square corners';}
+    if(c>=26.6){[[A,0],[B,90],[C,180],[D,270]].forEach(function(v){sqmark(v[0],v[1]);});}
+    // the ruler reads two sides
+    if(c>=26.6&&c<34){if(c<29.4)ruler([A[0],A[1]+2],0,330,-1,1,4.4);else ruler([B[0]+2,B[1]],90,220,-1,1,2.3);}
+    if(c>=28.2)txt((A[0]+B[0])/2,A[1]+60,'4.4 cm',22);if(c>=30.4)txt(B[0]+52,(B[1]+C[1])/2+8,'2.3 cm',22,'#14213D','start');
+    if(c>=31.4&&c<34)$('#note').textContent='4.4 cm and 2.3 cm: not all equal';
+    if(c>=34){txt((A[0]+B[0])/2,(A[1]+D[1])/2+10,'rectangle',32,'#1e7a4c');$('#note').textContent=c<40.9?'2 pairs parallel + 4 square corners':'also a parallelogram, a trapezoid and a quadrilateral';}
+    return;
+  }
+  // the marble lozenge: side 3.6, corners of 58 and 122
+  $('#lead').innerHTML='A marble lozenge <span class="x">three checks</span>';
+  var s=3.6*K,a=58,P0=[80,340],P1=[80+s,340],P2=pt(P1,a,s),P3=pt(P0,a,s);
+  poly([P0,P1,P2,P3]);
+  fam(c>=55.52?['H']:null,c>=56.2?[lerp([FX+272,FY+400],[FX+272,FY+250],seg(c,56.2,57.3))[0],lerp([FX+272,FY+400],[FX+272,FY+250],seg(c,56.2,57.3))[1],'rh']:null,c>=59.9);
+  if(c>=48.2){arrows(P0,P1,1);arrows(P3,P2,1);}if(c>=49.1){arrows(P1,P2,2);arrows(P0,P3,2);}
+  if(c>=50.4){tick(P0,P1);tick(P1,P2);tick(P2,P3);tick(P3,P0);}
+  if(c>=51.2)txt((P0[0]+P1[0])/2,P0[1]+40,'3.6 cm each side',22);
+  if(c>=53.2){sq(P0,0,.9);E('path',{d:'M'+pt(P0,90,118)+' L'+P0,stroke:'#b03a2e','stroke-width':3,'stroke-dasharray':'8 6'});}
+  if(c>=47.36&&c<50.4)$('#note').textContent='both pairs of sides parallel';
+  else if(c>=50.4&&c<53.2)$('#note').textContent='four equal sides';
+  else if(c>=53.2&&c<55.52)$('#note').textContent='the corner is narrower than the set square: not square';
+  else if(c>=55.52){txt((P0[0]+P2[0])/2,(P0[1]+P2[1])/2+10,'rhombus',32,'#1e7a4c');$('#note').textContent=c<59.9?'four equal sides: a rhombus':'no square corners, so not in Squares';}
+}
+render(0);
+</script></body></html>

@@ -1356,6 +1356,321 @@ window.OAOFrame = window.OAOFrame || (function () {
     draw(); if (st.done) say('ok', 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.'); else status();
   }
 
+  /* ── the four-sided stone, hands on (5.11.05, standing rule 4): the ruler and the set square from 5.11.03, plus the
+       draftsman's parallel check: lay the set square on one side, hold the ruler against its other edge, and slide the
+       set square along the ruler to the opposite side. If its edge lies right along that side, the two sides are parallel.
+       <div class="bd-quad" id="q1" data-pts="x,y x,y x,y x,y" data-do="s0,s1,c0,p0,p1" [data-name] [data-snames="a|b|c|d"] [data-cnames]></div>
+       data-pts: the four corners in cm, counter-clockwise from the bottom left (y up). Side s joins corner s to corner s+1.
+       data-do: s = measure a side with the ruler, c = check a corner with the set square, p0 = sides 0 and 2 parallel?, p1 = sides 1 and 3.
+       State: ST['quad-'+id] = {r, q, sd, cd, pd, rail, done}. ── */
+  function Quad(host) {
+    var id = host.id, key = 'quad-' + id, st = ST[key] || {};
+    var P = (host.getAttribute('data-pts') || '0,0 4,0 4,3 0,3').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); });
+    var todo = (host.getAttribute('data-do') || 's0,s1,s2,s3').split(',').map(function (s) { return { k: s.trim()[0], i: +s.trim().slice(1) }; });
+    var nm = host.getAttribute('data-name') || 'the stone';
+    var K = 48, W = 640, SN = 16, TS = 5, N = 4;
+    var needR = todo.some(function (t) { return t.k === 's' || t.k === 'p'; }), needQ = todo.some(function (t) { return t.k === 'c' || t.k === 'p'; });
+    function nrm(a) { a %= 360; return a < 0 ? a + 360 : a; }
+    function dif(a, b) { var d = nrm(a - b); return d > 180 ? d - 360 : d; }
+    function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    function u(a) { return [Math.cos(a * Math.PI / 180), -Math.sin(a * Math.PI / 180)]; }   // a math direction as a screen vector
+    var mnx = Math.min.apply(0, P.map(function (p) { return p[0]; })), mxx = Math.max.apply(0, P.map(function (p) { return p[0]; }));
+    var mny = Math.min.apply(0, P.map(function (p) { return p[1]; })), mxy = Math.max.apply(0, P.map(function (p) { return p[1]; }));
+    var TOP = needR ? 136 : needQ ? 110 : 44, TRAY = needR && needQ ? 270 : 200, H = Math.round((mxy - mny) * K + TOP + 40 + TRAY);   // room above for the ruler's handle when its 0 sits on the top corner
+    var V = P.map(function (p) { return [W / 2 + (p[0] - (mnx + mxx) / 2) * K, TOP + (mxy - p[1]) * K]; });
+    function dir(i, j) { return nrm(Math.atan2(V[i][1] - V[j][1], V[j][0] - V[i][0]) * 180 / Math.PI); }
+    var SIDE = [[0, 1], [1, 2], [2, 3], [3, 0]];
+    var L = SIDE.map(function (e) { return Math.round(Math.hypot(P[e[0]][0] - P[e[1]][0], P[e[0]][1] - P[e[1]][1]) * 10) / 10; });
+    var LP = SIDE.map(function (e) { return Math.hypot(V[e[0]][0] - V[e[1]][0], V[e[0]][1] - V[e[1]][1]); });
+    var ANG = [0, 1, 2, 3].map(function (j) { var x = nrm(dir(j, (j + 3) % 4) - dir(j, (j + 1) % 4)); return x > 180 ? 360 - x : x; });
+    st.sd = st.sd || {}; st.cd = st.cd || {}; st.pd = st.pd || {};
+    var RL = 10.5 * K, RHt = 36, SQ = 3.4 * K;
+    if (!st.r) st.r = { x: 40, y: H - TRAY + 34, th: 0 };
+    if (!st.q) st.q = { x: needR ? W - 200 : W / 2 - SQ / 2, y: H - 16, th: 0 };
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-tsvg bd-qsvg', role: 'application', tabindex: 0,
+      'aria-label': nm + ', a four-sided stone, with a ruler and a set square below it. Measure a side: drag the ruler so its 0 sits on a corner, turn it with its round handle until its edge lies along the side, and read the mark. ' +
+        'Check a corner: drag the set square so its square corner sits on the corner and turn it until one edge lies along a side. Check two sides for parallel: put the set square on one side, lay the ruler against its other edge, then slide the set square along the ruler to the opposite side. ' +
+        'Keyboard: Tab to a tool and use the arrow keys to move it; Tab to its handle and use the arrow keys to turn it.' }, host);
+    NS('rect', { x: 0, y: H - TRAY + 10, width: W, height: TRAY - 10, rx: 14, fill: '#f3eee2' }, svg);
+    NS('path', { d: 'M' + V.map(f).join(' L') + 'Z', fill: '#e8dcc0', stroke: '#14213D', 'stroke-width': 4, 'stroke-linejoin': 'round' }, svg);
+    var hiG = NS('g', { 'pointer-events': 'none' }, svg), doneG = NS('g', { 'pointer-events': 'none' }, svg);
+    V.forEach(function (v) { NS('circle', { cx: v[0], cy: v[1], r: 5, fill: '#C7922C' }, svg); });
+    var R = NS('g', { class: 'tr-ruler' }, svg); if (!needR) R.style.display = 'none';
+    var rbody = NS('path', { class: 'trbody', d: 'M-14 0 H' + (RL + 14) + ' V' + RHt + ' H-14Z', fill: 'rgba(250,236,190,.92)', stroke: '#8a6417', 'stroke-width': 2, tabindex: 0, role: 'slider', 'aria-label': 'The ruler. Arrow keys move it.' }, R);
+    for (var m = 0; m <= 105; m++) { var uu = m * K / 10, big = m % 10 === 0, mid = m % 5 === 0;
+      NS('path', { d: 'M' + uu.toFixed(1) + ' 0 V' + (big ? 15 : mid ? 10 : 6), stroke: '#3a2700', 'stroke-width': big ? 1.6 : 1, 'pointer-events': 'none' }, R);
+      if (big) NS('text', { x: uu, y: 29, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: '#3a2700', 'pointer-events': 'none', text: m / 10 }, R); }
+    NS('text', { x: RL - 8, y: 29, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 800, fill: '#8a6417', 'pointer-events': 'none', text: 'cm' }, R);
+    var rmark = NS('g', { 'pointer-events': 'none' }, R);
+    var rh = NS('g', { class: 'trhdl', tabindex: 0, role: 'slider', 'aria-label': 'The ruler handle. Arrow keys turn the ruler.' }, R);
+    var HU = 2.2 * K, HV = RHt + 22;
+    NS('path', { d: 'M' + HU + ' ' + RHt + ' V' + (HV - 14), stroke: '#8a6417', 'stroke-width': 3, 'pointer-events': 'none' }, rh);
+    NS('circle', { cx: HU, cy: HV, r: 16, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, rh);
+    NS('path', { d: 'M' + (HU - 8) + ' ' + (HV - 3) + ' A8 8 0 1 1 ' + (HU + 6) + ' ' + (HV + 5) + ' M' + (HU + 6) + ' ' + (HV + 5) + ' l0 -7 M' + (HU + 6) + ' ' + (HV + 5) + ' l-7 1', fill: 'none', stroke: '#14213D', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, rh);
+    var Q = NS('g', { class: 'tr-sq' }, svg); if (!needQ) Q.style.display = 'none';
+    var qbody = NS('path', { class: 'tqbody', d: 'M0 0 H' + SQ + ' L0 ' + (-SQ) + 'Z M26 -26 H' + (SQ - 70) + ' L26 ' + (-(SQ - 70)) + 'Z', 'fill-rule': 'evenodd', fill: 'rgba(170,215,240,.78)', stroke: '#2b5d8a', 'stroke-width': 2, tabindex: 0, role: 'slider', 'aria-label': 'The set square. Arrow keys move it.' }, Q);
+    NS('path', { d: 'M0 -16 H16 V0', fill: 'none', stroke: '#2b5d8a', 'stroke-width': 1.6, 'pointer-events': 'none' }, Q);
+    var qh = NS('g', { class: 'tqhdl', tabindex: 0, role: 'slider', 'aria-label': 'The set square handle. Arrow keys turn the set square.' }, Q);
+    NS('circle', { cx: SQ / 2 + 26, cy: -SQ / 2 - 26, r: 16, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, qh);
+    NS('path', { d: 'M' + (SQ / 2 + 18) + ' ' + (-SQ / 2 - 29) + ' A8 8 0 1 1 ' + (SQ / 2 + 32) + ' ' + (-SQ / 2 - 21) + ' M' + (SQ / 2 + 32) + ' ' + (-SQ / 2 - 21) + ' l0 -7 M' + (SQ / 2 + 32) + ' ' + (-SQ / 2 - 21) + ' l-7 1', fill: 'none', stroke: '#14213D', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, qh);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    function at(t) { for (var j = 0; j < N; j++) if (Math.abs(t.x - V[j][0]) < 0.5 && Math.abs(t.y - V[j][1]) < 0.5) return j; return -1; }
+    var sideName = ['the bottom side', 'the right side', 'the top side', 'the left side'], cornerName = ['the bottom left corner', 'the bottom right corner', 'the top right corner', 'the top left corner'];
+    function nameS(s) { var n = host.getAttribute('data-snames'); return n ? n.split('|')[s] : sideName[s]; }
+    function nameC(j) { var n = host.getAttribute('data-cnames'); return n ? n.split('|')[j] : cornerName[j]; }
+    function rLine() {
+      var j = at(st.r); if (j < 0) return null;
+      for (var s = 0; s < N; s++) { var e = SIDE[s]; if (e.indexOf(j) < 0) continue; var o = e[0] === j ? e[1] : e[0];
+        if (Math.abs(dif(st.r.th, dir(j, o))) < 0.5) return { s: s, j: j, o: o, cm: L[s], px: LP[s] }; }
+      return null;
+    }
+    function qFit() {
+      var j = at(st.q); if (j < 0) return null;
+      var d1 = dir(j, (j + 1) % N), d2 = dir(j, (j + N - 1) % N), lo = nrm(d2 - d1) < 180 ? d1 : d2, hi = lo === d1 ? d2 : d1;
+      var ok = Math.abs(dif(st.q.th, lo)) < 0.5 || Math.abs(dif(st.q.th + 90, hi)) < 0.5;
+      if (!ok) { var wrong = Math.abs(dif(st.q.th, hi)) < 0.5 || Math.abs(dif(st.q.th + 90, lo)) < 0.5; return wrong ? { j: j, out: true } : null; }
+      var A = ANG[j]; return { j: j, how: A < 88.5 ? 'narrower' : A > 91.5 ? 'wider' : 'square' };
+    }
+    /* the parallel check for pair k: the set square starts on side k with its square corner on corner k */
+    function pStart(k) { return at(st.q) === k && Math.abs(dif(st.q.th, dir(k, k + 1))) < 0.5; }
+    function railGeo(k) {        // the rail line runs from corner k across the stone, square to side k
+      var d = dir(k, k + 1), n = u(d + 90), C = V[k], o = SIDE[k + 2];
+      var far = Math.max.apply(0, o.map(function (j) { return (V[j][0] - C[0]) * n[0] + (V[j][1] - C[1]) * n[1]; }));
+      return { d: d, n: n, C: C, far: far };
+    }
+    function railRuler(k) { var g = railGeo(k), a = g.far + 46; st.r.x = g.C[0] + g.n[0] * a; st.r.y = g.C[1] + g.n[1] * a; st.r.th = nrm(g.d - 90); }
+    function snapR() { var j = at(st.r); if (j < 0) return; SIDE.forEach(function (e) { if (e.indexOf(j) < 0) return; var o = e[0] === j ? e[1] : e[0], d = dir(j, o); if (Math.abs(dif(st.r.th, d)) < TS) st.r.th = d; }); }
+    function snapQ() { var j = at(st.q); if (j < 0) return; [dir(j, (j + 1) % N), dir(j, (j + N - 1) % N)].forEach(function (d) { [d, d - 90].forEach(function (t) { if (Math.abs(dif(st.q.th, t)) < TS) st.q.th = nrm(t); }); }); }
+    function next() { for (var k = 0; k < todo.length; k++) { var t = todo[k]; if (t.k === 's' ? !st.sd[t.i] : t.k === 'c' ? !st.cd[t.i] : !st.pd[t.i]) return t; } return null; }
+    function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
+    function arrows(s, n, col) {   // parallel marks: n small arrowheads at the middle of side s, pointing along it
+      var e = SIDE[s], a = V[e[0]], b = V[e[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ux = (b[0] - a[0]) / LP[s], uy = (b[1] - a[1]) / LP[s];
+      if (s >= 2) { ux = -ux; uy = -uy; }
+      for (var i = 0; i < n; i++) { var cx = mx + ux * (i * 9 - (n - 1) * 4.5), cy = my + uy * (i * 9 - (n - 1) * 4.5);
+        NS('path', { d: 'M' + (cx - ux * 7 - uy * 6).toFixed(1) + ' ' + (cy - uy * 7 + ux * 6).toFixed(1) + ' L' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' L' + (cx - ux * 7 + uy * 6).toFixed(1) + ' ' + (cy - uy * 7 - ux * 6).toFixed(1), fill: 'none', stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round' }, doneG); }
+    }
+    function marks() {
+      hiG.innerHTML = ''; doneG.innerHTML = '';
+      Object.keys(st.sd).forEach(function (s) { var e = SIDE[s];
+        NS('path', { d: 'M' + f(V[e[0]]) + ' L' + f(V[e[1]]), stroke: '#1e7a4c', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .5 }, doneG); });
+      Object.keys(st.cd).forEach(function (j) { NS('circle', { cx: V[j][0], cy: V[j][1], r: 20, fill: 'none', stroke: '#1e7a4c', 'stroke-width': 3 }, doneG);
+        if (st.cd[j] === 'square') { var a = dir(j, (j + 1) % N), b = a + 90, p = V[j], q1 = [p[0] + u(a)[0] * 13, p[1] + u(a)[1] * 13], q3 = [p[0] + u(b)[0] * 13, p[1] + u(b)[1] * 13], q2 = [q1[0] + u(b)[0] * 13, q1[1] + u(b)[1] * 13];
+          NS('path', { d: 'M' + f(q1) + ' L' + f(q2) + ' L' + f(q3), fill: 'none', stroke: '#1e7a4c', 'stroke-width': 2.5 }, doneG); } });
+      Object.keys(st.pd).forEach(function (k) { k = +k;
+        if (st.pd[k] === 'yes') { arrows(k, k + 1, '#1e7a4c'); arrows(k + 2, k + 1, '#1e7a4c'); }
+        else [k, k + 2].forEach(function (s) { var e = SIDE[s], mx = (V[e[0]][0] + V[e[1]][0]) / 2, my = (V[e[0]][1] + V[e[1]][1]) / 2;
+          NS('text', { x: mx, y: my + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 900, fill: '#b03a2e', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', text: '∦' }, doneG); }); });
+      var t = next(); if (!t || st.done) return;
+      if (t.k === 's') { var e = SIDE[t.i]; NS('path', { d: 'M' + f(V[e[0]]) + ' L' + f(V[e[1]]), stroke: '#F2B705', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': '10 8', opacity: .85 }, hiG); }
+      else if (t.k === 'c') NS('circle', { cx: V[t.i][0], cy: V[t.i][1], r: 26, fill: 'rgba(242,183,5,.25)', stroke: '#F2B705', 'stroke-width': 4, 'stroke-dasharray': '7 5' }, hiG);
+      else { [t.i, t.i + 2].forEach(function (s) { var e = SIDE[s]; NS('path', { d: 'M' + f(V[e[0]]) + ' L' + f(V[e[1]]), stroke: '#4aa3df', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': '10 8', opacity: .8 }, hiG); });
+        if (st.rail !== t.i) NS('circle', { cx: V[t.i][0], cy: V[t.i][1], r: 24, fill: 'rgba(242,183,5,.25)', stroke: '#F2B705', 'stroke-width': 4, 'stroke-dasharray': '7 5' }, hiG); }
+    }
+    function draw() {
+      R.setAttribute('transform', 'translate(' + st.r.x.toFixed(1) + ' ' + st.r.y.toFixed(1) + ') rotate(' + (-st.r.th).toFixed(2) + ')');
+      Q.setAttribute('transform', 'translate(' + st.q.x.toFixed(1) + ' ' + st.q.y.toFixed(1) + ') rotate(' + (-st.q.th).toFixed(2) + ')');
+      rmark.innerHTML = ''; var rl = rLine(); if (rl) NS('circle', { cx: rl.px, cy: 4, r: 9, fill: 'none', stroke: '#1e7a4c', 'stroke-width': 3 }, rmark);
+      marks();
+      var t = next(); if (st.done || !t) { cueOn(null); return; }
+      if (t.k === 's') { var e = SIDE[t.i], j = at(st.r); cueOn(e.indexOf(j) < 0 ? rbody : rh); }
+      else if (t.k === 'c') cueOn(at(st.q) !== t.i ? qbody : qh);
+      else if (st.rail === t.i) cueOn(qbody);
+      else if (pStart(t.i)) cueOn(rbody);
+      else cueOn(at(st.q) === t.i ? qh : qbody);
+    }
+    function status() {
+      if (st.done) return; var t = next(); if (!t) return;
+      if (t.k === 's') {
+        if (SIDE[t.i].indexOf(at(st.r)) < 0) say('', 'Measure ' + nameS(t.i) + ' (dashed gold). Drag the ruler so its 0 sits on one end of that side.');
+        else say('', 'The ruler’s 0 sits on a corner. Turn the ruler with its round handle until its edge lies along ' + nameS(t.i) + '.');
+      } else if (t.k === 'c') {
+        if (at(st.q) !== t.i) say('', 'Check ' + nameC(t.i) + ' (gold ring). Drag the set square so its square corner sits on that corner.');
+        else say('', 'Now turn the set square with its round handle until one edge lies along a side, with the set square inside the corner.');
+      } else {
+        var a = nameS(t.i), b = nameS(t.i + 2);
+        if (st.rail === t.i) say('', 'Hold the ruler still and slide the set square along it, toward ' + b + '. If its edge lies right along ' + b + ', the two sides are parallel.');
+        else if (pStart(t.i)) say('', 'Now lay the ruler against the set square’s other edge: drag the ruler next to it. The ruler holds the set square straight while it slides.');
+        else if (at(st.q) === t.i) say('', 'Turn the set square until one edge lies along ' + a + ', with the set square inside the stone.');
+        else say('', 'Are ' + a + ' and ' + b + ' (dashed blue) parallel? Drag the set square so its square corner sits on the gold corner, with one edge along ' + a + '.');
+      }
+    }
+    function finish(msg) {
+      if (!next() && !st.done) { st.done = 1; st.rail = null; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', (msg ? msg[1] + ' ' : '') + 'All checked. Now name the stone.'); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
+      return false;
+    }
+    function check(msg) {
+      var rl = rLine(), qf = qFit();
+      if (rl && !st.sd[rl.s]) { st.sd[rl.s] = 1; msg = ['ok', 'The ruler lies along ' + nameS(rl.s) + ' with its 0 on a corner. Read the mark at the other corner (the green ring).']; }
+      if (qf && qf.out) msg = ['bad', 'The set square is outside the corner, so it cannot compare. Turn it the other way so it sits inside the stone’s corner.'];
+      else if (qf && !st.cd[qf.j] && todo.some(function (t) { return t.k === 'c' && t.i === qf.j; })) { st.cd[qf.j] = qf.how;
+        msg = ['ok', qf.how === 'narrower' ? 'The second side runs inside the set square. This corner is narrower than a square corner.' :
+          qf.how === 'wider' ? 'The second side runs outside the set square, past its other edge. This corner is wider than a square corner.' :
+          'The second side lies right along the set square’s other edge. This corner is a square corner.']; }
+      ST[key] = st; save();
+      if (finish(msg)) return;
+      draw(); var t = next();
+      if (msg) say(msg[0], msg[1] + (t && msg[0] === 'ok' ? ' Next: ' + (t.k === 's' ? 'measure ' + nameS(t.i) + '.' : t.k === 'c' ? 'check ' + nameC(t.i) + '.' : 'are ' + nameS(t.i) + ' and ' + nameS(t.i + 2) + ' parallel?') : '')); else status();
+    }
+    function clamp(t) { t.x = Math.max(8, Math.min(W - 8, t.x)); t.y = Math.max(8, Math.min(H - 8, t.y)); }
+    function pending(k) { var t = next(); return t && t.k === 'p' && t.i === k; }
+    function moveR(x, y, live) {      // live: still being dragged; the ruler is laid against the set square only when it is let go
+      if (st.rail != null) st.rail = null;
+      st.r.x = x; st.r.y = y; clamp(st.r);
+      var t = next();
+      if (!live && t && t.k === 'p' && pStart(t.i)) {          // laid next to the set square's other edge: it snaps flush, like a real ruler pushed against it
+        var g = railGeo(t.i), best = 1e9, ru = u(st.r.th), rv = u(st.r.th - 90);
+        for (var a = 0; a <= RL; a += 16) for (var v = 0; v <= RHt; v += RHt) {      // the nearest bit of the ruler to the set square's other edge
+          var x0 = st.r.x + ru[0] * a + rv[0] * v - g.C[0], y0 = st.r.y + ru[1] * a + rv[1] * v - g.C[1], al = x0 * g.n[0] + y0 * g.n[1];
+          al = Math.max(0, Math.min(SQ, al)); best = Math.min(best, Math.hypot(x0 - g.n[0] * al, y0 - g.n[1] * al)); }
+        if (best < 46) { railRuler(t.i); st.rail = t.i; ST[key] = st; save(); draw();
+          say('ok', 'The ruler lies against the set square’s other edge. Hold it still and slide the set square along it, toward ' + nameS(t.i + 2) + '.'); return; }
+      }
+      V.forEach(function (v) { if (Math.hypot(st.r.x - v[0], st.r.y - v[1]) < SN) { st.r.x = v[0]; st.r.y = v[1]; } }); snapR(); check();
+    }
+    function turnR(th) { if (st.rail != null) st.rail = null; st.r.th = th; snapR(); check(); }
+    function slide(x, y) {           // on the rail: the set square only moves along the ruler, keeping its edge square to it
+      var k = st.rail, g = railGeo(k), a = (x - g.C[0]) * g.n[0] + (y - g.C[1]) * g.n[1], o = SIDE[k + 2];
+      a = Math.max(-20, Math.min(g.far + 30, a));
+      var lie = Math.abs(Math.abs(dif(dir(o[0], o[1]), g.d)) - 180) < 0.6 || Math.abs(dif(dir(o[0], o[1]), g.d)) < 0.6;
+      var dA = (V[o[0]][0] - g.C[0]) * g.n[0] + (V[o[0]][1] - g.C[1]) * g.n[1], dB = (V[o[1]][0] - g.C[0]) * g.n[0] + (V[o[1]][1] - g.C[1]) * g.n[1];
+      if (lie && Math.abs(a - dA) < 9) a = dA;
+      st.q.x = g.C[0] + g.n[0] * a; st.q.y = g.C[1] + g.n[1] * a; st.q.th = g.d;
+      var msg = null;
+      if (lie && Math.abs(a - dA) < 0.5) { st.pd[k] = 'yes'; st.rail = null;
+        msg = ['ok', 'The set square’s edge lies right along ' + nameS(k + 2) + '. It slid straight across without turning, so ' + nameS(k) + ' and ' + nameS(k + 2) + ' are parallel: they never get closer or farther apart.']; }
+      else if (!lie && (a - dA) * (a - dB) <= 0) { st.pd[k] = 'no'; st.rail = null;
+        msg = ['ok', 'The set square’s edge crosses ' + nameS(k + 2) + ' at a slant: it can never lie along it. So ' + nameS(k) + ' and ' + nameS(k + 2) + ' are not parallel. If you made them longer, they would meet.']; }
+      ST[key] = st; save();
+      if (msg) { check(msg); return; }
+      draw();
+    }
+    function moveQ(x, y) {
+      if (st.rail != null && !st.pd[st.rail]) { slide(x, y); return; }
+      st.rail = null; st.q.x = x; st.q.y = y; clamp(st.q); V.forEach(function (v) { if (Math.hypot(st.q.x - v[0], st.q.y - v[1]) < SN) { st.q.x = v[0]; st.q.y = v[1]; } }); snapQ(); check();
+    }
+    function turnQ(th) { st.rail = null; st.q.th = th; snapQ(); check(); }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    var drag = null;
+    function grab(node, k) { node.addEventListener('pointerdown', function (e) { if (st.done) return; e.preventDefault(); e.stopPropagation(); var p = pt(e), t = k[0] === 'r' ? st.r : st.q;
+      drag = { k: k, dx: t.x - p[0], dy: t.y - p[1] }; try { node.setPointerCapture(e.pointerId); } catch (x) {} });
+      node.addEventListener('pointermove', function (e) { if (!drag || drag.k !== k) return; var p = pt(e);
+        if (k === 'rm') moveR(p[0] + drag.dx, p[1] + drag.dy, true); else if (k === 'qm') moveQ(p[0] + drag.dx, p[1] + drag.dy);
+        else if (k === 'rt') turnR(Math.atan2(st.r.y - p[1], p[0] - st.r.x) * 180 / Math.PI - Math.atan2(-HV, HU) * 180 / Math.PI);
+        else turnQ(Math.atan2(st.q.y - p[1], p[0] - st.q.x) * 180 / Math.PI - 45); });
+      node.addEventListener('pointerup', function () { if (drag && drag.k === k) { drag = null; if (k === 'rm' && !st.done) moveR(st.r.x, st.r.y); if (!st.done && !fb.classList.contains('ok') && !fb.classList.contains('bad')) status(); } });
+      node.addEventListener('pointercancel', function () { drag = null; }); }
+    grab(rbody, 'rm'); grab(rh, 'rt'); grab(qbody, 'qm'); grab(qh, 'qt');
+    function keys(node, fn) { node.addEventListener('keydown', function (e) { if (st.done) return; var r = fn(e); if (r) { e.preventDefault(); e.stopPropagation(); } }); }
+    function mv(t, mover, e) { var s = e.shiftKey ? 1 : 8, k = e.key; if (k === 'ArrowLeft') mover(t.x - s, t.y); else if (k === 'ArrowRight') mover(t.x + s, t.y); else if (k === 'ArrowUp') mover(t.x, t.y - s); else if (k === 'ArrowDown') mover(t.x, t.y + s); else return false; return true; }
+    function tn(t, turner, e) { var s = e.shiftKey ? 5 : 1, k = e.key; if (k === 'ArrowLeft' || k === 'ArrowUp') turner(t.th + s); else if (k === 'ArrowRight' || k === 'ArrowDown') turner(t.th - s); else return false; return true; }
+    keys(rbody, function (e) { return mv(st.r, moveR, e); }); keys(rh, function (e) { return tn(st.r, turnR, e); });
+    keys(qbody, function (e) { return mv(st.q, moveQ, e); }); keys(qh, function (e) { return tn(st.q, turnQ, e); });
+    host._quad = { V: V, W: W, H: H, K: K, L: L, ANG: ANG, st: st, moveR: moveR, turnR: turnR, moveQ: moveQ, turnQ: turnQ, dir: dir, next: next, railGeo: railGeo, pStart: pStart };
+    if (st.done) { host.classList.add('done'); draw(); say('ok', 'All checked. Now name the stone.'); } else { draw(); status(); }
+  }
+
+  /* ── the family of four-sided shapes (5.11.05, standing rule 4): drag each shape card into the smallest box it belongs in.
+       <div class="bd-sort" id="o1" data-cards="sq/45:the lozenge|tr:the gable piece" [data-name]></div>
+       Types: q (no parallel sides), tr (1 pair), pg (2 pairs), re (2 pairs + 4 square corners), rh (2 pairs + 4 equal sides), sq (all).
+       A type may carry a turn (sq/45). The boxes nest: Quadrilaterals ⊃ Trapezoids ⊃ Parallelograms ⊃ Rectangles, Rhombuses; Squares = both.
+       A card dropped in a box it does not fit, or in a bigger box than it needs, goes back with the reason.
+       State: ST['sort-'+id] = {at: {i: box}, done}. ── */
+  function Sort(host) {
+    var id = host.id, key = 'sort-' + id, st = ST[key] || {}; st.at = st.at || {};
+    var cards = (host.getAttribute('data-cards') || '').split('|').map(function (s) { var p = s.split(':'), t = p[0].split('/'); return { t: t[0], turn: +(t[1] || 0), n: p[1] || 'the shape' }; });
+    var W = 640, CW = 92, CH = 74, DT = 12, DB = 300, TRY = DB + 20, H = TRY + 20 + Math.ceil(cards.length / 6) * (CH + 12) + 6;
+    var BOX = {     // region rectangles [x0, y0, x1, y1]; R and H overlap in S
+      Q: [6, DT, 634, DB], T: [104, DT + 30, 626, DB - 8], P: [202, DT + 60, 618, DB - 16], R: [300, DT + 92, 512, DB - 24], H: [412, DT + 92, 610, DB - 24] };
+    var LAB = { Q: 'Quadrilaterals', T: 'Trapezoids', P: 'Parallelograms', R: 'Rectangles', H: 'Rhombuses', S: 'Squares' };
+    var RULE = { Q: '4 sides', T: '1 or 2 pairs ∥', P: '2 pairs ∥', R: '4 square corners', H: '4 equal sides', S: 'both' };
+    var HAS = { q: { par: 0 }, tr: { par: 1 }, pg: { par: 2 }, re: { par: 2, sq: 1 }, rh: { par: 2, eq: 1 }, sq: { par: 2, sq: 1, eq: 1 } };
+    var HOME = { q: 'Q', tr: 'T', pg: 'P', re: 'R', rh: 'H', sq: 'S' };
+    var NOUN = { q: 'a quadrilateral', tr: 'a trapezoid', pg: 'a parallelogram', re: 'a rectangle', rh: 'a rhombus', sq: 'a square' };
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-osvg', role: 'application', tabindex: 0,
+      'aria-label': (host.getAttribute('data-name') || 'The family of four-sided shapes') + ': nested boxes. Quadrilaterals holds Trapezoids, which holds Parallelograms, which holds Rectangles and Rhombuses; where those two overlap is Squares. Drag each shape card into the smallest box it belongs in. Keyboard: Tab to a card and press 1 to 6 to put it in Quadrilaterals, Trapezoids, Parallelograms, Rectangles, Rhombuses or Squares.' }, host);
+    var FILL = { Q: '#f6f1e4', T: '#eef3e2', P: '#e4eef5', R: 'rgba(242,214,160,.55)', H: 'rgba(205,190,235,.55)' };
+    ['Q', 'T', 'P', 'R', 'H'].forEach(function (k) { var b = BOX[k]; NS('rect', { x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1], rx: 14, fill: FILL[k], stroke: '#5a6680', 'stroke-width': 2 }, svg); });
+    var S = [BOX.H[0], BOX.R[1], BOX.R[2], BOX.R[3]]; BOX.S = S;
+    NS('rect', { x: S[0], y: S[1], width: S[2] - S[0], height: S[3] - S[1], fill: 'none', stroke: '#5a6680', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, svg);
+    var LX = { Q: [12, DT + 18], T: [110, DT + 48], P: [208, DT + 78], R: [306, DT + 110], S: [418, DT + 110], H: [518, DT + 110] };
+    Object.keys(LX).forEach(function (k) { NS('text', { x: LX[k][0], y: LX[k][1], 'font-size': 13, 'font-weight': 900, fill: '#14213D', text: LAB[k] }, svg);
+      NS('text', { x: LX[k][0], y: LX[k][1] + 14, 'font-size': 10.5, 'font-weight': 700, fill: '#5a6680', text: RULE[k] }, svg); });
+    var hiG = NS('g', { 'pointer-events': 'none' }, svg);
+    NS('rect', { x: 6, y: TRY, width: W - 12, height: H - TRY - 4, rx: 12, fill: '#f3eee2' }, svg);
+    /* each card: a little stone with its marks (ticks = equal sides, arrows = parallel sides, small squares = square corners) */
+    function shape(t) {
+      if (t === 'q') return [[0, 18], [18, 2], [0, -22], [-18, 2]];
+      if (t === 'tr') return [[-30, 16], [30, 16], [14, -16], [-18, -16]];
+      if (t === 'pg') return [[-32, 16], [18, 16], [32, -16], [-18, -16]];
+      if (t === 're') return [[-30, 16], [30, 16], [30, -16], [-30, -16]];
+      if (t === 'rh') return [[-30, 14], [6, 14], [30, -14], [-6, -14]];
+      return [[-19, 19], [19, 19], [19, -19], [-19, -19]];
+    }
+    var G = cards.map(function (c, i) {
+      var g = NS('g', { class: 'socard', tabindex: 0, role: 'button', 'aria-label': c.n + ', a shape card. Drag it into the smallest box it belongs in, or press 1 to 6.' }, svg);
+      NS('rect', { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 10, fill: '#fffdf6', stroke: '#8a6417', 'stroke-width': 2 }, g);
+      var p = shape(c.t), a = c.turn * Math.PI / 180;
+      p = p.map(function (v) { return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a) - 6]; });
+      NS('path', { d: 'M' + p.map(function (v) { return v[0].toFixed(1) + ' ' + v[1].toFixed(1); }).join(' L') + 'Z', fill: '#e8dcc0', stroke: '#14213D', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+      var h = HAS[c.t];
+      function midOf(s) { var A = p[s], B = p[(s + 1) % 4]; return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, B[0] - A[0], B[1] - A[1]]; }
+      function tick(s, n) { var m = midOf(s), L = Math.hypot(m[2], m[3]), ux = m[2] / L, uy = m[3] / L; for (var k = 0; k < n; k++) { var o = (k - (n - 1) / 2) * 4; NS('path', { d: 'M' + (m[0] + ux * o - uy * 5).toFixed(1) + ' ' + (m[1] + uy * o + ux * 5).toFixed(1) + ' l' + (uy * 10).toFixed(1) + ' ' + (-ux * 10).toFixed(1), stroke: '#b03a2e', 'stroke-width': 1.8 }, g); } }
+      function arr(s, n) { var m = midOf(s), L = Math.hypot(m[2], m[3]), ux = m[2] / L, uy = m[3] / L; if (s >= 2) { ux = -ux; uy = -uy; } for (var k = 0; k < n; k++) { var cx = m[0] + ux * (k * 6 - (n - 1) * 3), cy = m[1] + uy * (k * 6 - (n - 1) * 3); NS('path', { d: 'M' + (cx - ux * 5 - uy * 4).toFixed(1) + ' ' + (cy - uy * 5 + ux * 4).toFixed(1) + ' L' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' L' + (cx - ux * 5 + uy * 4).toFixed(1) + ' ' + (cy - uy * 5 - ux * 4).toFixed(1), fill: 'none', stroke: '#1f5fa8', 'stroke-width': 1.8 }, g); } }
+      if (h.par >= 1) { arr(0, 1); arr(2, 1); } if (h.par === 2) { arr(1, 2); arr(3, 2); }
+      if (h.eq) [0, 1, 2, 3].forEach(function (s) { tick(s, 1); }); else if (h.par === 2) { tick(0, 1); tick(2, 1); tick(1, 2); tick(3, 2); }
+      if (h.sq) p.forEach(function (v, j) { var A = p[(j + 1) % 4], B = p[(j + 3) % 4], a1 = [A[0] - v[0], A[1] - v[1]], b1 = [B[0] - v[0], B[1] - v[1]], la = Math.hypot(a1[0], a1[1]), lb = Math.hypot(b1[0], b1[1]);
+        a1 = [a1[0] / la * 6, a1[1] / la * 6]; b1 = [b1[0] / lb * 6, b1[1] / lb * 6];
+        NS('path', { d: 'M' + (v[0] + a1[0]).toFixed(1) + ' ' + (v[1] + a1[1]).toFixed(1) + ' l' + b1[0].toFixed(1) + ' ' + b1[1].toFixed(1) + ' l' + (-a1[0]).toFixed(1) + ' ' + (-a1[1]).toFixed(1), fill: 'none', stroke: '#1e7a4c', 'stroke-width': 1.6 }, g); });
+      NS('text', { x: 0, y: CH / 2 - 7, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#14213D', text: c.n.replace(/^the /, '') }, g);
+      g._home = [12 + CW / 2 + (i % 6) * (CW + 9), TRY + 10 + CH / 2 + Math.floor(i / 6) * (CH + 12)];
+      return g;
+    });
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    function inside(b, x, y) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]; }
+    function boxAt(x, y) { var o = ['S', 'R', 'H', 'P', 'T', 'Q']; for (var i = 0; i < o.length; i++) if (inside(BOX[o[i]], x, y)) return o[i]; return null; }
+    var SLOT = { Q: [55, 160], T: [153, 190], P: [251, 220], R: [356, 225], S: [462, 225], H: [561, 225] };
+    function spot(k, i) { var n = 0; Object.keys(st.at).forEach(function (j) { if (st.at[j] === k && +j < i) n++; }); return [SLOT[k][0], SLOT[k][1] - n * (CH * .62 + 6)]; }
+    function put(g, x, y, sc) { g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (sc || 1) + ')'); g._x = x; g._y = y; }
+    function draw() { G.forEach(function (g, i) { if (st.at[i]) { var p = spot(st.at[i], i); put(g, p[0], p[1], .62); g.classList.add('ok'); } else { put(g, g._home[0], g._home[1], 1); g.classList.remove('ok'); } });
+      var nx = G.filter(function (g, i) { return !st.at[i]; })[0]; $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (nx && !st.done) nx.classList.add('cue'); }
+    function why(c, k) {        // why card c does not fit box k, or fits a smaller one
+      var h = HAS[c.t], need = { Q: {}, T: { par: 1 }, P: { par: 2 }, R: { par: 2, sq: 1 }, H: { par: 2, eq: 1 }, S: { par: 2, sq: 1, eq: 1 } }[k];
+      var nm = c.n.charAt(0).toUpperCase() + c.n.slice(1);
+      if ((need.par || 0) > h.par) return nm + ' has ' + (h.par === 0 ? 'no parallel sides' : 'only 1 pair of parallel sides (the arrows)') + '. ' + LAB[k] + ' need ' + (need.par === 2 ? '2 pairs' : 'at least 1 pair') + ', so it does not fit there.';
+      if (need.sq && !h.sq) return nm + ' has no square corners. ' + LAB[k] + ' need 4 square corners, so it does not fit there.';
+      if (need.eq && !h.eq) return nm + '’s sides are not all equal (look at the tick marks). ' + LAB[k] + ' need 4 equal sides, so it does not fit there.';
+      var more = h.eq && h.sq ? '4 equal sides and 4 square corners' : h.sq ? '4 square corners' : h.eq ? '4 equal sides' : h.par === 2 ? '2 pairs of parallel sides' : '1 pair of parallel sides';
+      return 'True: ' + c.n + ' is one of the ' + LAB[k].toLowerCase() + '. But it also has ' + more + ', so it fits a smaller box inside this one. Put it in the smallest box it fits.';
+    }
+    function drop(i, k) {
+      var c = cards[i]; hiG.innerHTML = '';
+      if (!k) { draw(); return; }
+      if (HOME[c.t] === k) { st.at[i] = k; ST[key] = st; save(); draw();
+        var path = { Q: 'a quadrilateral', T: 'a trapezoid and a quadrilateral', P: 'a parallelogram, a trapezoid and a quadrilateral', R: 'a rectangle, a parallelogram, a trapezoid and a quadrilateral', H: 'a rhombus, a parallelogram, a trapezoid and a quadrilateral', S: 'a square, a rectangle, a rhombus, a parallelogram, a trapezoid and a quadrilateral' }[k];
+        var msg = 'Yes. ' + c.n.charAt(0).toUpperCase() + c.n.slice(1) + ' sits in ' + LAB[k] + (k === 'S' ? ', where Rectangles and Rhombuses overlap' : '') + '. Every box around it holds it too, so it is ' + path + '.';
+        if (cards.every(function (x, j) { return st.at[j]; })) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', msg + (cards.length > 1 ? ' Every card is in its smallest box.' : '')); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); }
+        else say('ok', msg);
+        return; }
+      draw(); say('bad', why(c, k));
+    }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    var drag = null;
+    G.forEach(function (g, i) {
+      g.addEventListener('pointerdown', function (e) { if (st.done || st.at[i]) return; e.preventDefault(); e.stopPropagation(); var p = pt(e); drag = { i: i, dx: g._x - p[0], dy: g._y - p[1] }; svg.appendChild(g); try { g.setPointerCapture(e.pointerId); } catch (x) {} });
+      g.addEventListener('pointermove', function (e) { if (!drag || drag.i !== i) return; var p = pt(e), x = p[0] + drag.dx, y = p[1] + drag.dy; put(g, x, y, 1);
+        var k = boxAt(x, y); hiG.innerHTML = ''; if (k) { var b = BOX[k]; NS('rect', { x: b[0] + 2, y: b[1] + 2, width: b[2] - b[0] - 4, height: b[3] - b[1] - 4, rx: 12, fill: 'none', stroke: '#F2B705', 'stroke-width': 4 }, hiG); } });
+      g.addEventListener('pointerup', function () { if (!drag || drag.i !== i) return; drag = null; drop(i, boxAt(g._x, g._y)); });
+      g.addEventListener('pointercancel', function () { drag = null; draw(); });
+      g.addEventListener('keydown', function (e) { if (st.done || st.at[i]) return; var k = { 1: 'Q', 2: 'T', 3: 'P', 4: 'R', 5: 'H', 6: 'S' }[e.key]; if (!k) return; e.preventDefault(); drop(i, k); });
+    });
+    host._sort = { BOX: BOX, W: W, H: H, cards: cards, st: st, drop: drop, home: function (i) { return G[i]._home; }, center: function (k) { var b = BOX[k]; return k === 'S' ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + 30] : k === 'H' ? [(BOX.R[2] + b[2]) / 2, (b[1] + b[3]) / 2 + 30] : k === 'R' ? [(b[0] + BOX.H[0]) / 2, (b[1] + b[3]) / 2 + 30] : [(b[0] + ({ Q: BOX.T, T: BOX.P, P: BOX.R }[k][0])) / 2, (b[1] + b[3]) / 2 + 40]; } };
+    draw();
+    if (st.done) { host.classList.add('done'); say('ok', 'Every card is in its smallest box.'); }
+    else say('', cards.length > 1 ? 'Drag each card into the smallest box it belongs in.' : 'Drag the card into the smallest box it belongs in.');
+  }
+
   /* ── same amount: shade hundredths, then cut each into 10 thousandths ── */
   function Hund(host) {
     if (!host) return;
@@ -1405,7 +1720,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function predictionBack() {
     var box = $('#bd-predict-back'); if (!box) return;
     if (CFG.predict) { var P = CFG.predict, sh = function () { box.style.display = 'grid'; box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + P.html(ST[P.key || 'w1-predict']) + '</div>'; };
-      document.addEventListener('bd-done', function (e) { if (e.target.id === P.on || (e.target.closest && e.target.closest('#' + P.on))) sh(); }); document.addEventListener('bd-check', function () { setTimeout(function () { if (P.onSteps && stepsDone(P.onSteps)) sh(); }, 80); });
+      document.addEventListener('bd-done', function (e) { if (e.target.id === P.on || (e.target.closest && e.target.closest('#' + P.on))) sh(); else setTimeout(function () { if (P.onSteps && stepsDone(P.onSteps)) sh(); }, 80); });   /* a job that ends on a hands-on piece (5.11.05's sort) */ document.addEventListener('bd-check', function () { setTimeout(function () { if (P.onSteps && stepsDone(P.onSteps)) sh(); }, 80); });
       if ((ST['disc-' + P.on] && ST['disc-' + P.on].done) || (ST['sh-' + P.on] && ST['sh-' + P.on].done) || (ST['pt-' + P.on] && ST['pt-' + P.on].s >= 3) || (P.onSteps && ST['st-' + P.onSteps] === -1)) sh(); return; }
     function show() { var p = ST['w1-predict']; var map = { one: 'one digit', two: 'two digits', three: 'three digits', ns: 'you weren’t sure yet' };
       box.innerHTML = '<div class="bd-face" style="width:64px;height:64px">' + face('') + '</div><div><b>' + G().name + ':</b> ' + (p ? (p === 'ns' ? 'Before you zoomed, you weren’t sure. ' : 'Before you zoomed, you thought we would need ' + map[p] + ' after the point. ') : '') + 'You needed <b>three</b>: 2 tenths, 5 hundredths and 3 thousandths. What do you think now: why did it take three zooms?</div>'; }
@@ -2069,7 +2384,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -2143,6 +2458,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (host && host.classList.contains('bd-tri')) { var ct = $('.cue', host); if (ct && shown(ct)) return ct; }
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
+    /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -2172,7 +2489,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -2180,7 +2497,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -2189,7 +2506,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

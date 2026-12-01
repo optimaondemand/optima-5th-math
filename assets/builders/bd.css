@@ -736,3 +736,17 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-rtear .tc.ok .tcbody{cursor:default}.bd-rtear .tc.ok .tcknob{display:none}
 .bd-rtear .tcknob:focus-visible circle,.bd-rtear .tcbody:focus-visible{outline:none;stroke:#1f3f8f;stroke-width:3}
 .bd-rtear .tcbody:focus:not(:focus-visible),.bd-rtear .tcknob:focus:not(:focus-visible){outline:none}
+/* the four-sided stone (5.11.05): ruler, set square, and the set square sliding along the ruler for parallel sides */
+.bd-quad{max-width:600px;margin:6px auto 0}
+.bd-quad.done .trhdl,.bd-quad.done .tqhdl{display:none}
+.bd-quad.done .trbody,.bd-quad.done .tqbody{cursor:default}
+/* the family of four-sided shapes (5.11.05): drag each card into the smallest box it fits */
+.bd-sort{max-width:620px;margin:6px auto 0}
+.bd-osvg{display:block;width:100%;height:auto;touch-action:none}
+.bd-osvg .socard{cursor:grab;touch-action:none}
+.bd-osvg .socard:active{cursor:grabbing}
+.bd-osvg .socard.ok{cursor:default}
+.bd-osvg .socard.ok rect{stroke:#1e7a4c;stroke-width:3}
+.bd-osvg .socard:focus-visible rect{outline:none;stroke:#1f3f8f;stroke-width:4}
+.bd-osvg .socard:focus:not(:focus-visible){outline:none}
+.bd-osvg .socard.cue rect{stroke:#F2B705;stroke-width:3}

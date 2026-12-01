@@ -87,6 +87,18 @@ window.OAOFrame = window.OAOFrame || (function () {
     '<path d="M76 65h11M76 70h11M76 75h7" stroke="#6b5120" stroke-width="1.4"/>' +
     '</svg>';
 
+  var GALI = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Galileo">' +
+    '<rect width="100" height="100" fill="#cdd6e4"/><circle cx="50" cy="50" r="46" fill="#e4e9f1"/>' +
+    '<path d="M16 100c3-21 15-31 34-32s31 11 34 32z" fill="#1d1d24"/>' +
+    '<path d="M38 72h24l-4 8H42z" fill="#f4f1ea"/>' +
+    '<path d="M43 60h14v13H43z" fill="#d9a77c"/>' +
+    '<ellipse cx="50" cy="44" rx="15" ry="18" fill="#e3b48a"/>' +
+    '<path d="M35 40c0-14 7-21 15-21s15 7 15 21c-3-7-8-10-15-10s-12 3-15 10z" fill="#8a4a24"/>' +
+    '<path d="M37 50c2 12 7 18 13 18s11-6 13-18c-3 5-7 7-13 7s-10-2-13-7z" fill="#9a5628"/>' +
+    '<circle cx="44" cy="44" r="1.8" fill="#3a2414"/><circle cx="56" cy="44" r="1.8" fill="#3a2414"/>' +
+    '<path d="M72 78a16 16 0 0 1 16-16v16z" fill="#c9a24a" stroke="#7a5a12" stroke-width="1.5"/><path d="M72 78l14-12" stroke="#7a5a12" stroke-width="1"/>' +
+    '</svg>';
+
   /* ── the guide, by unit ─────────────────────────── */
   var GUIDES = {
     9: { name: 'Hemiunu', role: 'Master builder', fallback: HEMI,
@@ -94,7 +106,10 @@ window.OAOFrame = window.OAOFrame || (function () {
          askAria: 'Ask Hemiunu for help', cardAria: 'Hemiunu’s help' },
     10: { name: 'Vespasian', role: 'Emperor and master builder', fallback: VESP,
          guideAlt: 'Vespasian, the emperor who began the Colosseum, holding his tally tablet',
-         askAria: 'Ask Vespasian for help', cardAria: 'Vespasian’s help' }
+         askAria: 'Ask Vespasian for help', cardAria: 'Vespasian’s help' },
+    11: { name: 'Galileo', role: 'Mathematician', fallback: GALI,
+         guideAlt: 'Galileo, the young mathematician of Pisa, holding a brass quadrant for measuring angles',
+         askAria: 'Ask Galileo for help', cardAria: 'Galileo’s help' }
   };
   function G() { return GUIDES[CFG.unit || 9] || GUIDES[9]; }
 
@@ -282,6 +297,85 @@ window.OAOFrame = window.OAOFrame || (function () {
     return svg;
   }
 
+
+  /* ═══ Unit 11: the Leaning Tower of Pisa (Galileo measures it) ═════════
+     The tower is already built (1173–1372). Each day adds one layer of Galileo's chalk measurements:
+     0 piazza · 1 pegs and cord at the base · 2 plumb line · 3 lean triangle · 4 angle arcs · 5 windows outlined ·
+     6 a four-sided stone · 7 its diagonal · 8 the measured drawing pinned up · 9 finished (dusk). */
+  var TW_STAGES = [
+    ['Day 0', 'The piazza'], ['5.11.01', 'Angles measured'], ['5.11.02', 'Plumb line hung'], ['5.11.03', 'Triangles sorted'], ['5.11.04', '180° checked'],
+    ['5.11.05', 'Windows sorted'], ['5.11.06', 'Stones measured'], ['5.11.07', '360° checked'], ['5.11.08', 'Plan drawn'], ['Finale', 'The tower measured']];
+  var Tbx = 560, Tby = 372, TW = 112, TH = 262, TLEAN = 8;                   // base centre, width, height, lean in degrees (drawn, not a measurement)
+  function tpt(u, v) {                                                     // u across (-1 left … 1 right), v up (0 base … 1 top) → page point on the leaning tower
+    var a = TLEAN * Math.PI / 180, x = u * TW / 2, y = -v * TH;
+    return [Tbx + x * Math.cos(a) - y * Math.sin(a), Tby + x * Math.sin(a) + y * Math.cos(a)];
+  }
+  function drawTower(svg, stage, o) {
+    o = o || {}; svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 1000 440');
+    var defs = NS('defs', {}, svg), dusk = stage >= 9, ink = '#1f5fbf';
+    var sky = NS('linearGradient', { id: o.id + 'tsky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [[0, dusk ? '#2f4a86' : '#7fa6d6'], [.6, dusk ? '#e8925c' : '#dbe7f4'], [1, dusk ? '#ffd79a' : '#eef1e6']].forEach(function (c) { NS('stop', { offset: c[0], 'stop-color': c[1] }, sky); });
+    NS('rect', { width: 1000, height: 440, fill: 'url(#' + o.id + 'tsky)' }, svg);
+    NS('circle', { cx: dusk ? 860 : 150, cy: dusk ? 250 : 70, r: dusk ? 42 : 26, fill: dusk ? '#ffe9b4' : '#fff8e2', opacity: .95 }, svg);
+    NS('path', { d: 'M0 300 C150 270 300 292 460 278 C640 262 800 290 1000 272 L1000 330 L0 330Z', fill: '#9fb08a', opacity: .7 }, svg);   // the Pisan hills
+    // the cathedral, low and long, to the left
+    var cg = NS('g', { opacity: .9 }, svg);
+    NS('path', { d: 'M90 372 V300 H330 V372Z', fill: '#efe6d2', stroke: '#b9a77f', 'stroke-width': 2 }, cg);
+    NS('path', { d: 'M150 300 V270 H270 V300', fill: '#f3ecdc', stroke: '#b9a77f', 'stroke-width': 2 }, cg);
+    NS('path', { d: 'M180 270 Q210 232 240 270Z', fill: '#e9dcc0', stroke: '#b9a77f', 'stroke-width': 2 }, cg);
+    for (var ca = 0; ca < 9; ca++) NS('path', { d: 'M' + (104 + ca * 26) + ' 362 V336 q8 -10 16 0 V362', fill: 'none', stroke: '#c8b88f', 'stroke-width': 1.6 }, cg);
+    // the green lawn of the piazza
+    NS('path', { d: 'M0 368 C300 360 700 378 1000 364 L1000 440 L0 440Z', fill: '#7fae5f' }, svg);
+    NS('path', { d: 'M0 392 C320 386 700 400 1000 390', stroke: '#e9e2cf', 'stroke-width': 10, fill: 'none', opacity: .7 }, svg);
+    // the tower: 6 arcaded stories + the tall ground story + the narrower bell chamber
+    var g = NS('g', {}, svg), P = function (u, v) { var p = tpt(u, v); return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+    var BELL = .88;
+    NS('path', { d: 'M' + P(-1, 0) + ' L' + P(1, 0) + ' L' + P(1, BELL) + ' L' + P(-1, BELL) + 'Z', fill: '#f4efe3', stroke: '#a89a78', 'stroke-width': 2 }, g);
+    NS('path', { d: 'M' + P(-.72, BELL) + ' L' + P(.72, BELL) + ' L' + P(.72, 1) + ' L' + P(-.72, 1) + 'Z', fill: '#efe8d8', stroke: '#a89a78', 'stroke-width': 2 }, g);
+    var bands = [0, .2, .3, .4, .5, .6, .7, .8, BELL];
+    for (var b = 1; b < bands.length; b++) {
+      NS('path', { d: 'M' + P(-1.06, bands[b]) + ' L' + P(1.06, bands[b]), stroke: '#a89a78', 'stroke-width': 2.4 }, g);
+      var n = b === 1 ? 5 : 7;
+      for (var k = 0; k < n; k++) {
+        var u0 = -0.9 + (1.8 / n) * k, u1 = u0 + 1.8 / n * .72, v0 = bands[b - 1] + .012, v1 = bands[b] - (b === 1 ? .05 : .02);
+        NS('path', { d: 'M' + P(u0, v0) + ' L' + P(u0, v1) + ' Q' + P((u0 + u1) / 2, v1 + .03) + ' ' + P(u1, v1) + ' L' + P(u1, v0), fill: b === 1 ? '#e6dcc4' : '#d6c9a8', stroke: '#b3a47f', 'stroke-width': 1 }, g);
+      }
+    }
+    for (var bk = 0; bk < 4; bk++) { var u2 = -0.6 + .32 * bk; NS('path', { d: 'M' + P(u2, BELL + .015) + ' L' + P(u2, .975) + ' L' + P(u2 + .18, .975) + ' L' + P(u2 + .18, BELL + .015) + 'Z', fill: '#bfae86' }, g); }
+    // Galileo's chalk measurements, one layer per day
+    var m = NS('g', { stroke: ink, fill: 'none', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, svg);
+    var top = tpt(0, 1), base = tpt(0, 0), foot = [top[0], Tby];
+    if (stage >= 1) NS('path', { d: 'M' + (Tbx - 120) + ' ' + (Tby + 6) + ' H' + (Tbx + 150), 'stroke-dasharray': '10 6' }, m);
+    if (stage >= 2) { NS('path', { d: 'M' + top[0] + ' ' + (top[1] - 6) + ' V' + (Tby - 2) }, m); NS('circle', { cx: top[0], cy: Tby - 8, r: 6, fill: ink }, m); }
+    if (stage >= 3) NS('path', { d: 'M' + base[0] + ' ' + base[1] + ' L' + top[0] + ' ' + top[1] + ' M' + base[0] + ' ' + base[1] + ' H' + foot[0], 'stroke-width': 3 }, m);
+    if (stage >= 4) { NS('path', { d: 'M' + (base[0]) + ' ' + (base[1] - 46) + ' A46 46 0 0 1 ' + tpt(0, 46 / TH)[0].toFixed(1) + ' ' + tpt(0, 46 / TH)[1].toFixed(1) }, m);
+      NS('path', { d: 'M' + (foot[0] - 16) + ' ' + foot[1] + ' V' + (foot[1] - 16) + ' H' + foot[0] }, m); }
+    if (stage >= 5) [[-0.9, .21, -0.66, .29], [.4, .51, .64, .59]].forEach(function (r) { NS('path', { d: 'M' + P(r[0], r[1]) + ' L' + P(r[2], r[1]) + ' L' + P(r[2], r[3]) + ' L' + P(r[0], r[3]) + 'Z', 'stroke-dasharray': '6 4' }, m); });
+    if (stage >= 6) NS('path', { d: 'M' + P(-.5, .02) + ' L' + P(-.1, .02) + ' L' + P(-.16, .12) + ' L' + P(-.46, .12) + 'Z', 'stroke-width': 3 }, m);
+    if (stage >= 7) NS('path', { d: 'M' + P(-.5, .02) + ' L' + P(-.16, .12), 'stroke-dasharray': '5 4' }, m);
+    if (stage >= 8 && !o.thumb) {                                           // the measured drawing, pinned on a board beside the tower
+      var bd = NS('g', {}, svg);
+      NS('rect', { x: 790, y: 210, width: 150, height: 150, rx: 4, fill: '#f8f1dc', stroke: '#8a6f44', 'stroke-width': 3 }, bd);
+      NS('path', { d: 'M865 345 L873 232 M842 345 L850 232 M888 345 L896 232 M842 345 H888 M850 232 H896 M830 345 H905', stroke: ink, 'stroke-width': 2, fill: 'none' }, bd);
+      NS('path', { d: 'M865 345 V232', stroke: ink, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }, bd);
+    }
+    if (stage === 1 || o.stakes) {                                          // day 1: four measuring pegs and a cord around the base
+      var cord = NS('path', { d: 'M' + (Tbx - 120) + ' ' + (Tby + 6) + ' H' + (Tbx + 150), fill: 'none', stroke: '#6b3d12', 'stroke-width': 2.6, class: 'cord' }, g);
+      if (!o.static) { cord.setAttribute('stroke-dasharray', 1500); cord.setAttribute('stroke-dashoffset', o.drawCords ? 0 : 1500); }
+      [[Tbx - 120, Tby + 6], [Tbx - 40, Tby + 6], [Tbx + 70, Tby + 6], [Tbx + 150, Tby + 6]].forEach(function (pt, i) {
+        var st = NS('g', { class: 'stake', 'data-i': i, transform: 'translate(' + pt[0] + ',' + pt[1] + ')' }, svg);
+        NS('circle', { cx: 6, cy: -14, r: 24, fill: 'transparent' }, st);
+        NS('rect', { x: -3, y: -30, width: 6, height: 32, fill: '#7a4b1b' }, st);
+        NS('path', { d: 'M3 -30 l16 6 -16 6z', fill: ink }, st);
+      });
+    }
+    if (!o.thumb && stage >= 1 && stage < 9) {                              // Galileo's helpers at work on the lawn
+      [[Tbx - 170, 386], [Tbx + 190, 390], [Tbx + 230, 384]].forEach(function (q) { NS('g', { transform: 'translate(' + q[0] + ',' + q[1] + ')' }, svg).innerHTML = '<circle r="3" cy="-14" fill="#2a2a33"/><path d="M0 -11 v8 m0 0 l-3 7 m3 -7 l3 7 m-6 -12 h6" stroke="#2a2a33" stroke-width="2"/>'; });
+    }
+    return svg;
+  }
+
   /* ── the build site, by unit ─────────────────────── */
   var SITES = {
     9: { draw: drawPyramid, stages: PY_STAGES, days: 8, last: 9, name: 'the Great Pyramid',
@@ -296,7 +390,13 @@ window.OAOFrame = window.OAOFrame || (function () {
          stakeDone: 'Both axes are marked. The cord pulls the oval true.',
          stakeLab: 'Day 1 done: the oval is staked.',
          ghost: function (i, n) { var th = (26 + i * (128 / Math.max(1, n - 1))) * Math.PI / 180;
-           return [Ccx + Crx * Math.cos(Math.PI - th), Ccy + Cry * Math.sin(th) - 8]; } }
+           return [Ccx + Crx * Math.cos(Math.PI - th), Ccy + Cry * Math.sin(th) - 8]; } },
+    11: { draw: drawTower, stages: TW_STAGES, days: 8, last: 9, name: 'the Leaning Tower of Pisa',
+         peek: 'Peek at the tower, fully measured', lastLab: 'The last day of Unit 11',
+         stakeAria: 'Drive measuring peg ', stakeTodo: 'Tap each peg to drive it in along the base of the tower',
+         stakeDone: 'All four pegs are in. The cord marks a straight line along the base.',
+         stakeLab: 'Day 1 done: the base line is marked.',
+         ghost: function (i, n) { return tpt(i % 2 ? .75 : -.75, .16 + i * (.62 / Math.max(1, n - 1))); } }
   };
   function S() { return SITES[CFG.unit || 9] || SITES[9]; }
   function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
@@ -685,6 +785,67 @@ window.OAOFrame = window.OAOFrame || (function () {
         '<line x1="30" y1="18" x2="769" y2="18" stroke="#1f3f8f" stroke-width="2"/><path d="M30 12 v12 M769 12 v12" stroke="#1f3f8f" stroke-width="2"/><rect x="345" y="4" width="110" height="26" rx="4" fill="#fff"/><text x="400" y="23" text-anchor="middle" font-size="18" font-weight="900" fill="#1f3f8f">168 mm</text></svg>';
     });
   }
+
+  /* ── the protractor (Unit 11, 1 Dec 2026): an angle with a double-scale protractor already laid on it.
+       <div class="bd-prot" id="p1" data-deg="65" data-zero="right|left" [data-name="the stair angle"]></div>
+       The centre sits on the vertex and one ray lies along 0. The student taps the scale where the other ray crosses.
+       Outer numbers count up from the right (0 at the right), inner numbers count up from the left.
+       A tap on the ray but on the other scale gets the wrong-scale message; a tap away from the ray names the mark tapped.
+       State: ST['prot-'+id] = {done}. Adds .done and fires bd-done like the meter stick. ── */
+  function Prot(host) {
+    var id = host.id, deg = Math.max(1, Math.min(179, +host.getAttribute('data-deg') || 45)), zr = host.getAttribute('data-zero') !== 'left';
+    var nm = host.getAttribute('data-name') || 'the angle', key = 'prot-' + id, st = ST[key] || {};
+    var cx = 260, cy = 262, R = 232, rayT = zr ? deg : 180 - deg;           // rayT: the moving ray's direction, counted from the right
+    function xy(t, r) { var a = t * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+    function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    var svg = NS('svg', { viewBox: '0 0 520 300', class: 'bd-rsvg bd-psvg', role: 'application', tabindex: 0,
+      'aria-label': 'A protractor laid on ' + nm + '. Its centre is on the vertex and the bottom ray is on 0. Tap the scale where the other ray crosses it. Arrow keys move along the scale, Up and Down switch scales, Enter picks.' }, host);
+    NS('path', { d: 'M' + (cx - R) + ' ' + cy + ' A' + R + ' ' + R + ' 0 0 1 ' + (cx + R) + ' ' + cy + 'Z', fill: 'rgba(214,232,250,.72)', stroke: '#5b7fae', 'stroke-width': 2 }, svg);
+    NS('path', { d: 'M' + (cx - 128) + ' ' + cy + ' A128 128 0 0 1 ' + (cx + 128) + ' ' + cy, fill: 'none', stroke: '#9db5d6', 'stroke-width': 1.2 }, svg);
+    for (var t = 0; t <= 180; t++) {
+      var big = t % 10 === 0, mid = t % 5 === 0, L = big ? 18 : mid ? 12 : 7;
+      NS('path', { d: 'M' + f(xy(t, R)) + ' L' + f(xy(t, R - L)), stroke: '#2b4d7a', 'stroke-width': big ? 1.6 : 1 }, svg);
+      if (big) {
+        var po = xy(t, R - 32), pi = xy(t, R - 58);
+        NS('text', { x: po[0], y: po[1] + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#14213D', class: 'so', text: t }, svg);
+        NS('text', { x: pi[0], y: pi[1] + 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#9a6a12', class: 'si', text: 180 - t }, svg);
+      }
+    }
+    // the two rays and the vertex
+    var base = zr ? 0 : 180;
+    NS('path', { d: 'M' + cx + ' ' + cy + ' L' + f(xy(base, R + 22)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    NS('path', { d: 'M' + cx + ' ' + cy + ' L' + f(xy(rayT, R + 22)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    NS('circle', { cx: cx, cy: cy, r: 5, fill: '#C7922C' }, svg);
+    var arc = NS('path', { d: '', fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, svg), alab = NS('text', { 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 900, fill: '#1e7a4c' }, svg);
+    var mark = NS('g', {}, svg), fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function showArc() {
+      var a0 = Math.min(base, rayT), a1 = Math.max(base, rayT), p0 = xy(a0, 70), p1 = xy(a1, 70), pm = xy((a0 + a1) / 2, 96);
+      arc.setAttribute('d', 'M' + f(p0) + ' A70 70 0 0 0 ' + f(p1)); alab.setAttribute('x', pm[0]); alab.setAttribute('y', pm[1] + 6); alab.textContent = deg + '°';
+    }
+    function dot(t, outer, ok) { mark.innerHTML = ''; var p = xy(t, outer ? R - 32 : R - 58); NS('circle', { cx: p[0], cy: p[1], r: 13, fill: 'none', stroke: ok ? '#1e7a4c' : '#b03a2e', 'stroke-width': 3 }, mark); }
+    function done() { host.classList.add('done'); showArc(); fb.className = 'bd-fb ok'; fb.textContent = 'Yes! ' + deg + '°. You read the scale that starts at 0 on the bottom ray.'; }
+    function pick(t, outer) {
+      t = Math.max(0, Math.min(180, Math.round(t)));
+      var read = outer ? t : 180 - t, near = Math.abs(t - rayT) <= 3, rightScale = outer === zr;
+      if (near && rightScale) { dot(rayT, outer, true); st.done = 1; ST[key] = st; save(); done(); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return; }
+      dot(t, outer, false); fb.className = 'bd-fb bad';
+      if (near) fb.textContent = 'That reads ' + (outer ? rayT : 180 - rayT) + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but that scale starts at 0 on the other side. Use the scale whose 0 sits on the flat bottom ray, and count up from there.';
+      else fb.textContent = 'That mark is ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale. Find where the slanted ray crosses the scale, then read that mark.';
+    }
+    svg.addEventListener('click', function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 520, y = (e.clientY - r.top) / r.height * 300;
+      var dx = x - cx, dy = cy - y, d = Math.sqrt(dx * dx + dy * dy); if (dy < -8 || d < 120 || d > R + 30) return;
+      pick(Math.atan2(Math.max(0, dy), dx) * 180 / Math.PI, d > R - 45);
+    });
+    var kt = 90, ko = zr; svg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { kt = Math.min(180, kt + 1); } else if (e.key === 'ArrowRight') { kt = Math.max(0, kt - 1); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ko = !ko; } else if (e.key === 'Enter' || e.key === ' ') { pick(kt, ko); e.preventDefault(); return; } else return;
+      e.preventDefault(); mark.innerHTML = ''; var p = xy(kt, ko ? R - 32 : R - 58); NS('circle', { cx: p[0], cy: p[1], r: 13, fill: 'none', stroke: '#1f3f8f', 'stroke-width': 3 }, mark);
+      fb.className = 'bd-fb'; fb.textContent = (ko ? 'Outer' : 'Inner') + ' scale, ' + (ko ? kt : 180 - kt) + '°';
+    });
+    if (st.done) { dot(rayT, zr, true); done(); }
+  }
+
   /* ── same amount: shade hundredths, then cut each into 10 thousandths ── */
   function Hund(host) {
     if (!host) return;
@@ -1396,9 +1557,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     draw(st.s ? undefined : '');
   }
 
-  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point };
+  window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });

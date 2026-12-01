@@ -768,3 +768,11 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-osvg .socard:focus-visible rect{outline:none;stroke:#1f3f8f;stroke-width:4}
 .bd-osvg .socard:focus:not(:focus-visible){outline:none}
 .bd-osvg .socard.cue rect{stroke:#F2B705;stroke-width:3}
+
+/* leveling (5.12.01): stacks of sacks, patches and buckets; jars that pour */
+.bd-level{max-width:640px;margin:6px auto 0}
+.bd-lsvg{touch-action:none;user-select:none}.bd-lsvg .lstack{cursor:grab;outline:none}.bd-lsvg .lstack:active{cursor:grabbing}
+.bd-lsvg .lstack:focus-visible>rect:first-child,.bd-lsvg .lstack.held>rect:first-child{stroke:#1f3f8f;stroke-width:3;stroke-dasharray:6 4;fill:rgba(31,63,143,.05)}
+.bd-lsvg .lstack.cue>rect:first-child{stroke:#F2B705;stroke-width:3;stroke-dasharray:6 4}
+.bd-lsvg .litem.lifting,.bd-lsvg .lstack.lift>path,.bd-lsvg .lstack.lift>rect:not(:first-child){opacity:.25}
+.bd-level.done .lstack{cursor:default}

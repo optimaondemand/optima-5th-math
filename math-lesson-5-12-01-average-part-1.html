@@ -1,96 +1,34 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Optima Academy Online — Grade 5 Math Lesson 5.12.01</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
-*{box-sizing:border-box;margin:0;padding:0} body{font-family:'Nunito','Century Gothic',Verdana,sans-serif;background:#F0F2F8;color:#0E1C42;line-height:1.6}.page-wrap{max-width:920px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(14,28,66,.08)}
-.progress-wrap{position:sticky;top:0;z-index:200;background:#0E1C42;padding:8px 20px 10px;display:flex;align-items:center;gap:14px}.progress-label{font-size:12px;color:#F5C518;font-weight:800;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}.progress-track{flex:1;height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#B87333,#2DB87A,#F5C518);border-radius:10px;transition:width .4s}.progress-pct{font-size:13px;color:#F5C518;font-weight:800;min-width:36px;text-align:right}
-.header{background:#0E1C42;border-bottom:6px solid #55C8E8;padding:20px 28px 18px;position:relative;overflow:hidden}.header::after{content:'';position:absolute;bottom:6px;left:0;right:0;height:3px;background:linear-gradient(90deg,#55C8E8,#7FD8F0,#55C8E8)}.header-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}.header-logo{width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}.header-logo img{width:48px;height:38px;display:block}.header-org{font-size:22px;color:#fff;font-weight:800;line-height:1.15}.header-sub{font-size:11px;color:#55C8E8;letter-spacing:.5px}.header-title{font-family:'Lora',Georgia,serif;font-size:28px;color:#fff;font-weight:700;line-height:1.2;margin-bottom:10px}.header-title em{color:#A0E8DA;font-style:italic}.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(85,200,232,.15);border:1.5px solid rgba(85,200,232,.35);border-radius:28px;padding:6px 16px}.header-badge-icon{font-size:22px}.header-badge-text{font-size:18px;color:#fff;font-weight:800}
-.quote-strip{background:linear-gradient(135deg,#FFF8F0,#FFF3DC);border-bottom:2px solid #F5E6C8;padding:14px 28px;text-align:center}.quote-strip-text{font-family:'Lora',Georgia,serif;font-size:16px;font-style:italic;color:#5A4A3A;line-height:1.6}.quote-strip-attr{font-size:11px;color:#7A88A8;font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}.info-strip{display:flex;flex-wrap:wrap;background:#fff;border-bottom:2px solid #E2E8F4}.info-cell{flex:1;min-width:150px;padding:12px 16px;border-right:1px solid #E2E8F4;display:flex;align-items:center;gap:10px}.info-cell:last-child{border-right:none}.info-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.info-label{font-size:10px;color:#7A88A8;text-transform:uppercase;letter-spacing:.5px;font-weight:700}.info-value{font-size:16px;color:#0E1C42;font-weight:800;line-height:1.2}.info-detail{font-size:11px;color:#3A4A6B;line-height:1.3}.explorer-strip{display:flex;align-items:center;gap:16px;padding:12px 28px;background:linear-gradient(135deg,#1A2340,#0E1C42);border-bottom:3px solid #B87333}.explorer-compass{font-size:28px;flex-shrink:0}.explorer-mission-label{font-size:10px;color:#F5C518;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:2px}.explorer-mission-text{font-size:15px;color:#fff;font-weight:700;line-height:1.3}
-.intro-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 28px 4px}.intro-card{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04)}.intro-card-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid}.intro-card-head-icon{width:40px;height:40px;border-radius:50%;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.intro-card-head-label{font-size:10px;color:#7A88A8;text-transform:uppercase;letter-spacing:.8px;font-weight:700}.intro-card-head-title{font-size:18px;color:#0E1C42;font-weight:800;line-height:1.2}.intro-card-body{padding:14px 18px}.intro-card-body p{font-size:15px;color:#3A4A6B;line-height:1.65;margin-bottom:8px}.obj-line{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:#0E1C42;line-height:1.55;margin-bottom:8px}.obj-icon{flex-shrink:0;font-size:17px}.theme-question .intro-card-head{background:#FFF8E6;border-color:#F5E6C8}.theme-question .intro-card-head-icon{background:#F5C518}.theme-objectives .intro-card-head{background:#FFF3DC;border-color:#E6C09A}.theme-objectives .intro-card-head-icon{background:#B87333}.need-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 28px 18px}.need-strip-label{font-size:13px;color:#3A4A6B;font-weight:700;white-space:nowrap}.need-chip{display:inline-flex;align-items:center;gap:5px;background:#E3F8ED;border:1.5px solid #B8E8CF;border-radius:20px;padding:5px 12px;font-size:13px;color:#0E1C42;font-weight:700}
-.tab-bar{position:sticky;top:38px;z-index:100;background:#fff;border-bottom:3px solid #E2E8F4;display:flex;overflow-x:auto;box-shadow:0 -4px 0 0 #0E1C42}.tab-btn{flex:1;min-width:130px;padding:12px 8px 11px;background:transparent;border:none;border-bottom:4px solid transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:#7A88A8;cursor:pointer;transition:all .2s;white-space:nowrap;line-height:1.3;text-align:center}.tab-btn:hover{color:#0E1C42;background:#FFF8F0}.tab-btn.active{color:#0E1C42;border-bottom-color:#B87333;background:#fff}.tab-panel{display:none;padding:24px 28px 36px}.tab-panel.active{display:block}
-/* ═══ VIDEO PLACEHOLDER ═══ */
-.video-placeholder-wrap {
-  display: none;
-  border-radius: 14px; overflow: hidden; margin: 0 0 18px;
-  border: 2px dashed rgba(107,63,160,0.4);
-  background: linear-gradient(135deg, #0E1C42, #1A2D5A);
-}
-.video-placeholder-inner {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 28px 20px;
-}
-.video-placeholder-inner .vp-icon { font-size: 34px; margin-bottom: 6px; }
-.video-placeholder-inner .vp-label {
-  font-size: 10px; color: #F5C518; text-transform: uppercase;
-  letter-spacing: 2px; font-weight: 800; margin-bottom: 4px;
-}
-.video-placeholder-inner .vp-title {
-  font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 8px;
-}
-.video-placeholder-inner .vp-slot {
-  font-family: monospace; font-size: 11px; color: #6B3FA0;
-  background: rgba(107,63,160,0.15);
-  padding: 3px 10px; border-radius: 4px;
-}
-.video-placeholder-inner .vp-notes {
-  font-size: 12px; color: rgba(255,255,255,0.8); font-style: italic;
-  margin-top: 10px; text-align: left; padding: 10px 12px;
-  background: rgba(0,0,0,0.25); border-radius: 6px; border-left: 3px solid #6B3FA0;
-}
-.activity{background:#fff;border:2px solid #E2E8F4;border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04)}.activity.bl-violet{border-left:6px solid #6B3FA0}.activity.bl-green{border-left:6px solid #2DB87A}.activity.bl-yellow{border-left:6px solid #F5C518}.activity.bl-orange{border-left:6px solid #E07B39}.activity.bl-slate{border-left:6px solid #3A6B9A}.activity.bl-navy{border-left:6px solid #0E1C42}.activity.bl-bronze{border-left:6px solid #B87333}.activity-head{display:flex;align-items:center;gap:12px;padding:14px 20px 14px 18px;border-bottom:1.5px solid #E2E8F4}.activity-num{width:38px;height:38px;border-radius:14px;color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}.activity-title{font-size:19px;color:#0E1C42;font-weight:800;line-height:1.2}.activity-sub{font-size:12px;color:#7A88A8}.activity-time{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;margin-left:auto}.activity-body{padding:18px 22px}.activity-body p{font-size:17px;color:#3A4A6B;line-height:1.75;margin-bottom:12px}.callout{border-radius:14px;padding:16px 18px;display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.callout-icon{font-size:28px;flex-shrink:0;margin-top:2px}.callout p{font-size:16px;color:#0E1C42;line-height:1.65;margin:0}.callout-info{background:#EAF8FD;border:2px solid #D6F2FB}.callout-think{background:#FFF8E6;border:2px solid #F5E6C8}.callout-tip{background:#E3F8ED;border:2px solid #B8E8CF}.key-concept{background:#FFF8F0;border:2px solid #E6C09A;border-radius:14px;padding:16px 18px;margin-bottom:14px}.key-concept-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:8px}.key-concept p{font-size:15px;color:#0E1C42;line-height:1.7;margin-bottom:6px}.socratic-box{background:linear-gradient(135deg,#FFF8F0,#FFF3DC);border:2px solid #E6C09A;border-radius:14px;padding:16px 18px;margin-bottom:14px}.socratic-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}.socratic-q{font-size:16px;color:#0E1C42;line-height:1.7;font-style:italic;margin-bottom:8px}.journal-label{font-size:13px;color:#3A4A6B;font-weight:700;margin:10px 0 4px;display:flex;align-items:center;gap:6px}.journal-box,.answer-box{width:100%;min-height:80px;border:2px solid #E2E8F4;border-radius:12px;padding:12px 14px;font-family:'Nunito',sans-serif;font-size:15px;color:#0E1C42;resize:vertical;transition:border-color .2s;line-height:1.6}.answer-box{min-height:auto;resize:none}.journal-box:focus,.answer-box:focus{outline:none;border-color:#B87333;box-shadow:0 0 0 3px rgba(184,115,51,.12)}.saved-dot{width:8px;height:8px;border-radius:50%;background:#E2E8F4;display:inline-block;transition:background .3s}.saved-dot.saved{background:#2DB87A}.check-btn,.purple-btn,.green-btn,.orange-btn,.bronze-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:10px}.check-btn{background:#3A6B9A}.purple-btn{background:#6B3FA0}.green-btn{background:#2DB87A}.orange-btn{background:#E07B39}.bronze-btn{background:#B87333}.reveal-box,.feedback-branch{display:none;background:#E3F8ED;border:2px solid #B8E8CF;border-radius:12px;padding:14px 16px;margin-top:10px;font-size:15px;color:#0E1C42;line-height:1.6;font-weight:600}.reveal-box.show,.feedback-branch.show{display:block}.feedback-retry{background:#FFF0E6;border:2px solid #F5C8A0}.task-box{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;padding:16px 18px;margin-bottom:14px}.task-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-bottom:10px}.q-block{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;padding:14px 18px;margin-bottom:14px}.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#B87333;color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}.q-text{font-size:16px;color:#0E1C42;line-height:1.65;margin-bottom:4px}.gathered-box{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;margin-top:24px}.gathered-head{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0E1C42,#1A2D5A);padding:18px 22px}.gathered-head-icon{font-size:32px}.gathered-head-label{font-size:11px;color:#F5C518;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}.gathered-head-title{font-size:18px;color:#fff;font-weight:800}.gathered-body{padding:16px 22px}.gathered-output{width:100%;min-height:180px;border:2px solid #E2E8F4;border-radius:12px;padding:14px;font-family:'Courier New',monospace;font-size:13px;color:#0E1C42;resize:vertical;background:#FAFBFF}.gathered-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tab-next-wrap{text-align:center;padding:24px 0 8px}.tab-transition-voice{font-family:'Lora',Georgia,serif;font-size:15px;font-style:italic;color:#5A4A3A;margin-bottom:12px;line-height:1.6}.tab-next-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B87333,#D4943A);color:#fff;border:none;border-radius:28px;padding:13px 28px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 14px rgba(184,115,51,.3);transition:all .2s}.turn-in-card{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04);margin-top:18px}.turn-in-header{display:flex;align-items:center;gap:14px;background:#EAF8FD;padding:18px 22px;border-bottom:2px solid #D6F2FB}.turn-in-header-icon{font-size:36px}.turn-in-header-label{font-size:11px;color:#1A6B8E;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}.turn-in-header-title{font-family:'Lora',Georgia,serif;font-size:22px;color:#0E1C42;font-weight:700}.turn-in-body{padding:18px 22px 20px}.turn-in-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#FAFBFF;border:1.5px solid #E2E8F4;border-radius:12px;cursor:pointer;transition:.2s;margin-bottom:10px}.turn-in-item.checked{background:#E3F8ED;border-color:#B8E8CF}.turn-in-check{width:26px;height:26px;border-radius:8px;border:2px solid #D8CCF0;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}.turn-in-item.checked .turn-in-check{background:#2DB87A;border-color:#2DB87A;color:#fff}.footer{background:#0E1C42;border-top:4px solid #55C8E8;padding:18px 28px;text-align:center}.footer-main{font-size:14px;color:#fff;margin-bottom:4px}.footer-main span{color:#55C8E8;font-weight:700}.footer-sub{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:2px}.footer-copy{font-size:11px;color:rgba(255,255,255,.3)}
-.vocab-section{background:#fff;border:2px solid #E6C09A;border-left:6px solid #B87333;border-radius:18px;padding:18px 20px 20px;margin:0 0 20px;box-shadow:0 2px 10px rgba(14,28,66,.04)}.vocab-section-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.vocab-section-icon{width:42px;height:42px;border-radius:50%;color:#fff;background:#B87333;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}.vocab-section-label{font-size:11px;color:#B87333;text-transform:uppercase;letter-spacing:.9px;font-weight:900;margin-bottom:3px}.vocab-section-title{font-size:21px;color:#0E1C42;font-weight:900;line-height:1.2}.vocab-section-directions{font-size:15px;color:#3A4A6B;line-height:1.55;font-weight:700;margin:0 0 14px}.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}.flip-card{perspective:900px;height:180px;cursor:pointer}.flip-card-inner{position:relative;width:100%;height:100%;transition:transform .5s ease;transform-style:preserve-3d}.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}.flip-card-front,.flip-card-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 18px;text-align:center;border:2px solid #E2E8F4;box-shadow:0 2px 10px rgba(14,28,66,.06)}.flip-card-front{background:#FAFBFF;border-top:5px solid #B87333}.flip-card-front .fc-emoji{font-size:30px;margin-bottom:8px}.flip-card-front .fc-word{font-size:22px;font-weight:900;color:#0E1C42;margin-bottom:6px;line-height:1.15}.flip-card-front .fc-tap{font-size:11px;color:#B87333;font-weight:900;letter-spacing:.6px;text-transform:uppercase}.flip-card-back{background:linear-gradient(145deg,#0E1C42,#1A2D5A);border-color:#0E1C42;transform:rotateY(180deg)}.flip-card-back .fc-word-back{font-size:11px;color:#55C8E8;text-transform:uppercase;letter-spacing:1px;font-weight:900;margin-bottom:8px}.flip-card-back .fc-def{font-size:15px;color:#fff;line-height:1.5;font-weight:700}.flip-card-back .fc-tap-back{font-size:11px;color:rgba(255,255,255,.55);margin-top:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
-.bubble-row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;align-items:flex-start}.bubble{display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;max-width:340px;background:#fff;border:2px solid #E2E8F4;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(14,28,66,.05);position:relative}.bubble.atlas{border-left:5px solid #55C8E8;background:linear-gradient(135deg,#fff,#F4F8FC)}.bubble.hazel{border-left:5px solid #F5C518;background:linear-gradient(135deg,#fff,#FEFBEB)}.bubble.felix{border-left:5px solid #2DB87A;background:linear-gradient(135deg,#fff,#F4FBF7)}.bubble.cora{border-left:5px solid #E07B39;background:linear-gradient(135deg,#fff,#FFF8F0)}.bubble-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;font-family:'Lora',Georgia,serif}.bubble.atlas .bubble-avatar{background:#55C8E8;color:#0E1C42}.bubble.hazel .bubble-avatar{background:#F5C518;color:#0E1C42}.bubble.felix .bubble-avatar{background:#2DB87A}.bubble.cora .bubble-avatar{background:#E07B39}.bubble-name{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px;color:#B87333}.bubble-text{font-size:14.5px;color:#0E1C42;line-height:1.5;font-weight:600;font-family:'Lora',Georgia,serif;font-style:italic}
-.notice-wonder-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.notice-wonder-box{background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px 14px;min-height:98px}.notice-wonder-box h4{font-size:13px;color:#B87333;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}.visual-equation{font-size:28px;font-weight:900;text-align:center;color:#0E1C42;background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px;margin:10px 0}.strategy-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.strategy-chip{border:2px solid #E2E8F4;background:#fff;border-radius:999px;padding:10px 14px;font-family:'Nunito',sans-serif;font-weight:900;color:#0E1C42;cursor:pointer;transition:.18s}.strategy-chip.selected{border-color:#2DB87A;background:#E3F8ED}
-/* Unit 10 tactile models */.place-rows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.place-row{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;overflow:hidden;min-height:124px}.place-row h4{background:#5A3A24;color:#fff;text-align:center;padding:8px;font-size:12px;text-transform:uppercase}.tray{padding:10px;min-height:80px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;justify-content:center}.piece{width:24px;height:24px;border-radius:8px;background:#D4943A;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}.piece.whole{width:42px;height:42px;background:#B87333}.piece.tenth{background:#D4943A}.piece.hundredth{background:#55C8E8}.piece.thousandth{background:#C9B6FF}.piece.remove{opacity:.35;outline:3px dashed #E07B39}.model-readout{background:#0E1C42;color:#fff;border-radius:16px;padding:14px;text-align:center;margin:14px 0}.model-readout .big-num{font-family:'Lora',Georgia,serif;font-size:34px;font-weight:800;letter-spacing:1px}.algorithm-box{border:2px solid #E2E8F4;background:#FAFBFF;border-radius:16px;padding:14px;font-family:'Courier New',monospace;font-size:23px;line-height:1.45;text-align:right;margin:12px 0}.digit-mat{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.digit-col{border:2px solid #E2E8F4;border-radius:14px;background:#FAFBFF;text-align:center;min-height:95px;overflow:hidden}.digit-col h4{background:#5A3A24;color:#fff;font-size:11px;padding:7px}.digit-val{font-size:30px;font-weight:900;color:#B87333;padding:14px}.shrink-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:16px;padding:18px;margin:12px 0}.bar-shell{height:48px;border:3px solid #5A3A24;border-radius:14px;background:#fff;overflow:hidden}.bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#B87333,#D4943A);transition:width .65s}.area-model{display:grid;grid-template-columns:1.4fr .45fr;grid-template-rows:1.2fr .45fr;width:min(680px,100%);height:340px;border:3px solid #5A3A24;margin:16px auto}.area-cell{border:2px solid #5A3A24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;cursor:pointer;padding:10px}.area-cell.done{box-shadow:inset 0 0 0 5px rgba(45,184,122,.35)}.a1{background:#FFF3DC}.a2{background:#F5D5AA}.a3{background:#EAF8FD}.a4{background:#F0E8FF}.partials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.partial{border:2px solid #E2E8F4;background:#FAFBFF;border-radius:12px;padding:10px;text-align:center;font-weight:900;font-size:13px}#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10000}.page-feedback{display:none;margin:12px 0;padding:12px 14px;border-radius:12px;border:2px solid #F5E6C8;background:#FFF8F0;color:#0E1C42;font-weight:800;line-height:1.45}.page-feedback.show{display:block}.page-feedback.good{background:#E3F8ED;border-color:#B8E8CF}.page-feedback.warn{background:#FFF3DC;border-color:#F5E6C8}@media(max-width:720px){.intro-2col,.place-rows,.digit-mat,.vocab-grid{grid-template-columns:1fr}.tab-panel{padding:20px 18px}.activity-head{align-items:flex-start}.activity-time{display:none}.header-title{font-size:24px}.notice-wonder-grid{grid-template-columns:1fr}.partials{grid-template-columns:1fr}.area-model{height:280px}}
-/* ═══════ STANDARDS TOGGLE BAR ═══════ */
-.standards-toggle-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1a2a3a,#1e3448);padding:10px 28px;cursor:pointer;user-select:none;border-bottom:1px solid rgba(85,200,232,.12);}
-.standards-toggle-bar:hover{background:linear-gradient(135deg,#1e3044,#23394d);}
-.standards-toggle-label{font-size:12px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;font-weight:700;display:flex;align-items:center;gap:8px;}
-.standards-toggle-arrow{font-size:10px;color:rgba(255,255,255,.35);transition:transform .25s ease;}
-.standards-toggle-bar.open .standards-toggle-arrow{transform:rotate(180deg);}
-.standards-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#14212e;border-bottom:1px solid rgba(85,200,232,.08);}
-.standards-panel.open{max-height:200px;}
-.standards-panel-inner{display:flex;gap:32px;padding:14px 28px 16px;flex-wrap:wrap;}
-.standards-group{display:flex;flex-direction:column;gap:6px;}
-.standards-group-label{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;font-weight:700;}
-.standards-codes{font-size:12px;color:rgba(255,255,255,.65);line-height:1.7;font-weight:500;}
-.standards-codes .fl-code{color:#80CBC4;}
-.standards-codes .tx-code{color:#FFD54F;}
-.footer-standards{font-size:10px;color:rgba(255,255,255,.3);margin-top:6px;letter-spacing:.3px;}
-</style>
-<style id="fluencyStyles">
-.fluency-box{background:#fff;border:2px solid #F5C518;border-radius:18px;overflow:hidden;margin-bottom:22px;font-family:'Nunito',sans-serif}
-.fluency-head{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#F5C518,#E8B723);padding:14px 20px;flex-wrap:wrap}
-.fluency-head-icon{font-size:26px;line-height:1}
-.fluency-head-label{font-size:10px;color:#0E1C42;font-weight:800;text-transform:uppercase;letter-spacing:0.5px}
-.fluency-head-title{font-size:15px;color:#0E1C42;font-weight:800}
-.fluency-timer-ui{margin-left:auto;display:flex;align-items:center;gap:10px}
-.fluency-timer-display{font-size:20px;font-weight:800;color:#0E1C42;min-width:52px;text-align:center}
-.fluency-start-btn{background:#0E1C42;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer}
-.fluency-start-btn:disabled{opacity:0.55;cursor:default}
-.fluency-body{padding:16px 20px}
-.fluency-instructions{font-size:13px;color:#4A5568;margin:0 0 12px}
-.fluency-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.fluency-item{display:flex;align-items:center;gap:6px;background:#FAFBFF;border:1.5px solid #E2E8F4;border-radius:10px;padding:8px 10px;flex-wrap:wrap}
-.fluency-item.fluency-correct{border-color:#2DB87A;background:#EAFBF3}
-.fluency-item.fluency-wrong{border-color:#E07B39;background:#FDF1E9}
-.fluency-q{font-size:13px;font-weight:700;color:#0E1C42;white-space:normal}
-.fluency-input{width:64px;border:1.5px solid #CBD5E8;border-radius:6px;padding:4px;font-size:14px;text-align:center;font-family:'Nunito',sans-serif}
-.fluency-input:disabled{background:#F0F2F8}
-.fluency-check-btn{background:#2DB87A;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer}
-.fluency-check-btn:disabled{opacity:0.55;cursor:default}
-.fluency-result{margin-top:10px;font-size:14px;color:#0E1C42;font-weight:700}
-.vfrac{display:inline-flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.05;vertical-align:middle;margin:0 2px}
-.vfrac .vf-num{padding:0 3px;border-bottom:1.5px solid #0E1C42}
-.vfrac .vf-den{padding:0 3px}
-</style><style>
-.progress-fill{background:linear-gradient(90deg,#2F8A9A,#6B3FA0,#F5C518)!important}.explorer-strip{border-bottom-color:#2F8A9A!important}.theme-objectives .intro-card-head-icon,.activity.bl-bronze .activity-num,.bronze-btn{background:#2F8A9A!important}.theme-objectives .intro-card-head{background:#EAF8FD!important;border-color:#D6F2FB!important}.key-concept{background:#EAF8FD!important;border-color:#D6F2FB!important}.key-concept-label,.socratic-label{color:#1A6B8E!important}.tab-btn.active{border-bottom-color:#2F8A9A!important}.journal-box:focus,.answer-box:focus{border-color:#2F8A9A!important;box-shadow:0 0 0 3px rgba(47,138,154,.12)!important}
-.data-board{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;padding:16px;margin:14px 0;overflow:hidden}.mini-instructions{font-size:13px;color:#3A4A6B;font-weight:900;background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:10px 12px;margin:10px 0}.data-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.big-readout{background:#0E1C42;color:#fff;border-radius:16px;text-align:center;padding:14px;margin:12px 0}.big-readout .num{font-size:34px;font-weight:900;font-family:Lora,Georgia,serif}.small-note{font-size:13px;color:#3A4A6B;font-weight:800;line-height:1.4}.block-area{display:flex;align-items:flex-end;justify-content:center;gap:16px;min-height:260px;background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:18px 10px;margin:12px 0}.stack{width:92px;display:flex;flex-direction:column-reverse;align-items:center;gap:4px}.stack-label{font-weight:900;color:#0E1C42;font-size:14px;margin-top:8px}.cube{width:46px;height:24px;background:#55C8E8;border:2px solid #0E1C42;border-radius:5px;box-shadow:0 3px 0 rgba(14,28,66,.12);cursor:pointer}.cube.move{background:#F5C518}.level-line{height:3px;background:#E07B39;border-radius:8px;margin:8px 0;text-align:center;color:#E07B39;font-weight:900}.formula-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.formula-cell{background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px;text-align:center;font-weight:900;color:#0E1C42}.formula-cell .large{font-size:28px;font-family:Lora,Georgia,serif}.marker-bank{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#FFF8E6;border:2px solid #F5E6C8;border-radius:14px;padding:12px;margin:12px 0}.x-marker{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#6B3FA0;color:#fff;font-weight:900;border:none;cursor:pointer}.x-marker.used{opacity:.25;cursor:default}.lineplot{position:relative;height:220px;background:#fff;border:2px solid #E2E8F4;border-radius:16px;margin:14px 0;padding:18px 8px 28px}.plot-axis{position:absolute;left:40px;right:40px;bottom:52px;height:5px;background:#0E1C42;border-radius:8px}.plot-tick{position:absolute;bottom:42px;width:3px;height:28px;background:#0E1C42}.plot-label{position:absolute;bottom:12px;transform:translateX(-50%);font-weight:900;color:#0E1C42;font-size:13px}.plot-slot{position:absolute;bottom:82px;transform:translateX(-50%);width:54px;min-height:110px;border:2px dashed #D8CCF0;border-radius:12px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;padding:5px}.plot-slot .x{font-size:23px;font-weight:900;color:#6B3FA0;line-height:1}.coord-wrap{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:start}.coord-grid{position:relative;height:420px;background:#fff;border:3px solid #0E1C42;border-radius:16px;overflow:hidden;background-image:linear-gradient(#E2E8F4 1px,transparent 1px),linear-gradient(90deg,#E2E8F4 1px,transparent 1px);background-size:40px 40px}.axis-x,.axis-y{position:absolute;background:#0E1C42}.axis-x{left:0;right:0;height:3px;bottom:20px}.axis-y{top:0;bottom:0;width:3px;left:20px}.point-dot{position:absolute;width:26px;height:26px;border-radius:50%;background:#2F8A9A;border:3px solid #fff;box-shadow:0 0 0 2px #0E1C42;transform:translate(-50%,-50%);cursor:grab;z-index:4}.target-dot{position:absolute;width:18px;height:18px;border-radius:50%;border:3px dashed #E07B39;transform:translate(-50%,-50%);z-index:2}.coord-panel{background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:12px}.coord-card{border:2px solid #E2E8F4;border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:900;color:#0E1C42;cursor:pointer}.coord-card.active{background:#EAF8FD;border-color:#2F8A9A}.rule-table{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:360px;margin:12px auto}.rule-table div{background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:10px;text-align:center;font-weight:900}.rule-table input{width:80px;text-align:center;font:inherit;border:2px solid #D8CCF0;border-radius:8px;padding:5px}.bar-chart{display:flex;align-items:flex-end;justify-content:center;gap:22px;height:240px;background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:18px;margin:12px 0}.bar{width:56px;background:#2F8A9A;border-radius:10px 10px 0 0;position:relative;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-weight:900;padding-bottom:6px;transition:height .3s}.bar span{position:absolute;bottom:-28px;color:#0E1C42}.line-svg{width:100%;height:260px;background:#fff;border:2px solid #E2E8F4;border-radius:16px;margin:12px 0}.visual-card{background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:14px;margin:12px 0}.click-chip{border:2px solid #E2E8F4;background:#fff;border-radius:999px;padding:8px 12px;font-weight:900;color:#0E1C42;cursor:pointer}.click-chip.active{background:#E3F8ED;border-color:#2DB87A}.construct-note{background:#E3F8ED;border:2px solid #B8E8CF;border-radius:12px;padding:10px;font-weight:900;color:#0E1C42;margin:10px 0}@media(max-width:760px){.coord-wrap{grid-template-columns:1fr}.formula-row{grid-template-columns:1fr}.block-area{gap:8px}.stack{width:56px}.cube{width:34px}.coord-grid{height:340px}.formula-cell .large{font-size:22px}}
-</style></head><body data-lesson-key="g5-5.12.01" id="pageTop"><div class="page-wrap"><div class="progress-wrap"><span class="progress-label">📐 Lesson Progress</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-pct" id="progressPct">0%</span></div><div class="header"><div class="header-brand"><div class="header-logo"><img alt="Optima Academy" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"/></div><div><div class="header-org">Optima Academy Online</div><div class="header-sub">An Education Experience Company</div></div></div><div class="header-title"><em>Average — Part 1</em></div><div class="header-badge"><span class="header-badge-icon">🦉</span><span class="header-badge-text">Lesson 5.12.01</span></div></div><div class="quote-strip"><div class="quote-strip-text">"Average is the level height after data is shared evenly."</div><div class="quote-strip-attr">Data Analysis Big Idea</div></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.12.01 Average, Part 1 · Master Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/builders/bd.css?v=7a6cd0e9">
+</head>
+<body>
+<div class="bd-prog" aria-label="Progress"><span class="k">🎨 MICHELANGELO'S CEILING</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
+<div class="wrap">
 
+<header class="bd-head">
+  <svg class="bd-skyline" viewBox="0 0 1300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="bdsheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="bdskm"><rect width="1300" height="200" fill="#fff"/></mask></defs><path class="ground" d="M0 190 H1300"/><g class="bld" data-unit="9"><path d="M30 190 L120 52 L210 190"/><path d="M120 52 L150 190" class="t"/><path class="t" d="M40 175 L200 175"/><path class="t" d="M50 160 L190 160"/><path class="t" d="M59 145 L181 145"/><path class="t" d="M69 130 L171 130"/><path class="t" d="M79 115 L161 115"/><path class="t" d="M89 100 L151 100"/><path class="t" d="M98 85 L142 85"/><path class="t" d="M108 70 L132 70"/><path d="M200 190 L240 130 L280 190" class="t"/></g><g class="bld" data-unit="10"><path d="M300 190 V96 Q395 80 490 96 V190"/><path class="t" d="M300 162 Q395 148 490 162"/><path class="t" d="M300 132 Q395 118 490 132"/><path class="t" d="M300 104 Q395 90 490 104"/><path class="t" d="M306 190 V176 Q314 166 322 176 V190"/><path class="t" d="M330 190 V176 Q338 166 346 176 V190"/><path class="t" d="M353 190 V176 Q361 166 369 176 V190"/><path class="t" d="M376 190 V176 Q384 166 392 176 V190"/><path class="t" d="M400 190 V176 Q408 166 416 176 V190"/><path class="t" d="M424 190 V176 Q432 166 440 176 V190"/><path class="t" d="M447 190 V176 Q455 166 463 176 V190"/><path class="t" d="M470 190 V176 Q478 166 486 176 V190"/><path class="t" d="M306 162 V146 Q314 136 322 146 V162"/><path class="t" d="M330 162 V146 Q338 136 346 146 V162"/><path class="t" d="M353 162 V146 Q361 136 369 146 V162"/><path class="t" d="M376 162 V146 Q384 136 392 146 V162"/><path class="t" d="M400 162 V146 Q408 136 416 146 V162"/><path class="t" d="M424 162 V146 Q432 136 440 146 V162"/><path class="t" d="M447 162 V146 Q455 136 463 146 V162"/><path class="t" d="M470 162 V146 Q478 136 486 146 V162"/><path class="t" d="M306 132 V118 Q314 108 322 118 V132"/><path class="t" d="M330 132 V118 Q338 108 346 118 V132"/><path class="t" d="M353 132 V118 Q361 108 369 118 V132"/><path class="t" d="M376 132 V118 Q384 108 392 118 V132"/><path class="t" d="M400 132 V118 Q408 108 416 118 V132"/><path class="t" d="M424 132 V118 Q432 108 440 118 V132"/><path class="t" d="M447 132 V118 Q455 108 463 118 V132"/><path class="t" d="M470 132 V118 Q478 108 486 118 V132"/><path class="t" d="M460 96 V84 L470 86 L478 78 L490 82 V96"/></g><g class="bld" data-unit="11"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><g class="bld" data-unit="12"><path d="M600 190 V74 H740 V190"/><path class="t" d="M600 74 V66 H740 V74"/><path class="t" d="M602 66 V58 H607 V66"/><path class="t" d="M612 66 V58 H617 V66"/><path class="t" d="M622 66 V58 H627 V66"/><path class="t" d="M632 66 V58 H637 V66"/><path class="t" d="M642 66 V58 H647 V66"/><path class="t" d="M652 66 V58 H657 V66"/><path class="t" d="M662 66 V58 H667 V66"/><path class="t" d="M672 66 V58 H677 V66"/><path class="t" d="M682 66 V58 H687 V66"/><path class="t" d="M692 66 V58 H697 V66"/><path class="t" d="M702 66 V58 H707 V66"/><path class="t" d="M712 66 V58 H717 V66"/><path class="t" d="M722 66 V58 H727 V66"/><path class="t" d="M732 66 V58 H737 V66"/><path class="t" d="M612 128 V96 Q618 86 624 96 V128"/><path class="t" d="M633 128 V96 Q639 86 645 96 V128"/><path class="t" d="M654 128 V96 Q660 86 666 96 V128"/><path class="t" d="M675 128 V96 Q681 86 687 96 V128"/><path class="t" d="M696 128 V96 Q702 86 708 96 V128"/><path class="t" d="M717 128 V96 Q723 86 729 96 V128"/><path class="t" d="M600 140 H740"/><path class="t" d="M664 190 V160 Q670 152 676 160 V190"/></g><g class="bld" data-unit="13"><path d="M760 190 H960 M766 184 H954 M772 178 H948"/><path d="M776 92 H944 V104 H776 Z"/><path d="M772 92 L860 62 L948 92 Z"/><path class="t" d="M784 104 V178 M793 104 V178"/><path class="t" d="M806 104 V178 M816 104 V178"/><path class="t" d="M829 104 V178 M838 104 V178"/><path class="t" d="M852 104 V178 M860 104 V178"/><path class="t" d="M874 104 V178 M883 104 V178"/><path class="t" d="M896 104 V178 M906 104 V178"/><path class="t" d="M919 104 V178 M928 104 V178"/><path class="t" d="M942 104 V178 M950 104 V178"/></g><g class="bld" data-unit="14"><path d="M975 190 Q1010 150 1040 158 T1110 132"/><path d="M975 178 Q1010 138 1040 146 T1110 120"/><path class="t" d="M1040 146 V112 H1072 V140"/><path class="t" d="M1040 112 V104 H1046 V112 M1052 112 V104 H1060 V112 M1066 112 V104 H1072 V112"/><path class="t" d="M1050 140 V128 Q1056 120 1062 128 V140"/><path class="t" d="M980 174 V168 H986 V174"/><path class="t" d="M994 164 V158 H1000 V164"/><path class="t" d="M1008 154 V148 H1014 V154"/><path class="t" d="M1022 148 V142 H1028 V148"/><path class="t" d="M1036 144 V138 H1042 V144"/><path class="t" d="M1050 140 V134 H1056 V140"/><path class="t" d="M1064 132 V126 H1070 V132"/><path class="t" d="M1078 124 V118 H1084 V124"/><path class="t" d="M1092 118 V112 H1098 V118"/></g><g class="bld" data-unit="15"><path d="M1150 190 V120 H1250 V190"/><path d="M1168 120 Q1168 90 1200 74 Q1232 90 1232 120"/><path d="M1200 74 V58"/><circle cx="1200" cy="56" r="2.5"/><path class="t" d="M1186 190 V146 Q1200 128 1214 146 V190"/><path class="t" d="M1150 132 H1250"/><path d="M1123 190 V92 H1133 V190"/><path class="t" d="M1121 92 Q1128 80 1135 92 M1128 82 V76 M1121 120 H1135 M1121 150 H1135"/><path d="M1267 190 V92 H1277 V190"/><path class="t" d="M1265 92 Q1272 80 1279 92 M1272 82 V76 M1265 120 H1279 M1265 150 H1279"/><path class="t" d="M1150 120 Q1158 104 1166 120"/><path class="t" d="M1234 120 Q1242 104 1250 120"/></g></svg>
+  <svg class="bd-herob" viewBox="582 40 176 154" aria-hidden="true"><g class="bld now"><path d="M600 190 V74 H740 V190"/><path class="t" d="M600 74 V66 H740 V74"/><path class="t" d="M602 66 V58 H607 V66"/><path class="t" d="M612 66 V58 H617 V66"/><path class="t" d="M622 66 V58 H627 V66"/><path class="t" d="M632 66 V58 H637 V66"/><path class="t" d="M642 66 V58 H647 V66"/><path class="t" d="M652 66 V58 H657 V66"/><path class="t" d="M662 66 V58 H667 V66"/><path class="t" d="M672 66 V58 H677 V66"/><path class="t" d="M682 66 V58 H687 V66"/><path class="t" d="M692 66 V58 H697 V66"/><path class="t" d="M702 66 V58 H707 V66"/><path class="t" d="M712 66 V58 H717 V66"/><path class="t" d="M722 66 V58 H727 V66"/><path class="t" d="M732 66 V58 H737 V66"/><path class="t" d="M612 128 V96 Q618 86 624 96 V128"/><path class="t" d="M633 128 V96 Q639 86 645 96 V128"/><path class="t" d="M654 128 V96 Q660 86 666 96 V128"/><path class="t" d="M675 128 V96 Q681 86 687 96 V128"/><path class="t" d="M696 128 V96 Q702 86 708 96 V128"/><path class="t" d="M717 128 V96 Q723 86 729 96 V128"/><path class="t" d="M600 140 H740"/><path class="t" d="M664 190 V160 Q670 152 676 160 V190"/></g><path class="ground" d="M582 190 H758"/></svg>
+  <div class="bd-brand"><img alt="" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"><div><b>Optima Academy Online</b><small>An Education Experience Company</small></div></div>
+  <h1 class="bd-title">Average, Part 1</h1>
+  <div class="bd-chips">
+    <span class="bd-chip lead">Lesson 5.12.01 · Unit 12 · Lesson 1</span>
+    <button type="button" class="bd-chip" id="bd-read">🔊 Read aloud</button>
+    <button type="button" class="bd-chip" data-pop="#bd-std" aria-expanded="false">Standards ▾</button>
+    <button type="button" class="bd-chip" id="bd-wins" aria-pressed="true">🏛️ Builder's windows <b>ON</b></button>
+    <button type="button" class="bd-chip" id="bd-motion" aria-pressed="true">✨ Motion: <b>on</b></button>
+  </div>
+  <div class="bd-pop" id="bd-std"><b>MA.5.DP.1.2</b> Interpret numerical data, with whole-number values, represented with tables or line plots by determining the mean, mode, median or range. (Today: the mean, called the average, as the equal share: total &#247; number of values.)<br><small>Dimensions Math 5B, Chapter 12, Lesson 1 &#183; Average, Part 1 &#183; MTR.2.1 &#183; MTR.5.1 &#183; TEKS: the mean is in Grade 6 (6.12C), so no Grade 5 TEKS is listed.</small></div>
+</header>
 <!-- ═══════════════════════════════════════════════════════════════════════
      OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
      ═══════════════════════════════════════════════════════════════════════ -->
-<div id="optima-read-aloud">
+<div id="optima-read-aloud" hidden>
 <style>
     #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
     #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
@@ -289,156 +227,448 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<!-- ═══════════ STANDARDS ALIGNMENT ═══════════ -->
-<div class="standards-toggle-bar" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open');">
-  <span class="standards-toggle-label">Standards Alignment</span>
-  <span class="standards-toggle-arrow">&#9660;</span>
-</div>
-<div class="standards-panel">
-  <div class="standards-panel-inner">
-    <div class="standards-group">
-      <div class="standards-group-label">Florida B.E.S.T.</div>
-      <div class="standards-codes"><span class="fl-code">MA.5.DP.1.2</span> &middot; <span class="fl-code">MTR.2.1</span> &middot; <span class="fl-code">MTR.5.1</span></div>
+
+
+
+
+
+
+<!-- the site board: the unit's title page -->
+<div class="bd-board" aria-label="Unit 12 title page: The Sistine Chapel ceiling">
+ <div class="bd-stage">
+  <div class="bd-board-in">
+    <div class="bd-pg">
+      <figure class="bd-plate"><div class="ph" role="img" aria-label="An old photograph of the whole Sistine Chapel ceiling seen from below: a long row of painted panels down the middle, framed by painted figures and arches along both sides" style="background-image:url(images/builders/g5d-ceiling-flat.jpg);background-size:cover;background-position:50% 50%"></div><figcaption>The whole ceiling, photographed about 1860&#8211;90 (Rijksmuseum)</figcaption></figure>
     </div>
-    <div class="standards-group">
-      <div class="standards-group-label">Texas TEKS</div>
-      <div class="standards-codes"><span class="tx-code">5.9.A</span> &middot; <span class="tx-code">5.9.C</span></div>
+    <div class="bd-pg r">
+      <div class="bd-band" aria-hidden="true"></div>
+      <div class="bd-chap">Unit 12 &#183; Master Builders</div>
+      <div class="bd-chap-t">The Sistine Chapel Ceiling</div>
+      <p class="bd-chap-s">Rome, Italy &#183; 1508&#8211;1512</p>
+      <svg class="bd-blue" viewBox="0 0 360 150" role="img" aria-label="A blueprint sketch: the curved vault of the chapel over a flat scaffold, and below it four uneven stacks leveled by a dashed line">
+        <g class="grid"><path d="M0 30H360M0 60H360M0 90H360M0 120H360M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150"/></g>
+        <path class="ink draw" pathLength="1" d="M20 70 Q20 14 70 14 H290 Q340 14 340 70" fill="none"/>
+        <path class="ink draw d2" pathLength="1" d="M30 76 H330 M70 76 L90 96 M290 76 L270 96" fill="none"/>
+        <path class="ink draw" pathLength="1" d="M110 136 V112 H130 V136 M140 136 V96 H160 V136 M170 136 V120 H190 V136 M200 136 V104 H220 V136" fill="none"/>
+        <path class="ink draw d2" pathLength="1" d="M100 109 H232" fill="none" stroke-dasharray="5 4"/>
+        <g class="dim"><rect x="236" y="100" width="100" height="18" rx="3" fill="#fbf4e3"/><text x="286" y="113.5" text-anchor="middle">the level = average</text></g>
+      </svg>
+      <div class="bd-today"><span class="seal"><b>Day 1</b></span><div><small>Today&#8217;s job with Michelangelo</small><b>Level the loads on the new scaffold &#183; Average, Part 1</b></div></div>
+      <div class="bd-band b" aria-hidden="true"></div>
     </div>
   </div>
+
+  <div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-s-ceiling.jpg" alt=""></span><span class="cap">The whole ceiling</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-s-interior.jpg" alt=""></span><span class="cap">The chapel inside</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-s-panel.jpg" alt=""></span><span class="cap">Painted panels</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-s-windows.jpg" alt=""></span><span class="cap">High windows, high vault</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-s-michelangelo.jpg" alt=""></span><span class="cap">Michelangelo, when he was old</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div>
+  <button type="button" class="bd-cover" aria-label="Open the book: Master Builders, Unit 12, The Sistine Chapel Ceiling">
+    <span class="front">
+      <svg class="frame" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="14" y="14" width="372" height="492" rx="6" fill="none" stroke="url(#bdg)" stroke-width="3"/>
+        <rect x="26" y="26" width="348" height="468" rx="4" fill="none" stroke="url(#bdg)" stroke-width="1.2"/>
+        <defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".45" stop-color="#c9952e"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs>
+        <g fill="url(#bdg)"><path id="bdcorner" d="M26 26h46l-6 6H32v34l-6 6z M40 40c14 0 22 8 22 22-8-4-14-10-22-22z M40 40c0 14 8 22 22 22-4-8-10-14-22-22z"/>
+          <use href="#bdcorner" transform="translate(400 0) scale(-1 1)"/><use href="#bdcorner" transform="translate(0 520) scale(1 -1)"/><use href="#bdcorner" transform="translate(400 520) scale(-1 -1)"/></g>
+      </svg>
+      <span class="kick">Master Builders</span>
+      <span class="medal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#bdg)" stroke-width="3"/><circle cx="60" cy="60" r="48" fill="none" stroke="url(#bdg)" stroke-width="1"/>
+        <path d="M28 70 Q28 34 60 34 Q92 34 92 70" fill="none" stroke="url(#bdg)" stroke-width="4"/><path d="M32 74 H88" stroke="url(#bdg)" stroke-width="4"/><path d="M44 74 L52 86 M76 74 L68 86" stroke="url(#bdg)" stroke-width="2.5"/>
+        <path d="M52 62 l14 -20" stroke="url(#bdg)" stroke-width="4" stroke-linecap="round"/><path d="M64 44 l6 -8 3 2 -5 9z" fill="url(#bdg)"/></svg></span>
+      <span class="ttl">The Sistine<br>Ceiling</span>
+      <span class="sub">Unit 12 &#183; Rome, Italy</span>
+      <span class="tap">Tap to open &#10022;</span>
+    </span>
+    <span class="back" aria-hidden="true"></span>
+  </button>
+ </div>
+  <div class="bd-guide ph" id="bd-guide" title="Michelangelo, the painter of the ceiling"></div>
 </div>
-  <div class="info-strip"><div class="info-cell"><div class="info-icon" style="background:#FFF3DC;">🧭</div><div><div class="info-label">Unit</div><div class="info-value">Unit 12</div><div class="info-detail">Data Analysis and Graphs</div></div></div><div class="info-cell"><div class="info-icon" style="background:#E3F8ED;">📅</div><div><div class="info-label">Lesson</div><div class="info-value">5.12.01</div><div class="info-detail">Block Leveler</div></div></div><div class="info-cell"><div class="info-icon" style="background:#EAF0FF;">📐</div><div><div class="info-label">Standard</div><div class="info-value">MA.5.DP.1.2</div><div class="info-detail">Data and graph reasoning</div></div></div><div class="info-cell"><div class="info-icon" style="background:#FFF8E6;">🔢</div><div><div class="info-label">Focus</div><div class="info-value">Mean as Fair Share</div><div class="info-detail">MTR.2.1 · MTR.5.1</div></div></div></div><div class="explorer-strip"><span class="explorer-compass">🧭</span><div><div class="explorer-mission-label">Today's Mission</div><div class="explorer-mission-text">Move blocks from taller stacks to shorter stacks until every stack has the same height.</div></div></div><div class="intro-2col"><div class="intro-card theme-question"><div class="intro-card-head"><div class="intro-card-head-icon">❓</div><div><div class="intro-card-head-label">Essential Question</div><div class="intro-card-head-title">What does average mean when data is shown as blocks?</div></div></div><div class="intro-card-body"><p>Today you will find the mean by leveling stacks. The equal height is the average.</p></div></div><div class="intro-card theme-objectives"><div class="intro-card-head"><div class="intro-card-head-icon">🎯</div><div><div class="intro-card-head-label">Today's Objectives</div><div class="intro-card-head-title">You will…</div></div></div><div class="intro-card-body"><div class="obj-line"><span class="obj-icon">🧱</span><span><strong>Move</strong> blocks until every stack is the same height.</span></div><div class="obj-line"><span class="obj-icon">🧮</span><span><strong>Find</strong> the average as the level height.</span></div><div class="obj-line"><span class="obj-icon">💬</span><span><strong>Explain</strong> why the total stays the same.</span></div></div></div></div><div class="need-strip"><span class="need-strip-label">You'll need:</span><span class="need-chip">📓 Math Journal</span><span class="need-chip">✏️ Pencil</span><span class="need-chip">📊 Data tools</span></div><div class="tab-bar" id="tabBar"><button class="tab-btn active" data-tab="warmup" onclick="switchTab('warmup')">🔍 Warm-Up</button><button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📐 Learn</button><button class="tab-btn" data-tab="assignment" onclick="switchTab('assignment')">🌟 Show What You Know</button></div><div class="tab-panel active" id="tab-warmup">
-<!-- ═══ INTRODUCTION VIDEO ═══ -->
-<div class="video-placeholder-wrap">
+
+
+
+
+<div class="bd-intro">
+  <div class="bd-card bd-eq">
+    <span class="bd-k">Essential Question</span>
+    <h3>What does the average of a set of numbers tell us?</h3>
+    <svg viewBox="0 0 440 210" role="img" aria-label="Four piles of sacks, 7, 2, 6 and 5 high, and the same sacks moved into four equal piles of 5, with a dashed line at the level" style="width:100%;max-width:400px">
+      <g font-family="Nunito,Arial,sans-serif" font-weight="900">
+        <g fill="#d8c49a" stroke="#8a6f3c" stroke-width="2">
+          <rect x="20" y="40" width="30" height="140"/><rect x="60" y="140" width="30" height="40"/><rect x="100" y="60" width="30" height="120"/><rect x="140" y="80" width="30" height="100"/>
+          <rect x="260" y="80" width="30" height="100"/><rect x="300" y="80" width="30" height="100"/><rect x="340" y="80" width="30" height="100"/><rect x="380" y="80" width="30" height="100"/></g>
+        <path d="M14 180 H176 M254 180 H416" stroke="#8a6f44" stroke-width="5"/>
+        <text x="35" y="32" text-anchor="middle" font-size="15" fill="#14213D">7</text><text x="75" y="132" text-anchor="middle" font-size="15" fill="#14213D">2</text><text x="115" y="52" text-anchor="middle" font-size="15" fill="#14213D">6</text><text x="155" y="72" text-anchor="middle" font-size="15" fill="#14213D">5</text>
+        <path d="M200 110 h34 l-8 -8 m8 8 l-8 8" fill="none" stroke="#14213D" stroke-width="3"/>
+        <path d="M250 80 H420" stroke="#b03a2e" stroke-width="3" stroke-dasharray="7 5"/><text x="335" y="70" text-anchor="middle" font-size="15" fill="#b03a2e">level: 5 each</text>
+        <text x="95" y="204" text-anchor="middle" font-size="13" fill="#14213D">uneven piles</text><text x="335" y="204" text-anchor="middle" font-size="13" fill="#14213D">the same sacks, shared equally</text>
+      </g>
+    </svg>
+    <p style="margin:4px 0 0">The average is the equal share: move amounts from the big ones to the small ones, adding nothing and taking nothing away, until every one is the same. That level is the average. To find it without moving anything, add all the values to get the total, then divide by how many values there are.</p>
+  </div>
+  <div class="bd-card bd-obj">
+    <span class="bd-k">Today's Objectives</span>
+    <h3>You will&#8230;</h3>
+    <ul>
+      <li><b>Level</b> stacks and jars to find the average: the equal share.</li>
+      <li><b>Find</b> the average as the total divided by the number of values.</li>
+      <li><b>Explain</b> why the average does not have to be one of the values.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="bd-tabs" role="tablist" aria-label="Lesson sections">
+  <button class="bd-tab" role="tab" data-tab="warmup" aria-selected="true">&#128269; Warm-Up <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="learn" aria-selected="false">&#128208; Lesson <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="swyk" aria-selected="false">&#127775; Show What You Know <span class="ck">&#10003;</span></button>
+</div>
+
+<main>
+<div class="bd-panel tab-panel" data-panel="warmup">
+  <div class="video-placeholder-wrap" style="display:none">
 <!-- slot: g5math-12-01 -->
-<div class="video-placeholder-inner">
-  <span class="vp-icon">&#x1F3AC;</span>
-  <div class="vp-label">Introduction Video</div>
-  <div class="vp-title">Optima Academy Online — Grade 5 Math Lesson 5.12.01</div>
-  <div class="vp-slot">g5math-12-01</div>
-  <div class="vp-notes">
-    <strong>Teacher recording notes:</strong> Welcome to today&#x27;s lesson: Optima Academy Online — Grade 5 Math Lesson 5.12.01. You&#x27;ll start with a fluency warm-up: Whole-Number Fact to Decimal Fact. Pay close attention to each step and use your math tools to work through the problems. Show your thinking in the journal boxes.
+  </div>
+  <section class="bd-sec" id="w1">
+    <h2><span class="n">WARM-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win1"></div>
+  </section>
+
+  <section class="bd-sec" id="j1">
+    <h2><span class="n">JOB 1</span> Think: level the sand on the scaffold <span class="bd-kind">&#128296; Do</span></h2>
+    <div class="bd-card bd-job">
+      <p class="bd-story">Six helpers carried sand up to the new scaffold for the plaster and dropped it in six piles along the planks: <b>9</b>, <b>3</b>, <b>7</b>, <b>2</b>, <b>8</b> and <b>7</b> sacks. A plank under 9 sacks sags. Matteo, the scaffold carpenter, wants every pile the <b>same height</b>, with no sack added and none taken away.</p>
+      <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Six piles of sand sacks on a scaffold plank, labeled A to F, with the number of sacks above each pile. Drag a sack from a tall pile onto a short pile. If you grab a sack in the middle of a pile, the sacks on top of it come along. Keep going until all six piles are the same height.</p></details>
+      <div class="bd-steps" data-id="s1">
+        <div class="bd-step" data-t="Move sacks from the tall piles to the short ones until all six piles match." data-need="#L1" data-keep>
+          <div class="bd-level" id="L1" data-kind="sack" data-vals="9,3,7,2,8,7" data-goals="level" data-labels="A|B|C|D|E|F" data-unit="sacks" data-name="Six piles of sand sacks on the scaffold planks" data-done="Every plank now carries the same load."></div>
+        </div>
+        <div class="bd-step" data-t="Check the level with numbers.">
+          <button type="button" class="bd-tipbtn" data-who="felix" data-tip="Moving sacks never changes how many there are. Add all six piles to find the total, then share the total among the 6 piles."></button>
+          <p class="bd-eq">All the sacks: 9 + 3 + 7 + 2 + 8 + 7 = <input class="bd-ans" id="a1" data-a="36" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Pair them: 9 + 3 = 12, 7 + 2 = 9 and 8 + 7 = 15. Then 12 + 9 + 15 = 36."> sacks.</p>
+          <p class="bd-eq">Shared among 6 piles: 36 &#247; 6 = <input class="bd-ans" id="a2" data-a="6" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="6 &#215; 6 = 36, so each pile gets 6 sacks: the same level you made."> sacks in each pile. The <b>average</b> number of sacks in a pile is 6.</p>
+          <p class="bd-eq">The total after leveling is <select class="bd-sel" data-a="the same" data-hint="You only moved sacks from pile to pile. None were added and none were taken away, so there are still 36." aria-label="Compare the total before and after leveling"><option value="">?</option><option>bigger</option><option>the same</option><option>smaller</option></select> as before.</p>
+        </div>
+      </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=linkcubes&amp;st=1" target="_blank" rel="noopener" title="Open the Linking Cubes: build towers of 9, 3, 7, 2, 8 and 7 cubes, then move cubes from the tall towers to the short ones until every tower matches."><span aria-hidden="true">&#129518;</span> Try the <b>Linking Cubes</b> <span aria-hidden="true">&#8599;</span></a></div>
+    </div>
+  </section>
+
+  <section class="bd-sec">
+    <details class="bd-mdet"><summary><span class="ic">&#127963;&#65039;</span><span class="tx"><b>From the museum</b><small>Inside the Sistine Chapel, photograph about 1890&#8211;1910 &#183; under the ceiling &#183; optional</small></span><span class="op">Open</span></summary>
+      <div class="bd-gallery" id="museum"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bd-panel" data-panel="learn" hidden>
+  <nav class="bd-path" aria-label="Lesson stations"><button type="button" data-st="1">1 &#183; Learn it</button><button type="button" data-st="2">2 &#183; Fix the mix-ups</button><button type="button" data-st="3">3 &#183; On your own</button></nav>
+
+  <div class="bd-station" data-st="1">
+    <div class="bd-say2"><span class="f" data-face></span><p>Three stops today. First, learn the two ways to find an average: pour until every jar is level, or pour everything together and share it out equally. Next, fix two mistakes my helpers made. A wrong average means Matteo orders the wrong amount of lime for next week. Then find the averages in my own records.</p></div>
+    <section class="bd-sec" id="learn">
+      <h2><span class="n">LEARN IT</span> Level it, or total it and share it</h2>
+      <div class="bd-video"><video controls preload="metadata" playsinline poster="assets/video/g5math-12-01-learn-poster.jpg" src="assets/video/g5math-12-01-learn.mp4" aria-label="Video with captions: Claire levels three jars of ground blue holding 10, 3 and 8 scoops by pouring from jar to jar until each holds 7. Then she pours all three into one bowl, 21 scoops, and shares the bowl back into 3 equal jars: 21 divided by 3 is 7, the same level. The average is the total divided by the number of values."></video></div>
+      <div class="bd-card bd-crewcard">
+        <h3>&#128101; Math Crew: four ways to find the average of 10, 3 and 8 scoops</h3>
+        <div class="bd-crew">
+          <div class="bd-mate" data-who="atlas">I pour: 3 scoops from the 10 jar into the 3 jar, then 1 scoop from the 8 jar. Now every jar holds 7.</div>
+          <div class="bd-mate" data-who="felix">I add, then share: 10 + 3 + 8 = 21 scoops, and 21 &#247; 3 jars = 7 scoops each.</div>
+          <div class="bd-mate" data-who="hazel">I picture a line at 7. The 10 jar has 3 above it and the 8 jar has 1 above it. Together that is 4, exactly what the 3 jar is missing.</div>
+          <div class="bd-mate" data-who="cora">I check: 7 + 7 + 7 = 21, the same total as 10 + 3 + 8. Nothing was added and nothing spilled.</div>
+        </div>
+        <p class="q">&#9999;&#65039; Which Crew way is most like yours? Why?</p>
+        <textarea class="bd-w" id="crew-w" aria-label="Which Crew way is most like yours? Why?"></textarea>
+      </div>
+    </section>
+    <section class="bd-sec" id="j2">
+      <h2><span class="n">JOB 2</span> Your Turn: Bianca&#8217;s four jars of blue <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-say2"><span class="f" data-face></span><p>Bianca ground blue for the sky into four jars: 9, 3, 8 and 6 scoops. I need the same amount in every jar, so each painter&#8217;s patch of sky comes out the same color. Level them by pouring. Then pour all four into the big bowl and share it back out: both ways must give the same level.</p></div>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Four glass jars of ground blue with a scale on the side of each: a long tick at every whole scoop and a short tick at every half. Drag a jar over another jar and hold it there: it tips and pours a quarter scoop at a time. Later a big bowl appears on the right, with a scale marked every 5 scoops.</p></details>
+        <div class="bd-steps" data-id="s2">
+          <div class="bd-step" data-t="Pour from jar to jar until all four jars are level." data-need="#L2.g-level" data-keep>
+            <div class="bd-level" id="L2" data-kind="jar" data-vals="9,3,8,6" data-goals="level,total,share" data-labels="jar 1|jar 2|jar 3|jar 4" data-unit="scoops" data-name="Bianca's four jars of ground blue" data-done="Both ways give the same level."></div>
+          </div>
+          <div class="bd-step" data-t="Read the level.">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="Look at where the blue stops on a jar&#8217;s scale. It is halfway between two whole numbers."></button>
+            <p class="bd-eq">Every jar holds <input class="bd-ans" id="a3" data-a="6.5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The blue stops at the short tick halfway between 6 and 7: 6.5 scoops."> scoops. That is the average.</p>
+          </div>
+          <div class="bd-step" data-t="Pour every jar into the big bowl." data-need="#L2.g-total">
+            <p class="bd-eq">The big bowl reads <input class="bd-ans" id="a4" data-a="26" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The blue stops just past the 25 mark, one tick above it: 26."> scoops: the <b>total</b>. Check: 9 + 3 + 8 + 6 = 26.</p>
+          </div>
+          <div class="bd-step" data-t="Share the bowl back into the 4 jars equally." data-need="#L2.g-share">
+            <button type="button" class="bd-tipbtn" data-who="felix" data-tip="Sharing 26 scoops equally among 4 jars is 26 &#247; 4."></button>
+            <p class="bd-eq">26 &#247; 4 = <input class="bd-ans" id="a5" data-a="6.5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Share 26 among 4: 6 each leaves 2 over, and 2 &#247; 4 = 0.5, so 6.5. Check: 6.5 &#215; 4 = 26."> scoops in each jar, the same level as pouring jar to jar.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=beaker&amp;st=1" target="_blank" rel="noopener" title="Open the Beakers: fill beakers to different levels, then pour from the fullest into the emptiest until they match."><span aria-hidden="true">&#129518;</span> Try the <b>Beakers</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <div class="bd-card bd-rules">
+      <h3>&#128208; Michelangelo&#8217;s Rules for the average</h3>
+      <svg viewBox="0 0 220 140" aria-hidden="true" style="width:200px;float:right;margin:0 0 6px 10px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><g fill="#2f55b4" opacity=".85"><rect x="24" y="30" width="34" height="90"/><rect x="72" y="84" width="34" height="36"/><rect x="120" y="44" width="34" height="76"/><rect x="168" y="62" width="34" height="58"/></g><path d="M16 120 H210" stroke="#14213D" stroke-width="3"/><path d="M16 60 H210" stroke="#b03a2e" stroke-width="3" stroke-dasharray="7 5"/><text x="113" y="137" text-anchor="middle" font-size="12" fill="#14213D">total &#247; number of values</text><text x="113" y="54" text-anchor="middle" font-size="12" fill="#b03a2e">the level</text></g></svg>
+      <ul>
+        <li>The <b>average</b> is the equal share: the level when every amount is made the same, with nothing added and nothing taken away.</li>
+        <li><b>Add</b> every value. That is the <b>total</b>.</li>
+        <li><b>Count</b> the values. A value of 0 counts too.</li>
+        <li><b>Divide:</b> average = total &#247; number of values.</li>
+        <li><b>Check:</b> the average is between the smallest and the largest value. It does not have to be one of the values.</li>
+      </ul>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="2">Next station: Fix the mix-ups &#8594;</button>
+  </div>
+  <div class="bd-station" data-st="2" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Nico left out a day with nothing in it. Bianca took the middle number in her list. Each mistake gives the wrong average, and Matteo would order too much lime or Bianca would grind too little blue. Study the solved one first, then fix each.</p></div>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: the average of 10, 8, 9 and 7 scoops, solved two ways</h3>
+      <p class="bd-mini">Already solved. Read both ways, then fix the mix-ups.</p>
+      <svg viewBox="0 0 300 160" role="img" aria-label="Four jars holding 10, 8, 9 and 7 scoops, with a dashed line at 8.5" style="width:100%;max-width:300px;display:block;margin:4px auto 8px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><g fill="#2f55b4" opacity=".85"><rect x="40" y="30" width="40" height="100"/><rect x="100" y="50" width="40" height="80"/><rect x="160" y="40" width="40" height="90"/><rect x="220" y="60" width="40" height="70"/></g><g fill="none" stroke="#5d6b7a" stroke-width="2.5"><rect x="40" y="20" width="40" height="110"/><rect x="100" y="20" width="40" height="110"/><rect x="160" y="20" width="40" height="110"/><rect x="220" y="20" width="40" height="110"/></g><path d="M30 45 H270" stroke="#b03a2e" stroke-width="3" stroke-dasharray="7 5"/><text x="60" y="148" text-anchor="middle" font-size="13" fill="#14213D">10</text><text x="120" y="148" text-anchor="middle" font-size="13" fill="#14213D">8</text><text x="180" y="148" text-anchor="middle" font-size="13" fill="#14213D">9</text><text x="240" y="148" text-anchor="middle" font-size="13" fill="#14213D">7</text><text x="282" y="49" font-size="12" fill="#b03a2e">8.5</text></g></svg>
+      <div class="bd-two">
+        <div><b>Way 1: pour until level</b><p>The 10 jar gives 1.5 scoops to the 7 jar, and the 9 jar gives 0.5 scoop to the 8 jar. Now all four jars hold <b>8.5</b> scoops.</p></div>
+        <div><b>Way 2: total &#247; number of values</b><p>10 + 8 + 9 + 7 = 34 scoops. There are 4 jars, so 34 &#247; 4 = <b>8.5</b> scoops each. Both ways give the same average, and 8.5 is between the smallest (7) and the largest (10).</p></div>
+      </div>
+    </div>
+    <section class="bd-sec" id="j3">
+      <h2><span class="n">JOB 3</span> Does a 0 count? <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Nico, the plaster mixer&#8217;s boy, mixed lime for five work days: Monday <b>9</b> buckets, Tuesday <b>0</b> (a feast day, no plastering), Wednesday <b>8</b>, Thursday <b>7</b>, Friday <b>7</b>. Matteo will order lime for next week from the average per day. Nico says: <span class="bd-wrong">The average is 31 &#247; 4 = 7.75 buckets a day. Tuesday doesn&#8217;t count, because there was nothing.</span> Is he right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Five spots on the plank, one for each day, Monday to Friday, with Nico&#8217;s buckets stacked on them. Tuesday&#8217;s spot is empty. On the right is the heap. First carry every stack onto the heap: grab the bottom bucket to carry the whole stack. Then deal the heap back out onto all five days until they match.</p></details>
+        <div class="bd-steps" data-id="s3">
+          <div class="bd-step" data-t="Carry every day&#8217;s buckets onto the heap." data-need="#L3.g-pile" data-keep>
+            <div class="bd-level" id="L3" data-kind="bucket" data-vals="9,0,8,7,7" data-goals="pile,deal" data-labels="Mon|Tue|Wed|Thu|Fri" data-unit="buckets" data-name="Nico's buckets of lime for five days"></div>
+          </div>
+          <div class="bd-step" data-t="Count the heap.">
+            <p class="bd-eq">The heap holds <input class="bd-ans" id="a6" data-a="31" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="9 + 0 + 8 + 7 + 7 = 31 buckets. The 0 adds nothing to the total."> buckets, for <input class="bd-ans" id="a7" data-a="5" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Monday, Tuesday, Wednesday, Thursday, Friday: 5 days. Tuesday is a day too, even with 0 buckets."> days.</p>
+          </div>
+          <div class="bd-step" data-t="Deal the heap back out onto all five days." data-need="#L3.g-deal">
+            <button type="button" class="bd-tipbtn" data-who="cora" data-tip="When fewer buckets are left than there are days, drop one onto the stacks: it is cut into 5 equal slivers, one for each day."></button>
+            <p class="bd-eq">Each day gets 6 and 1/5 of a bucket: 31 &#247; 5 = <input class="bd-ans" id="a8" data-a="6.2" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Share 31 among 5: 6 each leaves 1 bucket over, and 1 &#247; 5 = 0.2, so 6.2."> buckets.</p>
+            <p class="bd-eq">Nico&#8217;s 7.75 is <select class="bd-sel" data-a="too big" data-hint="Nico shared the 31 buckets among only 4 days, so each day got more than its share. The true average is 6.2." aria-label="Is Nico right?"><option value="">?</option><option>too big</option><option>right</option><option>too small</option></select>.</p>
+            <p class="bd-eq"><b>Nico&#8217;s mistake:</b> Tuesday had 0 buckets, but it is still one of the 5 days, so it is one of the 5 values. Leaving it out shares the 31 buckets over only 4 days, and each day&#8217;s share comes out too big: 7.75 instead of 6.2. If Matteo ordered lime for 7.75 buckets a day, he would buy too much. A 0 adds nothing to the total, but it still counts as a value.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j4">
+      <h2><span class="n">JOB 4</span> Is the middle number the average? <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Bianca, the color grinder&#8217;s daughter, ground blue into five jars: <b>9</b>, <b>2</b>, <b>4</b>, <b>10</b> and <b>8</b> scoops. She says: <span class="bd-wrong">The average is 4. It&#8217;s the number in the middle of my list.</span> Is she right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Bianca&#8217;s five jars, in the order of her list. Drag a jar over another and hold it there to pour. This time each pour moves 0.2 of a scoop. Pour until all five jars are level.</p></details>
+        <div class="bd-steps" data-id="s4">
+          <div class="bd-step" data-t="Pour until all five jars are level." data-need="#L4" data-keep>
+            <div class="bd-level" id="L4" data-kind="jar" data-vals="9,2,4,10,8" data-step="0.2" data-goals="level" data-labels="1st|2nd|3rd|4th|5th" data-unit="scoops" data-name="Bianca's five jars of blue"></div>
+          </div>
+          <div class="bd-step" data-t="Check the level with total &#247; number of values.">
+            <p class="bd-eq">9 + 2 + 4 + 10 + 8 = <input class="bd-ans" id="a9" data-a="33" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="2 + 8 = 10, 10 + 9 = 19, 19 + 10 = 29, 29 + 4 = 33."> scoops, and 33 &#247; 5 = <input class="bd-ans" id="a10" data-a="6.6" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Share 33 among 5: 6 each leaves 3 over, and 3 &#247; 5 = 0.6, so 6.6."> scoops in each jar.</p>
+            <p class="bd-eq">The number in the middle of Bianca&#8217;s list is 4, but the level is 6.6. So the middle of the list <select class="bd-sel" data-a="is not the average" data-hint="The jars leveled at 6.6, not 4. The middle of a list depends only on the order you wrote the numbers in." aria-label="Is the middle of the list the average?"><option value="">?</option><option>is the average</option><option>is not the average</option></select>.</p>
+            <p class="bd-eq"><b>Bianca&#8217;s mistake:</b> the number in the middle of a list depends on the order she happened to write the jars in. Write the same jars as 10, 9, 8, 4, 2 and the middle is 8. The average uses every jar: add them all for the total, 33, then share it among the 5 jars, 6.6 each. If she ground 4 scoops for each patch of sky, the painters would run short.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="3">Next station: On your own &#8594;</button>
+  </div>
+  <div class="bd-station" data-st="3" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Now my own records. Each day the plasterers lay one patch of fresh plaster, and I paint it before it dries. I keep count of the day-patches every week, so Matteo knows when to move the scaffold to the next part of the ceiling. Find the average per week. Then find the average length of Matteo&#8217;s new planks.</p></div>
+    <section class="bd-sec" id="j5">
+      <h2><span class="n">JOB 5</span> Day-patches per week <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">A <b>day-patch</b> (in Italian, a <i>giornata</i>, &#8220;a day&#8217;s work&#8221;) is the patch of wet plaster that is painted in one day. Michelangelo&#8217;s record for four weeks: <b>6</b>, <b>4</b>, <b>5</b> and <b>4</b> day-patches. What is the average number of day-patches in a week?</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Four stacks of plaster patches, one for each week, and the heap on the right. Carry every stack onto the heap: that is the total. Then deal the heap back out onto the four weeks until they match. When there are fewer patches left than weeks, drop one on the stacks and it is cut into 4 equal slivers, one for each week.</p></details>
+        <div class="bd-steps" data-id="s5">
+          <div class="bd-step" data-t="Carry every week&#8217;s patches onto the heap." data-need="#L5.g-pile" data-keep>
+            <div class="bd-level" id="L5" data-kind="patch" data-vals="6,4,5,4" data-goals="pile,deal" data-labels="week 1|week 2|week 3|week 4" data-unit="patches" data-name="Michelangelo's day-patches for four weeks"></div>
+          </div>
+          <div class="bd-step" data-t="Count the total.">
+            <p class="bd-eq">The heap holds <input class="bd-ans" id="a11" data-a="19" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="6 + 4 + 5 + 4 = 19 day-patches."> day-patches, from <input class="bd-ans" id="a12" data-a="4" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Week 1, week 2, week 3, week 4: 4 weeks."> weeks.</p>
+          </div>
+          <div class="bd-step" data-t="Deal the heap back out until the four weeks match." data-need="#L5.g-deal">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="After 4 in each week, 3 patches are left: not enough for one more each. Each one is cut into 4 slivers, so every week gets 3 slivers: 3/4."></button>
+            <p class="bd-eq">Each week gets 4 and 3/4 day-patches. As a decimal, 3/4 = 0.75, so 19 &#247; 4 = <input class="bd-ans" id="a13" data-a="4.75" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Share 19 among 4: 4 each leaves 3 over, and 3 &#247; 4 = 0.75, so 4.75."> day-patches.</p>
+            <p class="bd-eq">Is 4.75 between the smallest week (4) and the largest week (6)? <select class="bd-sel" data-a="yes" data-hint="4 &lt; 4.75 &lt; 6. The average always sits between the smallest and the largest value." aria-label="Is 4.75 between 4 and 6?"><option value="">?</option><option>yes</option><option>no</option></select></p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=bar&amp;st=1" target="_blank" rel="noopener" title="Open the Bar Model: draw bars for 6, 4, 5 and 4, then make all the bars the same length. That length is the average."><span aria-hidden="true">&#129518;</span> Try the <b>Bar Model</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: when the share isn&#8217;t a whole number, 19 &#247; 4</h3>
+      <p><b>Step 1: share the wholes.</b> 19 &#247; 4 = 4 with 3 left over, because 4 &#215; 4 = 16.</p>
+      <p><b>Step 2: share what is left.</b> The 3 left over are shared among the 4 weeks too: 3 &#247; 4 = 3/4 for each week.</p>
+      <p><b>Step 3: write it as a decimal.</b> 3 &#247; 4 = 0.75, because 0.75 &#215; 4 = 3. So each week gets 4 + 0.75 = <b>4.75</b>. Check: 4.75 &#215; 4 = 19.</p>
+    </div>
+    <section class="bd-sec" id="j6">
+      <h2><span class="n">JOB 6</span> Matteo&#8217;s planks <span class="bd-kind">&#9999;&#65039; Write</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Matteo cut four planks for the next part of the scaffold: <b>4.7 m</b>, <b>5.6 m</b>, <b>5.1 m</b> and <b>4.8 m</b> long. He orders timber by the average plank length.</p>
+        <div class="bd-steps" data-id="s6">
+          <div class="bd-step" data-t="Add the four lengths.">
+            <button type="button" class="bd-tipbtn" data-who="felix" data-tip="Line up the tenths: 4.7 + 5.6 = 10.3, then add 5.1, then 4.8."></button>
+            <p class="bd-eq">4.7 + 5.6 + 5.1 + 4.8 = <input class="bd-ans" id="a14" data-a="20.2" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="4.7 + 5.6 = 10.3, 10.3 + 5.1 = 15.4, 15.4 + 4.8 = 20.2 m."> m.</p>
+          </div>
+          <div class="bd-step" data-t="Divide by the number of planks.">
+            <p class="bd-eq">20.2 &#247; 4 = <input class="bd-ans" id="a15" data-a="5.05" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="20 &#247; 4 = 5, and 0.2 &#247; 4 = 0.05, so 20.2 &#247; 4 = 5.05 m."> m. The average plank is 5.05 m long, between the shortest (4.7 m) and the longest (5.6 m).</p>
+          </div>
+          <div class="bd-step" data-t="Explain." data-keep>
+            <p class="q">&#9999;&#65039; Matteo says, &#8220;No plank is 5.05 m long, so that can&#8217;t be the average.&#8221; What would you tell him?</p>
+            <textarea class="bd-w" id="why01" aria-label="What would you tell Matteo about the average plank length?"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-onepic">
+      <h3>&#128444;&#65039; The whole lesson in one picture</h3>
+      <svg viewBox="0 0 300 170" aria-hidden="true" style="width:260px;float:right;margin:0 0 6px 10px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><g fill="#f1e8d6" stroke="#a8916a" stroke-width="2"><rect x="14" y="40" width="22" height="70"/><rect x="40" y="80" width="22" height="30"/><rect x="66" y="60" width="22" height="50"/></g><path d="M96 80 h22 l-6 -6 m6 6 l-6 6" fill="none" stroke="#14213D" stroke-width="2.5"/><g fill="#f1e8d6" stroke="#a8916a" stroke-width="2"><rect x="126" y="20" width="30" height="90"/></g><text x="141" y="128" text-anchor="middle" font-size="12" fill="#14213D">total</text><path d="M166 80 h22 l-6 -6 m6 6 l-6 6" fill="none" stroke="#14213D" stroke-width="2.5"/><g fill="#f1e8d6" stroke="#a8916a" stroke-width="2"><rect x="196" y="60" width="22" height="50"/><rect x="222" y="60" width="22" height="50"/><rect x="248" y="60" width="22" height="50"/></g><path d="M190 60 H276" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="5 4"/><text x="233" y="128" text-anchor="middle" font-size="12" fill="#14213D">equal shares</text><text x="150" y="156" text-anchor="middle" font-size="14" fill="#b03a2e">average = total &#247; number of values</text></g></svg>
+      <p class="big">The average is the equal share. Put everything together to get the total, then share the total equally among the values: average = total &#247; number of values. A value of 0 still counts. The average sits between the smallest and largest values, and it does not have to be one of them.</p>
+      <p class="q">&#9999;&#65039; Put the big idea in your own words. Make up four numbers of your own, find their average, and say how you know your answer is a fair share.</p>
+      <textarea class="bd-w" id="onepic" aria-label="The big idea in your own words"></textarea>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="swyk">Go to Show What You Know &#8594;</button>
   </div>
 </div>
+<div class="bd-panel" data-panel="swyk" hidden>
+  <section class="bd-sec" id="j8">
+    <h2><span class="n">JOB 7</span> Show what you know</h2>
+    <div class="bd-card bd-job">
+      <p class="bd-mini">Remember: add every value for the total, count the values (a 0 counts), then average = total &#247; number of values.</p>
+      <p class="bd-eq"><b>1.</b> Nico carried up bags of lime: <b>41</b> in March, <b>53</b> in April and <b>44</b> in May. The total is <input class="bd-ans" id="a16" data-a="138" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="41 + 53 = 94, and 94 + 44 = 138 bags."> bags, and the average per month is <input class="bd-ans" id="a17" data-a="46" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="138 &#247; 3 = 46, because 3 &#215; 46 = 138."> bags.</p>
+      <p class="bd-eq"><b>2.</b> Can the average of a set of numbers be bigger than every number in the set? <select class="bd-sel" data-a="no" data-hint="Leveling only moves amounts from the big ones to the small ones, so the level can never rise above the biggest one." aria-label="Can the average be bigger than every number?"><option value="">?</option><option>yes</option><option>no</option></select></p>
+      <p class="q" style="margin-top:14px"><b>Prove it.</b> Your Turn&#8217;s jars held 9, 3, 8 and 6 scoops and leveled at 6.5, though no jar held 6.5 before you poured. Explain why the average does not have to be one of the numbers in the set.</p>
+      <textarea class="bd-w" id="prove" aria-label="Prove it: why the average does not have to be one of the numbers"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="w3">
+    <h2><span class="n">WRAP-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win3"></div>
+  </section>
+  <section class="bd-sec" id="bd-site">
+    <h2><span class="n">END OF DAY 1</span> The build site</h2>
+    <div class="bd-site"><div class="lab"><b>Day 1 of 5</b><span id="bd-day">Set the scaffold beams into the wall.</span></div><div class="svgbox"></div></div>
+    <p id="bd-site-msg" class="bd-fb" role="status"></p>
+    <button class="bd-btn ghost" id="bd-reveal" type="button" aria-pressed="false">Peek at the finished ceiling</button>
+    <div class="bd-reel" aria-label="The five days of Unit 12"></div>
+  </section>
+  <section class="bd-sec" id="journal">
+    <h2><span class="n">TURN IN</span> Your work</h2>
+    <div class="bd-card">
+      <ol class="bd-turnin"><li>Finish Jobs 1&#8211;7.</li><li>Press <b>Gather my work</b>, then <b>Copy</b>.</li><li>Open this lesson's assignment in Canvas, paste, and Submit.</li></ol>
+      <button type="button" class="bd-btn" id="gather">Gather my work</button> <button type="button" class="bd-btn ghost" id="copy">Copy</button> <button type="button" class="bd-btn ghost" id="print">Print or save as PDF</button>
+      <textarea class="bd-w" id="gathered" readonly aria-label="Your gathered work" style="margin-top:10px;min-height:140px"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="bd-next">
+    <h2><span class="n">COMING UP NEXT</span> Lesson 5.12.02 &#183; Average, Part 2</h2>
+    <div class="bd-card"><p style="margin:0">Next you work backward: from an average, find the total or a missing value. You will also meet three more ways to describe a set of numbers: the median, the mode and the range.</p></div>
+  </section>
 </div>
-<div class="fluency-box" data-timed="false">
-<div class="fluency-head">
-<div class="fluency-head-icon">✍️</div>
-<div><div class="fluency-head-label">FLUENCY WARM-UP</div><div class="fluency-head-title">Whole-Number Fact to Decimal Fact</div></div>
+</main>
+  <footer class="bd-foot"><details><summary>Picture credits and sources</summary>
+    <b>Pictures</b> (all public domain or CC0):
+    <ul>
+      <li>The frescoes of the Sistine Chapel ceiling, photograph about 1860&#8211;90 &#183; Rijksmuseum, RP-F-00-7212 (public domain)</li>
+      <li>Inside the Sistine Chapel, photograph about 1890&#8211;1910 &#183; Rijksmuseum, RP-F-F01141-EN (public domain)</li>
+      <li><i>Michelangelo Buonarroti</i>, attributed to Daniele da Volterra, probably about 1545 &#183; The Metropolitan Museum of Art (Open Access, public domain)</li>
+      <li>Pope Julius II hired Michelangelo to paint the ceiling in May 1508, and it was shown to the public in November 1512. Michelangelo designed his own flat scaffold on beams set into the walls, and he painted standing, with helpers who mixed plaster and ground colors. Nico, Bianca and Matteo are made up, and the sacks, jars, buckets, day-patch counts and planks in this lesson are made up for practice. The build-site drawing is an illustration, not a copy of the frescoes.</li>
+    </ul>
+    Aligned to Dimensions Math 5B, Chapter 12, Lesson 1.
+  </details></footer>
 </div>
-<div class="fluency-body">
-<p class="fluency-instructions">Warm up your fact fluency before today’s lesson. Work through these, then check your answers.</p>
-<div class="fluency-grid" id="fluencyGrid">
-<div class="fluency-item"><span class="fluency-q">6 × 7 = 42. What is 0.6 × 7?</span><input autocomplete="off" class="fluency-input" data-answer="4.2" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">6 × 7 = 42. What is 6 × 0.07?</span><input autocomplete="off" class="fluency-input" data-answer="0.42" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">4 × 8 = 32. What is 0.4 × 8?</span><input autocomplete="off" class="fluency-input" data-answer="3.2" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">4 × 8 = 32. What is 4 × 0.08?</span><input autocomplete="off" class="fluency-input" data-answer="0.32" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">9 × 5 = 45. What is 0.9 × 5?</span><input autocomplete="off" class="fluency-input" data-answer="4.5" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">9 × 5 = 45. What is 9 × 0.05?</span><input autocomplete="off" class="fluency-input" data-answer="0.45" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">7 × 6 = 42. What is 4.2 ÷ 7?</span><input autocomplete="off" class="fluency-input" data-answer="0.6" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">8 × 4 = 32. What is 3.2 ÷ 8?</span><input autocomplete="off" class="fluency-input" data-answer="0.4" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">5 × 9 = 45. What is 4.5 ÷ 5?</span><input autocomplete="off" class="fluency-input" data-answer="0.9" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">3 × 8 = 24. What is 2.4 ÷ 3?</span><input autocomplete="off" class="fluency-input" data-answer="0.8" inputmode="text" type="text"/></div>
-</div>
-<button class="fluency-check-btn" id="fluencyCheckBtn" onclick="fluencyCheck()">Check My Answers</button>
-<div class="fluency-result" id="fluencyResult"></div>
-</div>
-<textarea class="journal-box" data-label="Fluency Warm-Up (Whole-Number Fact to Decimal Fact)" id="fluencyJournal" readonly="" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"></textarea>
-</div>
-<div class="activity bl-yellow"><div class="activity-head"><div class="activity-num" style="background:#F5C518;color:#0E1C42;">🤔</div><div><div class="activity-title">Think About It</div><div class="activity-sub">Notice first. Then predict.</div></div></div><div class="activity-body"><div class="callout callout-think"><span class="callout-icon">🧠</span><p>Five stacks have heights 3, 7, 5, 1, and 4. Which stacks look too tall? Which look too short?</p></div><div class="visual-equation">3, 7, 5, 1, 4</div><div class="notice-wonder-grid"><div class="notice-wonder-box"><h4>🔍 I Notice…</h4><textarea class="journal-box" data-label="Warm-Up — Notice" id="notice" oninput="autoSave(this,'dot-notice')"></textarea></div><div class="notice-wonder-box"><h4>❓ I Wonder…</h4><textarea class="journal-box" data-label="Warm-Up — Wonder" id="wonder" oninput="autoSave(this,'dot-wonder')"></textarea></div></div><p><strong>Guess first:</strong> If the blocks were shared evenly, what height might each stack become?</p><div class="strategy-chip-row"><button class="strategy-chip" onclick="markStrategy(this)">The answer will be larger.</button><button class="strategy-chip" onclick="markStrategy(this)">The answer will be smaller.</button><button class="strategy-chip" onclick="markStrategy(this)">The answer will stay close.</button></div><div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=bar&amp;st=1" target="_blank" rel="noopener" title="Open the Bar Model to draw the problem and see the parts and the whole."><span aria-hidden="true">🧮</span> Try the <b>Bar Model</b> <span aria-hidden="true">↗</span></a></div><div class="journal-label">✏️ My prediction <span class="saved-dot" id="dot-predict"></span></div><textarea class="journal-box" data-label="Warm-Up — Prediction" id="prediction" oninput="autoSave(this,'dot-predict')"></textarea></div></div><div class="tab-next-wrap"><p class="tab-transition-voice">You warmed up your data thinking. Now build the model.</p><button class="tab-next-btn" onclick="switchTab('learn')">Continue to 📐 Learn →</button></div></div><div class="tab-panel" id="tab-learn"><div class="vocab-section"><div class="vocab-section-head"><div class="vocab-section-icon">📚</div><div><div class="vocab-section-label">Daily Vocabulary</div><div class="vocab-section-title">Tap to Build Today’s Math Language</div></div></div><p class="vocab-section-directions">Tap each card to flip it. Read the word, then read the meaning. You will use these words in today’s models and explanations.</p><div class="vocab-grid"><div class="flip-card fc-color-1" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">⚖️</div><div class="fc-word">average</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">average</div><div class="fc-def">the equal share or level value for a data set</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-2" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">🔢</div><div class="fc-word">data value</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">data value</div><div class="fc-def">one number in a data set</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-3" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">↔️</div><div class="fc-word">redistribute</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">redistribute</div><div class="fc-def">move amounts around without changing the total</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-4" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">📊</div><div class="fc-word">mean</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">mean</div><div class="fc-def">another name for the average</div><div class="fc-tap-back">tap to flip back</div></div></div></div></div></div><div class="activity bl-bronze"><div class="activity-head"><div class="activity-num" style="background:#2F8A9A;">⚖️</div><div><div class="activity-title">Centerpiece: Block Leveler</div><div class="activity-sub">Tap a tall stack, then tap a short stack to move one block.</div></div></div><div class="activity-body"><div class="mini-instructions">Goal: make every stack height 4 without adding or removing blocks.</div><div class="block-area" id="levelStacks"></div><div class="big-readout"><div>Level check</div><div class="num" id="levelRead">3, 7, 5, 1, 4</div><div id="levelMsg">Tap a stack taller than 4. Then tap a stack shorter than 4.</div></div><button class="check-btn" onclick="resetLeveler()">Reset Stacks</button><div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=numberline&amp;st=1" target="_blank" rel="noopener" title="Open the Number Line to place, compare, or hop between the numbers."><span aria-hidden="true">🧮</span> Try the <b>Number Line</b> <span aria-hidden="true">↗</span></a></div><div class="journal-label">✏️ What did the moving blocks show you about average? <span class="saved-dot" id="dot-model"></span></div><textarea class="journal-box" data-label="Learn — Average as leveling" id="modelExplain" oninput="autoSave(this,'dot-model')"></textarea></div></div><div class="key-concept"><div class="key-concept-label">📊 What You Just Saw</div><p><strong>The total stayed the same.</strong> The blocks moved, but no blocks were added or removed. When all stacks reached the same height, that height was the average.</p></div><div class="activity bl-violet"><div class="activity-head"><div class="activity-num" style="background:#6B3FA0;">👥</div><div><div class="activity-title">Math Crew — What Do They Think?</div><div class="activity-sub">Four ways to think about the same model.</div></div></div><div class="activity-body"><div class="bubble-row"><div class="bubble atlas"><div class="bubble-avatar">A</div><div><div class="bubble-name">Atlas — pattern spotter</div><div class="bubble-text">“I look for the tallest and shortest stacks first.”</div></div></div><div class="bubble felix"><div class="bubble-avatar">F</div><div><div class="bubble-name">Felix — method tester</div><div class="bubble-text">“I check that the total number of blocks never changes.”</div></div></div></div><div class="bubble-row"><div class="bubble hazel"><div class="bubble-avatar">H</div><div><div class="bubble-name">Hazel — visual thinker</div><div class="bubble-text">“I picture average as a flat level line across the stacks.”</div></div></div><div class="bubble cora"><div class="bubble-avatar">C</div><div><div class="bubble-name">Cora — precise explainer</div><div class="bubble-text">“When all stacks are the same height, that equal height is the mean.”</div></div></div></div></div></div><div class="tab-next-wrap"><p class="tab-transition-voice">You saw the model and named the math. Now try a few carefully chosen problems.</p><button class="tab-next-btn" onclick="switchTab('assignment')">Continue to 🌟 Show What You Know →</button></div></div><div class="tab-panel" id="tab-assignment"><div class="activity bl-navy"><div class="activity-head"><div class="activity-num" style="background:#0E1C42;">📬</div><div><div class="activity-title">Show What You Know</div><div class="activity-sub">Two focused checks.</div></div></div><div class="activity-body"><div class="q-block"><p class="q-text"><span class="q-num">1</span>Data values are 5, 5, 2, and 8. Describe how the blocks could be moved to make equal stacks.</p><textarea class="journal-box" data-label="Show What You Know — Level 5 5 2 8" id="swyk1" oninput="autoSave(this,'dot-s1')"></textarea></div><div class="q-block"><p class="q-text"><span class="q-num">2</span>Explain why average is not always one of the original data values.</p><textarea class="journal-box" data-label="Show What You Know — Average not original value" id="swyk2" oninput="autoSave(this,'dot-s2')"></textarea></div><div class="activity bl-slate" style="margin-top:18px;border-left-color:#55C8E8;"><div class="activity-head"><div class="activity-num" style="background:#55C8E8;color:#0E1C42;">🗺️</div><div><div class="activity-title">Connection Forward: What Comes Next</div><div class="activity-sub">Keep the model in your toolkit.</div></div></div><div class="activity-body"><p>Next you will connect the leveling model to the formula: total ÷ number of values.</p></div></div><div class="gathered-box"><div class="gathered-head"><div class="gathered-head-icon">📋</div><div><div class="gathered-head-label">Your Math Journal</div><div class="gathered-head-title">All Answers from Today</div></div></div><div class="gathered-body"><textarea class="gathered-output" id="gatheredOutput" readonly="">Click "Gather My Answers" to collect your work.</textarea><div class="gathered-actions"><button class="purple-btn" onclick="gatherAnswers()">📋 Gather My Answers</button><button class="green-btn" onclick="copyAnswers()">Copy All Answers</button><button class="check-btn" onclick="downloadJournal()">Download My Math Journal</button></div></div></div><div class="turn-in-card"><div class="turn-in-header"><div class="turn-in-header-icon">✅</div><div><div class="turn-in-header-label">Turn-In Checklist</div><div class="turn-in-header-title">Ready to Submit?</div></div></div><div class="turn-in-body"><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I completed the Show What You Know checks.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I explained my thinking with place-value words.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I reviewed my gathered Math Journal answers.</span></div></div></div></div></div></div><div class="footer"><div class="footer-main">🏫 <span>Optima Academy Online</span></div><div class="footer-sub">Math · Grade 5 · 5.12.01</div><div class="footer-standards">FL: MA.5.DP.1.2, MTR.2.1, MTR.5.1 &middot; TX: 5.9.A, 5.9.C</div>
-<div class="footer-copy">© 2025 Optima Academy Online</div></div></div><canvas id="confettiCanvas"></canvas><script>
-const STORE_PREFIX=document.body.dataset.lessonKey||'g5-unit10';
-function showPageFeedback(message,type){var panel=document.querySelector('.tab-panel.active')||document.querySelector('.page-wrap')||document.body;var box=panel.querySelector(':scope > .page-feedback');if(!box){box=document.createElement('div');box.className='page-feedback';panel.insertBefore(box,panel.firstChild);}box.className='page-feedback show '+(type||'warn');box.innerHTML=message;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function switchTab(tab){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.tab===tab){b.classList.add('active');b.classList.add('visited')}});updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
-function updateProgress(){const tabs=['warmup','learn','assignment'];let active=[...document.querySelectorAll('.tab-btn')].findIndex(b=>b.classList.contains('active'));let pct=Math.round(((active+1)/tabs.length)*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressPct').textContent=pct+'%'}
-function autoSave(el,dotId){localStorage.setItem(STORE_PREFIX+'-'+el.id,el.value);let dot=document.getElementById(dotId);if(dot){dot.classList.add('saved');setTimeout(()=>dot.classList.remove('saved'),900)}updateProgress()}
-function restoreJournals(){document.querySelectorAll('textarea[data-label],input[data-label],select[data-label]').forEach(t=>{let v=localStorage.getItem(STORE_PREFIX+'-'+t.id);if(v!==null)t.value=v})}
-function gatherAnswers(){let out=document.querySelector('.header-title').innerText+'\n\n';document.querySelectorAll('textarea[data-label],input[data-label],select[data-label]').forEach(t=>{out+=t.dataset.label+'\n'+(t.value.trim()||'[No answer yet]')+'\n\n'});document.getElementById('gatheredOutput').value=out}
-function copyAnswers(){gatherAnswers();navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('gatheredOutput').value);showPageFeedback('Your answers were copied.','good')}
-function downloadJournal(){gatherAnswers();let text=document.getElementById('gatheredOutput').value;let blob=new Blob([text],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(STORE_PREFIX+'-journal.txt');a.click();URL.revokeObjectURL(a.href)}
-function toggleCheck(item){item.classList.toggle('checked');const check=item.querySelector('.turn-in-check');if(check)check.textContent=item.classList.contains('checked')?'✓':'';const items=[...document.querySelectorAll('.turn-in-item')];const allChecked=items.length>0&&items.every(x=>x.classList.contains('checked'));if(allChecked&&!window._turnInConfettiFired){window._turnInConfettiFired=true;fireConfetti()}if(!allChecked){window._turnInConfettiFired=false}}
-function markStrategy(btn){btn.classList.toggle('selected')}
-function showBranch(id,type,msg){let el=document.getElementById(id);if(!el)return;el.className='reveal-box show '+(type==='retry'?'feedback-retry':'');el.innerHTML=msg;if(type!=='retry')fireConfetti(40)}
-function fireConfetti(){var canvas=document.getElementById('confettiCanvas');if(!canvas)return;var ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;var particles=[];var colors=['#55C8E8','#D4943A','#2DB87A','#F5C518','#E07B39'];var emojis=['✖️','➖','➗','🟰','➕','🧠','🤔','🧮'];for(var i=0;i<90;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,r:Math.random()*6+3,c:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-.5)*4,vy:Math.random()*3+2,rot:Math.random()*360,rv:(Math.random()-.5)*8,type:'rect'})}for(var j=0;j<12;j++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,emoji:emojis[Math.floor(Math.random()*emojis.length)],size:Math.random()*14+24,vx:(Math.random()-.5)*3,vy:Math.random()*2.5+1.5,rot:Math.random()*360,rv:(Math.random()-.5)*5,type:'emoji'})}var frames=0;function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(function(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);if(p.type==='emoji'){ctx.font=p.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.emoji,0,0)}else{ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r)}ctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.vy+=0.04});frames++;if(frames<180){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,canvas.width,canvas.height)}}animate()}
-window.addEventListener('DOMContentLoaded',()=>{restoreJournals();updateProgress();if(typeof initLesson==='function')initLesson()});
 
-let level=[3,7,5,1,4], chosen=null;function renderLevel(){let area=document.getElementById('levelStacks');if(!area)return;area.innerHTML='';level.forEach((h,i)=>{let st=document.createElement('div');st.className='stack';st.onclick=()=>tapStack(i);for(let j=0;j<h;j++){let c=document.createElement('div');c.className='cube'+(chosen===i?' move':'');st.appendChild(c)}let lab=document.createElement('div');lab.className='stack-label';lab.textContent='Stack '+(i+1)+': '+h;st.appendChild(lab);area.appendChild(st)});document.getElementById('levelRead').textContent=level.join(', ');let ok=level.every(x=>x===4);document.getElementById('levelMsg').textContent=ok?'All stacks are level at 4. The average is 4.':'Tap a tall stack, then a short stack.';if(ok&&!window._levelDone){window._levelDone=true;fireConfetti()}}function tapStack(i){if(chosen===null){if(level[i]>4){chosen=i;renderLevel()}return}if(level[i]<4&&level[chosen]>4){level[chosen]--;level[i]++;chosen=null;renderLevel()}else{chosen=null;renderLevel()}}function resetLeveler(){level=[3,7,5,1,4];chosen=null;window._levelDone=false;renderLevel()}function initLesson(){renderLevel()}</script>
-<script id="fluencyScript">
-(function(){
-var FLUENCY_TIMED = false;
-var FLUENCY_TITLE = "Whole-Number Fact to Decimal Fact";
-var FLUENCY_SECONDS = 60;
-var fluencyInterval = null;
-var fluencySecondsLeft = FLUENCY_SECONDS;
-
-function fluencyFmt(s){
-  if(s < 60) return s + 's';
-  var m = Math.floor(s/60), r = s%60;
-  return r === 0 ? (m + 'm') : (m + 'm ' + r + 's');
-}
-
-window.fluencyStart = function(){
-  if(!FLUENCY_TIMED) return;
-  var grid = document.getElementById('fluencyGrid');
-  if(!grid) return;
-  grid.querySelectorAll('.fluency-input').forEach(function(i){ i.disabled = false; });
-  var btn = document.getElementById('fluencyStartBtn');
-  if(btn){ btn.disabled = true; btn.textContent = 'Timer Running\u2026'; }
-  var checkBtn = document.getElementById('fluencyCheckBtn');
-  if(checkBtn) checkBtn.disabled = false;
-  fluencySecondsLeft = FLUENCY_SECONDS;
-  fluencyUpdateDisplay();
-  fluencyInterval = setInterval(function(){
-    fluencySecondsLeft--;
-    fluencyUpdateDisplay();
-    if(fluencySecondsLeft <= 0){
-      clearInterval(fluencyInterval);
-      grid.querySelectorAll('.fluency-input').forEach(function(i){ i.disabled = true; });
-      window.fluencyCheck();
-    }
-  }, 1000);
+<script>
+window.BD_IMG = { face: 'images/builders/michelangelo-face.webp', full: 'images/builders/michelangelo-full.webp', walk: 'images/builders/michelangelo-block.webp' };
+window.BD_CFG = {
+  key: 'g5bd-5-12-01', unit: 12, day: 1,
+  jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 'j8'],
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought each pile would hold 5 sacks', b: 'you thought each pile would hold 6 sacks', c: 'you thought each pile would hold 7 sacks', ns: '' };
+    return (p && p !== 'ns' ? 'Before you moved them, ' + map[p] + '. ' : '') + 'The six piles leveled at <b>6 sacks</b>: 36 sacks shared among 6 piles. ' + (p === 'b' ? 'You had it: the level is the total shared equally.' : p === 'a' ? 'With 5 in every pile, 6 sacks would be left over.' : p === 'c' ? 'With 7 in every pile, you would need 6 more sacks than you have.' : 'The level is the total shared equally among the piles.'); } }
 };
-
-function fluencyUpdateDisplay(){
-  var el = document.getElementById('fluencyTimerDisplay');
-  if(el) el.textContent = fluencyFmt(fluencySecondsLeft);
-}
-
-function fluencyNormalize(s){
-  return (s||'').trim().toLowerCase().replace(/,/g,'').replace(/\s+/g,' ');
-}
-
-window.fluencyCheck = function(){
-  if(fluencyInterval){ clearInterval(fluencyInterval); fluencyInterval = null; }
-  var items = document.querySelectorAll('#fluencyGrid .fluency-item');
-  var correct = 0, attempted = 0, total = items.length;
-  var lines = [];
-  items.forEach(function(item){
-    var input = item.querySelector('.fluency-input');
-    var qText = item.querySelector('.fluency-q').textContent;
-    var given = (input.value || '').trim();
-    var ans = input.dataset.answer;
-    var ok = given !== '' && fluencyNormalize(given) === fluencyNormalize(ans);
-    if(given !== '') attempted++;
-    item.classList.remove('fluency-correct','fluency-wrong');
-    if(ok){ correct++; item.classList.add('fluency-correct'); }
-    else if(given !== ''){ item.classList.add('fluency-wrong'); }
-    lines.push(qText + '  answer: ' + ans + '   [answered: ' + (given || 'blank') + ']' + (ok ? ' \u2713' : (given ? ' \u2717' : '')));
+window.BD_INIT = [function () {
+  var IMG = { ceil: 'images/builders/g5d-ceiling-flat.jpg', mich: 'images/builders/g5d-met-michelangelo-wide.jpg' };
+  var siteSvg = '<svg class="sitesvg" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"></svg>';
+  /* the six sand piles on the scaffold planks (illustration); lev = leveled at 6 */
+  function pilesSvg(lev) {
+    var V = lev ? [6, 6, 6, 6, 6, 6] : [9, 3, 7, 2, 8, 7], g = '';
+    V.forEach(function (v, i) { var x = 180 + i * 82;
+      for (var k = 0; k < v; k++) g += '<rect x="' + (x - 33) + '" y="' + (350 - (k + 1) * 30) + '" width="66" height="28" rx="9" fill="#d8c49a" stroke="#8a6f3c" stroke-width="3"/>';
+      g += '<text x="' + x + '" y="' + (350 - v * 30 - 12) + '" text-anchor="middle" font-size="30" font-weight="900" fill="#14213D">' + v + '</text>'; });
+    return '<svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">' +
+      '<rect width="1000" height="440" fill="#e9dfc9"/><path d="M0 70 Q500 -20 1000 70 V0 H0Z" fill="#2f4a86"/>' +
+      '<path d="M120 356 H680" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"/><path d="M160 364 l30 60 M400 364 l0 60 M640 364 l-30 60" stroke="#7a4b1b" stroke-width="8"/>' +
+      '<g font-family="Nunito,Arial,sans-serif">' + g + '</g>' + (lev ? '<path d="M130 170 H670" stroke="#b03a2e" stroke-width="5" stroke-dasharray="14 10"/>' : '') + '</svg>';
+  }
+  BD.Win(document.getElementById('win1'), {
+    id: 'w1', title: 'Rome, Day 1', tag: 'Window 1 of 2',
+    teaser: 'Step into the window. Michelangelo has a ceiling to paint.',
+    scenes: [
+      { id: 'mich', img: IMG.mich, ar: 1200 / 620, cap: '<i>Michelangelo Buonarroti</i>, attributed to Daniele da Volterra, about 1545 &#183; The Met (public domain)' },
+      { id: 'ceil', img: IMG.ceil, ar: 1600 / 703, cap: 'The Sistine Chapel ceiling, photograph about 1860&#8211;90 &#183; Rijksmuseum (public domain)' },
+      { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'Inside the chapel: the flat scaffold above the windows (illustration)' },
+      { id: 'piles', img: '', ar: 1000 / 440, svg: pilesSvg(false), cap: 'Six piles of sand sacks on the planks (illustration)' }
+    ],
+    lines: [
+      { scene: 'mich', cam: [0, 0, 1], say: 'Rome, May 1508. I am Michelangelo. I carve marble: I am a sculptor, not a painter. But Pope Julius the Second wants me to paint the ceiling of his chapel.' },
+      { scene: 'ceil', cam: [0, 0, 1], say: 'Here is that ceiling, photographed long after I finished it. It is about 40 meters long and 13 meters wide, and it is 20 meters above the floor.',
+        hot: [{ x: 0.5, y: 0.5, label: 'The middle panels', close: { img: IMG.ceil, fit: '300%', pos: '50% 50%', title: 'The middle panels', text: 'Down the middle of the ceiling runs a row of nine painted scenes, framed by painted stone. Around them sit about 300 figures in all. It took four years, from 1508 to 1512.', credit: 'Detail, the Sistine Chapel ceiling, photograph about 1860&#8211;90 (Rijksmuseum)' } }] },
+      { scene: 'site', cam: [0, 0, 1], say: 'No ladder reaches that high. So I designed a flat wooden bridge that rests on beams set into holes in the walls, just above the windows. People can still walk on the floor below.' },
+      { scene: 'piles', cam: [0, 0, 1], say: 'Today six helpers carried sand up for the plaster and dropped it in six piles along the planks: 9, 3, 7, 2, 8 and 7 sacks.' },
+      { scene: 'piles', cam: [0, 0, 1], say: 'A plank under 9 sacks sags. Matteo, my carpenter, wants every pile the same height, with no sack added and none taken away. That height is the average. How high will each pile be?',
+        choice: { prompt: 'Each pile will hold:', opts: [{ id: 'a', text: '5 sacks' }, { id: 'b', text: '6 sacks' }, { id: 'c', text: '7 sacks' }, { id: 'ns', text: 'I&#8217;m not sure yet' }] } },
+      { scene: 'piles', cam: [0, 0, 1], say: 'Drag sacks from the tall piles onto the short ones until all six piles match. Begin.',
+        task: { text: 'Level the six piles of sand.' } }
+    ]
   });
-  var pct = total ? Math.round((correct/total)*100) : 0;
-  var timeStr = FLUENCY_TIMED ? (' in ' + fluencyFmt(FLUENCY_SECONDS - fluencySecondsLeft)) : '';
-  var summary = 'Fluency Warm-Up \u2014 ' + FLUENCY_TITLE + '\n' + correct + ' / ' + total + ' correct (' + pct + '%)' + timeStr + '\n\n' + lines.join('\n');
-  var j = document.getElementById('fluencyJournal');
-  if(j) j.value = summary;
-  var resEl = document.getElementById('fluencyResult');
-  if(resEl) resEl.innerHTML = correct + ' / ' + total + ' correct (' + pct + '%)' + timeStr;
-  var checkBtn = document.getElementById('fluencyCheckBtn');
-  if(checkBtn) checkBtn.disabled = true;
-  var startBtn = document.getElementById('fluencyStartBtn');
-  if(startBtn) startBtn.textContent = 'Done';
-};
-})();
+  BD.Win(document.getElementById('win3'), {
+    id: 'w3', title: 'Rome, end of Day 1', tag: 'Window 2 of 2',
+    teaser: 'Step into the window. Michelangelo checks the day&#8217;s work.',
+    scenes: [ { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The scaffold is up under the old starry vault (illustration)' },
+              { id: 'lev', img: '', ar: 1000 / 440, svg: pilesSvg(true), cap: 'The six piles, leveled at 6 sacks (illustration)' } ],
+    lines: [
+      { scene: 'lev', cam: [0, 0, 1], say: 'Today you leveled sacks of sand, jars of blue and four weeks of day-patches. Each time, nothing was added and nothing was taken away, so the level was a fair share.' },
+      { scene: 'lev', cam: [0, 0, 1], say: 'To find the average without moving anything, add all the amounts to get the total, then divide by how many amounts there are. 19 day-patches in 4 weeks is 4.75 a week.' },
+      { scene: 'site', cam: [0, 0, 1], say: 'Next time we work backward. If I tell you the average, can you find the total, or a number that is missing? Now set the scaffold beams into the wall.',
+        task: { text: 'Set the four scaffold beams to finish Day 1.', go: '#bd-site', label: 'Go to the build site' } }
+    ]
+  });
+  var s = document.querySelector('#win1 .sitesvg'); BD.drawSite(s, 1, { id: 'win', static: true, drawCords: true });
+  s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  var s3 = document.querySelector('#win3 .sitesvg'); BD.drawSite(s3, 1, { id: 'win3s', static: true, drawCords: true });
+  s3.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  BD.Museum(document.getElementById('museum'), {
+    id: 'mus121', img: 'images/builders/g5d-rijks-chapel-interior.jpg', alt: 'An old photograph inside the Sistine Chapel: a long hall with tall arched windows high on both walls, painted walls, a marble screen across the middle, an inlaid marble floor, and the painted curved ceiling above.',
+    title: 'The room under the ceiling', meta: 'Inside the Sistine Chapel, photograph about 1890&#8211;1910 &#183; Rijksmuseum (public domain)',
+    intro: 'This is the room Michelangelo had to work above. Move the magnifier over it. Can you find all four?',
+    finds: [
+      { x: 0.40, y: 0.14, name: 'The curved ceiling', say: 'The vault Michelangelo painted. It curves down at the sides between the windows, so he had to paint on curved plaster, standing on his scaffold.' },
+      { x: 0.16, y: 0.22, name: 'The high windows', say: 'Tall round-topped windows run high along both walls. His scaffold rested on beams set into holes in the walls near the tops of these windows.' },
+      { x: 0.80, y: 0.33, name: 'The older wall paintings', say: 'These scenes on the walls were painted about 25 years before Michelangelo started, by other painters. They had to stay safe under his scaffold.' },
+      { x: 0.38, y: 0.46, name: 'The far wall', say: 'The huge painting on the far wall came later: Michelangelo painted it from 1536 to 1541, more than 20 years after he finished the ceiling.' }],
+    done: 'You found them all! The ceiling hangs about 20 meters above that marble floor.'
+  });
+  BD.helper([
+    { sel: '.bd-head', say: 'Welcome to Rome, builder. I am Michelangelo. Start with the window.', ask: [{ q: 'What is today&#8217;s job?', a: 'Find averages: the equal share when every amount is made the same, with nothing added and nothing taken away.' }] },
+    { sel: '#w1', say: 'Step into the window. Tap the glowing ring on the ceiling.', ask: [{ q: 'Who was Michelangelo?', a: 'A sculptor and painter from Florence. Pope Julius II hired him in 1508 to paint the ceiling of the Sistine Chapel.' }] },
+    { sel: '#j1', say: 'Drag a sack from a tall pile onto a short pile.', ask: [{ q: 'What does level mean?', a: 'Every pile is the same height. That height is the average.' }] },
+    { sel: '#museum', say: 'Move the magnifier slowly. Find the curved ceiling first.', ask: [] },
+    { sel: '#learn', say: 'Watch Claire level three jars of blue, then total them and share.', ask: [{ q: 'What is the total?', a: 'All the amounts added together, or all of them poured into one bowl.' }] },
+    { sel: '#j2', say: 'Drag a fuller jar over an emptier one and hold it there to pour.', ask: [{ q: 'How do I find the average without pouring?', a: 'Add all the values for the total, then divide by how many values there are.' }] },
+    { sel: '#j3', say: 'Carry each day&#8217;s buckets onto the heap. Grab the bottom bucket to take the whole stack.', ask: [{ q: 'Does a 0 count?', a: 'Yes. A day with 0 buckets is still one of the days, so it is one of the values you divide by.' }] },
+    { sel: '#j4', say: 'Pour until all five jars are level.', ask: [{ q: 'Is the middle number the average?', a: 'No. The middle of a list depends on the order you wrote it in. The average uses every value: total &#247; number of values.' }] },
+    { sel: '#j5', say: 'Pile up the patches, then deal them back out.', ask: [{ q: 'What if the share isn&#8217;t whole?', a: 'Share the leftovers too. 3 left over for 4 weeks is 3/4, or 0.75, each.' }] },
+    { sel: '#j6', say: 'Add the four lengths, then divide by 4.', ask: [] },
+    { sel: '#j8', say: 'You have done all of this today. Take your time.', ask: [] },
+    { sel: '#w3', say: 'Step into the window. I check the day&#8217;s work.', ask: [] },
+    { sel: '#bd-site', say: 'Set the four beams to finish Day 1.', ask: [{ q: 'What happens next?', a: 'Average, Part 2: work backward from an average, and meet the median, mode and range.' }] }
+  ]);
+}];
 </script>
-<!-- Video Manifest Loader -->
+
+
+<script src="assets/builders/bd.js?v=7a6cd0e9"></script>
+<script>
+/* Read aloud chip opens the Optima read-aloud player and starts it */
+(function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;
+c.addEventListener('click',function(){if(box.hidden){box.hidden=false;var p=document.getElementById('ora-play');if(p&&!p.disabled)p.click();}else{var s=document.getElementById('ora-stop');if(s&&!s.disabled)s.click();box.hidden=true;}c.setAttribute('aria-pressed',String(!box.hidden));});})();
+</script>
+<!-- Video Manifest Loader (welcome video slot g5math-11-08) -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   fetch('https://raw.githubusercontent.com/bbirchum1/optima-5th-math/main/video-manifest.json?v=' + Date.now())
@@ -465,54 +695,8 @@ document.addEventListener('DOMContentLoaded', function() {
     .catch(function(err) { console.warn('Video manifest load failed:', err); });
 });
 </script>
-<!-- OAO copy fix -->
-<script>
-(function(){
-  function say(text, ok){
-    var btn = document.querySelector('[onclick*="copyAnswers"]');
-    var box = document.getElementById('oaoCopyStatus');
-    if(!box){
-      box = document.createElement('p');
-      box.id = 'oaoCopyStatus';
-      box.setAttribute('role','status');
-      box.setAttribute('aria-live','polite');
-      box.style.cssText = 'margin:10px 0 0;padding:10px 14px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.5;';
-      var anchor = btn ? (btn.parentNode || btn) : document.getElementById('gatheredOutput');
-      if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(box, anchor.nextSibling); } else { document.body.appendChild(box); }
-    }
-    box.textContent = text;
-    box.style.background = ok ? '#E3F8ED' : '#FFF8E6';
-    box.style.border = ok ? '2px solid #B8E8CF' : '2px solid #F5E6C8';
-    box.style.color = '#0E1C42';
-  }
-  window.copyAnswers = function(){
-    var out = document.getElementById('gatheredOutput');
-    var text = '';
-    try { var r = gatherAnswers(); text = (typeof r === 'string' && r) ? r : ''; } catch(e) {}
-    if(!text && out) text = out.value || '';
-    if(out && !out.value && text) out.value = text;
-    function fallback(){
-      var ok = false;
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly','');
-        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
-        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch(e) { ok = false; }
-      if(ok){ say('Copied! Now paste your answers where your teacher asked you to turn them in.', true); }
-      else {
-        if(out){ out.focus(); out.select(); }
-        say('Your answers are highlighted in the box above. Press Ctrl + C (or Command + C on a Mac) to copy them.', false);
-      }
-    }
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){ say('Copied! Now paste your answers where your teacher asked you to turn them in.', true); }, fallback);
-    } else { fallback(); }
-  };
-})();
-</script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="https://optimaondemand.github.io/optima-4th-math/manipulatives/lesson-tools.js" defer></script>
-</body></html>
+
+</body>
+</html>

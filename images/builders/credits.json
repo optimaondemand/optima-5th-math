@@ -299,5 +299,41 @@
   "credit": "Library of Congress Catalog: https://lccn.loc.gov/2003688771 Image download: https://cdn.loc.gov/service/pnp/pga/10800/10824v.jpg Original url: https://hdl.loc.gov/loc.pnp/pga.10824",
   "page": "https://commons.wikimedia.org/wiki/File:Campanile_di_Pisa_in_elevazione_e_spaccato_LCCN2003688771.jpg",
   "note": "Crop of g5d-elevation-print.jpg (the lower stories, the lengths on the edges and the scale bar), 1200 x 660, for a window scene (5.11.08)"
+ },
+ "g5d-met-michelangelo.jpg": {
+  "title": "Michelangelo Buonarroti (1475\u20131564)",
+  "license": "Public domain (The Met Open Access, CC0)",
+  "artist": "Attributed to Daniele da Volterra",
+  "date": "probably about 1545",
+  "credit": "The Metropolitan Museum of Art, Gift of Clarence Dillon, 1977 (object 436771)",
+  "page": "https://www.metmuseum.org/art/collection/search/436771",
+  "note": "Resized to 900 px wide (5.12.01)"
+ },
+ "g5d-ceiling-flat.jpg": {
+  "title": "Fotoreproductie van de fresco's op het plafond van de Sixtijnse kapel",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Anonymous photographer",
+  "date": "1860\u20131890",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-00-7212",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-7212",
+  "note": "Cropped to the ceiling (mount removed), 1600 x 703 (5.12.01)"
+ },
+ "g5d-rijks-chapel-interior.jpg": {
+  "title": "Interieur van de Sixtijnse Kapel in Vaticaanstad",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Anonymous photographer",
+  "date": "about 1890\u20131910",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-F01141-EN",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F01141-EN",
+  "note": "Resized to 1400 px wide (5.12.01)"
+ },
+ "g5d-met-michelangelo-wide.jpg": {
+  "title": "Michelangelo Buonarroti (1475\u20131564)",
+  "license": "Public domain (The Met Open Access, CC0)",
+  "artist": "Attributed to Daniele da Volterra",
+  "date": "probably about 1545",
+  "credit": "The Metropolitan Museum of Art, Gift of Clarence Dillon, 1977 (object 436771)",
+  "page": "https://www.metmuseum.org/art/collection/search/436771",
+  "note": "Crop of the head and shoulders, 1200 x 620, for a window scene (5.12.01)"
  }
 }

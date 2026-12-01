@@ -49,6 +49,12 @@ window.OAOFrame = window.OAOFrame || (function () {
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  /* lesson configs write curly quotes and dashes as HTML entities (&#8217;); text set with textContent would show them raw
+     (Porter, 1 Dec 2026: "Galileo checks the day&#8217;s measures"). Decode every string in a config once, at the door. */
+  var DECT = document.createElement('textarea');
+  function dec(s) { if (typeof s !== 'string' || s.indexOf('&') < 0 || /^data:/.test(s)) return s; DECT.innerHTML = s; return DECT.value; }
+  function decAll(o) { if (typeof o === 'string') return dec(o); if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) o[i] = decAll(o[i]); return o; }
+    if (o && typeof o === 'object' && Object.getPrototypeOf(o) === Object.prototype) for (var k in o) if (typeof o[k] !== 'function') o[k] = decAll(o[k]); return o; }
   function NS(t, a, p) { var e = document.createElementNS('http://www.w3.org/2000/svg', t); for (var k in a) { if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); } if (p) p.appendChild(e); return e; }
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -437,7 +443,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   /* day 2+: tap the ghost blocks to finish today's stage */
   function siteDay(host, DAY) {
     var svg = NS('svg', { role: 'img', 'aria-label': 'The building site of ' + S().name + ', day ' + DAY }, $('.svgbox', host));
-    var N = 4, done = ST.blocks || [], lab = $('.lab', host), btn = $('#bd-reveal'), msg = $('#bd-site-msg'), D = CFG.site || {};
+    var N = 4, done = ST.blocks || [], lab = $('.lab', host), btn = $('#bd-reveal'), msg = $('#bd-site-msg'), D = decAll(CFG.site || {});
     function ghosts() {
       $$('.gblk', svg).forEach(function (n) { n.remove(); });
       if (done.length >= N) return;
@@ -464,6 +470,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   /* ═══ the builder's window ═══════════════════════════════ */
   function Win(host, cfg) {
+    decAll(cfg);
     var i = -1, typing = null, lines = cfg.lines, picked = ST[cfg.id + '-predict'];
     host.innerHTML =
       '<div class="top"><span class="ttl">' + cfg.title + '</span><span class="tr"><button type="button" class="snd" aria-pressed="true">🔊 Voice on</button> ' + cfg.tag + '</span></div>' +
@@ -2346,6 +2353,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   /* ── the guide's helper: when scrolling stops he appears beside the work in view (never in two places at once) ── */
   function helper(spots) {
+    decAll(spots);
     var I = IMGS(); if (!I.full) return;
     var h = el('div', 'bd-helper'); h.innerHTML = '<button type="button" class="who" aria-label="' + G().askAria + '"><img class="stand" src="' + I.full + '" alt=""><img class="facei" src="' + (I.face || I.full) + '" alt=""><span class="ask">Ask me</span></button>';
     var card = el('div', 'bd-hcard'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', G().cardAria); card.hidden = true;
@@ -2384,6 +2392,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   /* ── From the museum: gallery wall, gilded frame, magnifier hunt, brass placard ── */
   function Museum(host, c) {
+    decAll(c);
     var got = ST[c.id] || {}, Z = 2.6;
     host.innerHTML = '<div class="bd-wall"><span class="bd-kick2">From the museum</span><div class="bd-gframe"><div class="in"><div class="stage" tabindex="0" role="application" aria-label="' + c.alt + '. Move the magnifier with the mouse, a finger, or the arrow keys.">' +
       '<img src="' + c.img + '" alt="' + c.alt + '"><div class="lens" aria-hidden="true"></div></div></div></div>' +

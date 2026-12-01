@@ -729,3 +729,10 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-tsvg .trbody:focus:not(:focus-visible),.bd-tsvg .tqbody:focus:not(:focus-visible),.bd-tsvg .trhdl:focus:not(:focus-visible),.bd-tsvg .tqhdl:focus:not(:focus-visible){outline:none}
 .bd-tri.done .trhdl,.bd-tri.done .tqhdl{display:none}
 .bd-tri.done .trbody,.bd-tri.done .tqbody{cursor:default}
+/* torn corners (5.11.04): drag a corner's tip onto the point, turn it by its knob edge to edge */
+.bd-tear{max-width:600px;margin:6px auto 0}
+.bd-rtear{display:block;width:100%;height:auto;touch-action:none}
+.bd-rtear .tcbody,.bd-rtear .tcknob{cursor:grab;touch-action:none}
+.bd-rtear .tc.ok .tcbody{cursor:default}.bd-rtear .tc.ok .tcknob{display:none}
+.bd-rtear .tcknob:focus-visible circle,.bd-rtear .tcbody:focus-visible{outline:none;stroke:#1f3f8f;stroke-width:3}
+.bd-rtear .tcbody:focus:not(:focus-visible),.bd-rtear .tcknob:focus:not(:focus-visible){outline:none}

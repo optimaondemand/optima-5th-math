@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:32px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:21px;margin-left:12px}
+  #big{position:absolute;right:26px;top:22px;font-size:34px;font-weight:900;color:#1e7a4c;opacity:0;z-index:2}
+  #note{position:absolute;left:26px;top:62px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:520px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">The Sum of the Angles in a Triangle<small>LESSON 5.11.04 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="big"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:8.0,T:83.0,OUTRO:73.03};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire tears the corners off a triangle and lays them on a straight line. Then she finds a missing corner.';
+var VC='Galileo: The three angles of a triangle make 180 degrees. Take the two you know away from 180 to find the third. Your turn.';
+var CAPS=[[0,'Here is a triangle with corners of 86 degrees, 31 degrees, and 63 degrees.'],[7.12,'Tear off the three corners.'],[9.28,'Put the tip of the first corner on a point on a straight line, with one edge along the line.'],[15.44,'Put the next corner right beside it, tip to tip, with no gap.'],[20.12,'Then the last one.'],[21.68,'The three corners fill the straight line exactly.'],[25.12,'A straight line is 180 degrees, so 86 plus 31 plus 63 is 180.'],[33.72,'This works for every triangle.'],[36.32,'Now pretend the 63-degree corner has chipped off.'],[40.16,'We know the other two: 86 degrees and 31 degrees.'],[44.6,'Take them away from 180, one at a time.'],[48.16,'180 minus 86 is 94.'],[51.92,'94 minus 31 is 63.'],[55.48,'The missing corner is 63 degrees.'],[58.72,'Check: 86 plus 31 plus 63 makes 180.']];
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=Math.PI/180;
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function pt(p,d,r){return [p[0]+r*Math.cos(d*R),p[1]-r*Math.sin(d*R)]}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+var ANG=[86,31,63],COL=['#e3a51c','#3d8fd6','#3aa66a'],RAD=96;
+// triangle: V0 bottom-left (86), V1 bottom-right (31), V2 apex (63)
+var L=385,b=L*Math.sin(31*R)/Math.sin(63*R),V0=[48,404],V1=[48+L,404],V2=pt(V0,86,b),V=[V0,V1,V2],S0=[0,149,-94];
+var P=[650,404];
+// a torn corner: tip at p, covering s..s+a degrees, ragged arc
+function wedge(p,s,a,col,lab,op,dashed){
+  var d='M'+p[0]+' '+p[1],n=Math.max(6,Math.round(a/6));
+  for(var i=0;i<=n;i++){var r=RAD+((i%2)?5:-3)*(i>0&&i<n?1:0);var q=pt(p,s+a*i/n,r);d+=' L'+q[0].toFixed(1)+' '+q[1].toFixed(1);}
+  d+='Z';
+  if(dashed){E('path',{d:d,fill:'#FAFBFF',stroke:'#9aa6bf','stroke-width':2,'stroke-dasharray':'6 5'});return;}
+  var g=E('g',{opacity:op==null?1:op});
+  E('path',{d:d,fill:'#f3e6c4',stroke:'#14213D','stroke-width':2.5,'stroke-linejoin':'round'},g);
+  var q0=pt(p,s,30),q1=pt(p,s+a,30),big=a>180?1:0;
+  E('path',{d:'M'+p[0]+' '+p[1]+' L'+q0+' A30 30 0 '+big+' 0 '+q1+'Z',fill:col,opacity:.85},g);
+  if(lab){var m=pt(p,s+a/2,a<40?70:62);E('text',{x:m[0],y:m[1]+7,'text-anchor':'middle','font-size':19,'font-weight':900,fill:'#14213D',stroke:'#f3e6c4','stroke-width':4,'paint-order':'stroke',text:lab},g);}
+}
+function tri(Vs,fill){E('path',{d:'M'+Vs[0]+' L'+Vs[1]+' L'+Vs[2]+'Z',fill:fill||'#f3e6c4',stroke:'#14213D','stroke-width':4,'stroke-linejoin':'round'});}
+function txt(x,y,t,sz,col,anc){E('text',{x:x,y:y,'text-anchor':anc||'start','font-size':sz,'font-weight':900,fill:col||'#14213D',text:t});}
+function sdelta(a,b){var d=((b-a)%360+540)%360-180;return d;}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  $('#big').style.opacity=0;$('#note').textContent='';
+  if(c<36.32){
+    $('#lead').innerHTML='Tear the corners <span class="x">86° · 31° · 63°</span>';
+    // the straight line and its point
+    E('path',{d:'M455 404 H850',stroke:'#14213D','stroke-width':4});E('circle',{cx:P[0],cy:P[1],r:7,fill:'#C7922C'});
+    txt(845,432,'straight line','16','#5a6680','end');
+    var torn=c>=7.12;
+    tri(V,torn?'#efe4c6':null);
+    var cen=[(V0[0]+V1[0]+V2[0])/3,(V0[1]+V1[1]+V2[1])/3];
+    var spans=[[9.28,11.6],[15.44,17.6],[20.12,21.4]],tgt=[0,86,117];
+    for(var i=0;i<3;i++){ if(torn) wedge(V[i],S0[i],ANG[i],null,null,1,true); }
+    for(i=0;i<3;i++){
+      var out=seg(c,7.4,8.6)*24,dir=[V[i][0]-cen[0],V[i][1]-cen[1]],dl=Math.hypot(dir[0],dir[1]);
+      var home=[V[i][0]+dir[0]/dl*out,V[i][1]+dir[1]/dl*out];
+      var k=seg(c,spans[i][0],spans[i][1]);
+      var pos=lerp(home,P,k),s=S0[i]+sdelta(S0[i],tgt[i])*k;
+      wedge(pos,s,ANG[i],COL[i],ANG[i]+'°');
+    }
+    if(c<7.12)$('#note').textContent='three corners: 86°, 31° and 63°';
+    else if(c<9.28)$('#note').textContent='tear each corner off';
+    else if(c<21.68)$('#note').textContent='tip on the point, tip to tip, no gap, no overlap';
+    if(c>=21.68){var a=seg(c,21.7,23.2)*180,q=pt(P,a,RAD+22);
+      E('path',{d:'M'+(P[0]+RAD+22)+' '+P[1]+' A'+(RAD+22)+' '+(RAD+22)+' 0 0 0 '+q[0].toFixed(1)+' '+q[1].toFixed(1),fill:'none',stroke:'#1e7a4c','stroke-width':5,'stroke-linecap':'round'});
+      if(c>=23.2)txt(P[0],P[1]-RAD-34,'180°: a straight line',20,'#1e7a4c','middle');
+      $('#note').textContent='the corners fill the straight line exactly';}
+    if(c>=25.12){$('#big').textContent='86 + 31 + 63 = 180';$('#big').style.opacity=1;}
+    if(c>=33.72)$('#note').textContent='every triangle: the three corners make 180°';
+    return;
+  }
+  // the chipped stone
+  $('#lead').innerHTML='A chipped corner <span class="x">find the missing angle</span>';
+  var W0=[56,420],W1=[56+L,420],W2=pt(W0,86,b),W=[W0,W1,W2];
+  tri(W);
+  wedge(W0,0,86,COL[0],'86°');wedge(W1,149,31,COL[1],'31°');
+  if(c<55.48){wedge(W2,-94,63,null,null,1,true);var m=pt(W2,-62.5,62);txt(m[0],m[1]+9,'?',30,'#b05a12','middle');}
+  else{wedge(W2,-94,63,COL[2],'63°');}
+  var X=490,Y=170;
+  if(c>=44.6)txt(X,Y,'Start with 180.',24,'#5a6680');
+  if(c>=48.16)txt(X,Y+56,'180 − 86 = 94',34);
+  if(c>=51.92)txt(X,Y+112,'94 − 31 = 63',34);
+  if(c>=55.48)txt(X,Y+168,'missing corner: 63°',30,'#1e7a4c');
+  if(c>=58.72)txt(X,Y+224,'check: 86 + 31 + 63 = 180 ✓',26,'#1e7a4c');
+  if(c<40.16)$('#note').textContent='the top corner has chipped off';
+  else if(c<44.6)$('#note').textContent='we know two corners: 86° and 31°';
+  else $('#note').textContent='take the two you know away from 180°';
+}
+render(0);
+</script></body></html>

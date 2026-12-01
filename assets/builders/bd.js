@@ -1234,6 +1234,128 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (st.done) { host.classList.add('done'); draw(); say('ok', 'All checked. Now name the stone.'); } else { draw(); status(); }
   }
 
+  /* ── torn corners (5.11.04, standing rule 4): the three corners of a paper triangle, torn off, fit together on a straight line.
+       <div class="bd-tear" id="r1" data-angles="64,49,67" [data-size="230"] [data-labels] [data-name="the paper gable"]></div>
+       data-angles: the corners at A (bottom left), B (bottom right), C (top), in degrees; they must add to 180.
+       The triangle sits top left with its corners torn away; the three torn corners lie below it, the way they came off.
+       Drag a corner so its tip snaps onto the gold point on the straight line; turn it by its knob until one torn edge lies along
+       the line or against the corner already there (snaps within 6°, no gap and no overlap). Placed corners stay. When all three
+       are in, they fill the straight line: 180°. data-labels writes each corner's degrees on it.
+       Keyboard: arrows move a corner (Shift = small steps); arrows on its knob turn it (Shift = 5°).
+       State: ST['tear-'+id] = {p:[{x,y,th,ok}], F, G, done}. .cue marks the thing to do now. ── */
+  function Tear(host) {
+    var id = host.id, key = 'tear-' + id, st = ST[key] || {};
+    var A = (host.getAttribute('data-angles') || '60,60,60').split(',').map(Number), size = +host.getAttribute('data-size') || 230;
+    var labels = host.hasAttribute('data-labels'), nm = host.getAttribute('data-name') || 'the paper triangle';
+    var W = 640, H = 420, P = [470, 196], TS = 6, SN = 18, COL = ['#f3d77a', '#a9dcb9', '#f2b8c6'], INK = ['#9a6a12', '#1e7a4c', '#b0466a'];
+    function nrm(a) { a %= 360; return a < 0 ? a + 360 : a; }
+    function dif(a, b) { var d = nrm(a - b); return d > 180 ? d - 360 : d; }
+    function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    /* the triangle: base AB of length size, corner A at angle A[0], corner B at angle A[1] */
+    var ta = Math.tan(A[0] * Math.PI / 180), tb = Math.tan(A[1] * Math.PI / 180), cxl = size * tb / (ta + tb), cyl = cxl * ta;
+    var raw = [[0, 0], [size, 0], [cxl, cyl]], mnx = Math.min(0, cxl), mxx = Math.max(size, cxl);
+    var sc = Math.min(1, 200 / cyl, 280 / (mxx - mnx)), bx = 20 + (280 - (mxx - mnx) * sc) / 2 - mnx * sc, by = 232;   // fit the paper in the top-left box
+    var V = raw.map(function (q) { return [bx + q[0] * sc, by - q[1] * sc]; });
+    function ang(i, j) { return nrm(Math.atan2(V[i][1] - V[j][1], V[j][0] - V[i][0]) * 180 / Math.PI); }
+    var R = [0, 1, 2].map(function (i) { var a = Math.hypot(V[(i + 1) % 3][0] - V[i][0], V[(i + 1) % 3][1] - V[i][1]), b = Math.hypot(V[(i + 2) % 3][0] - V[i][0], V[(i + 2) % 3][1] - V[i][1]); return Math.max(34, Math.min(66, 0.36 * Math.min(a, b))); });
+    /* the direction each corner's first torn edge points in the triangle (counter-clockwise order) */
+    var TH0 = [ang(0, 1), ang(1, 2), ang(2, 0)];
+    /* a jagged tear from edge 1 to edge 2 at radius r */
+    function tearPts(a, r, seed) { var pts = [], n = Math.max(5, Math.round(a / 9)); for (var k = 0; k <= n; k++) { var t = a * k / n, j = (k === 0 || k === n) ? 0 : ((((seed + 1) * 37 + k * 53) % 9) - 4) * 1.6; pts.push([(r + j) * Math.cos(t * Math.PI / 180), -(r + j) * Math.sin(t * Math.PI / 180)]); } return pts; }
+    var TP = [0, 1, 2].map(function (i) { return tearPts(A[i], R[i], i); });
+    function wedge(i) { return 'M0 0 L' + TP[i].map(f).join(' L') + ' Z'; }
+    if (!st.p) st.p = [0, 1, 2].map(function (i) { var b = (TH0[i] + A[i] / 2) * Math.PI / 180, d = R[i] * 0.55;          // in the tray, the way it came off
+      return { x: 120 + i * 200 - d * Math.cos(b), y: 342 + d * Math.sin(b), th: TH0[i], ok: 0 }; });
+    if (st.F == null) { st.F = 0; st.G = 180; }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rtear', role: 'application', tabindex: 0,
+      'aria-label': nm + ' with its three corners torn off, and a straight line with a gold point. Drag each corner so its tip sits on the gold point, then turn it with its knob until one torn edge lies along the line or against the corner already there. Keyboard: Tab to a corner and use the arrow keys to move it; Tab to its knob and use the arrow keys to turn it.' }, host);
+    NS('rect', { x: 0, y: 262, width: W, height: H - 262, rx: 14, fill: '#f3eee2' }, svg);
+    /* the triangle with its corners gone: the paper, then the torn-away corners as dashed holes */
+    NS('path', { d: 'M' + f(V[0]) + ' L' + f(V[1]) + ' L' + f(V[2]) + 'Z', fill: '#fbf6e8', stroke: '#14213D', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    V.forEach(function (v, i) { NS('path', { d: wedge(i), transform: 'translate(' + f(v) + ') rotate(' + (-TH0[i]).toFixed(2) + ')', fill: '#ffffff', stroke: '#9aa6b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg); });
+    NS('text', { x: (V[0][0] + V[1][0] + V[2][0]) / 3, y: (V[0][1] + V[1][1] + V[2][1]) / 3 + 6, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#6b7a99', text: 'torn' }, svg);
+    /* the straight line and its point */
+    NS('path', { d: 'M' + (P[0] - 150) + ' ' + P[1] + ' H' + (P[0] + 150), stroke: '#14213D', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    var arcDone = NS('path', { d: '', fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, svg), labDone = NS('text', { x: P[0], y: P[1] - 104, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#1e7a4c', text: '' }, svg);
+    var Pdot = NS('circle', { cx: P[0], cy: P[1], r: 8, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, svg);
+    NS('text', { x: P[0] + 150, y: P[1] + 26, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#5a4630', text: 'a straight line' }, svg);
+    var G = [], body = [], knob = [];
+    [0, 1, 2].forEach(function (i) {
+      var g = NS('g', { class: 'tc' }, svg); G.push(g);
+      body.push(NS('path', { class: 'tcbody', d: wedge(i), fill: COL[i], stroke: '#5a4630', 'stroke-width': 1.6, tabindex: 0, role: 'slider', 'aria-label': 'Torn corner ' + (i + 1) + '. Arrow keys move it.' }, g));
+      var m = Math.min(22, R[i] * 0.45), e = [m * Math.cos(A[i] * Math.PI / 180), -m * Math.sin(A[i] * Math.PI / 180)];
+      NS('path', { d: 'M' + m + ' 0 A' + m + ' ' + m + ' 0 0 0 ' + f(e), fill: 'none', stroke: INK[i], 'stroke-width': 3, 'pointer-events': 'none' }, g);
+      if (labels) { var lp = [(R[i] * 0.62) * Math.cos(A[i] / 2 * Math.PI / 180), -(R[i] * 0.62) * Math.sin(A[i] / 2 * Math.PI / 180)];
+        NS('text', { x: lp[0], y: lp[1] + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: INK[i], class: 'tclab', 'pointer-events': 'none', text: A[i] + '°' }, g); }
+      var kp = [(R[i] + 16) * Math.cos(A[i] / 2 * Math.PI / 180), -(R[i] + 16) * Math.sin(A[i] / 2 * Math.PI / 180)];
+      var k = NS('g', { class: 'tcknob', tabindex: 0, role: 'slider', 'aria-label': 'The knob of torn corner ' + (i + 1) + '. Arrow keys turn it.' }, g); knob.push(k);
+      NS('circle', { cx: kp[0], cy: kp[1], r: 12, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, k);
+      NS('path', { d: 'M' + (kp[0] - 6) + ' ' + (kp[1] - 2) + ' a6 6 0 1 1 10 4 m0 0 l0 -5 m0 5 l-5 0', fill: 'none', stroke: '#14213D', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'pointer-events': 'none' }, k);
+      k._kp = kp;
+    });
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function say(c, s) { fb.className = 'bd-fb' + (c ? ' ' + c : ''); fb.textContent = s; }
+    function at(i) { return Math.abs(st.p[i].x - P[0]) < 0.5 && Math.abs(st.p[i].y - P[1]) < 0.5; }
+    function next() { for (var i = 0; i < 3; i++) if (!st.p[i].ok) return i; return -1; }
+    function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
+    function draw() {
+      [0, 1, 2].forEach(function (i) { var q = st.p[i]; G[i].setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (-q.th).toFixed(2) + ')'); G[i].classList.toggle('ok', !!q.ok); });
+      /* the corner in hand draws on top; placed corners stay underneath */
+      [0, 1, 2].filter(function (i) { return st.p[i].ok; }).forEach(function (i) { svg.insertBefore(G[i], Pdot); });
+      if (st.done) { var r = 96; arcDone.setAttribute('d', 'M' + (P[0] + r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 0 0 ' + (P[0] - r) + ' ' + P[1]); labDone.textContent = '180°: a straight line'; host.classList.add('done'); cueOn(null); return; }
+      var onP = [0, 1, 2].filter(function (i) { return !st.p[i].ok && at(i); })[0], n = next();
+      cueOn(onP != null ? knob[onP] : n < 0 ? null : body[n]);
+    }
+    function status() {
+      if (st.done) return; var placed = st.p.filter(function (q) { return q.ok; }).length, onP = [0, 1, 2].filter(function (i) { return !st.p[i].ok && at(i); });
+      if (onP.length) say('', 'The tip is on the point. Turn the corner with its knob until one torn edge lies ' + (placed ? 'against the corner already there, with no gap and no overlap.' : 'along the line.'));
+      else say('', placed ? placed + ' of 3 corners fit. Drag the next corner so its tip sits on the gold point too.' : 'Drag a torn corner so its tip, the point of the corner, sits on the gold point on the line.');
+    }
+    function fit(i) {           // does corner i fit at the point, against the line or the corners already there?
+      var q = st.p[i]; if (!at(i) || q.ok) return false;
+      if (Math.abs(dif(q.th, st.F)) < TS) { q.th = st.F; st.F = nrm(st.F + A[i]); }
+      else if (Math.abs(dif(q.th + A[i], st.G)) < TS) { q.th = nrm(st.G - A[i]); st.G = q.th; }
+      else return false;
+      q.ok = 1; return true;
+    }
+    function after(i, turned) {
+      var ok = fit(i);
+      if (ok && st.p.every(function (q) { return q.ok; })) {
+        st.done = 1; ST[key] = st; save(); draw();
+        say('ok', 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.');
+        host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return;
+      }
+      ST[key] = st; save(); draw();
+      if (ok) say('ok', 'That corner fits: its edge lies right along ' + (st.p.filter(function (q) { return q.ok; }).length === 1 ? 'the line.' : 'the corner already there.') + ' Now the next corner.');
+      else if (turned && at(i) && !st.p[i].ok && !drag) say('bad', 'Close, but it does not fit yet: turn it until one torn edge lies right against ' + (st.p.some(function (q) { return q.ok; }) ? 'the corner already there' : 'the line') + ', with no gap and no overlap.');
+      else status();
+    }
+    function moveTo(i, x, y) { var q = st.p[i]; if (q.ok || st.done) return; q.x = Math.max(10, Math.min(W - 10, x)); q.y = Math.max(10, Math.min(H - 10, y));
+      if (Math.hypot(q.x - P[0], q.y - P[1]) < SN && ![0, 1, 2].some(function (k) { return k !== i && !st.p[k].ok && at(k); })) { q.x = P[0]; q.y = P[1]; } after(i); }
+    function turnTo(i, th) { var q = st.p[i]; if (q.ok || st.done) return; q.th = nrm(th); after(i); }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    var drag = null;
+    [0, 1, 2].forEach(function (i) {
+      body[i].addEventListener('pointerdown', function (e) { if (st.done || st.p[i].ok) return; e.preventDefault(); var p = pt(e); drag = { k: 'm', i: i, dx: st.p[i].x - p[0], dy: st.p[i].y - p[1] }; svg.appendChild(G[i]); try { body[i].setPointerCapture(e.pointerId); } catch (x) {} });
+      knob[i].addEventListener('pointerdown', function (e) { if (st.done || st.p[i].ok) return; e.preventDefault(); e.stopPropagation(); drag = { k: 't', i: i, off: Math.atan2(-knob[i]._kp[1], knob[i]._kp[0]) * 180 / Math.PI }; try { knob[i].setPointerCapture(e.pointerId); } catch (x) {} });
+      [body[i], knob[i]].forEach(function (el2) {
+        el2.addEventListener('pointermove', function (e) { if (!drag || drag.i !== i) return; var p = pt(e), q = st.p[i];
+          if (drag.k === 'm') moveTo(i, p[0] + drag.dx, p[1] + drag.dy); else turnTo(i, Math.atan2(q.y - p[1], p[0] - q.x) * 180 / Math.PI - drag.off); });
+        el2.addEventListener('pointerup', function () { if (drag && drag.i === i) { var t = drag.k === 't'; drag = null; after(i, t); } });
+        el2.addEventListener('pointercancel', function () { drag = null; });
+      });
+      body[i].addEventListener('keydown', function (e) { if (st.done || st.p[i].ok) return; var s = e.shiftKey ? 1 : 8, q = st.p[i], k = e.key;
+        if (k === 'ArrowLeft') moveTo(i, q.x - s, q.y); else if (k === 'ArrowRight') moveTo(i, q.x + s, q.y); else if (k === 'ArrowUp') moveTo(i, q.x, q.y - s); else if (k === 'ArrowDown') moveTo(i, q.x, q.y + s); else return;
+        e.preventDefault(); e.stopPropagation(); });
+      knob[i].addEventListener('keydown', function (e) { if (st.done || st.p[i].ok) return; var s = e.shiftKey ? 5 : 1, k = e.key;
+        if (k === 'ArrowLeft' || k === 'ArrowUp') turnTo(i, st.p[i].th + s); else if (k === 'ArrowRight' || k === 'ArrowDown') turnTo(i, st.p[i].th - s); else return;
+        e.preventDefault(); e.stopPropagation(); });
+      knob[i].addEventListener('keyup', function (e) { if (/Arrow/.test(e.key) && !st.p[i].ok && !st.done) after(i, true); });
+    });
+    host._tear = { P: P, W: W, H: H, A: A, R: R, st: st, moveTo: moveTo, turnTo: turnTo, knob: function (i) { return knob[i]._kp; } };
+    draw(); if (st.done) say('ok', 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.'); else status();
+  }
+
   /* ── same amount: shade hundredths, then cut each into 10 thousandths ── */
   function Hund(host) {
     if (!host) return;
@@ -1947,7 +2069,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -2019,6 +2141,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (host && host.classList.contains('bd-prot') && host.hasAttribute('data-place')) { var cq = $('.cue', host); if (cq && shown(cq)) return cq; }
     /* the triangle stone (5.11.03): drag and turn the ruler or the set square; the piece marks the tool to use now with .cue */
     if (host && host.classList.contains('bd-tri')) { var ct = $('.cue', host); if (ct && shown(ct)) return ct; }
+    /* torn corners (5.11.04): the corner to move or turn now carries .cue */
+    if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -2048,7 +2172,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -2056,7 +2180,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -2065,7 +2189,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

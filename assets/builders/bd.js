@@ -108,7 +108,7 @@ window.OAOFrame = window.OAOFrame || (function () {
          guideAlt: 'Vespasian, the emperor who began the Colosseum, holding his tally tablet',
          askAria: 'Ask Vespasian for help', cardAria: 'Vespasian’s help' },
     11: { name: 'Galileo', role: 'Mathematician', fallback: GALI,
-         guideAlt: 'Galileo, the mathematician of Pisa, holding a brass quadrant for measuring angles',
+         guideAlt: 'Galileo, the young mathematician of Pisa, holding a brass quadrant for measuring angles',
          askAria: 'Ask Galileo for help', cardAria: 'Galileo’s help' }
   };
   function G() { return GUIDES[CFG.unit || 9] || GUIDES[9]; }

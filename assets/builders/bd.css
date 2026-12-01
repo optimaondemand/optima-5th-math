@@ -740,6 +740,16 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-quad{max-width:600px;margin:6px auto 0}
 .bd-quad.done .trhdl,.bd-quad.done .tqhdl{display:none}
 .bd-quad.done .trbody,.bd-quad.done .tqbody{cursor:default}
+/* draw a diagonal and fold a kite (5.11.07): ruler + pencil, paper folded over a fold line */
+.bd-diag{max-width:600px;margin:6px auto 0}
+.bd-dsvg .dpen{cursor:grab;touch-action:none}.bd-dsvg .dpen:active{cursor:grabbing}
+.bd-dsvg .dpen:focus-visible path{outline:none;stroke:#1f3f8f;stroke-width:3}.bd-dsvg .dpen:focus:not(:focus-visible){outline:none}
+.bd-diag.done .trhdl{display:none}.bd-diag.done .trbody,.bd-diag.done .dpen{cursor:default}
+.bd-kite{max-width:560px;margin:6px auto 0}
+.bd-ksvg{display:block;width:100%;height:auto;touch-action:none}
+.bd-ksvg .kflap{cursor:grab;touch-action:none}.bd-ksvg .kflap:active{cursor:grabbing}
+.bd-ksvg .kflap:focus-visible path{outline:none;stroke:#1f3f8f;stroke-width:4}.bd-ksvg .kflap:focus:not(:focus-visible){outline:none}
+.bd-kite.done .kflap{cursor:default}
 /* the family of four-sided shapes (5.11.05): drag each card into the smallest box it fits */
 .bd-sort{max-width:620px;margin:6px auto 0}
 .bd-osvg{display:block;width:100%;height:auto;touch-action:none}

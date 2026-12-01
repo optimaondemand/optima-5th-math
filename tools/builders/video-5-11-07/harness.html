@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  #note{position:absolute;left:26px;top:58px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:460px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Angles of Quadrilaterals, Part 2<small>LESSON 5.11.07 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:6.53,T:91.46,OUTRO:78.14};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire draws one straight line across a floor tile. Watch what shapes it makes.';
+var VC='Galileo: One diagonal makes two triangles, and 180 plus 180 is 360. To find a missing corner, take the three you know away from 360. Your turn.';
+var CAPS=[[0,'Here is a floor tile from the cathedral.'],[2.8,'Its corners are 113, 99, 61 and 87 degrees.'],[9.6,'I lay my ruler from the bottom left corner to the top right corner and draw along it.'],[15.2,'This line is a diagonal, and it splits the tile into two triangles.'],[20.32,'The first triangle’s corners are 59, 99 and 22 degrees: together, 180.'],[28.08,'The second triangle’s corners are 39, 87 and 54: 180 again.'],[35.04,'The tile’s four corners are made of these six pieces, so the tile makes 180 plus 180: 360 degrees.'],[45.24,'Now suppose the top left corner is hidden behind a column.'],[49.28,'I start from 360 and take the other three away.'],[53.44,'360 minus 61 is 299.'],[58.2,'299 minus 113 is 186.'],[63.44,'186 minus 99 is 87.'],[67.68,'The missing corner is 87 degrees.']];
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=Math.PI/180;
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function f(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}
+function txt(x,y,t,sz,col,anc,op){E('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':sz,'font-weight':900,fill:col||'#14213D',stroke:'#FAFBFF','stroke-width':5,'paint-order':'stroke',opacity:op==null?1:op,text:t});}
+/* the tile: corners 113 (bottom left), 99 (bottom right), 61 (top right), 87 (top left); diagonal 0-2 */
+var RAW=[[0,0],[1,0],[1.358,2.26],[-0.649,1.529]],K=145,V=RAW.map(function(q){return [170+q[0]*K,448-q[1]*K]});
+function lab(P,j,t,col,sz,op){var v=P[j],a=P[(j+1)%P.length],b=P[(j+P.length-1)%P.length],ua=[a[0]-v[0],a[1]-v[1]],la=Math.hypot(ua[0],ua[1]),ub=[b[0]-v[0],b[1]-v[1]],lb=Math.hypot(ub[0],ub[1]);
+  var bx=ua[0]/la+ub[0]/lb,by=ua[1]/la+ub[1]/lb,bl=Math.hypot(bx,by),half=Math.acos(Math.max(-1,Math.min(1,(ua[0]*ub[0]+ua[1]*ub[1])/la/lb)))/2,k=Math.min(0.45*Math.min(la,lb),30/Math.max(0.22,Math.sin(half)));
+  txt(v[0]+bx/bl*k,v[1]+by/bl*k+8,t,sz||22,col,'middle',op);}
+var T1=[V[0],V[1],V[2]],T2=[V[2],V[3],V[0]];
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  $('#note').textContent='';
+  if(c<45.24){
+    $('#lead').innerHTML='A floor tile <span class="x">one diagonal</span>';
+    var fill=seg(c,17.4,19.6);
+    E('path',{d:'M'+V.map(f).join(' L')+'Z',fill:'#e2d3b0',stroke:'none'});
+    if(fill>0){E('path',{d:'M'+T1.map(f).join(' L')+'Z',fill:'#f3d77a',opacity:fill});E('path',{d:'M'+T2.map(f).join(' L')+'Z',fill:'#a9dcb9',opacity:fill});}
+    E('path',{d:'M'+V.map(f).join(' L')+'Z',fill:'none',stroke:'#14213D','stroke-width':4,'stroke-linejoin':'round'});
+    /* corner labels until the parts take over */
+    var LT=[3.84,5.44,6.68,7.84],CL=['113°','99°','61°','87°'];
+    if(c<20.32)for(var i=0;i<4;i++)if(c>=LT[i])lab(V,i,CL[i],'#14213D',22);
+    /* the ruler slides in and lies along the diagonal; the pencil draws */
+    var ang=Math.atan2(V[0][1]-V[2][1],V[2][0]-V[0][0])/R,L=Math.hypot(V[2][0]-V[0][0],V[2][1]-V[0][1]);
+    var rin=seg(c,9.6,12.2),rout=seg(c,15.0,16.4);
+    if(rin>0&&rout<1){var p=lerp([V[0][0]+40,V[0][1]+60],V[0],rin);var g=E('g',{transform:'translate('+f(p)+') rotate('+(-ang*rin).toFixed(2)+')',opacity:1-rout});
+      E('rect',{x:-12,y:0,width:L+40,height:30,fill:'rgba(250,236,190,.95)',stroke:'#8a6417','stroke-width':2},g);for(var m=0;m<=L+20;m+=14)E('path',{d:'M'+m+' 0 V'+(m%70===0?12:6),stroke:'#3a2700','stroke-width':1},g);}
+    var dr=seg(c,13.4,14.8);
+    if(dr>0){var e=lerp(V[0],V[2],dr);E('path',{d:'M'+f(V[0])+' L'+f(e),stroke:'#1f3f8f','stroke-width':5,'stroke-linecap':'round'});
+      if(dr<1&&rout<1){var pg=E('g',{transform:'translate('+f(e)+') rotate(-50)'});E('path',{d:'M24 -8 H118 V8 H24 Z',fill:'#F2B705',stroke:'#14213D','stroke-width':2},pg);E('path',{d:'M0 0 L24 -8 V8 Z',fill:'#f1d9b0',stroke:'#14213D','stroke-width':2},pg);}}
+    if(c>=15.2&&c<20.32){var mid=lerp(V[0],V[2],0.55);txt(mid[0]+60,mid[1]+10,'diagonal',22,'#1f3f8f','start');}
+    /* the two triangles' pieces */
+    var P1=[[22.16,'59°'],[23.28,'99°'],[24.48,'22°']],P2=[[29.92,'39°'],[31.04,'87°'],[32.16,'54°']];
+    P1.forEach(function(x,j){if(c>=x[0])lab(T1,j,x[1],'#9a6a12',21);});
+    P2.forEach(function(x,j){if(c>=x[0])lab(T2,j,x[1],'#1e7a4c',21);});
+    var c1=[(V[0][0]+V[1][0]+V[2][0])/3,(V[0][1]+V[1][1]+V[2][1])/3],c2=[(V[2][0]+V[3][0]+V[0][0])/3,(V[2][1]+V[3][1]+V[0][1])/3];
+    if(c>=26.72)txt(c1[0]+6,c1[1]+30,'180°',24,'#14213D');if(c>=33.44)txt(c2[0]-4,c2[1]+8,'180°',24,'#14213D');
+    var X=640;
+    if(c>=20.32)txt(X,150,'59 + 99 + 22 = 180',26,c>=26.72?'#9a6a12':'#9aa6b8');
+    if(c>=28.08)txt(X,200,'39 + 87 + 54 = 180',26,c>=33.44?'#1e7a4c':'#9aa6b8');
+    if(c>=40.08)txt(X,290,'180 + 180 = 360',32,'#14213D');
+    if(c>=42.88)txt(X,340,'the tile makes 360°',24,'#1e7a4c');
+    if(c<9.6)$('#note').textContent=c>=2.8?'113°, 99°, 61° and 87°':'';
+    else if(c<15.2)$('#note').textContent='lay the ruler corner to corner, draw along it';
+    else if(c<20.32)$('#note').textContent='one diagonal: two triangles';
+    else if(c<35.04)$('#note').textContent='each triangle makes 180°';
+    else $('#note').textContent='six pieces make the four corners';
+    return;
+  }
+  /* part 2: the hidden corner */
+  $('#lead').innerHTML='The hidden corner <span class="x">360 minus the three</span>';
+  E('path',{d:'M'+V.map(f).join(' L')+'Z',fill:'#e2d3b0',stroke:'#14213D','stroke-width':4,'stroke-linejoin':'round'});
+  E('path',{d:'M'+f(V[0])+' L'+f(V[2]),stroke:'#1f3f8f','stroke-width':3,'stroke-dasharray':'8 6',opacity:.5});
+  lab(V,0,'113°','#14213D',22);lab(V,1,'99°','#14213D',22);lab(V,2,'61°','#14213D',22);
+  var col=seg(c,45.6,47.2);if(c<67.68){E('rect',{x:V[3][0]-36,y:V[3][1]-60,width:72,height:110,rx:6,fill:'#c9c2b4',stroke:'#7a7366','stroke-width':3,opacity:col});if(col>=1)txt(V[3][0]+52,V[3][1]+40,'?',30,'#b03a2e');}
+  else{lab(V,3,'87°','#1e7a4c',24);}
+  var X=640,Y=170,rows=[[53.44,'360 − 61 = 299'],[58.2,'299 − 113 = 186'],[63.44,'186 − 99 = 87']];
+  if(c>=49.28)txt(X,Y-50,'start from 360°',24,'#5a4630');
+  rows.forEach(function(r,i){if(c>=r[0])txt(X,Y+i*56,r[1],32,i===2&&c>=67.68?'#1e7a4c':'#14213D');});
+  if(c>=67.68)txt(X,Y+3*56+16,'the missing corner is 87°',24,'#1e7a4c');
+  if(c<49.28)$('#note').textContent='one corner hidden behind a column';else if(c<67.68)$('#note').textContent='take each corner away from 360';else $('#note').textContent='check: 113 + 99 + 61 + 87 = 360';
+}
+render(0);
+</script></body></html>

@@ -1,0 +1,37 @@
+// 5.10.07 playthrough: meter stick + slide chart (÷ 0.1 / ÷ 0.01, digits slide left), every job, reload, prediction payback, hand targets
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});await p.route(/fonts|githubusercontent|github\.io/,r=>r.abort());
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text())});
+await p.goto('file://'+process.cwd()+'/preview-5-10-07.html');await p.waitForTimeout(1200);
+const hand=async(lab)=>{await p.waitForTimeout(250);const r=await p.evaluate(()=>{return [...document.querySelectorAll('.bd-steps')].filter(g=>g.querySelector('.bd-step.now')&&g.offsetParent).map(g=>{const h=g.querySelector('.bd-hand');const st=g.querySelector('.bd-step.now');if(!h)return g.dataset.id+':'+st.dataset.t.slice(0,34)+' -> (no hand)';const t=h._t;return g.dataset.id+':'+st.dataset.t.slice(0,34)+' -> '+(t?(t.tagName+'.'+[...(t.classList||[])].join('.')+' "'+(t.textContent||'').trim().slice(0,16)+'"'):'?')})});console.log('HAND',lab,JSON.stringify(r));};
+const fill=async(sel,vals)=>{const ins=p.locator(sel+' .bd-step.now .bd-ans');const n=await ins.count();if(n!==vals.length)console.log('!! count',sel,n,vals);for(let i=0;i<n;i++){await ins.nth(i).fill(String(vals[i]));await ins.nth(i).press('Enter');}await p.waitForTimeout(250);};
+const sel=async(sc,vals)=>{const s=p.locator(sc+' .bd-step.now .bd-sel');const n=await s.count();if(n!==vals.length)console.log('!! sel',sc,n);for(let i=0;i<n;i++)await s.nth(i).selectOption(vals[i]);await p.waitForTimeout(250);};
+const slide=async(id,lab)=>{await hand(lab);await p.locator('#'+id+' .sx').click();await p.waitForTimeout(800);console.log(id,'|',(await p.locator('#'+id+' .bd-shiftnum').textContent()).trim(),'|',(await p.locator('#'+id+' .bd-fb').textContent()).trim(),'| cells',await p.evaluate(i=>[...document.querySelectorAll('#'+i+' .cell')].map(c=>c.textContent||'_').join(' '),id));};
+await p.evaluate(()=>{const k='g5bd-5-10-07';const s=JSON.parse(localStorage.getItem(k)||'{}');s['w1-predict']='b';localStorage.setItem(k,JSON.stringify(s));});
+await p.reload();await p.waitForTimeout(1000);
+await p.locator('#j1').scrollIntoViewIfNeeded();await hand('j1 ruler');
+await p.locator('#r1 [data-mm="60"]').click({force:true});console.log('ruler wrong:',(await p.locator('#r1 .bd-fb').textContent()));
+await p.locator('#r1 [data-mm="100"]').click({force:true});await p.waitForTimeout(300);console.log('ruler:',(await p.locator('#r1 .bd-fb').textContent()));
+await fill('#j1',['10']);await slide('m1','j1');console.log('predict before box:',await p.locator('#bd-predict-back').isVisible());
+await fill('#j1',['1,040']);console.log('predict:',(await p.locator('#bd-predict-back').textContent()).slice(0,260));
+await p.locator('#j1').screenshot({path:'shots/h-j1.png'});
+await p.locator('.bd-tab[data-tab=learn]').click();await p.waitForTimeout(400);
+await hand('j2 sel');await sel('#j2',['left']);await slide('m2','j2');await fill('#j2',['820']);await slide('m3','j2b');await fill('#j2',['8200']);
+await p.locator('#j2').screenshot({path:'shots/h-j2.png'});
+await p.locator('.bd-nextst[data-go="2"]').click();await p.waitForTimeout(400);
+await slide('m4','j3');await fill('#j3',['1060']);await fill('#j3',['840','8900']);
+await slide('m5','j4');await fill('#j4',['9500']);await fill('#j4',['8300','1080']);
+await slide('m6','j5');await fill('#j5',['740']);await fill('#j5',['860','8,700']);
+await p.locator('#j5').screenshot({path:'shots/h-j5.png'});
+await p.locator('.bd-nextst[data-go="3"]').click();await p.waitForTimeout(400);
+await hand('j6 sel');await sel('#j6',['more than 112']);await slide('m7','j6');await fill('#j6',['1120']);await slide('m8','j6b');await fill('#j6',['8100']);await sel('#j6',['Yes']);
+await p.locator('#j6').screenshot({path:'shots/h-j6.png'});
+await fill('#j7',['11.8','1180']);await p.locator('#why01').fill('Dividing by 10 makes 10 equal parts, smaller. Dividing by 0.1 counts tenths, 10 in each whole, bigger.');
+await p.locator('.bd-nextst[data-go="swyk"]').click();await p.waitForTimeout(400);
+const sw=p.locator('#j8 .bd-ans');const v=['1160','12900','1320'];for(let i=0;i<3;i++){await sw.nth(i).fill(v[i]);await sw.nth(i).press('Enter');}
+await p.locator('#prove').fill('She slid one place. 0.01 means two places left: 14,300.');
+await p.waitForTimeout(300);console.log('prog:',await p.locator('.bd-prog .n').textContent(),'tabs done',await p.locator('.bd-tab.done').count());
+console.log(await p.evaluate(()=>['s1','s2','s3','s4','s5','s6','s7'].map(i=>i+':'+document.querySelector('.bd-steps[data-id="'+i+'"]').classList.contains('all')).join(' ')));
+await p.reload();await p.waitForTimeout(900);console.log('after reload:',await p.locator('.bd-prog .n').textContent(),'| m8:',(await p.locator('#m8 .bd-shiftnum').textContent()).trim(),'| r1',await p.locator('#r1').getAttribute('class'),'| predict shown',await p.evaluate(()=>getComputedStyle(document.querySelector('#bd-predict-back')).display));
+console.log('next:',(await p.locator('#bd-next h2').textContent()).trim());
+console.log('ERR',errs);await b.close();})();

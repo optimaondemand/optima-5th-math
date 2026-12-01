@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.11.08 Drawing Triangles and Quadrilaterals · Master Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+{{CSS}}
+</head>
+<body>
+<div class="bd-prog" aria-label="Progress"><span class="k">📐 GALILEO'S TOWER</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
+<div class="wrap">
+
+<header class="bd-head">
+  <svg class="bd-skyline" viewBox="0 0 1300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="bdsheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="bdskm"><rect width="1300" height="200" fill="#fff"/></mask></defs><path class="ground" d="M0 190 H1300"/><g class="bld" data-unit="9"><path d="M30 190 L120 52 L210 190"/><path d="M120 52 L150 190" class="t"/><path class="t" d="M40 175 L200 175"/><path class="t" d="M50 160 L190 160"/><path class="t" d="M59 145 L181 145"/><path class="t" d="M69 130 L171 130"/><path class="t" d="M79 115 L161 115"/><path class="t" d="M89 100 L151 100"/><path class="t" d="M98 85 L142 85"/><path class="t" d="M108 70 L132 70"/><path d="M200 190 L240 130 L280 190" class="t"/></g><g class="bld" data-unit="10"><path d="M300 190 V96 Q395 80 490 96 V190"/><path class="t" d="M300 162 Q395 148 490 162"/><path class="t" d="M300 132 Q395 118 490 132"/><path class="t" d="M300 104 Q395 90 490 104"/><path class="t" d="M306 190 V176 Q314 166 322 176 V190"/><path class="t" d="M330 190 V176 Q338 166 346 176 V190"/><path class="t" d="M353 190 V176 Q361 166 369 176 V190"/><path class="t" d="M376 190 V176 Q384 166 392 176 V190"/><path class="t" d="M400 190 V176 Q408 166 416 176 V190"/><path class="t" d="M424 190 V176 Q432 166 440 176 V190"/><path class="t" d="M447 190 V176 Q455 166 463 176 V190"/><path class="t" d="M470 190 V176 Q478 166 486 176 V190"/><path class="t" d="M306 162 V146 Q314 136 322 146 V162"/><path class="t" d="M330 162 V146 Q338 136 346 146 V162"/><path class="t" d="M353 162 V146 Q361 136 369 146 V162"/><path class="t" d="M376 162 V146 Q384 136 392 146 V162"/><path class="t" d="M400 162 V146 Q408 136 416 146 V162"/><path class="t" d="M424 162 V146 Q432 136 440 146 V162"/><path class="t" d="M447 162 V146 Q455 136 463 146 V162"/><path class="t" d="M470 162 V146 Q478 136 486 146 V162"/><path class="t" d="M306 132 V118 Q314 108 322 118 V132"/><path class="t" d="M330 132 V118 Q338 108 346 118 V132"/><path class="t" d="M353 132 V118 Q361 108 369 118 V132"/><path class="t" d="M376 132 V118 Q384 108 392 118 V132"/><path class="t" d="M400 132 V118 Q408 108 416 118 V132"/><path class="t" d="M424 132 V118 Q432 108 440 118 V132"/><path class="t" d="M447 132 V118 Q455 108 463 118 V132"/><path class="t" d="M470 132 V118 Q478 108 486 118 V132"/><path class="t" d="M460 96 V84 L470 86 L478 78 L490 82 V96"/></g><g class="bld" data-unit="11"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><g class="bld" data-unit="12"><path d="M600 190 V74 H740 V190"/><path class="t" d="M600 74 V66 H740 V74"/><path class="t" d="M602 66 V58 H607 V66"/><path class="t" d="M612 66 V58 H617 V66"/><path class="t" d="M622 66 V58 H627 V66"/><path class="t" d="M632 66 V58 H637 V66"/><path class="t" d="M642 66 V58 H647 V66"/><path class="t" d="M652 66 V58 H657 V66"/><path class="t" d="M662 66 V58 H667 V66"/><path class="t" d="M672 66 V58 H677 V66"/><path class="t" d="M682 66 V58 H687 V66"/><path class="t" d="M692 66 V58 H697 V66"/><path class="t" d="M702 66 V58 H707 V66"/><path class="t" d="M712 66 V58 H717 V66"/><path class="t" d="M722 66 V58 H727 V66"/><path class="t" d="M732 66 V58 H737 V66"/><path class="t" d="M612 128 V96 Q618 86 624 96 V128"/><path class="t" d="M633 128 V96 Q639 86 645 96 V128"/><path class="t" d="M654 128 V96 Q660 86 666 96 V128"/><path class="t" d="M675 128 V96 Q681 86 687 96 V128"/><path class="t" d="M696 128 V96 Q702 86 708 96 V128"/><path class="t" d="M717 128 V96 Q723 86 729 96 V128"/><path class="t" d="M600 140 H740"/><path class="t" d="M664 190 V160 Q670 152 676 160 V190"/></g><g class="bld" data-unit="13"><path d="M760 190 H960 M766 184 H954 M772 178 H948"/><path d="M776 92 H944 V104 H776 Z"/><path d="M772 92 L860 62 L948 92 Z"/><path class="t" d="M784 104 V178 M793 104 V178"/><path class="t" d="M806 104 V178 M816 104 V178"/><path class="t" d="M829 104 V178 M838 104 V178"/><path class="t" d="M852 104 V178 M860 104 V178"/><path class="t" d="M874 104 V178 M883 104 V178"/><path class="t" d="M896 104 V178 M906 104 V178"/><path class="t" d="M919 104 V178 M928 104 V178"/><path class="t" d="M942 104 V178 M950 104 V178"/></g><g class="bld" data-unit="14"><path d="M975 190 Q1010 150 1040 158 T1110 132"/><path d="M975 178 Q1010 138 1040 146 T1110 120"/><path class="t" d="M1040 146 V112 H1072 V140"/><path class="t" d="M1040 112 V104 H1046 V112 M1052 112 V104 H1060 V112 M1066 112 V104 H1072 V112"/><path class="t" d="M1050 140 V128 Q1056 120 1062 128 V140"/><path class="t" d="M980 174 V168 H986 V174"/><path class="t" d="M994 164 V158 H1000 V164"/><path class="t" d="M1008 154 V148 H1014 V154"/><path class="t" d="M1022 148 V142 H1028 V148"/><path class="t" d="M1036 144 V138 H1042 V144"/><path class="t" d="M1050 140 V134 H1056 V140"/><path class="t" d="M1064 132 V126 H1070 V132"/><path class="t" d="M1078 124 V118 H1084 V124"/><path class="t" d="M1092 118 V112 H1098 V118"/></g><g class="bld" data-unit="15"><path d="M1150 190 V120 H1250 V190"/><path d="M1168 120 Q1168 90 1200 74 Q1232 90 1232 120"/><path d="M1200 74 V58"/><circle cx="1200" cy="56" r="2.5"/><path class="t" d="M1186 190 V146 Q1200 128 1214 146 V190"/><path class="t" d="M1150 132 H1250"/><path d="M1123 190 V92 H1133 V190"/><path class="t" d="M1121 92 Q1128 80 1135 92 M1128 82 V76 M1121 120 H1135 M1121 150 H1135"/><path d="M1267 190 V92 H1277 V190"/><path class="t" d="M1265 92 Q1272 80 1279 92 M1272 82 V76 M1265 120 H1279 M1265 150 H1279"/><path class="t" d="M1150 120 Q1158 104 1166 120"/><path class="t" d="M1234 120 Q1242 104 1250 120"/></g></svg>
+  <svg class="bd-herob" viewBox="478 22 134 172" aria-hidden="true"><g class="bld now"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><path class="ground" d="M478 190 H612"/></svg>
+  <div class="bd-brand"><img alt="" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"><div><b>Optima Academy Online</b><small>An Education Experience Company</small></div></div>
+  <h1 class="bd-title">Drawing Triangles and Quadrilaterals</h1>
+  <div class="bd-chips">
+    <span class="bd-chip lead">Lesson 5.11.08 · Unit 11 · Lesson 8</span>
+    <button type="button" class="bd-chip" id="bd-read">🔊 Read aloud</button>
+    <button type="button" class="bd-chip" data-pop="#bd-std" aria-expanded="false">Standards ▾</button>
+    <button type="button" class="bd-chip" id="bd-wins" aria-pressed="true">🏛️ Builder's windows <b>ON</b></button>
+    <button type="button" class="bd-chip" id="bd-motion" aria-pressed="true">✨ Motion: <b>on</b></button>
+  </div>
+  <div class="bd-pop" id="bd-std"><b>MA.5.GR.1.1</b> Classify triangles or quadrilaterals into different categories based on shared defining attributes. Explain why a triangle or quadrilateral would or would not belong to a category. (Drawing a triangle from its side and angle measures, and deciding whether given lengths can make a triangle, supports this standard.)<br><small>Dimensions Math 5B, Chapter 11, Lesson 8 · Drawing Triangles and Quadrilaterals · MTR.2.1 · MTR.5.1 · TEKS: no Grade 5 standard covers drawing a triangle from its measures, so none is listed.</small></div>
+</header>
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud" hidden>
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+
+
+
+
+
+<!-- the site board: the unit's title page -->
+<div class="bd-board" aria-label="Unit 11 title page: The Leaning Tower of Pisa">
+ <div class="bd-stage">
+  <div class="bd-board-in">
+    <div class="bd-pg">
+      <figure class="bd-plate"><div class="ph" role="img" aria-label="An old measured drawing of the whole Leaning Tower, drawn to size from the outside and cut open, with lengths written along the edges and a scale bar at the bottom" style="background-image:url({{IMG:g5d-elevation-print.jpg}});background-size:cover;background-position:50% 30%"></div><figcaption>The tower, measured and drawn to size: <i>Campanile di Pisa in elevazione e spaccato</i> (Library of Congress)</figcaption></figure>
+    </div>
+    <div class="bd-pg r">
+      <div class="bd-band" aria-hidden="true"></div>
+      <div class="bd-chap">Unit 11 &#183; Master Builders</div>
+      <div class="bd-chap-t">The Leaning Tower</div>
+      <p class="bd-chap-s">Pisa, Italy &#183; around 1590</p>
+      <svg class="bd-blue" viewBox="0 0 360 150" role="img" aria-label="A blueprint sketch: the tipped tower and, beside it, a triangle drawn from its base with an angle marked at each end">
+        <g class="grid"><path d="M0 30H360M0 60H360M0 90H360M0 120H360M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150"/></g>
+        <g transform="rotate(6 110 136)"><path class="ink draw" pathLength="1" d="M88 136 V30 H132 V136" fill="none"/>
+          <path class="ink draw d2" pathLength="1" d="M92 30 V18 H128 V30 M88 123 H132 M88 110 H132 M88 97 H132 M88 84 H132 M88 71 H132 M88 58 H132 M88 44 H132" fill="none"/></g>
+        <path class="ink draw d2" pathLength="1" d="M30 136 H330" fill="none"/>
+        <path class="ink draw" pathLength="1" d="M190 112 L310 112 L262 46 Z" fill="none"/>
+        <path class="ink draw d2" pathLength="1" d="M214 112 A24 24 0 0 0 207 96 M290 112 A20 20 0 0 1 298 96" fill="none"/>
+        <g class="dim"><rect x="196" y="120" width="120" height="18" rx="3" fill="#fbf4e3"/><text x="256" y="133.5" text-anchor="middle">base, then each end</text></g>
+      </svg>
+      <div class="bd-today"><span class="seal"><b>Day 8</b></span><div><small>Today&#8217;s job with Galileo</small><b>Draw the stones for the builders&#8217; record &#183; Drawing triangles</b></div></div>
+      <div class="bd-band b" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-p-section.jpg}}" alt=""></span><span class="cap">The tower cut open</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-p-plan.jpg}}" alt=""></span><span class="cap">A measured plan</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-p-piazza.jpg}}" alt=""></span><span class="cap">The tower and the cathedral</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-p-east.jpg}}" alt=""></span><span class="cap">The tower from the east</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-p-galileo.jpg}}" alt=""></span><span class="cap">Galileo, when he was old</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div>
+  <button type="button" class="bd-cover" aria-label="Open the book: Master Builders, Unit 11, The Leaning Tower">
+    <span class="front">
+      <svg class="frame" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="14" y="14" width="372" height="492" rx="6" fill="none" stroke="url(#bdg)" stroke-width="3"/>
+        <rect x="26" y="26" width="348" height="468" rx="4" fill="none" stroke="url(#bdg)" stroke-width="1.2"/>
+        <defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".45" stop-color="#c9952e"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs>
+        <g fill="url(#bdg)"><path id="bdcorner" d="M26 26h46l-6 6H32v34l-6 6z M40 40c14 0 22 8 22 22-8-4-14-10-22-22z M40 40c0 14 8 22 22 22-4-8-10-14-22-22z"/>
+          <use href="#bdcorner" transform="translate(400 0) scale(-1 1)"/><use href="#bdcorner" transform="translate(0 520) scale(1 -1)"/><use href="#bdcorner" transform="translate(400 520) scale(-1 -1)"/></g>
+      </svg>
+      <span class="kick">Master Builders</span>
+      <span class="medal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#bdg)" stroke-width="3"/><circle cx="60" cy="60" r="48" fill="none" stroke="url(#bdg)" stroke-width="1"/>
+        <g transform="rotate(7 60 96)"><rect x="47" y="30" width="26" height="66" rx="2" fill="url(#bdg)"/><rect x="50" y="22" width="20" height="9" fill="url(#bdg)"/><path d="M47 44h26M47 56h26M47 68h26M47 80h26" stroke="#5a3d0c" stroke-width="1" opacity=".6"/></g>
+        <path d="M30 96h60" stroke="url(#bdg)" stroke-width="2"/></svg></span>
+      <span class="ttl">The Leaning<br>Tower</span>
+      <span class="sub">Unit 11 &#183; Pisa, Italy</span>
+      <span class="tap">Tap to open &#10022;</span>
+    </span>
+    <span class="back" aria-hidden="true"></span>
+  </button>
+ </div>
+  <div class="bd-guide ph" id="bd-guide" title="Galileo, the tower's measurer"></div>
+</div>
+
+
+
+
+<div class="bd-intro">
+  <div class="bd-card bd-eq">
+    <span class="bd-k">Essential Question</span>
+    <h3>How do we draw a triangle exactly from its plan?</h3>
+    <svg viewBox="0 0 440 210" role="img" aria-label="A triangle drawn from its plan: a base, an angle marked at each end with a protractor, and two sides drawn along a ruler that meet at the top corner" style="width:100%;max-width:400px">
+      <g font-family="Nunito,Arial,sans-serif" font-weight="900">
+        <path d="M60 170 L300 170 L190 60 Z" fill="#f3d77a" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M100 170 A40 40 0 0 0 88 142" fill="none" stroke="#1e7a4c" stroke-width="3"/><path d="M262 170 A38 38 0 0 1 273 143" fill="none" stroke="#1e7a4c" stroke-width="3"/>
+        <text x="180" y="196" text-anchor="middle" font-size="14" fill="#14213D">1. the base</text><text x="70" y="128" font-size="13" fill="#1e7a4c">2. angle at A</text><text x="282" y="128" font-size="13" fill="#1e7a4c">3. angle at B</text>
+        <text x="190" y="48" text-anchor="middle" font-size="14" fill="#b03a2e">4. the sides meet</text>
+      </g>
+    </svg>
+    <p style="margin:4px 0 0">Draw the base along a ruler, starting at 0 and stopping at its length. Put the protractor on each end and mark that end&#8217;s angle. Draw a side from each end through its mark: where the two sides meet is the third corner, and its angle is 180&#176; minus the other two. Three lengths make a triangle only if the two shorter ones together are longer than the longest.</p>
+  </div>
+  <div class="bd-card bd-obj">
+    <span class="bd-k">Today's Objectives</span>
+    <h3>You will&#8230;</h3>
+    <ul>
+      <li><b>Draw</b> a triangle from its base and the angle at each end, with a ruler, a pencil and a protractor.</li>
+      <li><b>Find</b> the third angle: 180&#176; minus the two you drew.</li>
+      <li><b>Check</b> a drawing against its plan, and tell whether three lengths can make a triangle.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="bd-tabs" role="tablist" aria-label="Lesson sections">
+  <button class="bd-tab" role="tab" data-tab="warmup" aria-selected="true">&#128269; Warm-Up <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="learn" aria-selected="false">&#128208; Lesson <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="swyk" aria-selected="false">&#127775; Show What You Know <span class="ck">&#10003;</span></button>
+</div>
+
+<main>
+<div class="bd-panel tab-panel" data-panel="warmup">
+  <div class="video-placeholder-wrap" style="display:none">
+<!-- slot: g5math-11-08 -->
+  </div>
+  <section class="bd-sec" id="w1">
+    <h2><span class="n">WARM-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win1"></div>
+  </section>
+
+  <section class="bd-sec" id="j1">
+    <h2><span class="n">JOB 1</span> Think: draw the gable stone from its plan <span class="bd-kind">&#128296; Do</span></h2>
+    <div class="bd-card bd-job">
+      <p class="bd-story">Galileo&#8217;s plan for a cathedral <b>gable stone</b> gives only its <b>base</b> and the <b>angle at each end</b>. Draw it exactly, so a builder far away could cut the same stone. Then find the third corner.</p>
+      <div class="bd-plancard" style="border:2px dashed #b08a3c;background:#fffaf0;border-radius:12px;padding:8px 14px;margin:8px auto;max-width:460px;font-weight:800">&#128220; <b>Plan: the gable stone</b><br>Base AB: <b>6.3 cm</b> &#183; at A: <b>46&#176;</b> &#183; at B: <b>63&#176;</b></div>
+      <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>A sheet of paper with point A and a faint guide line. Below it: a ruler, a protractor and a pencil. Draw the base: lay the ruler with 0 on A along the line, put the pencil on the edge at A and slide it to the length. Then put the protractor&#8217;s centre hole on an end, turn its straight edge along the base, and drag the pencil to its curved edge to mark the angle. Lay the ruler from the end through the mark and draw the side.</p></details>
+      <div class="bd-steps" data-id="s1">
+        <div class="bd-step" data-t="Draw the base, then the angle and the side at A, then at B." data-need="#d1" data-keep>
+          <div class="bd-draw" id="d1" data-plan="6.3,46,63" data-name="the plan of the gable stone" data-done="The two sides cross: that point is the third corner, C. The stone is drawn from its plan. Now find the angle at C."></div>
+        </div>
+        <div class="bd-step" data-t="Find the third corner.">
+          <button type="button" class="bd-tipbtn" data-who="atlas" data-tip="A triangle&#8217;s three corners make 180&#176;. Start at 180 and take away each angle you drew."></button>
+          <p class="bd-eq">180 &#8722; 46 = [[n:134~Start from the triangle&#8217;s 180&#176; and take away the angle at A: 180 &#8722; 46 = 134.]], then 134 &#8722; 63 = [[n:71~Take away the angle at B: 134 &#8722; 63 = 71.]]&#176;: the angle at C.</p>
+          <p class="bd-eq">Check: 46 + 63 + 71 = [[n:180~46 + 63 = 109, and 109 + 71 = 180.]]&#176;. The gable stone is <select class="bd-sel" data-a="acute" data-hint="All three corners, 46&#176;, 63&#176; and 71&#176;, are narrower than a square corner, so it is an acute triangle." aria-label="Name the triangle by its angles"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select>.</p>
+        </div>
+      </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=protractor&amp;st=1" target="_blank" rel="noopener" title="Open the Protractor: draw a line, put the centre hole on one end, and mark an angle on the scale that starts at 0 along your line."><span aria-hidden="true">&#129518;</span> Try the <b>Protractor</b> <span aria-hidden="true">&#8599;</span></a></div>
+    </div>
+  </section>
+
+  <section class="bd-sec">
+    <details class="bd-mdet"><summary><span class="ic">&#127963;&#65039;</span><span class="tx"><b>From the museum</b><small>The tower and the cathedral, about 1860&#8211;80 &#183; shapes to draw &#183; optional</small></span><span class="op">Open</span></summary>
+      <div class="bd-gallery" id="museum"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bd-panel" data-panel="learn" hidden>
+  <nav class="bd-path" aria-label="Lesson stations"><button type="button" data-st="1">1 &#183; Learn it</button><button type="button" data-st="2">2 &#183; Fix the mix-ups</button><button type="button" data-st="3">3 &#183; On your own</button></nav>
+
+  <div class="bd-station" data-st="1">
+    <div class="bd-say2"><span class="f" data-face></span><p>Three stops on our last measuring day. First, learn to draw a stone from its plan: the base, then the angle at each end, and the sides meet at the third corner. Next, fix three mistakes my helpers made. A wrong drawing in the record means a builder cuts a stone that will not fit. Then draw and check stones yourself.</p></div>
+    <section class="bd-sec" id="learn">
+      <h2><span class="n">LEARN IT</span> Base, angle at each end, the sides meet</h2>
+      <div class="bd-video"><video controls preload="metadata" playsinline poster="{{VID:g5math-11-08-learn-poster.jpg}}" src="{{VID:g5math-11-08-learn.mp4}}" aria-label="Video: Claire draws a floor stone from its plan: a base of 7.4 centimeters, 57 degrees at A and 64 degrees at B. She draws the base along the ruler from 0, marks each angle with the protractor and draws the sides through the marks. They meet at the top corner, whose angle is 180 minus 57, 123, minus 64, 59 degrees."></video></div>
+      <div class="bd-card bd-crewcard">
+        <h3>&#128101; Math Crew: four ways to find the corner after 57&#176; and 64&#176;</h3>
+        <div class="bd-crew">
+          <div class="bd-mate" data-who="atlas">I take both away from 180, one at a time: 180 &#8722; 57 = 123, then 123 &#8722; 64 = 59.</div>
+          <div class="bd-mate" data-who="felix">I add the two ends first: 57 + 64 = 121. Then 180 &#8722; 121 = 59.</div>
+          <div class="bd-mate" data-who="hazel">I lay the protractor on the top corner of the drawing and read it: 59&#176;. If my drawing is exact, it agrees with 180 &#8722; 121.</div>
+          <div class="bd-mate" data-who="cora">I check: 57 + 64 + 59 = 180. And the base starts at 0 on the ruler and ends at 7.4.</div>
+        </div>
+        <p class="q">&#9999;&#65039; Which Crew way is most like yours? Why?</p>
+        <textarea class="bd-w" id="crew-w" aria-label="Which Crew way is most like yours? Why?"></textarea>
+      </div>
+    </section>
+    <section class="bd-sec" id="j2">
+      <h2><span class="n">JOB 2</span> Your Turn: the window stone <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-say2"><span class="f" data-face></span><p>Draw the window stone for the record: a base of 5.7 centimeters, 34&#176; at A and 62&#176; at B. Draw the base first, so you know where B is. Then mark each angle on the end it belongs to, and the two sides will meet at the third corner by themselves.</p></div>
+        <div class="bd-plancard" style="border:2px dashed #b08a3c;background:#fffaf0;border-radius:12px;padding:8px 14px;margin:8px auto;max-width:460px;font-weight:800">&#128220; <b>Plan: the window stone</b><br>Base AB: <b>5.7 cm</b> &#183; at A: <b>34&#176;</b> &#183; at B: <b>62&#176;</b></div>
+        <div class="bd-steps" data-id="s2">
+          <div class="bd-step" data-t="Draw the base, then the angle and the side at A, then at B." data-need="#d2" data-keep>
+            <div class="bd-draw" id="d2" data-plan="5.7,34,62" data-name="the plan of the window stone"></div>
+          </div>
+          <div class="bd-step" data-t="Find the third corner and name the stone.">
+            <button type="button" class="bd-tipbtn" data-who="felix" data-tip="Take away the angle at A from 180, then the angle at B."></button>
+            <p class="bd-eq">180 &#8722; 34 = [[n:146~180 &#8722; 34 = 146.]], 146 &#8722; 62 = [[n:84~146 &#8722; 62 = 84. The angle at C is 84&#176;.]]. The window stone is <select class="bd-sel" data-a="acute" data-hint="84&#176; is narrower than a square corner, and so are 34&#176; and 62&#176;: all three are acute." aria-label="Name the window stone by its angles"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-rules">
+      <h3>&#128208; Galileo&#8217;s Rules for drawing a triangle from its plan</h3>
+      <svg viewBox="0 0 220 140" aria-hidden="true" style="width:200px;float:right;margin:0 0 6px 10px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><path d="M30 120 L190 120 L122 30 Z" fill="#f3d77a" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><path d="M60 120 A30 30 0 0 0 52 100" fill="none" stroke="#1e7a4c" stroke-width="3"/><path d="M164 120 A26 26 0 0 1 172 102" fill="none" stroke="#1e7a4c" stroke-width="3"/><text x="30" y="136" font-size="13" fill="#14213D">A</text><text x="184" y="136" font-size="13" fill="#14213D">B</text><text x="122" y="22" text-anchor="middle" font-size="13" fill="#14213D">C</text></g></svg>
+      <ul>
+        <li><b>Base first:</b> lay the ruler with <b>0</b> on A and draw to the length. Its other end is B.</li>
+        <li><b>Angle at each end:</b> centre hole on the end, straight edge along the base, then read the scale that starts at <b>0 on the base</b> and mark the angle. Each angle goes on <b>its own end</b>.</li>
+        <li><b>The sides:</b> lay the ruler from each end through its mark and draw. Where they cross is the third corner.</li>
+        <li><b>The third angle</b> is 180&#176; minus the two you drew.</li>
+        <li><b>Can it close?</b> Three lengths make a triangle only if the two shorter ones together are <b>longer</b> than the longest.</li>
+      </ul>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="2">Next station: Fix the mix-ups &#8594;</button>
+  </div>
+
+  <div class="bd-station" data-st="2" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Marco put the angles on the wrong ends. Lucia thinks any three lengths make a triangle. Piero started his ruler at 1, not 0. Each mistake puts a wrong stone in the record, and a builder who cuts from it gets a stone that does not fit. Study the solved one first, then fix each.</p></div>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: the third corner of a drawn stone with 66&#176; at A and 83&#176; at B, solved two ways</h3>
+      <p class="bd-mini">Already solved. Read both ways, then fix the mix-ups.</p>
+      <svg viewBox="0 0 300 170" role="img" aria-label="A drawn triangle with a base of 4.9 centimeters, 66 degrees at A, 83 degrees at B and a third corner to find" style="width:100%;max-width:300px;display:block;margin:4px auto 8px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><path d="M115.9 145.0 L184.1 145.0 L169.3 25.0 Z" fill="#e2d3b0" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><text x="141.6" y="133.3" text-anchor="middle" font-size="14" fill="#14213D">66&#176;</text><text x="163.7" y="132.0" text-anchor="middle" font-size="14" fill="#14213D">83&#176;</text><text x="161.3" y="83.8" text-anchor="middle" font-size="14" fill="#b03a2e">?</text></g></svg>
+      <div class="bd-two">
+        <div><b>Way 1: from 180&#176;</b><p>The three corners make 180&#176;. 180 &#8722; 66 = 114, then 114 &#8722; 83 = <b>31</b>. The corner at C is 31&#176;.</p></div>
+        <div><b>Way 2: measure the drawing</b><p>Put the protractor&#8217;s centre hole on C, with 0 along one side, and read where the other side crosses: <b>31&#176;</b>. A drawing made exactly from its plan always agrees with 180&#176; minus the other two.</p></div>
+      </div>
+    </div>
+    <section class="bd-sec" id="j3">
+      <h2><span class="n">JOB 3</span> Which end gets which angle? <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Marco, the mason&#8217;s apprentice, drew a window stone for the record from this plan. He says: <span class="bd-wrong">I drew the 6.6 cm base and both angles, 54&#176; and 99&#176;. It doesn&#8217;t matter which end gets which.</span> Is he right? Let&#8217;s check.</p>
+        <div class="bd-plancard" style="border:2px dashed #b08a3c;background:#fffaf0;border-radius:12px;padding:8px 14px;margin:8px auto;max-width:460px;font-weight:800">&#128220; <b>Plan: the arch window stone</b><br>Base AB: <b>6.6 cm</b> &#183; at A: <b>54&#176;</b> &#183; at B: <b>99&#176;</b></div><svg viewBox="0 0 300 170" role="img" aria-label="Marco&#8217;s drawing of the window stone: a triangle on a base of 6.6 centimeters, labeled A at the left end and B at the right end" style="width:100%;max-width:300px;display:block;margin:4px auto 8px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><path d="M125.4 145.0 L193.6 145.0 L106.4 25.0 Z" fill="#e2d3b0" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><text x="119.4" y="161.0" font-size="14" fill="#14213D" text-anchor="end">A</text><text x="199.6" y="161.0" font-size="14" fill="#14213D">B</text></g></svg>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>The plan, then Marco&#8217;s drawing, then the corner at A of his drawing on its own. Drag the protractor so its centre hole sits on the corner, turn it until one side lies on 0, then tap the reading.</p></details>
+        <div class="bd-steps" data-id="s3">
+          <div class="bd-step" data-t="Measure the angle at A of Marco&#8217;s drawing." data-need="#p1" data-keep>
+            <div class="bd-prot" id="p1" data-place data-deg="99" data-zero="right" data-turn="-6" data-name="the corner at A of Marco's drawing"></div>
+          </div>
+          <div class="bd-step" data-t="Compare with the plan.">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="Picture the plan&#8217;s stone and Marco&#8217;s side by side. Is one the other flipped over?"></button>
+            <p class="bd-eq">Marco&#8217;s angle at A: [[n:99~The first side lies on the outer 0. The other side crosses the outer scale just before 100: 99.]]&#176;. The plan says 54&#176; at A, so Marco put the angles <select class="bd-sel" data-a="on the wrong ends" data-hint="The plan has 54&#176; at A and 99&#176; at B. Marco drew 99&#176; at A, so he swapped the ends." aria-label="Where are Marco's angles?"><option value="">?</option><option>on the right ends</option><option>on the wrong ends</option></select>.</p>
+            <p class="bd-eq">Both stones have the same third corner: 180 &#8722; 54 = [[n:126~180 &#8722; 54 = 126.]], 126 &#8722; 99 = [[n:27~126 &#8722; 99 = 27.]]&#176;.</p>
+            <p class="bd-eq"><b>Marco&#8217;s mistake:</b> his stone has the right three angles, but it is the plan&#8217;s stone <b>flipped over</b>, a mirror image. The wide 99&#176; corner sits at the left end instead of the right, so a builder cutting from his drawing gets a stone that leans the wrong way and won&#8217;t fit its gap. Each angle goes on the end the plan names.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j4">
+      <h2><span class="n">JOB 4</span> Can it close? <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Lucia, the bell-ringer&#8217;s niece, cut two paper strips, <b>3.4 cm</b> and <b>4.1 cm</b>, for the sides of a stone with an <b>8.7 cm</b> base. She says: <span class="bd-wrong">Any three lengths make a triangle. Just turn the sides until they meet.</span> Is she right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>A base with a paper strip pinned at each end. Drag a strip&#8217;s gold tip to turn it. If the tips can meet, they snap together. If they can&#8217;t, turn both strips all the way down, flat along the base, to see the gap.</p></details>
+        <div class="bd-steps" data-id="s4">
+          <div class="bd-step" data-t="Turn Lucia&#8217;s strips. Can their tips meet?" data-need="#d3" data-keep>
+            <div class="bd-draw" id="d3" data-sss="8.7,3.4,4.1" data-name="Lucia's strips"></div>
+          </div>
+          <div class="bd-step" data-t="Compare the lengths.">
+            <p class="bd-eq">3.4 + 4.1 = [[n:7.5~Add the two strips: 3.4 + 4.1 = 7.5 cm.]] cm, which is <select class="bd-sel" data-a="shorter than" data-hint="7.5 cm is less than the 8.7 cm base, so even lying flat the strips leave a gap." aria-label="Compare 7.5 with 8.7"><option value="">?</option><option>shorter than</option><option>longer than</option></select> the 8.7 cm base.</p>
+          </div>
+          <div class="bd-step" data-t="Now try longer strips on a shorter base." data-need="#d4" data-keep>
+            <p class="bd-mini">Strips of 3.6 cm and 4.7 cm on a 6.8 cm base.</p>
+            <div class="bd-draw" id="d4" data-sss="6.8,3.6,4.7" data-name="the second set of strips"></div>
+          </div>
+          <div class="bd-step" data-t="Why did these close?">
+            <button type="button" class="bd-tipbtn" data-who="cora" data-tip="Add the two strips and compare with the base, the way you did for Lucia&#8217;s."></button>
+            <p class="bd-eq">3.6 + 4.7 = [[n:8.3~3.6 + 4.7 = 8.3 cm.]] cm, <select class="bd-sel" data-a="longer than" data-hint="8.3 cm is more than 6.8 cm, so the strips can lean in and meet above the base." aria-label="Compare 8.3 with 6.8"><option value="">?</option><option>shorter than</option><option>longer than</option></select> the 6.8 cm base, so the tips meet.</p>
+            <p class="bd-eq"><b>Lucia&#8217;s mistake:</b> two sides can only meet if together they reach farther than the base. Hers make 7.5 cm, short of 8.7 cm, so however she turns them they leave a gap. The two shorter sides together must be longer than the longest side.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=geoboard&amp;st=1" target="_blank" rel="noopener" title="Open the Geoboard: stretch a band into a triangle with a very long bottom side. How short can the other two sides get before the band can&#8217;t make a triangle?"><span aria-hidden="true">&#129518;</span> Try the <b>Geoboard</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j5">
+      <h2><span class="n">JOB 5</span> Start the ruler at 0 <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Piero the stonecutter drew a doorway stone from this plan. He wrote: <span class="bd-wrong">I put the corner on the 1 of my ruler, because that is the first number, and stopped at 7.9. My angles are right, so my drawing is right.</span> Is he right? Let&#8217;s check.</p>
+        <div class="bd-plancard" style="border:2px dashed #b08a3c;background:#fffaf0;border-radius:12px;padding:8px 14px;margin:8px auto;max-width:460px;font-weight:800">&#128220; <b>Plan: the doorway stone</b><br>Base AB: <b>7.9 cm</b> &#183; at A: <b>42&#176;</b> &#183; at B: <b>87&#176;</b></div>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Piero&#8217;s drawing and a ruler. Drag the ruler so its 0 sits on corner A, turn it with its round handle along the base, and read the mark at B.</p></details>
+        <div class="bd-steps" data-id="s5">
+          <div class="bd-step" data-t="Measure the base of Piero&#8217;s drawing, starting at 0." data-need="#t1" data-keep>
+            <div class="bd-tri" id="t1" data-sides="6.9,5.94,8.87" data-do="s0" data-name="Piero's drawing" data-done="Measured from 0. Now compare it with the plan." data-snames="the base AB|the right side|the left side"></div>
+          </div>
+          <div class="bd-step" data-t="Compare with the plan.">
+            <button type="button" class="bd-tipbtn" data-who="atlas" data-tip="From the 1 mark to the 7.9 mark is not 7.9 cm. How much did the space before the 1 take away?"></button>
+            <p class="bd-eq">Piero&#8217;s base: [[n:6.9~Read the mark at B with the ruler&#8217;s 0 on A: 6.9 cm.]] cm. His base is <select class="bd-sel" data-a="too short" data-hint="6.9 cm is less than the 7.9 cm in the plan. Starting at the 1 left out the first centimeter." aria-label="Compare Piero's base with the plan"><option value="">?</option><option>too short</option><option>just right</option><option>too long</option></select>.</p>
+            <p class="bd-eq"><b>Piero&#8217;s mistake:</b> a length is measured from <b>0</b>. Starting at the 1 mark leaves out the first centimeter, so his base is 6.9 cm, not 7.9 cm. His angles, 42&#176; and 87&#176;, are right, so his stone has the right shape, but it is too small: the doorway would be left with a gap.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=ruler&amp;st=1" target="_blank" rel="noopener" title="Open the Ruler: measure the ribbon with its end on 0. Then try it with the end on 1: how much shorter does it read?"><span aria-hidden="true">&#129518;</span> Try the <b>Ruler</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="3">Next station: On your own &#8594;</button>
+  </div>
+
+  <div class="bd-station" data-st="3" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Now draw and check stones yourself. First a buttress stone from its plan, with a wide corner. Then check a drawing Lucia made: if it matches its plan, it goes into the record.</p></div>
+    <section class="bd-sec" id="j6">
+      <h2><span class="n">JOB 6</span> Draw the buttress stone <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-plancard" style="border:2px dashed #b08a3c;background:#fffaf0;border-radius:12px;padding:8px 14px;margin:8px auto;max-width:460px;font-weight:800">&#128220; <b>Plan: the buttress stone</b><br>Base AB: <b>7.8 cm</b> &#183; at A: <b>25&#176;</b> &#183; at B: <b>61&#176;</b></div>
+        <div class="bd-steps" data-id="s6">
+          <div class="bd-step" data-t="Draw the buttress stone from its plan." data-need="#d5" data-keep>
+            <div class="bd-draw" id="d5" data-plan="7.8,25,61" data-name="the plan of the buttress stone"></div>
+          </div>
+          <div class="bd-step" data-t="Find the third corner and name the stone.">
+            <p class="bd-eq">180 &#8722; 25 = [[n:155~180 &#8722; 25 = 155.]], 155 &#8722; 61 = [[n:94~155 &#8722; 61 = 94. The angle at C is 94&#176;.]]&#176;. The stone is <select class="bd-sel" data-a="obtuse" data-hint="94&#176; is wider than a square corner, so the triangle is obtuse." aria-label="Name the buttress stone by its angles"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: checking a drawing against its plan</h3>
+      <p><b>Step 1: the base.</b> Lay the ruler with 0 on A and read the mark at B. It must be the plan&#8217;s length.</p>
+      <p><b>Step 2: the angles.</b> Put the protractor on A, then on B, reading the scale that starts at 0 on the base. Each must match the angle the plan gives <b>that end</b>.</p>
+      <p><b>Step 3: the third corner.</b> 180&#176; minus the two end angles. If all three checks agree, the drawing goes into the record.</p>
+    </div>
+    <section class="bd-sec" id="j7">
+      <h2><span class="n">JOB 7</span> Check Lucia&#8217;s drawing <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Lucia drew a step stone with a <b>square corner</b>. Check her drawing against the plan before it goes into the record.</p>
+        <div class="bd-plancard" style="border:2px dashed #b08a3c;background:#fffaf0;border-radius:12px;padding:8px 14px;margin:8px auto;max-width:460px;font-weight:800">&#128220; <b>Plan: the step stone</b><br>Base AB: <b>5.3 cm</b> &#183; at A: <b>49&#176;</b> &#183; at B: a square corner</div>
+        <div class="bd-steps" data-id="s7">
+          <div class="bd-step" data-t="Measure the base, then check the corner at B with the set square." data-need="#t2" data-keep>
+            <div class="bd-tri" id="t2" data-sides="5.3,6.1,8.08" data-do="s0,c1" data-name="Lucia's drawing" data-done="The base is measured and the corner at B is checked. Now the angle at A." data-snames="the base AB|the right side|the long side" data-cnames="the corner at A|the corner at B|the top corner"></div>
+          </div>
+          <div class="bd-step" data-t="Measure the angle at A." data-need="#p2" data-keep>
+            <div class="bd-prot" id="p2" data-place data-deg="49" data-zero="right" data-turn="8" data-name="the corner at A of Lucia's drawing"></div>
+          </div>
+          <div class="bd-step" data-t="Decide.">
+            <p class="bd-eq">Base [[n:5.3~Read the ruler at B with its 0 on A: 5.3 cm.]] cm, angle at A [[n:49~The first side lies on the outer 0; the other crosses just before 50: 49.]]&#176;, a square corner at B. The third corner is 180 &#8722; 49 &#8722; 90 = [[n:41~180 &#8722; 49 = 131, and 131 &#8722; 90 = 41.]]&#176;. Lucia&#8217;s drawing <select class="bd-sel" data-a="matches the plan" data-hint="The base, the angle at A and the square corner at B all agree with the plan." aria-label="Does the drawing match the plan?"><option value="">?</option><option>matches the plan</option><option>does not match the plan</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Explain." data-keep>
+            <p class="q">&#9999;&#65039; Why must the base be drawn from 0, and why must each angle go on the end the plan names?</p>
+            <textarea class="bd-w" id="why08" aria-label="Why draw the base from 0, and each angle on its own end?"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-onepic">
+      <h3>&#128444;&#65039; The whole lesson in one picture</h3>
+      <svg viewBox="0 0 300 170" aria-hidden="true" style="width:260px;float:right;margin:0 0 6px 10px"><g font-family="Nunito,Arial,sans-serif" font-weight="900"><path d="M20 96 L140 96 L92 30 Z" fill="#f3d77a" stroke="#14213D" stroke-width="3"/><path d="M44 96 A24 24 0 0 0 36 78 M118 96 A22 22 0 0 1 126 80" fill="none" stroke="#1e7a4c" stroke-width="3"/><text x="80" y="114" text-anchor="middle" font-size="12" fill="#14213D">base from 0</text><text x="226" y="50" text-anchor="middle" font-size="14" fill="#1e7a4c">C = 180&#176; &#8722; A &#8722; B</text><text x="150" y="140" text-anchor="middle" font-size="13" fill="#14213D">each angle on its own end</text><text x="150" y="160" text-anchor="middle" font-size="13" fill="#14213D">two short sides together &gt; the long side</text></g></svg>
+      <p class="big">To draw a triangle from its plan: draw the base along the ruler from 0, mark each end&#8217;s angle with the protractor, and draw the sides through the marks. They meet at the third corner, which is 180&#176; minus the other two. Three lengths close into a triangle only if the two shorter ones together are longer than the longest.</p>
+      <p class="q">&#9999;&#65039; Put the big idea in your own words. Write your own plan for a stone (a base and two angles), sketch it, and find the third corner.</p>
+      <textarea class="bd-w" id="onepic" aria-label="The big idea in your own words"></textarea>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="swyk">Go to Show What You Know &#8594;</button>
+  </div>
+</div>
+<div class="bd-panel" data-panel="swyk" hidden>
+  <section class="bd-sec" id="j8">
+    <h2><span class="n">JOB 8</span> Show what you know</h2>
+    <div class="bd-card bd-job">
+      <p class="bd-mini">Remember: base first from 0, each angle on its own end, and the third corner is 180&#176; minus the two you drew.</p>
+      <p class="bd-eq"><b>1.</b> A plan for a corbel stone: base 6.1 cm, 26&#176; at A and 98&#176; at B. The angle at C is [[n:56~180 &#8722; 26 = 154, and 154 &#8722; 98 = 56.]]&#176;, and the stone is <select class="bd-sel" data-a="obtuse" data-hint="The 98&#176; corner at B is wider than a square corner, so the triangle is obtuse." aria-label="Name the corbel stone"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select>.</p>
+      <p class="bd-eq"><b>2.</b> Can strips of 2.3 cm and 2.9 cm close on a 5.4 cm base? 2.3 + 2.9 = [[n:5.2~2.3 + 2.9 = 5.2 cm.]] cm, so they <select class="bd-sel" data-a="cannot close" data-hint="5.2 cm is shorter than the 5.4 cm base, so the tips can never meet." aria-label="Can they close?"><option value="">?</option><option>can close</option><option>cannot close</option></select>.</p>
+      <p class="q" style="margin-top:14px"><b>Prove it.</b> Write the steps to draw the corbel stone from its plan (base 6.1 cm, 26&#176; at A, 98&#176; at B). Say where the ruler&#8217;s 0 goes, which scale you read, and how you know where the third corner is.</p>
+      <textarea class="bd-w" id="prove" aria-label="Prove it: the steps to draw the corbel stone from its plan"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="w3">
+    <h2><span class="n">WRAP-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win3"></div>
+  </section>
+  <section class="bd-sec" id="bd-site">
+    <h2><span class="n">END OF DAY 8</span> The build site</h2>
+    <div class="bd-site"><div class="lab"><b>Day 8 of 8</b><span id="bd-day">Pin the drawing to the board for the record.</span></div><div class="svgbox"></div></div>
+    <p id="bd-site-msg" class="bd-fb" role="status"></p>
+    <button class="bd-btn ghost" id="bd-reveal" type="button" aria-pressed="false">Peek at the tower, fully measured</button>
+    <div class="bd-reel" aria-label="The eight measuring days of Unit 11"></div>
+  </section>
+  <section class="bd-sec" id="journal">
+    <h2><span class="n">TURN IN</span> Your work</h2>
+    <div class="bd-card">
+      <ol class="bd-turnin"><li>Finish Jobs 1&#8211;8.</li><li>Press <b>Gather my work</b>, then <b>Copy</b>.</li><li>Open this lesson's assignment in Canvas, paste, and Submit.</li></ol>
+      <button type="button" class="bd-btn" id="gather">Gather my work</button> <button type="button" class="bd-btn ghost" id="copy">Copy</button> <button type="button" class="bd-btn ghost" id="print">Print or save as PDF</button>
+      <textarea class="bd-w" id="gathered" readonly aria-label="Your gathered work" style="margin-top:10px;min-height:140px"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="bd-next">
+    <h2><span class="n">COMING UP NEXT</span> Lesson 5.12.01 &#183; Average, Part 1</h2>
+    <div class="bd-card"><p style="margin:0">The Leaning Tower is measured and recorded. Next you travel to Rome, where Michelangelo paints the ceiling of the Sistine Chapel, and Unit 12 begins with averages.</p></div>
+  </section>
+</div>
+</main>
+  <footer class="bd-foot"><details><summary>Picture credits and sources</summary>
+    <b>Pictures</b> (all public domain, CC0 or free of known copyright restrictions, from Wikimedia Commons):
+    <ul>
+      <li><i>Campanile di Pisa in elevazione e spaccato</i>, measured and drawn by Edward Cresy and G. L. Taylor, engraved by Ranieri Grassi &#183; Library of Congress (public domain)</li>
+      <li>The tower and the back of the cathedral, photograph about 1860&#8211;80 &#183; Rijksmuseum (CC0)</li>
+      <li>Book pages: <i>Campanile di Pisa in elevazione e spaccato</i> (Library of Congress, public domain); W. H. Goodyear&#8217;s measured plan of the tower, 1910 (Brooklyn Museum, no known restrictions); the tower and cathedral, photograph about 1860&#8211;80, and <i>Campanile di Pisa dalla parte orientale</i>, print about 1831&#8211;54 (Rijksmuseum, CC0); <i>Portrait of Galileo Galilei</i>, Justus Sustermans, 1636 (Royal Museums Greenwich, public domain)</li>
+      <li>Work on the bell tower began in 1173, and it began to lean once the third story was built. Galileo was born in Pisa in 1564 and taught mathematics at the University of Pisa from 1589 to 1592; this unit&#8217;s story is set around 1590. Marco, Lucia and Piero are made up, and the stones and their angles in this lesson are made up for practice. The lean in the build-site drawing is drawn larger than it really is so you can see it; it is not a measurement.</li>
+    </ul>
+    Aligned to Dimensions Math 5B, Chapter 11, Lesson 8.
+  </details></footer>
+</div>
+
+<script>
+window.BD_IMG = { face: '{{IMG:galileo-face.webp}}', full: '{{IMG:galileo-full.webp}}', walk: '{{IMG:galileo-block.webp}}' };
+window.BD_CFG = {
+  key: 'g5bd-5-11-08', unit: 11, day: 8,
+  jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
+  site: { todo: 'Tap each mark to pin the measured drawing to the board', doneMsg: 'The drawing is pinned up. The tower&#8217;s record is complete.', doneLab: 'Day 8 done: the tower is measured and recorded.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought it would be exactly 71&#176;', b: 'you thought it would depend on how long you drew the sides', c: 'you thought you would have to measure it to know', ns: '' };
+    return (p && p !== 'ns' ? 'Before you drew it, ' + map[p] + '. ' : '') + 'The two sides met by themselves, and the corner at C is <b>180&#176; &#8722; 46&#176; &#8722; 63&#176; = 71&#176;</b>. ' + (p === 'a' ? 'You had it: the three corners of a triangle always make 180&#176;.' : p === 'b' ? 'Once the base and the two end angles are drawn, the sides can only meet in one place, so the third corner is already decided.' : p === 'c' ? 'Measuring it is a good check, but you can know it first: the three corners make 180&#176;.' : 'The three corners of every triangle make 180&#176;.'); } }
+};
+window.BD_INIT = [function () {
+  var IMG = { print: '{{IMG:g5d-elevation-print.jpg}}', scale: '{{IMG:g5d-elevation-scale.jpg}}' };
+  var siteSvg = '<svg class="sitesvg" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"></svg>';
+  /* Galileo's plan card for the gable stone (illustration); drawn = the triangle drawn from it */
+  function planSvg(drawn) {
+    return '<svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">' +
+      '<rect width="1000" height="440" fill="#efe6d2"/><rect x="250" y="40" width="500" height="360" rx="10" fill="#fffaf0" stroke="#b08a3c" stroke-width="5" stroke-dasharray="14 8"/>' +
+      '<g font-family="Nunito,Arial,sans-serif" font-weight="900" fill="#14213D"><text x="500" y="92" text-anchor="middle" font-size="30">The gable stone</text>' +
+      (drawn ? '<path d="M330 330 L670 330 L553 99 Z" fill="#f3d77a" stroke="#14213D" stroke-width="6" stroke-linejoin="round"/><path d="M386 330 A56 56 0 0 0 370 290" fill="none" stroke="#1e7a4c" stroke-width="5"/><path d="M620 330 A50 50 0 0 1 647 285" fill="none" stroke="#1e7a4c" stroke-width="5"/>' +
+        '<text x="400" y="312" font-size="28">46&#176;</text><text x="580" y="312" font-size="28">63&#176;</text><text x="553" y="160" text-anchor="middle" font-size="30" fill="#b03a2e">?</text><text x="500" y="372" text-anchor="middle" font-size="28">6.3 cm</text>'
+        : '<text x="500" y="170" text-anchor="middle" font-size="34">Base AB: 6.3 cm</text><text x="500" y="230" text-anchor="middle" font-size="34">At A: 46&#176;</text><text x="500" y="290" text-anchor="middle" font-size="34">At B: 63&#176;</text><text x="500" y="350" text-anchor="middle" font-size="30" fill="#b03a2e">At C: ?</text>') +
+      '</g></svg>';
+  }
+  BD.Win(document.getElementById('win1'), {
+    id: 'w1', title: 'Pisa, Day 8', tag: 'Window 1 of 2',
+    teaser: 'Press play. Galileo hands you a plan.',
+    scenes: [
+      { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The tower and the square, day 8 (illustration)' },
+      { id: 'print', img: IMG.scale, ar: 1200 / 660, cap: 'The lower stories in <i>Campanile di Pisa in elevazione e spaccato</i> &#183; Library of Congress (public domain)' },
+      { id: 'plan', img: '', ar: 1000 / 440, svg: planSvg(false), cap: 'Galileo&#8217;s plan for a gable stone (illustration)' },
+      { id: 'drawn', img: '', ar: 1000 / 440, svg: planSvg(true), cap: 'The gable stone drawn from its plan (illustration)' }
+    ],
+    lines: [
+      { scene: 'site', audio: 'galileo-08-w1-01.mp3', cam: [0, 0, 1], say: 'Builder, this is our last measuring day. Every stone we measured goes into the builders&#8217; record, as an exact drawing.' },
+      { scene: 'print', audio: 'galileo-08-w1-02.mp3', cam: [0, 0, 1], say: 'This old drawing shows the tower measured and drawn to size. A builder far away could cut a stone from it, but only if every length and angle is exact.',
+        hot: [{ x: 0.5, y: 0.85, label: 'The scale bar', close: { img: IMG.print, fit: '260%', pos: '50% 92%', title: 'The scale bar', text: 'The bar at the bottom shows how long each length on the drawing is on the real tower, measured in English feet. Every drawing in the record needs exact lengths like this.', credit: 'Detail, <i>Campanile di Pisa in elevazione e spaccato</i> (Library of Congress)' } },
+          { x: 0.07, y: 0.5, label: 'Lengths on the edges', close: { img: IMG.print, fit: '320%', pos: '4% 70%', title: 'Lengths on the edges', text: 'Thin lines with numbers run beside each story. Each one records a measured length, so the drawing can be checked.', credit: 'Detail, <i>Campanile di Pisa in elevazione e spaccato</i> (Library of Congress)' } }] },
+      { scene: 'plan', audio: 'galileo-08-w1-03.mp3', cam: [0, 0, 1], say: 'Here is my plan for a gable stone: a base of 6.3 centimeters, 46 degrees at the left end A, and 63 degrees at the right end B.' },
+      { scene: 'plan', audio: 'galileo-08-w1-04.mp3', cam: [0, 0, 1], say: 'I give you only the base and two angles. If you draw them exactly, the two sides must meet at the third corner by themselves.' },
+      { scene: 'drawn', audio: 'galileo-08-w1-05.mp3', cam: [0, 0, 1], say: 'When you draw it, what will the angle at the third corner be?',
+        tags: [{ x: 0.553, y: 0.36, text: '?' }],
+        choice: { prompt: 'The third corner will be:', opts: [{ id: 'a', text: 'exactly 71&#176;' }, { id: 'b', text: 'it depends on how long I draw the sides' }, { id: 'c', text: 'I must measure it to know' }, { id: 'ns', text: 'I&#8217;m not sure yet' }] } },
+      { scene: 'drawn', audio: 'galileo-08-w1-06.mp3', cam: [0, 0, 1], say: 'Draw the base with the ruler and the pencil first. Then put the protractor on each end and mark its angle. Begin.',
+        task: { text: 'Draw the gable stone from its plan.' } }
+    ]
+  });
+  BD.Win(document.getElementById('win3'), {
+    id: 'w3', title: 'Pisa, end of Day 8', tag: 'Window 2 of 2',
+    teaser: 'Press play. Galileo closes the record.',
+    scenes: [ { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The tower and the square at dusk, the record complete (illustration)' } ],
+    lines: [
+      { scene: 'site', audio: 'galileo-08-w3-01.mp3', cam: [0, 0, 1], say: 'Today you drew stones from their plans: the base, then the angle at each end, and the two sides met at the third corner, 180 minus the other two.' },
+      { scene: 'site', audio: 'galileo-08-w3-02.mp3', cam: [0.15, 0.25, 1.3], say: 'Start the ruler at zero, put each angle on its own end, and check that the two short sides together are longer than the long one. Otherwise the stone cannot be cut.' },
+      { scene: 'site', audio: 'galileo-08-w3-03.mp3', cam: [0, 0, 1], say: 'Eight measuring days, and the tower&#8217;s record is complete. Next you travel to Rome, to the Sistine Chapel. Thank you, builder.',
+        task: { text: 'Pin the drawing to the board to finish the unit.', go: '#bd-site', label: 'Go to the build site' } }
+    ]
+  });
+  var s = document.querySelector('#win1 .sitesvg'); BD.drawSite(s, 7, { id: 'win', static: true, drawCords: true });
+  s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  var s3 = document.querySelector('#win3 .sitesvg'); BD.drawSite(s3, 9, { id: 'win3s', static: true, drawCords: true });
+  s3.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  BD.Museum(document.getElementById('museum'), {
+    id: 'mus118', img: '{{IMG:g5d-rijks-piazza.jpg}}', alt: 'An old photograph of the Leaning Tower of Pisa on the left and the back of the cathedral on the right, with its pointed gable, its dome, round-topped windows and a doorway.',
+    title: 'Shapes a draftsman must draw', meta: 'The tower and the back of the cathedral, photograph about 1860&#8211;80 &#183; Rijksmuseum (CC0)',
+    intro: 'You met this photograph on the day we sorted triangles. This time, find shapes someone had to draw exactly before the builders could cut them. Move the magnifier over it. Can you find all four?',
+    finds: [
+      { x: 0.545, y: 0.53, name: 'The pointed gable', say: 'Under the dome, the roof ends in a gable: a triangle. To draw it, you draw its base and the angle at each end, and the two sloping sides meet at the top.' },
+      { x: 0.712, y: 0.83, name: 'The doorway', say: 'A four-sided doorway with square corners. Its drawing needs the width, the height and four square corners.' },
+      { x: 0.17, y: 0.80, name: 'The tower&#8217;s arches', say: 'The ground floor of the tower has tall arches between its columns. Each one was measured and drawn to size before it was built.' },
+      { x: 0.875, y: 0.81, name: 'The low building', say: 'A long building with rows of windows on the right. Even a plain wall is drawn first, with every length written down.' }],
+    done: 'You found them all! Every one of these shapes was drawn exactly first, so the stonecutters could make each piece fit.'
+  });
+  BD.helper([
+    { sel: '.bd-head', say: 'Welcome back to Pisa, builder. It is the last measuring day. Start with the window.', ask: [{ q: 'What is today&#8217;s job?', a: 'Draw stones exactly from their plans, a base and the angle at each end, and check that drawings match their plans.' }] },
+    { sel: '#w1', say: 'Press play. Tap the glowing rings on the drawing.', ask: [{ q: 'What is a plan?', a: 'The measures a stone must have, written down: here, the base and the angle at each end.' }] },
+    { sel: '#j1', say: 'Drag the ruler so its 0 sits on A.', ask: [{ q: 'How do I mark the angle?', a: 'Put the protractor&#8217;s centre hole on the end, turn its straight edge along the base, then drag the pencil to the curved edge at the angle, on the scale that starts at 0 on the base.' }] },
+    { sel: '#museum', say: 'Move the magnifier slowly. Find the pointed gable first.', ask: [] },
+    { sel: '#learn', say: 'Watch Claire draw a stone from its plan.', ask: [{ q: 'Why draw the base first?', a: 'You need both ends, A and B, before you can mark an angle at each end.' }] },
+    { sel: '#j2', say: 'Base first, then the angle at A, then at B.', ask: [{ q: 'How do I find the third corner?', a: 'Take both angles you drew away from 180.' }] },
+    { sel: '#j3', say: 'Measure Marco&#8217;s corner at A.', ask: [{ q: 'Does it matter which end?', a: 'Yes. Swapping the ends flips the stone into a mirror image, which won&#8217;t fit its gap.' }] },
+    { sel: '#j4', say: 'Drag a strip&#8217;s gold tip to turn it.', ask: [{ q: 'When can three lengths make a triangle?', a: 'When the two shorter ones together are longer than the longest.' }] },
+    { sel: '#j5', say: 'Put the ruler&#8217;s 0 on corner A.', ask: [{ q: 'Why start at 0?', a: 'A length is measured from 0. Starting at 1 leaves out the first centimeter.' }] },
+    { sel: '#j6', say: 'Draw the buttress stone from its plan.', ask: [] },
+    { sel: '#j7', say: 'Measure the base, check the square corner, then the angle at A.', ask: [{ q: 'When does a drawing match?', a: 'When its base and both end angles are the ones in the plan.' }] },
+    { sel: '#j8', say: 'You have done all of this today. Take your time.', ask: [] },
+    { sel: '#w3', say: 'Press play. Galileo closes the record.', ask: [] },
+    { sel: '#bd-site', say: 'Pin the drawing to the board to finish the unit.', ask: [{ q: 'What happens next?', a: 'Unit 12: Michelangelo and the ceiling of the Sistine Chapel in Rome.' }] }
+  ]);
+}];
+</script>
+
+
+{{JS}}
+<script>
+/* Read aloud chip opens the Optima read-aloud player and starts it */
+(function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;
+c.addEventListener('click',function(){if(box.hidden){box.hidden=false;var p=document.getElementById('ora-play');if(p&&!p.disabled)p.click();}else{var s=document.getElementById('ora-stop');if(s&&!s.disabled)s.click();box.hidden=true;}c.setAttribute('aria-pressed',String(!box.hidden));});})();
+</script>
+<!-- Video Manifest Loader (welcome video slot g5math-11-08) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  fetch('https://raw.githubusercontent.com/bbirchum1/optima-5th-math/main/video-manifest.json?v=' + Date.now())
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var manifest = data.videos || data;
+      document.querySelectorAll('.video-placeholder-wrap').forEach(function(wrap) {
+        var m = wrap.innerHTML.match(/<!--\s*slot:\s*([\w-]+)\s*-->/);
+        if (!m) return;
+        var entry = manifest[m[1]];
+        if (!entry || entry.status !== 'ready' || !entry.embed) return;
+        var temp = document.createElement('div');
+        temp.innerHTML = entry.embed;
+        var iframe = temp.querySelector('iframe');
+        if (!iframe) return;
+        iframe.removeAttribute('width');
+        iframe.removeAttribute('height');
+        iframe.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:none;';
+        wrap.innerHTML = '';
+        wrap.style.cssText = 'display:block;border:none;background:#000;border-radius:14px;overflow:hidden;margin:0 0 18px;';
+        wrap.appendChild(iframe);
+      });
+    })
+    .catch(function(err) { console.warn('Video manifest load failed:', err); });
+});
+</script>
+<!-- OAO math tools for this lesson (manipulatives library) -->
+<script src="https://optimaondemand.github.io/optima-4th-math/manipulatives/lesson-tools.js" defer></script>
+
+</body>
+</html>

@@ -412,6 +412,9 @@ body.bd-onbook .bd-hcard{display:none}
 .bd-eq{font-size:19px;font-weight:700;margin:10px 0;line-height:2.2}
 .bd-afb{display:inline-block;margin-left:8px;font-size:14px;font-weight:700;line-height:1.3;vertical-align:middle;max-width:300px}
 .bd-afb.bad{color:#9a2a1f}
+.bd-go{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 0 0 5px;padding:0;border:2px solid #14213D;border-radius:50%;background:#F2B705;color:#14213D;vertical-align:middle;cursor:pointer;box-shadow:0 2px 0 #9a7a10;transition:transform .08s,opacity .2s}
+.bd-go svg{width:18px;height:18px}.bd-go:active{transform:translateY(2px);box-shadow:none}.bd-go:focus-visible{outline:3px solid #1f3f8f;outline-offset:2px}
+.bd-ans.ok+.bd-go,.bd-fr:has(.bd-ans.ok:last-child)+.bd-go{opacity:.35}
 .bd-ans{width:4.6em;font-size:19px}
 .bd-fr .bd-ans{width:3.6em;padding:3px 4px}
 .bd-frs{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-weight:800;line-height:1.05;margin:0 3px}
@@ -750,6 +753,11 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-ksvg .kflap{cursor:grab;touch-action:none}.bd-ksvg .kflap:active{cursor:grabbing}
 .bd-ksvg .kflap:focus-visible path{outline:none;stroke:#1f3f8f;stroke-width:4}.bd-ksvg .kflap:focus:not(:focus-visible){outline:none}
 .bd-kite.done .kflap{cursor:default}
+/* the drawing board (5.11.08): ruler, pencil and protractor on paper; paper strips that may or may not close */
+.bd-draw{max-width:600px;margin:6px auto 0}
+.bd-dwsvg .dpen,.bd-dwsvg .dstrip{cursor:grab;touch-action:none}.bd-dwsvg .dpen:active,.bd-dwsvg .dstrip:active{cursor:grabbing}
+.bd-dwsvg .dstrip:focus-visible rect,.bd-dwsvg .dpen:focus-visible path{outline:none;stroke:#1f3f8f;stroke-width:3}.bd-dwsvg .dstrip:focus:not(:focus-visible),.bd-dwsvg .dpen:focus:not(:focus-visible){outline:none}
+.bd-draw.done .trhdl,.bd-draw.done .tqhdl{display:none}.bd-draw.done .dstrip{cursor:default}
 /* the family of four-sided shapes (5.11.05): drag each card into the smallest box it fits */
 .bd-sort{max-width:620px;margin:6px auto 0}
 .bd-osvg{display:block;width:100%;height:auto;touch-action:none}

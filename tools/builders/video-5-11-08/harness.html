@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  #note{position:absolute;left:26px;top:58px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:460px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Drawing Triangles and Quadrilaterals<small>LESSON 5.11.08 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:7.27,T:77.62,OUTRO:67.18};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire draws a stone from its plan with a ruler and a protractor. Watch where the two sides meet.';
+var VC='Galileo: Draw the base, then the angle at each end, and the sides meet at the third corner. Its angle is 180 minus the two you drew. Your turn.';
+var CAPS=[[0,'Here is a plan for a floor stone: a base of 7.4 centimeters, 57 degrees at end A, and 64 degrees at end B.'],[10.96,'First I lay my ruler with zero on point A and draw the base along its edge, stopping at 7.4.'],[18.72,'That end is B.'],[20.88,'Next I put the protractor’s center hole on A, with its straight edge along the base.'],[26.56,'I read the scale that starts at zero on the base, and make a mark at 57.'],[31.84,'I lay the ruler from A through the mark and draw a long side.'],[36.8,'Now the same at B: center hole on B, straight edge on the base, a mark at 64, and a side from B through the mark.'],[46.24,'The two sides cross at the top corner, C.'],[50.0,'Its angle is 180 minus 57, which is 123, minus 64, which is 59 degrees.']];
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=Math.PI/180;
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function f(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}
+function txt(x,y,t,sz,col,anc,op){E('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':sz,'font-weight':900,fill:col||'#14213D',stroke:'#FAFBFF','stroke-width':5,'paint-order':'stroke',opacity:op==null?1:op,text:t});}
+var K=45,A=[150,405],B=[150+7.4*K,405],TA=Math.tan(57*R),TB=Math.tan(64*R),hx=7.4*TB/(TA+TB),C=[150+hx*K,405-hx*TA*K],RP=110;
+function ruler(p,th,op){var g=E('g',{transform:'translate('+f(p)+') rotate('+(-th).toFixed(2)+')',opacity:op});E('rect',{x:-10,y:0,width:10*K+20,height:30,fill:'rgba(250,236,190,.95)',stroke:'#8a6417','stroke-width':2},g);
+  for(var m=0;m<=100;m++){var u=m*K/10;E('path',{d:'M'+u+' 0 V'+(m%10===0?13:m%5===0?9:5),stroke:'#3a2700','stroke-width':m%10===0?1.4:.8},g);if(m%10===0)E('text',{x:u,y:26,'text-anchor':'middle','font-size':11,'font-weight':900,fill:'#3a2700',text:m/10},g);}return g;}
+function prot(p,op){var g=E('g',{transform:'translate('+f(p)+')',opacity:op});E('path',{d:'M'+(-RP-6)+' 4 H'+(RP+6)+' V0 A'+(RP+6)+' '+(RP+6)+' 0 0 0 '+(-RP-6)+' 0Z',fill:'rgba(214,232,250,.85)',stroke:'#5b7fae','stroke-width':2},g);
+  for(var t=0;t<=180;t+=5){var a=t*R,L=t%10===0?12:6;E('path',{d:'M'+f([Math.cos(a)*RP,-Math.sin(a)*RP])+' L'+f([Math.cos(a)*(RP-L),-Math.sin(a)*(RP-L)]),stroke:'#2b4d7a','stroke-width':1},g);
+    if(t%30===0){E('text',{x:Math.cos(a)*(RP-24),y:-Math.sin(a)*(RP-24)+4,'text-anchor':'middle','font-size':11,'font-weight':900,fill:'#14213D',text:t},g);E('text',{x:Math.cos(a)*(RP-42),y:-Math.sin(a)*(RP-42)+4,'text-anchor':'middle','font-size':10,'font-weight':800,fill:'#9a6a12',text:180-t},g);}}
+  E('circle',{cx:0,cy:0,r:4,fill:'none',stroke:'#b03a2e','stroke-width':2},g);return g;}
+function pencil(p){var g=E('g',{transform:'translate('+f(p)+') rotate(-50)'});E('path',{d:'M22 -7 H104 V7 H22 Z',fill:'#F2B705',stroke:'#14213D','stroke-width':2},g);E('path',{d:'M0 0 L22 -7 V7 Z',fill:'#f1d9b0',stroke:'#14213D','stroke-width':2},g);}
+function cross(p){E('path',{d:'M'+(p[0]-6)+' '+(p[1]-6)+' L'+(p[0]+6)+' '+(p[1]+6)+' M'+(p[0]+6)+' '+(p[1]-6)+' L'+(p[0]-6)+' '+(p[1]+6),stroke:'#b03a2e','stroke-width':3.5,'stroke-linecap':'round'});}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  $('#lead').innerHTML='A floor stone <span class="x">from its plan</span>';$('#note').textContent='';
+  /* the plan card */
+  var X=650;E('rect',{x:X-150,y:70,width:300,height:150,rx:10,fill:'#fffaf0',stroke:'#b08a3c','stroke-width':3,'stroke-dasharray':'9 6'});
+  txt(X,100,'Plan: the floor stone',20,'#14213D');if(c>=3.36)txt(X,135,'Base AB: 7.4 cm',22);if(c>=5.32)txt(X,170,'at A: 57°',22);if(c>=8.08)txt(X,205,'at B: 64°',22);
+  E('path',{d:'M110 405 H560',stroke:'#c9d6e8','stroke-width':2,'stroke-dasharray':'6 6'});
+  E('circle',{cx:A[0],cy:A[1],r:5,fill:'#14213D'});txt(A[0]-14,A[1]+26,'A',18);
+  /* the base */
+  var bl=seg(c,14.4,17.6)*7.4*K;if(c>=10.96){var rin=seg(c,11,13.2),rout=seg(c,18.6,20);if(rout<1)ruler(lerp([A[0]+40,A[1]+60],A,rin),0,1-rout);}
+  if(bl>0)E('path',{d:'M'+f(A)+' H'+(A[0]+bl).toFixed(1),stroke:'#1f3f8f','stroke-width':4,'stroke-linecap':'round'});
+  if(c>=14.4&&c<18.6)pencil([A[0]+bl,A[1]]);
+  if(c>=17.2&&c<20)E('circle',{cx:B[0],cy:B[1]+6,r:10,fill:'none',stroke:'#1e7a4c','stroke-width':3});
+  if(c>=18.72){E('circle',{cx:B[0],cy:B[1],r:5,fill:'#14213D'});txt(B[0]+14,B[1]+26,'B',18);txt((A[0]+B[0])/2,A[1]+30,'7.4 cm',16,'#14213D');}
+  /* angle and side at A */
+  var pa=seg(c,21,23.4),pa2=seg(c,31,32);if(c>=20.88&&pa2<1)prot(lerp([A[0]+60,A[1]+120],A,pa),1-pa2);
+  if(c>=30.56)cross([A[0]+Math.cos(57*R)*(RP+4),A[1]-Math.sin(57*R)*(RP+4)]);
+  if(c>=26.56&&c<30.56)txt(A[0]+150,A[1]-30,'0 on the base →',14,'#1e7a4c','start');
+  var LA=Math.hypot(C[0]-A[0],C[1]-A[1])+30,ra=seg(c,32,33.4),ra2=seg(c,36.4,37.2),sa=seg(c,34.2,36.2)*LA;
+  if(c>=31.84&&ra2<1){var rp=ruler(lerp([A[0]+30,A[1]+70],A,ra),57*ra,1-ra2);}
+  if(sa>0)E('path',{d:'M'+f(A)+' L'+f([A[0]+Math.cos(57*R)*sa,A[1]-Math.sin(57*R)*sa]),stroke:'#1f3f8f','stroke-width':4,'stroke-linecap':'round'});
+  if(c>=34.2&&c<36.4)pencil([A[0]+Math.cos(57*R)*sa,A[1]-Math.sin(57*R)*sa]);
+  /* angle and side at B */
+  var pb=seg(c,37.6,39.6),pb2=seg(c,42.9,43.6);if(c>=37.4&&pb2<1)prot(lerp([B[0]+40,B[1]+120],B,pb),1-pb2);
+  if(c>=42.56)cross([B[0]-Math.cos(64*R)*(RP+4),B[1]-Math.sin(64*R)*(RP+4)]);
+  var LB=Math.hypot(C[0]-B[0],C[1]-B[1]),rb=seg(c,43.4,44.4),rb2=seg(c,46.2,46.9),sb=seg(c,44.6,46.2)*LB;
+  if(c>=43.4&&rb2<1)ruler(lerp([B[0]-20,B[1]+70],B,rb),180-(180-116)*rb+0*rb-(180-116)*0,1-rb2);
+  if(sb>0)E('path',{d:'M'+f(B)+' L'+f([B[0]-Math.cos(64*R)*sb,B[1]-Math.sin(64*R)*sb]),stroke:'#1f3f8f','stroke-width':4,'stroke-linecap':'round'});
+  if(c>=44.6&&c<46.2)pencil([B[0]-Math.cos(64*R)*sb,B[1]-Math.sin(64*R)*sb]);
+  /* the triangle */
+  if(c>=46.24){var fl=seg(c,46.3,47.5);E('path',{d:'M'+f(A)+' L'+f(B)+' L'+f(C)+'Z',fill:'#f3d77a',opacity:.55*fl,stroke:'#14213D','stroke-width':3.5});
+    E('circle',{cx:C[0],cy:C[1],r:14,fill:'none',stroke:'#b03a2e','stroke-width':3,opacity:fl});txt(C[0],C[1]-20,'C',20);
+    txt(A[0]+52,A[1]-12,'57°',18,'#14213D');txt(B[0]-46,B[1]-12,'64°',18,'#14213D');
+    txt(C[0],C[1]+44,c>=57.56?'59°':'?',20,c>=57.56?'#1e7a4c':'#b03a2e');}
+  if(c>=50){txt(X,280,'C = 180 − 57 − 64',24,'#5a4630');}
+  if(c>=53.92)txt(X,330,'180 − 57 = 123',30);
+  if(c>=57.56)txt(X,380,'123 − 64 = 59',30,'#1e7a4c');
+  if(c<10.96)$('#note').textContent=c>=3.36?'a base and the angle at each end':'';
+  else if(c<20.88)$('#note').textContent='the base: ruler from 0, stop at 7.4';
+  else if(c<36.8)$('#note').textContent='at A: protractor, mark, side';
+  else if(c<46.24)$('#note').textContent='at B: the same';
+  else $('#note').textContent='the sides meet at C';
+}
+render(0);
+</script></body></html>

@@ -1079,6 +1079,161 @@ window.OAOFrame = window.OAOFrame || (function () {
     shadeOn(); if (st.done) finish(); else { if (st.k) { nextAsk(); } draw(); status(); }
   }
 
+  /* ── the triangle stone, hands on (5.11.03, standing rule 4): a ruler and a set square handled like the real things.
+       <div class="bd-tri" id="t1" data-sides="6.4,6.4,3.8" data-do="c2,s1,s2" [data-tilt="-30..30"] [data-name="the gable stone"]></div>
+       data-sides: AB, BC, CA in cm (drawn to scale, built side-side-side; corner 0 = A, 1 = B, 2 = C; side 0 = AB, 1 = BC, 2 = CA).
+       data-do: what to check, in order (s = a side with the ruler, c = a corner with the set square).
+       Ruler: drag it so its 0 sits on a corner (snaps), turn it by its round handle until its edge lies along a side (snaps);
+       a ring marks the reading at the far corner, and the student reads it. Set square: drag its square corner onto a corner (snaps),
+       turn it until one edge lies along a side with the set square inside the corner (snaps); the other side then runs inside,
+       along or outside its second edge: narrower than, exactly, or wider than a square corner.
+       Keyboard: arrows move a tool (Shift = small steps); arrows on its handle turn it (Shift = 5°).
+       State: ST['tri-'+id] = {r:{x,y,th}, q:{x,y,th}, sd:{}, cd:{}, done}. .cue marks the thing to do now. ── */
+  function Tri(host) {
+    var id = host.id, key = 'tri-' + id, st = ST[key] || {};
+    var L = (host.getAttribute('data-sides') || '5,5,5').split(',').map(Number), tilt = Math.max(-40, Math.min(40, +host.getAttribute('data-tilt') || 0));
+    var todo = (host.getAttribute('data-do') || 's0,s1,s2').split(',').map(function (s) { return { k: s.trim()[0], i: +s.trim().slice(1) }; });
+    var nm = host.getAttribute('data-name') || 'the stone';
+    var K = 48, W = 640, SN = 16, TS = 5;
+    var needR = todo.some(function (t) { return t.k === 's'; }), needQ = todo.some(function (t) { return t.k === 'c'; });
+    function nrm(a) { a %= 360; return a < 0 ? a + 360 : a; }
+    function dif(a, b) { var d = nrm(a - b); return d > 180 ? d - 360 : d; }
+    function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    /* build the triangle in cm: A at the origin, B along the x axis, C above; then tilt it about its centre */
+    var c = L[0], a = L[1], b = L[2], cx = (b * b + c * c - a * a) / (2 * c), cy = Math.sqrt(Math.max(0, b * b - cx * cx));
+    var P = [[0, 0], [c, 0], [cx, cy]], g = [(c + cx) / 3, cy / 3], tq = tilt * Math.PI / 180;
+    P = P.map(function (p) { var x = p[0] - g[0], y = p[1] - g[1]; return [x * Math.cos(tq) - y * Math.sin(tq), x * Math.sin(tq) + y * Math.cos(tq)]; });
+    var mnx = Math.min(P[0][0], P[1][0], P[2][0]), mxx = Math.max(P[0][0], P[1][0], P[2][0]), mny = Math.min(P[0][1], P[1][1], P[2][1]), mxy = Math.max(P[0][1], P[1][1], P[2][1]);
+    var TOP = needQ ? 120 : 44, TRAY = needR && needQ ? 270 : 200, H = Math.round((mxy - mny) * K + TOP + 40 + TRAY);
+    var V = P.map(function (p) { return [W / 2 + (p[0] - (mnx + mxx) / 2) * K, TOP + (mxy - p[1]) * K]; });
+    function dir(i, j) { return nrm(Math.atan2(V[i][1] - V[j][1], V[j][0] - V[i][0]) * 180 / Math.PI); }      // math angle from vertex i toward vertex j
+    var SIDE = [[0, 1], [1, 2], [2, 0]];
+    var ANG = [0, 1, 2].map(function (j) { var d1 = dir(j, (j + 1) % 3), d2 = dir(j, (j + 2) % 3), x = nrm(d2 - d1); return x > 180 ? 360 - x : x; });
+    st.sd = st.sd || {}; st.cd = st.cd || {};
+    var RL = 10.5 * K, RHt = 36, SQ = 3.4 * K;
+    if (!st.r) st.r = { x: 40, y: H - TRAY + 34, th: 0 };
+    if (!st.q) st.q = { x: needR ? W - 200 : W / 2 - SQ / 2, y: H - 16, th: 0 };
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-tsvg', role: 'application', tabindex: 0,
+      'aria-label': nm + ', a triangle, with ' + (needR ? 'a ruler' : '') + (needR && needQ ? ' and ' : '') + (needQ ? 'a set square' : '') + ' below it. ' +
+        (needR ? 'Drag the ruler so its 0 sits on a corner, then turn it with its round handle until its edge lies along a side, and read the mark at the other corner. ' : '') +
+        (needQ ? 'Drag the set square so its square corner sits on a corner of the stone, then turn it with its handle until one edge lies along a side. ' : '') +
+        'Keyboard: Tab to a tool and use the arrow keys to move it; Tab to its handle and use the arrow keys to turn it.' }, host);
+    NS('rect', { x: 0, y: H - TRAY + 10, width: W, height: TRAY - 10, rx: 14, fill: '#f3eee2' }, svg);
+    var stone = NS('path', { d: 'M' + f(V[0]) + ' L' + f(V[1]) + ' L' + f(V[2]) + 'Z', fill: '#e2d3b0', stroke: '#14213D', 'stroke-width': 4, 'stroke-linejoin': 'round' }, svg);
+    var hiG = NS('g', { 'pointer-events': 'none' }, svg), doneG = NS('g', { 'pointer-events': 'none' }, svg);
+    V.forEach(function (v) { NS('circle', { cx: v[0], cy: v[1], r: 5, fill: '#C7922C' }, svg); });
+    /* the ruler: its measuring edge is the local u axis, 0 at the local origin */
+    var R = NS('g', { class: 'tr-ruler' }, svg); if (!needR) R.style.display = 'none';
+    var rbody = NS('path', { class: 'trbody', d: 'M-14 0 H' + (RL + 14) + ' V' + RHt + ' H-14Z', fill: 'rgba(250,236,190,.92)', stroke: '#8a6417', 'stroke-width': 2, tabindex: 0, role: 'slider', 'aria-label': 'The ruler. Arrow keys move it.' }, R);
+    for (var m = 0; m <= 105; m++) { var u = m * K / 10, big = m % 10 === 0, mid = m % 5 === 0;
+      NS('path', { d: 'M' + u.toFixed(1) + ' 0 V' + (big ? 15 : mid ? 10 : 6), stroke: '#3a2700', 'stroke-width': big ? 1.6 : 1, 'pointer-events': 'none' }, R);
+      if (big) NS('text', { x: u, y: 29, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: '#3a2700', 'pointer-events': 'none', text: m / 10 }, R); }
+    NS('text', { x: RL - 8, y: 29, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 800, fill: '#8a6417', 'pointer-events': 'none', text: 'cm' }, R);
+    var rmark = NS('g', { 'pointer-events': 'none' }, R);
+    var rh = NS('g', { class: 'trhdl', tabindex: 0, role: 'slider', 'aria-label': 'The ruler handle. Arrow keys turn the ruler.' }, R);
+    var HU = 2.2 * K, HV = RHt + 22;                     // the turning knob hangs under the ruler near its 0 end, so it stays on the page
+    NS('path', { d: 'M' + HU + ' ' + RHt + ' V' + (HV - 14), stroke: '#8a6417', 'stroke-width': 3, 'pointer-events': 'none' }, rh);
+    NS('circle', { cx: HU, cy: HV, r: 16, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, rh);
+    NS('path', { d: 'M' + (HU - 8) + ' ' + (HV - 3) + ' A8 8 0 1 1 ' + (HU + 6) + ' ' + (HV + 5) + ' M' + (HU + 6) + ' ' + (HV + 5) + ' l0 -7 M' + (HU + 6) + ' ' + (HV + 5) + ' l-7 1', fill: 'none', stroke: '#14213D', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, rh);
+    /* the set square: its square corner at the local origin, one edge along +u, the other along -v (90° counter-clockwise) */
+    var Q = NS('g', { class: 'tr-sq' }, svg); if (!needQ) Q.style.display = 'none';
+    var qbody = NS('path', { class: 'tqbody', d: 'M0 0 H' + SQ + ' L0 ' + (-SQ) + 'Z M26 -26 H' + (SQ - 70) + ' L26 ' + (-(SQ - 70)) + 'Z', 'fill-rule': 'evenodd', fill: 'rgba(170,215,240,.78)', stroke: '#2b5d8a', 'stroke-width': 2, tabindex: 0, role: 'slider', 'aria-label': 'The set square. Arrow keys move it.' }, Q);
+    NS('path', { d: 'M0 -16 H16 V0', fill: 'none', stroke: '#2b5d8a', 'stroke-width': 1.6, 'pointer-events': 'none' }, Q);
+    var qh = NS('g', { class: 'tqhdl', tabindex: 0, role: 'slider', 'aria-label': 'The set square handle. Arrow keys turn the set square.' }, Q);
+    NS('circle', { cx: SQ / 2 + 26, cy: -SQ / 2 - 26, r: 16, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, qh);
+    NS('path', { d: 'M' + (SQ / 2 + 18) + ' ' + (-SQ / 2 - 29) + ' A8 8 0 1 1 ' + (SQ / 2 + 32) + ' ' + (-SQ / 2 - 21) + ' M' + (SQ / 2 + 32) + ' ' + (-SQ / 2 - 21) + ' l0 -7 M' + (SQ / 2 + 32) + ' ' + (-SQ / 2 - 21) + ' l-7 1', fill: 'none', stroke: '#14213D', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, qh);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    function at(t) { for (var j = 0; j < 3; j++) if (Math.abs(t.x - V[j][0]) < 0.5 && Math.abs(t.y - V[j][1]) < 0.5) return j; return -1; }
+    /* the ruler lies along a side: {side, far corner, reading} */
+    function rLine() {
+      var j = at(st.r); if (j < 0) return null;
+      for (var s = 0; s < 3; s++) { var e = SIDE[s]; if (e.indexOf(j) < 0) continue; var o = e[0] === j ? e[1] : e[0];
+        if (Math.abs(dif(st.r.th, dir(j, o))) < 0.5) return { s: s, j: j, o: o, cm: L[s] }; }
+      return null;
+    }
+    /* the set square sits in a corner with one edge along a side and itself inside the corner: {corner, how} */
+    function qFit() {
+      var j = at(st.q); if (j < 0) return null;
+      var d1 = dir(j, (j + 1) % 3), d2 = dir(j, (j + 2) % 3), lo = nrm(d2 - d1) < 180 ? d1 : d2, hi = lo === d1 ? d2 : d1;
+      var ok = Math.abs(dif(st.q.th, lo)) < 0.5 || Math.abs(dif(st.q.th + 90, hi)) < 0.5;
+      if (!ok) { var wrong = Math.abs(dif(st.q.th, hi)) < 0.5 || Math.abs(dif(st.q.th + 90, lo)) < 0.5; return wrong ? { j: j, out: true } : null; }
+      var A = ANG[j]; return { j: j, how: A < 88.5 ? 'narrower' : A > 91.5 ? 'wider' : 'square' };
+    }
+    function snapR() { var j = at(st.r); if (j < 0) return; SIDE.forEach(function (e) { if (e.indexOf(j) < 0) return; var o = e[0] === j ? e[1] : e[0], d = dir(j, o); if (Math.abs(dif(st.r.th, d)) < TS) st.r.th = d; }); }
+    function snapQ() { var j = at(st.q); if (j < 0) return; [dir(j, (j + 1) % 3), dir(j, (j + 2) % 3)].forEach(function (d) { [d, d - 90].forEach(function (t) { if (Math.abs(dif(st.q.th, t)) < TS) st.q.th = t; }); }); }
+    function next() { for (var k = 0; k < todo.length; k++) { var t = todo[k]; if (t.k === 's' ? !st.sd[t.i] : !st.cd[t.i]) return t; } return null; }
+    function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
+    function marks() {
+      hiG.innerHTML = ''; doneG.innerHTML = '';
+      Object.keys(st.sd).forEach(function (s) { var e = SIDE[s], m0 = [(V[e[0]][0] + V[e[1]][0]) / 2, (V[e[0]][1] + V[e[1]][1]) / 2];
+        NS('path', { d: 'M' + f(V[e[0]]) + ' L' + f(V[e[1]]), stroke: '#1e7a4c', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .55 }, doneG);
+        NS('text', { x: m0[0], y: m0[1] - 8, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#1e7a4c', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', text: '✓' }, doneG); });
+      Object.keys(st.cd).forEach(function (j) { NS('circle', { cx: V[j][0], cy: V[j][1], r: 20, fill: 'none', stroke: '#1e7a4c', 'stroke-width': 3 }, doneG); });
+      var t = next(); if (!t || st.done) return;
+      if (t.k === 's') { var e = SIDE[t.i]; NS('path', { d: 'M' + f(V[e[0]]) + ' L' + f(V[e[1]]), stroke: '#F2B705', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': '10 8', opacity: .85 }, hiG); }
+      else NS('circle', { cx: V[t.i][0], cy: V[t.i][1], r: 26, fill: 'rgba(242,183,5,.25)', stroke: '#F2B705', 'stroke-width': 4, 'stroke-dasharray': '7 5' }, hiG);
+    }
+    function draw() {
+      R.setAttribute('transform', 'translate(' + st.r.x.toFixed(1) + ' ' + st.r.y.toFixed(1) + ') rotate(' + (-st.r.th).toFixed(2) + ')');
+      Q.setAttribute('transform', 'translate(' + st.q.x.toFixed(1) + ' ' + st.q.y.toFixed(1) + ') rotate(' + (-st.q.th).toFixed(2) + ')');
+      rmark.innerHTML = ''; var rl = rLine(); if (rl) NS('circle', { cx: rl.cm * K, cy: 4, r: 9, fill: 'none', stroke: '#1e7a4c', 'stroke-width': 3 }, rmark);
+      marks();
+      var t = next(); if (st.done || !t) { cueOn(null); return; }
+      if (t.k === 's') { var e = SIDE[t.i], j = at(st.r); cueOn(e.indexOf(j) < 0 ? rbody : rh); }
+      else cueOn(at(st.q) !== t.i ? qbody : qh);
+    }
+    var sideName = ['the bottom side', 'the right side', 'the left side'], cornerName = ['the bottom left corner', 'the bottom right corner', 'the top corner'];
+    function nameS(s) { var n = host.getAttribute('data-snames'); return n ? n.split('|')[s] : sideName[s]; }
+    function nameC(j) { var n = host.getAttribute('data-cnames'); return n ? n.split('|')[j] : cornerName[j]; }
+    function status() {
+      if (st.done) return; var t = next(); if (!t) return;
+      if (t.k === 's') {
+        var j = at(st.r), e = SIDE[t.i];
+        if (e.indexOf(j) < 0) say('', 'Measure ' + nameS(t.i) + ' (dashed gold). Drag the ruler so its 0 sits on one end of that side.');
+        else say('', 'The ruler’s 0 sits on a corner. Turn the ruler with its round handle until its edge lies along ' + nameS(t.i) + '.');
+      } else {
+        if (at(st.q) !== t.i) say('', 'Check ' + nameC(t.i) + ' (gold ring). Drag the set square so its square corner sits on that corner.');
+        else say('', 'Now turn the set square with its round handle until one edge lies along a side, with the set square inside the corner.');
+      }
+    }
+    function check() {           // after any move or turn: record what the tools now show
+      var rl = rLine(), qf = qFit(), msg = null;
+      if (rl && !st.sd[rl.s]) { st.sd[rl.s] = 1; msg = ['ok', 'The ruler lies along ' + nameS(rl.s) + ' with its 0 on a corner. Read the mark at the other corner (the green ring).']; }
+      if (qf && qf.out) msg = ['bad', 'The set square is outside the corner, so it cannot compare. Turn it the other way so it sits inside the stone’s corner.'];
+      else if (qf && !st.cd[qf.j]) { st.cd[qf.j] = qf.how;
+        msg = ['ok', qf.how === 'narrower' ? 'The second side runs inside the set square, before its other edge. This corner is narrower than a square corner.' :
+          qf.how === 'wider' ? 'The second side runs outside the set square, past its other edge. This corner is wider than a square corner.' :
+          'The second side lies right along the set square’s other edge. This corner is a square corner.']; }
+      ST[key] = st; save();
+      if (!next() && !st.done) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', (msg ? msg[1] + ' ' : '') + 'All checked. Now name the stone.'); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return; }
+      draw(); if (msg) say(msg[0], msg[1] + (next() ? ' Next: ' + (next().k === 's' ? 'measure ' + nameS(next().i) + '.' : 'check ' + nameC(next().i) + '.') : '')); else status();
+    }
+    function clamp(t) { t.x = Math.max(8, Math.min(W - 8, t.x)); t.y = Math.max(8, Math.min(H - 8, t.y)); }
+    function moveR(x, y) { st.r.x = x; st.r.y = y; clamp(st.r); V.forEach(function (v) { if (Math.hypot(st.r.x - v[0], st.r.y - v[1]) < SN) { st.r.x = v[0]; st.r.y = v[1]; } }); snapR(); check(); }
+    function turnR(th) { st.r.th = th; snapR(); check(); }
+    function moveQ(x, y) { st.q.x = x; st.q.y = y; clamp(st.q); V.forEach(function (v) { if (Math.hypot(st.q.x - v[0], st.q.y - v[1]) < SN) { st.q.x = v[0]; st.q.y = v[1]; } }); snapQ(); check(); }
+    function turnQ(th) { st.q.th = th; snapQ(); check(); }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    var drag = null;
+    function grab(el, k) { el.addEventListener('pointerdown', function (e) { if (st.done) return; e.preventDefault(); e.stopPropagation(); var p = pt(e), t = k[0] === 'r' ? st.r : st.q;
+      drag = { k: k, dx: t.x - p[0], dy: t.y - p[1] }; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+      el.addEventListener('pointermove', function (e) { if (!drag || drag.k !== k) return; var p = pt(e);
+        if (k === 'rm') moveR(p[0] + drag.dx, p[1] + drag.dy); else if (k === 'qm') moveQ(p[0] + drag.dx, p[1] + drag.dy);
+        else if (k === 'rt') turnR(Math.atan2(st.r.y - p[1], p[0] - st.r.x) * 180 / Math.PI - Math.atan2(-HV, HU) * 180 / Math.PI);
+        else turnQ(Math.atan2(st.q.y - p[1], p[0] - st.q.x) * 180 / Math.PI - 45); });
+      el.addEventListener('pointerup', function () { if (drag && drag.k === k) { drag = null; if (!st.done && !fb.classList.contains('ok') && !fb.classList.contains('bad')) status(); } });
+      el.addEventListener('pointercancel', function () { drag = null; }); }
+    grab(rbody, 'rm'); grab(rh, 'rt'); grab(qbody, 'qm'); grab(qh, 'qt');
+    function keys(el, fn) { el.addEventListener('keydown', function (e) { if (st.done) return; var r = fn(e); if (r) { e.preventDefault(); e.stopPropagation(); } }); }
+    function mv(t, mover, e) { var s = e.shiftKey ? 1 : 8, k = e.key; if (k === 'ArrowLeft') mover(t.x - s, t.y); else if (k === 'ArrowRight') mover(t.x + s, t.y); else if (k === 'ArrowUp') mover(t.x, t.y - s); else if (k === 'ArrowDown') mover(t.x, t.y + s); else return false; return true; }
+    function tn(t, turner, e) { var s = e.shiftKey ? 5 : 1, k = e.key; if (k === 'ArrowLeft' || k === 'ArrowUp') turner(t.th + s); else if (k === 'ArrowRight' || k === 'ArrowDown') turner(t.th - s); else return false; return true; }
+    keys(rbody, function (e) { return mv(st.r, moveR, e); }); keys(rh, function (e) { return tn(st.r, turnR, e); });
+    keys(qbody, function (e) { return mv(st.q, moveQ, e); }); keys(qh, function (e) { return tn(st.q, turnQ, e); });
+    host._tri = { V: V, W: W, H: H, K: K, L: L, ANG: ANG, st: st, moveR: moveR, turnR: turnR, moveQ: moveQ, turnQ: turnQ, dir: dir, next: next };
+    if (st.done) { host.classList.add('done'); draw(); say('ok', 'All checked. Now name the stone.'); } else { draw(); status(); }
+  }
+
   /* ── same amount: shade hundredths, then cut each into 10 thousandths ── */
   function Hund(host) {
     if (!host) return;
@@ -1792,7 +1947,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -1862,6 +2017,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (host && host.classList.contains('bd-share')) { var cs = $('.cue', host); if (cs && shown(cs)) return cs; }
     /* the hands-on protractor (5.11.01): drag it, turn it, then read; the piece marks the thing to do now with .cue */
     if (host && host.classList.contains('bd-prot') && host.hasAttribute('data-place')) { var cq = $('.cue', host); if (cq && shown(cq)) return cq; }
+    /* the triangle stone (5.11.03): drag and turn the ruler or the set square; the piece marks the tool to use now with .cue */
+    if (host && host.classList.contains('bd-tri')) { var ct = $('.cue', host); if (ct && shown(ct)) return ct; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -1891,6 +2048,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
+    if (t.closest && t.closest('.bd-tri')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -1898,7 +2056,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place]') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -1907,7 +2065,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share, .bd-prot[data-place]')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

@@ -720,3 +720,12 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-pplace .ppbody:focus:not(:focus-visible),.bd-pplace .pphdl:focus:not(:focus-visible){outline:none}
 .bd-prot.lined .pphdl circle{fill:#bfe3cc}
 .bd-pplace.fin .ppbody,.bd-pplace.fin .pphdl{cursor:default}.bd-pplace.fin .pphdl{display:none}
+/* the triangle stone (5.11.03): ruler and set square handled like the real things */
+.bd-tri{max-width:600px;margin:6px auto 0}
+.bd-tsvg{display:block;width:100%;height:auto;touch-action:none}
+.bd-tsvg .trbody,.bd-tsvg .tqbody,.bd-tsvg .trhdl,.bd-tsvg .tqhdl{cursor:grab;touch-action:none}
+.bd-tsvg .trbody:active,.bd-tsvg .tqbody:active{cursor:grabbing}
+.bd-tsvg .trhdl:focus-visible circle,.bd-tsvg .tqhdl:focus-visible circle,.bd-tsvg .trbody:focus-visible,.bd-tsvg .tqbody:focus-visible{outline:none;stroke:#1f3f8f;stroke-width:4}
+.bd-tsvg .trbody:focus:not(:focus-visible),.bd-tsvg .tqbody:focus:not(:focus-visible),.bd-tsvg .trhdl:focus:not(:focus-visible),.bd-tsvg .tqhdl:focus:not(:focus-visible){outline:none}
+.bd-tri.done .trhdl,.bd-tri.done .tqhdl{display:none}
+.bd-tri.done .trbody,.bd-tri.done .tqbody{cursor:default}

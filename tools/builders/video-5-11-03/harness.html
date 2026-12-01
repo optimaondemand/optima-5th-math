@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:32px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:21px;margin-left:12px}
+  #big{position:absolute;right:26px;top:58px;font-size:34px;font-weight:900;color:#1e7a4c;opacity:0;z-index:2}
+  #note{position:absolute;left:26px;top:62px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:400px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #recap{position:absolute;left:34px;right:34px;top:26px;bottom:22px;display:none;font-size:27px;font-weight:900;line-height:1.55;color:#0E1C42}
+  #recap li{opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Classifying Triangles<small>LESSON 5.11.03 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="big"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+  <ol id="recap"><li>By its sides (ruler): equilateral, isosceles or scalene.</li><li>By its corners (set square): acute, right or obtuse.</li><li>The biggest corner decides: 2.8, 4.5, 5.3 cm with a square corner is right scalene.</li><li>4.6, 4.6, 8.1 cm with a wide corner is obtuse isosceles. Always give both names.</li></ol>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:8.3,T:83.43,OUTRO:75.89};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire sorts two triangle stones. Watch the ruler for the sides and the set square for the corners.';
+var VC='Galileo: Give every triangle two names: one from its sides, and one from its biggest corner. Your turn.';
+var CAPS=[[0,'Every triangle gets two names.'],[2.72,'Here is a stone.'],[4.24,'First the sides: lay the ruler with its zero on a corner and read each side.'],[10.32,'2.8 centimeters, 4.5 centimeters, and 5.3 centimeters.'],[16.48,'All three are different, so the stone is scalene.'],[20.48,'Now the corners.'],[21.84,'Put the set square’s square corner on a corner of the stone, with one edge along a side.'],[27.76,'Here the other side lies right along its second edge: a square corner.'],[33.04,'One square corner makes the stone a right triangle.'],[36.48,'So this stone is right scalene.'],
+[39.36,'Now a low, wide stone.'],[41.76,'The ruler reads 4.6 centimeters, 4.6 centimeters, and 8.1 centimeters.'],[48.72,'Two sides match, so it is isosceles.'],[52.08,'Put the set square in the top corner.'],[54.48,'The other side runs past its edge: the corner is wider than a square corner.'],[60.0,'So the stone is obtuse isosceles.'],[63.2,'Two names, and Piero knows exactly what to cut.']];
+var RECAP=66.9,K=60;
+var NS='http://www.w3.org/2000/svg',S=$('#P');
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ang(p,q){return Math.atan2(p[1]-q[1],q[0]-p[0])*180/Math.PI}
+function stone(V){E('path',{d:'M'+V[0]+' L'+V[1]+' L'+V[2]+'Z',fill:'#e2d3b0',stroke:'#14213D','stroke-width':5,'stroke-linejoin':'round'});V.forEach(function(v){E('circle',{cx:v[0],cy:v[1],r:6,fill:'#C7922C'})});}
+function ruler(p,th,mark,op){ // 0 at p, edge along th (math degrees), ring at mark cm
+  var g=E('g',{transform:'translate('+p[0]+' '+p[1]+') rotate('+(-th)+')',opacity:op==null?1:op}),L=10.5*K;
+  E('path',{d:'M-12 0 H'+(L+12)+' V40 H-12Z',fill:'rgba(250,236,190,.95)',stroke:'#8a6417','stroke-width':2},g);
+  for(var m=0;m<=105;m++){var u=m*K/10,big=m%10===0,mid=m%5===0;E('path',{d:'M'+u+' 0 V'+(big?17:mid?11:6),stroke:'#3a2700','stroke-width':big?1.8:1},g);if(big)E('text',{x:u,y:33,'text-anchor':'middle','font-size':15,'font-weight':900,fill:'#3a2700',text:m/10},g);}
+  if(mark!=null)E('circle',{cx:mark*K,cy:4,r:11,fill:'none',stroke:'#1e7a4c','stroke-width':4},g);
+}
+function square(p,th,op){var SQ=3.4*K,g=E('g',{transform:'translate('+p[0]+' '+p[1]+') rotate('+(-th)+')',opacity:op==null?1:op});
+  E('path',{d:'M0 0 H'+SQ+' L0 '+(-SQ)+'Z M30 -30 H'+(SQ-80)+' L30 '+(-(SQ-80))+'Z','fill-rule':'evenodd',fill:'rgba(170,215,240,.85)',stroke:'#2b5d8a','stroke-width':2.5},g);
+  E('path',{d:'M0 -20 H20 V0',fill:'none',stroke:'#2b5d8a','stroke-width':2},g);return g;}
+function lab(p,t,col,anchor){E('text',{x:p[0],y:p[1],'text-anchor':anchor||'middle','font-size':24,'font-weight':900,fill:col||'#14213D',stroke:'#FAFBFF','stroke-width':5,'paint-order':'stroke',text:t});}
+function hl(a,b,col){E('path',{d:'M'+a+' L'+b,stroke:col,'stroke-width':10,'stroke-linecap':'round',opacity:.6});}
+function mid(a,b,dx,dy){return [(a[0]+b[0])/2+(dx||0),(a[1]+b[1])/2+(dy||0)]}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  var showRecap=c>=RECAP;$('#recap').style.display=showRecap?'block':'none';['#lead','#big','#note'].forEach(function(s){$(s).style.display=showRecap?'none':''});
+  if(showRecap){[].forEach.call(document.querySelectorAll('#recap li'),function(li,i){li.style.opacity=c>=RECAP+i*0.8?1:0;});return;}
+  $('#big').style.opacity=0;$('#note').textContent='';
+  var park=[60,415];
+  if(c<39.36){ // stone 1: 2.8, 4.5, 5.3 with a square corner at A
+    var A=[230,350],B=[230+4.5*K,350],C=[230,350-2.8*K];
+    $('#lead').innerHTML='A stone <span class="x">two names</span>';stone([A,B,C]);
+    if(c>=10.32&&c<21.84){ // the ruler visits the three sides
+      if(c<12.24){ruler(lerp(park,A,seg(c,10.32,11.2)),0,c>11.2?4.5:null);}
+      else if(c<14.36){ruler(A,90*seg(c,12.24,12.9),c>12.9?2.8:null);}
+      else if(c<16.48){var th=ang(B,C);ruler(B,180+(th-180)*seg(c,14.36,15.0),c>15?5.3:null);}
+      else ruler(lerp(B,park,seg(c,16.48,17.6)),180*(1-seg(c,16.48,17.6)),null,1-seg(c,18.5,20));
+    }
+    if(c>=11.2)lab(mid(A,B,0,-12),'4.5 cm');if(c>=12.9)lab(mid(A,C,-14,0),'2.8 cm','#14213D','end');if(c>=15.0)lab(mid(B,C,36,-14),'5.3 cm','#14213D','start');
+    if(c>=16.48&&c<21.84){$('#note').textContent='all three sides different';$('#big').textContent='scalene';$('#big').style.opacity=1;}
+    if(c>=21.84){square(lerp([700,430],A,seg(c,22.2,24.0)),-30*(1-seg(c,24.4,26.0)));
+      if(c<27.76)$('#note').textContent='square corner on the corner, one edge along a side';}
+    if(c>=27.76){hl(A,C,'#1e7a4c');E('path',{d:'M'+A[0]+' '+(A[1]-22)+' h22 v22',fill:'none',stroke:'#1e7a4c','stroke-width':4});$('#note').textContent='the other side lies right along its second edge';}
+    if(c>=33.04){$('#big').textContent='right';$('#big').style.opacity=1;$('#note').textContent='one square corner → a right triangle';}
+    if(c>=36.48){$('#big').textContent='right scalene';$('#note').textContent='both names';}
+    return;
+  }
+  // stone 2: 4.6, 4.6, 8.1, wide top corner
+  var A2=[187,330],B2=[187+8.1*K,330],h=Math.sqrt(4.6*4.6-4.05*4.05)*K,C2=[187+4.05*K,330-h];
+  $('#lead').innerHTML='A low, wide stone <span class="x">two names</span>';stone([A2,B2,C2]);
+  if(c>=41.76&&c<52.08){
+    if(c<44.8){ruler(lerp(park,A2,seg(c,41.76,42.6)),ang(A2,C2)*seg(c,42.2,42.8),c>42.88?4.6:null);}
+    else if(c<46.72){ruler(B2,ang(B2,C2),4.6);}
+    else if(c<48.72){ruler(A2,0,8.1);}
+    else ruler(lerp(A2,park,seg(c,48.72,49.8)),0,null,1-seg(c,49.8,51));
+  }
+  if(c>=42.88)lab(mid(A2,C2,-20,-10),'4.6 cm','#14213D','end');if(c>=44.8)lab(mid(B2,C2,20,-10),'4.6 cm','#14213D','start');if(c>=46.72)lab(mid(A2,B2,-150,30),'8.1 cm');
+  if(c>=48.72&&c<52.08){$('#note').textContent='two sides match';$('#big').textContent='isosceles';$('#big').style.opacity=1;}
+  if(c>=52.08){var lo=ang(C2,A2);square(lerp([700,440],C2,seg(c,52.3,53.6)),lo-40*(1-seg(c,53.8,54.4)));if(c<54.48)$('#note').textContent='square corner on the top corner';}
+  if(c>=54.48){hl(C2,B2,'#b05a12');$('#note').textContent='the other side runs past its edge → wider than a square corner';}
+  if(c>=60){$('#big').textContent='obtuse isosceles';$('#big').style.opacity=1;$('#note').textContent='both names';}
+}
+render(0);
+</script></body></html>

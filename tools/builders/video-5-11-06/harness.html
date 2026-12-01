@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  #note{position:absolute;left:26px;top:58px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:460px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Angles of Quadrilaterals, Part 1<small>LESSON 5.11.06 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:6.93,T:86.92,OUTRO:75.4};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire tears the corners off a marble stone. Watch where the fourth corner lands.';
+var VC='Galileo: Four corners make a full turn, 360 degrees. To find a missing corner, take the three you know away from 360. Your turn.';
+var CAPS=[[0,'Here is a marble stone from the cathedral floor.'],[3.36,'Its corners are 92, 111, 71 and 86 degrees.'],[9.92,'I tear off all four corners and put their tips on one point.'],[14.44,'The first lies along the start line.'],[17.12,'The second fits against it, then the third, and the fourth closes the gap exactly.'],[23.52,'They go all the way round: a full turn, 360 degrees.'],[29.12,'Now suppose one corner had chipped off.'],[32.0,'I measure the other three: 92, 111 and 71 degrees.'],[38.16,'I start from 360 and take each one away.'],[42.24,'360 minus 92 is 268.'],[46.96,'268 minus 111 is 157.'],[52.16,'157 minus 71 is 86.'],[56.48,'The missing corner is 86 degrees.'],[59.96,'Check: 92 plus 111 plus 71 plus 86 makes 360.']];
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=Math.PI/180;
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function pt(p,d,r){return [p[0]+r*Math.cos(d*R),p[1]-r*Math.sin(d*R)]}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function f(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}
+function txt(x,y,t,sz,col,anc){E('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':sz,'font-weight':900,fill:col||'#14213D',stroke:'#FAFBFF','stroke-width':5,'paint-order':'stroke',text:t});}
+/* the stone: corners 92 (bottom left), 111 (bottom right), 71 (top right), 86 (top left) */
+var A=[92,111,71,86],COL=['#f3d77a','#a9dcb9','#f2b8c6','#b9cdf2'],INK=['#9a6a12','#1e7a4c','#b0466a','#2b55a8'];
+var base=300,side=0.95*base,dB=180-A[1],dC=dB+180-A[2];
+var C=[base+side*Math.cos(dB*R),side*Math.sin(dB*R)],ua=[Math.cos(A[0]*R),Math.sin(A[0]*R)],uc=[Math.cos(dC*R),Math.sin(dC*R)];
+var den=ua[0]*uc[1]-ua[1]*uc[0],tt=(C[0]*uc[1]-C[1]*uc[0])/den,RAW=[[0,0],[base,0],C,[tt*ua[0],tt*ua[1]]];
+var V=RAW.map(function(q){return [60+q[0],420-q[1]];});
+function ang(i,j){var a=Math.atan2(V[i][1]-V[j][1],V[j][0]-V[i][0])/R;return (a+360)%360;}
+var TH0=[0,1,2,3].map(function(i){return ang(i,(i+1)%4)}),RW=78,P=[630,255],TGT=[0,92,203,274];
+function wedge(p,th,a,fill,lab,op){var pts=[];for(var k=0;k<=12;k++){var t=th+a*k/12,r=RW+((k%2)?3:-2)*(k>0&&k<12?1:0);pts.push(pt(p,t,r));}
+  var g=E('g',{opacity:op==null?1:op});E('path',{d:'M'+f(p)+' L'+pts.map(f).join(' L')+'Z',fill:fill,stroke:'#5a4630','stroke-width':2},g);
+  if(lab){var q=pt(p,th+a/2,RW*0.62);E('text',{x:q[0],y:q[1]+7,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#14213D',text:lab},g);}return g;}
+function stone(holes,chip){E('path',{d:'M'+V.map(f).join(' L')+'Z',fill:holes?'#fbf6e8':'#e2d3b0',stroke:'#14213D','stroke-width':4,'stroke-linejoin':'round'});
+  if(chip){var d=V[3];E('path',{d:'M'+f(pt(d,TH0[3],46))+' L'+f(pt(d,TH0[3]+30,24))+' L'+f(pt(d,TH0[3]+50,36))+' L'+f(pt(d,TH0[3]+70,20))+' L'+f(pt(d,TH0[3]+86,44)),fill:'none',stroke:'#8a7350','stroke-width':3,'stroke-dasharray':'7 5'});}}
+function label(i,t,col){var q=pt(V[i],TH0[i]+A[i]/2,RW+6);txt(q[0],q[1]+8,t,22,col||INK[i]);}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  $('#note').textContent='';
+  if(c<29.12){
+    $('#lead').innerHTML='A marble stone <span class="x">four corners</span>';
+    var torn=c>=9.92;stone(torn,false);
+    var LT=[4.4,5.5,6.9,8.1];
+    if(!torn){for(var i=0;i<4;i++)if(c>=LT[i])label(i,A[i]+'°');if(c>=3.36)$('#note').textContent='92°, 111°, 71° and 86°';}
+    /* the start line and its point */
+    E('path',{d:'M'+f(P)+' H'+(P[0]+210),stroke:'#14213D','stroke-width':6,'stroke-linecap':'round'});
+    E('circle',{cx:P[0],cy:P[1],r:9,fill:'#F2B705',stroke:'#14213D','stroke-width':2.5});
+    txt(P[0]+210,P[1]+30,'start line',17,'#5a4630','end');
+    if(torn){
+      var MV=[[14.6,16.2],[17.3,18.7],[19.3,20.5],[20.6,22.2]];
+      for(var k=0;k<4;k++){
+        var lift=seg(c,10.1+k*0.6,11.0+k*0.6),go=seg(c,MV[k][0],MV[k][1]);
+        var home=V[k],tray=[160+k*130,440-30],p0=lerp(home,lerp(home,[home[0],home[1]+0],1),lift);
+        var p=lerp(home,P,go),th=TH0[k]+(TGT[k]-TH0[k]+(TGT[k]-TH0[k]<-180?360:TGT[k]-TH0[k]>180?-360:0))*go;
+        if(lift>0||go>0)wedge(p,th,A[k],COL[k],A[k]+'°');
+      }
+      if(c>=22.4){var r=104,g=seg(c,22.4,23.6);E('path',{d:'M'+(P[0]+r)+' '+P[1]+' A'+r+' '+r+' 0 1 0 '+(P[0]-r)+' '+P[1]+' A'+r+' '+r+' 0 1 0 '+(P[0]+r)+' '+P[1],fill:'none',stroke:'#1e7a4c','stroke-width':5,opacity:g});
+        if(c>=23.52)txt(P[0],P[1]-126,'360°: a full turn',30,'#1e7a4c');}
+      if(c<14.44)$('#note').textContent='tear off all four corners';
+      else if(c<17.12)$('#note').textContent='the first lies along the start line';
+      else if(c<23.52)$('#note').textContent='each corner fits against the one before';
+      else $('#note').textContent='92 + 111 + 71 + 86 = 360';
+    }
+    return;
+  }
+  /* part 2: the chipped corner */
+  $('#lead').innerHTML='The chipped corner <span class="x">360 minus the three</span>';
+  stone(false,true);
+  if(c>=33.84)label(0,'92°');if(c>=34.92)label(1,'111°');if(c>=36.28)label(2,'71°');label(3,'?','#b03a2e');
+  if(c>=56.48){var q=pt(V[3],TH0[3]+A[3]/2,RW+6);E('rect',{x:q[0]-36,y:q[1]-16,width:72,height:34,rx:8,fill:'#e4f4ea'});txt(q[0],q[1]+8,'86°',24,'#1e7a4c');}
+  var X=620,Y=170,rows=[[42.24,'360 − 92 = 268'],[46.96,'268 − 111 = 157'],[52.16,'157 − 71 = 86']];
+  if(c>=38.16)txt(X,Y-40,'start from 360°',24,'#5a4630');
+  rows.forEach(function(r,i){if(c>=r[0])txt(X,Y+i*56,r[1],32,i===2&&c>=56.48?'#1e7a4c':'#14213D');});
+  if(c>=59.96)txt(X,Y+3*56+20,'92 + 111 + 71 + 86 = 360 ✓',24,'#1e7a4c');
+  if(c<32)$('#note').textContent='one corner chipped off';else if(c<38.16)$('#note').textContent='measure the other three';else if(c<56.48)$('#note').textContent='take each one away from 360';else if(c<59.96)$('#note').textContent='the missing corner is 86°';else $('#note').textContent='check: a full turn';
+}
+render(0);
+</script></body></html>

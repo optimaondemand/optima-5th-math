@@ -1241,101 +1241,123 @@ window.OAOFrame = window.OAOFrame || (function () {
        Drag a corner so its tip snaps onto the gold point on the straight line; turn it by its knob until one torn edge lies along
        the line or against the corner already there (snaps within 6°, no gap and no overlap). Placed corners stay. When all three
        are in, they fill the straight line: 180°. data-labels writes each corner's degrees on it.
+       5.11.06: FOUR angles (A bottom left, B bottom right, C top right, D top left; they must add to 360) make a paper stone with
+       four torn corners. They fit round the gold point, starting from a start line that runs right from it, and the fourth corner
+       closes the ring: a full turn, 360°. [data-side] sets the right side's length as a share of the bottom (default 0.8).
        Keyboard: arrows move a corner (Shift = small steps); arrows on its knob turn it (Shift = 5°).
        State: ST['tear-'+id] = {p:[{x,y,th,ok}], F, G, done}. .cue marks the thing to do now. ── */
   function Tear(host) {
     var id = host.id, key = 'tear-' + id, st = ST[key] || {};
     var A = (host.getAttribute('data-angles') || '60,60,60').split(',').map(Number), size = +host.getAttribute('data-size') || 230;
-    var labels = host.hasAttribute('data-labels'), nm = host.getAttribute('data-name') || 'the paper triangle';
-    var W = 640, H = 420, P = [470, 196], TS = 6, SN = 18, COL = ['#f3d77a', '#a9dcb9', '#f2b8c6'], INK = ['#9a6a12', '#1e7a4c', '#b0466a'];
+    var n = A.length === 4 ? 4 : 3, Q = n === 4, IX = Q ? [0, 1, 2, 3] : [0, 1, 2], WORD = Q ? ['', 'one', 'two', 'three', 'four'] : ['', 'one', 'two', 'three'];
+    var labels = host.hasAttribute('data-labels'), nm = host.getAttribute('data-name') || (Q ? 'the paper stone' : 'the paper triangle');
+    var W = 640, H = Q ? 470 : 420, P = Q ? [470, 172] : [470, 196], TRAY = Q ? 300 : 262, TS = 6, SN = 18;
+    var COL = ['#f3d77a', '#a9dcb9', '#f2b8c6', '#b9cdf2'], INK = ['#9a6a12', '#1e7a4c', '#b0466a', '#2b55a8'];
+    var LINE = Q ? 'the start line' : 'the line';
     function nrm(a) { a %= 360; return a < 0 ? a + 360 : a; }
     function dif(a, b) { var d = nrm(a - b); return d > 180 ? d - 360 : d; }
     function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
-    /* the triangle: base AB of length size, corner A at angle A[0], corner B at angle A[1] */
-    var ta = Math.tan(A[0] * Math.PI / 180), tb = Math.tan(A[1] * Math.PI / 180), cxl = size * tb / (ta + tb), cyl = cxl * ta;
-    var raw = [[0, 0], [size, 0], [cxl, cyl]], mnx = Math.min(0, cxl), mxx = Math.max(size, cxl);
-    var sc = Math.min(1, 200 / cyl, 280 / (mxx - mnx)), bx = 20 + (280 - (mxx - mnx) * sc) / 2 - mnx * sc, by = 232;   // fit the paper in the top-left box
+    function rad(d) { return d * Math.PI / 180; }
+    var raw;
+    if (!Q) {      /* the triangle: base AB of length size, corner A at angle A[0], corner B at angle A[1] */
+      var ta = Math.tan(rad(A[0])), tb = Math.tan(rad(A[1])), cxl = size * tb / (ta + tb);
+      raw = [[0, 0], [size, 0], [cxl, cxl * ta]];
+    } else {       /* the stone: bottom AB, right side BC at 180 − B, then D where the ray from A meets the line from C */
+      var side = (+host.getAttribute('data-side') || 0.8) * size, dB = 180 - A[1], dC = dB + 180 - A[2];
+      var Cp = [size + side * Math.cos(rad(dB)), side * Math.sin(rad(dB))], ua = [Math.cos(rad(A[0])), Math.sin(rad(A[0]))], uc = [Math.cos(rad(dC)), Math.sin(rad(dC))];
+      var den = ua[0] * uc[1] - ua[1] * uc[0], t = (Cp[0] * uc[1] - Cp[1] * uc[0]) / den;
+      raw = [[0, 0], [size, 0], Cp, [t * ua[0], t * ua[1]]];
+    }
+    var mnx = Math.min.apply(null, raw.map(function (q) { return q[0]; })), mxx = Math.max.apply(null, raw.map(function (q) { return q[0]; })), mxy = Math.max.apply(null, raw.map(function (q) { return q[1]; }));
+    var sc = Math.min(1, (Q ? 230 : 200) / mxy, 280 / (mxx - mnx)), bx = 20 + (280 - (mxx - mnx) * sc) / 2 - mnx * sc, by = Q ? 270 : 232;   // fit the paper in the top-left box
     var V = raw.map(function (q) { return [bx + q[0] * sc, by - q[1] * sc]; });
     function ang(i, j) { return nrm(Math.atan2(V[i][1] - V[j][1], V[j][0] - V[i][0]) * 180 / Math.PI); }
-    var R = [0, 1, 2].map(function (i) { var a = Math.hypot(V[(i + 1) % 3][0] - V[i][0], V[(i + 1) % 3][1] - V[i][1]), b = Math.hypot(V[(i + 2) % 3][0] - V[i][0], V[(i + 2) % 3][1] - V[i][1]); return Math.max(34, Math.min(66, 0.36 * Math.min(a, b))); });
-    /* the direction each corner's first torn edge points in the triangle (counter-clockwise order) */
-    var TH0 = [ang(0, 1), ang(1, 2), ang(2, 0)];
+    var R = IX.map(function (i) { var a = Math.hypot(V[(i + 1) % n][0] - V[i][0], V[(i + 1) % n][1] - V[i][1]), b = Math.hypot(V[(i + n - 1) % n][0] - V[i][0], V[(i + n - 1) % n][1] - V[i][1]); return Math.max(34, Math.min(Q ? 60 : 66, 0.36 * Math.min(a, b))); });
+    /* the direction each corner's first torn edge points in the paper (counter-clockwise order) */
+    var TH0 = IX.map(function (i) { return ang(i, (i + 1) % n); });
     /* a jagged tear from edge 1 to edge 2 at radius r */
-    function tearPts(a, r, seed) { var pts = [], n = Math.max(5, Math.round(a / 9)); for (var k = 0; k <= n; k++) { var t = a * k / n, j = (k === 0 || k === n) ? 0 : ((((seed + 1) * 37 + k * 53) % 9) - 4) * 1.6; pts.push([(r + j) * Math.cos(t * Math.PI / 180), -(r + j) * Math.sin(t * Math.PI / 180)]); } return pts; }
-    var TP = [0, 1, 2].map(function (i) { return tearPts(A[i], R[i], i); });
+    function tearPts(a, r, seed) { var pts = [], m = Math.max(5, Math.round(a / 9)); for (var k = 0; k <= m; k++) { var t = a * k / m, j = (k === 0 || k === m) ? 0 : ((((seed + 1) * 37 + k * 53) % 9) - 4) * 1.6; pts.push([(r + j) * Math.cos(rad(t)), -(r + j) * Math.sin(rad(t))]); } return pts; }
+    var TP = IX.map(function (i) { return tearPts(A[i], R[i], i); });
     function wedge(i) { return 'M0 0 L' + TP[i].map(f).join(' L') + ' Z'; }
-    if (!st.p) st.p = [0, 1, 2].map(function (i) { var b = (TH0[i] + A[i] / 2) * Math.PI / 180, d = R[i] * 0.55;          // in the tray, the way it came off
-      return { x: 120 + i * 200 - d * Math.cos(b), y: 342 + d * Math.sin(b), th: TH0[i], ok: 0 }; });
-    if (st.F == null) { st.F = 0; st.G = 180; }
+    var TX = Q ? [85, 240, 400, 555] : [120, 320, 520];
+    if (!st.p) st.p = IX.map(function (i) { var b = rad(TH0[i] + A[i] / 2), d = R[i] * 0.55;          // in the tray, the way it came off
+      return { x: TX[i] - d * Math.cos(b), y: TRAY + 80 + d * Math.sin(b), th: TH0[i], ok: 0 }; });
+    if (st.F == null) { st.F = 0; st.G = Q ? 360 : 180; }
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rtear', role: 'application', tabindex: 0,
-      'aria-label': nm + ' with its three corners torn off, and a straight line with a gold point. Drag each corner so its tip sits on the gold point, then turn it with its knob until one torn edge lies along the line or against the corner already there. Keyboard: Tab to a corner and use the arrow keys to move it; Tab to its knob and use the arrow keys to turn it.' }, host);
-    NS('rect', { x: 0, y: 262, width: W, height: H - 262, rx: 14, fill: '#f3eee2' }, svg);
-    /* the triangle with its corners gone: the paper, then the torn-away corners as dashed holes */
-    NS('path', { d: 'M' + f(V[0]) + ' L' + f(V[1]) + ' L' + f(V[2]) + 'Z', fill: '#fbf6e8', stroke: '#14213D', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+      'aria-label': Q ? nm + ' with its four corners torn off, and a gold point with a start line running right from it. Drag each corner so its tip sits on the gold point, then turn it with its knob until one torn edge lies along the start line or against the corner already there. Keyboard: Tab to a corner and use the arrow keys to move it; Tab to its knob and use the arrow keys to turn it.'
+        : nm + ' with its three corners torn off, and a straight line with a gold point. Drag each corner so its tip sits on the gold point, then turn it with its knob until one torn edge lies along the line or against the corner already there. Keyboard: Tab to a corner and use the arrow keys to move it; Tab to its knob and use the arrow keys to turn it.' }, host);
+    NS('rect', { x: 0, y: TRAY, width: W, height: H - TRAY, rx: 14, fill: '#f3eee2' }, svg);
+    /* the paper with its corners gone: the paper, then the torn-away corners as dashed holes */
+    NS('path', { d: 'M' + V.map(f).join(' L') + 'Z', fill: '#fbf6e8', stroke: '#14213D', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
     V.forEach(function (v, i) { NS('path', { d: wedge(i), transform: 'translate(' + f(v) + ') rotate(' + (-TH0[i]).toFixed(2) + ')', fill: '#ffffff', stroke: '#9aa6b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg); });
-    NS('text', { x: (V[0][0] + V[1][0] + V[2][0]) / 3, y: (V[0][1] + V[1][1] + V[2][1]) / 3 + 6, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#6b7a99', text: 'torn' }, svg);
-    /* the straight line and its point */
-    NS('path', { d: 'M' + (P[0] - 150) + ' ' + P[1] + ' H' + (P[0] + 150), stroke: '#14213D', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
-    var arcDone = NS('path', { d: '', fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, svg), labDone = NS('text', { x: P[0], y: P[1] - 104, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#1e7a4c', text: '' }, svg);
+    var cen = [0, 1].map(function (c) { return V.reduce(function (s, v) { return s + v[c]; }, 0) / n; });
+    NS('text', { x: cen[0], y: cen[1] + 6, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#6b7a99', text: 'torn' }, svg);
+    /* the straight line (or, for four corners, the start line) and its point */
+    NS('path', { d: Q ? 'M' + P[0] + ' ' + P[1] + ' H' + (P[0] + 150) : 'M' + (P[0] - 150) + ' ' + P[1] + ' H' + (P[0] + 150), stroke: '#14213D', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    var arcDone = NS('path', { d: '', fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, svg), labDone = NS('text', { x: P[0], y: Q ? 30 : P[1] - 104, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#1e7a4c', text: '' }, svg);
     var Pdot = NS('circle', { cx: P[0], cy: P[1], r: 8, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, svg);
-    NS('text', { x: P[0] + 150, y: P[1] + 26, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#5a4630', text: 'a straight line' }, svg);
+    NS('text', { x: P[0] + 150, y: P[1] + 26, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#5a4630', text: Q ? 'start line' : 'a straight line' }, svg);
     var G = [], body = [], knob = [];
-    [0, 1, 2].forEach(function (i) {
+    IX.forEach(function (i) {
       var g = NS('g', { class: 'tc' }, svg); G.push(g);
       body.push(NS('path', { class: 'tcbody', d: wedge(i), fill: COL[i], stroke: '#5a4630', 'stroke-width': 1.6, tabindex: 0, role: 'slider', 'aria-label': 'Torn corner ' + (i + 1) + '. Arrow keys move it.' }, g));
-      var m = Math.min(22, R[i] * 0.45), e = [m * Math.cos(A[i] * Math.PI / 180), -m * Math.sin(A[i] * Math.PI / 180)];
-      NS('path', { d: 'M' + m + ' 0 A' + m + ' ' + m + ' 0 0 0 ' + f(e), fill: 'none', stroke: INK[i], 'stroke-width': 3, 'pointer-events': 'none' }, g);
-      if (labels) { var lp = [(R[i] * 0.62) * Math.cos(A[i] / 2 * Math.PI / 180), -(R[i] * 0.62) * Math.sin(A[i] / 2 * Math.PI / 180)];
+      var m = Math.min(22, R[i] * 0.45), e = [m * Math.cos(rad(A[i])), -m * Math.sin(rad(A[i]))];
+      NS('path', { d: 'M' + m + ' 0 A' + m + ' ' + m + ' 0 ' + (A[i] > 180 ? 1 : 0) + ' 0 ' + f(e), fill: 'none', stroke: INK[i], 'stroke-width': 3, 'pointer-events': 'none' }, g);
+      if (labels) { var lp = [(R[i] * 0.62) * Math.cos(rad(A[i] / 2)), -(R[i] * 0.62) * Math.sin(rad(A[i] / 2))];
         NS('text', { x: lp[0], y: lp[1] + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: INK[i], class: 'tclab', 'pointer-events': 'none', text: A[i] + '°' }, g); }
-      var kp = [(R[i] + 16) * Math.cos(A[i] / 2 * Math.PI / 180), -(R[i] + 16) * Math.sin(A[i] / 2 * Math.PI / 180)];
+      var kp = [(R[i] + 16) * Math.cos(rad(A[i] / 2)), -(R[i] + 16) * Math.sin(rad(A[i] / 2))];
       var k = NS('g', { class: 'tcknob', tabindex: 0, role: 'slider', 'aria-label': 'The knob of torn corner ' + (i + 1) + '. Arrow keys turn it.' }, g); knob.push(k);
       NS('circle', { cx: kp[0], cy: kp[1], r: 12, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, k);
       NS('path', { d: 'M' + (kp[0] - 6) + ' ' + (kp[1] - 2) + ' a6 6 0 1 1 10 4 m0 0 l0 -5 m0 5 l-5 0', fill: 'none', stroke: '#14213D', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'pointer-events': 'none' }, k);
       k._kp = kp;
     });
     var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    var DONE = Q ? 'All four corners fit round the point with no gap and no overlap: together they go all the way round, a full turn. The four angles of the stone make 360°.'
+      : 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.';
     function say(c, s) { fb.className = 'bd-fb' + (c ? ' ' + c : ''); fb.textContent = s; }
     function at(i) { return Math.abs(st.p[i].x - P[0]) < 0.5 && Math.abs(st.p[i].y - P[1]) < 0.5; }
-    function next() { for (var i = 0; i < 3; i++) if (!st.p[i].ok) return i; return -1; }
-    function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
+    function next() { for (var i = 0; i < n; i++) if (!st.p[i].ok) return i; return -1; }
+    function cueOn(e) { $$('.cue', host).forEach(function (m) { m.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
     function draw() {
-      [0, 1, 2].forEach(function (i) { var q = st.p[i]; G[i].setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (-q.th).toFixed(2) + ')'); G[i].classList.toggle('ok', !!q.ok); });
+      IX.forEach(function (i) { var q = st.p[i]; G[i].setAttribute('transform', 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (-q.th).toFixed(2) + ')'); G[i].classList.toggle('ok', !!q.ok); });
       /* the corner in hand draws on top; placed corners stay underneath */
-      [0, 1, 2].filter(function (i) { return st.p[i].ok; }).forEach(function (i) { svg.insertBefore(G[i], Pdot); });
-      if (st.done) { var r = 96; arcDone.setAttribute('d', 'M' + (P[0] + r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 0 0 ' + (P[0] - r) + ' ' + P[1]); labDone.textContent = '180°: a straight line'; host.classList.add('done'); cueOn(null); return; }
-      var onP = [0, 1, 2].filter(function (i) { return !st.p[i].ok && at(i); })[0], n = next();
-      cueOn(onP != null ? knob[onP] : n < 0 ? null : body[n]);
+      IX.filter(function (i) { return st.p[i].ok; }).forEach(function (i) { svg.insertBefore(G[i], Pdot); });
+      if (st.done) { var r = Q ? 112 : 96;
+        arcDone.setAttribute('d', Q ? 'M' + (P[0] + r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 1 0 ' + (P[0] - r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 1 0 ' + (P[0] + r) + ' ' + P[1]
+          : 'M' + (P[0] + r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 0 0 ' + (P[0] - r) + ' ' + P[1]);
+        labDone.textContent = Q ? '360°: a full turn' : '180°: a straight line'; host.classList.add('done'); cueOn(null); return; }
+      var onP = IX.filter(function (i) { return !st.p[i].ok && at(i); })[0], m = next();
+      cueOn(onP != null ? knob[onP] : m < 0 ? null : body[m]);
     }
     function status() {
-      if (st.done) return; var placed = st.p.filter(function (q) { return q.ok; }).length, onP = [0, 1, 2].filter(function (i) { return !st.p[i].ok && at(i); });
-      if (onP.length) say('', 'The tip is on the point. Turn the corner with its knob until one torn edge lies ' + (placed ? 'against the corner already there, with no gap and no overlap.' : 'along the line.'));
-      else say('', placed ? placed + ' of 3 corners fit. Drag the next corner so its tip sits on the gold point too.' : 'Drag a torn corner so its tip, the point of the corner, sits on the gold point on the line.');
+      if (st.done) return; var placed = st.p.filter(function (q) { return q.ok; }).length, onP = IX.filter(function (i) { return !st.p[i].ok && at(i); });
+      if (onP.length) say('', 'The tip is on the point. Turn the corner with its knob until one torn edge lies ' + (placed ? 'against the corner already there, with no gap and no overlap.' : 'along ' + LINE + '.'));
+      else say('', placed ? placed + ' of ' + n + ' corners fit. Drag the next corner so its tip sits on the gold point too.' : 'Drag a torn corner so its tip, the point of the corner, sits on the gold point' + (Q ? '.' : ' on the line.'));
     }
     function fit(i) {           // does corner i fit at the point, against the line or the corners already there?
       var q = st.p[i]; if (!at(i) || q.ok) return false;
-      if (Math.abs(dif(q.th, st.F)) < TS) { q.th = st.F; st.F = nrm(st.F + A[i]); }
-      else if (Math.abs(dif(q.th + A[i], st.G)) < TS) { q.th = nrm(st.G - A[i]); st.G = q.th; }
+      if (Math.abs(dif(q.th, st.F)) < TS) { q.th = st.F; st.F = st.F + A[i]; }
+      else if (Math.abs(dif(q.th + A[i], st.G)) < TS) { q.th = nrm(st.G - A[i]); st.G = st.G - A[i]; }
       else return false;
       q.ok = 1; return true;
     }
     function after(i, turned) {
       var ok = fit(i);
       if (ok && st.p.every(function (q) { return q.ok; })) {
-        st.done = 1; ST[key] = st; save(); draw();
-        say('ok', 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.');
+        st.done = 1; ST[key] = st; save(); draw(); say('ok', DONE);
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return;
       }
       ST[key] = st; save(); draw();
-      if (ok) say('ok', 'That corner fits: its edge lies right along ' + (st.p.filter(function (q) { return q.ok; }).length === 1 ? 'the line.' : 'the corner already there.') + ' Now the next corner.');
-      else if (turned && at(i) && !st.p[i].ok && !drag) say('bad', 'Close, but it does not fit yet: turn it until one torn edge lies right against ' + (st.p.some(function (q) { return q.ok; }) ? 'the corner already there' : 'the line') + ', with no gap and no overlap.');
+      if (ok) say('ok', 'That corner fits: its edge lies right along ' + (st.p.filter(function (q) { return q.ok; }).length === 1 ? LINE + '.' : 'the corner already there.') + ' Now the next corner.');
+      else if (turned && at(i) && !st.p[i].ok && !drag) say('bad', 'Close, but it does not fit yet: turn it until one torn edge lies right against ' + (st.p.some(function (q) { return q.ok; }) ? 'the corner already there' : LINE) + ', with no gap and no overlap.');
       else status();
     }
     function moveTo(i, x, y) { var q = st.p[i]; if (q.ok || st.done) return; q.x = Math.max(10, Math.min(W - 10, x)); q.y = Math.max(10, Math.min(H - 10, y));
-      if (Math.hypot(q.x - P[0], q.y - P[1]) < SN && ![0, 1, 2].some(function (k) { return k !== i && !st.p[k].ok && at(k); })) { q.x = P[0]; q.y = P[1]; } after(i); }
+      if (Math.hypot(q.x - P[0], q.y - P[1]) < SN && !IX.some(function (k) { return k !== i && !st.p[k].ok && at(k); })) { q.x = P[0]; q.y = P[1]; } after(i); }
     function turnTo(i, th) { var q = st.p[i]; if (q.ok || st.done) return; q.th = nrm(th); after(i); }
     function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
     var drag = null;
-    [0, 1, 2].forEach(function (i) {
+    IX.forEach(function (i) {
       body[i].addEventListener('pointerdown', function (e) { if (st.done || st.p[i].ok) return; e.preventDefault(); var p = pt(e); drag = { k: 'm', i: i, dx: st.p[i].x - p[0], dy: st.p[i].y - p[1] }; svg.appendChild(G[i]); try { body[i].setPointerCapture(e.pointerId); } catch (x) {} });
       knob[i].addEventListener('pointerdown', function (e) { if (st.done || st.p[i].ok) return; e.preventDefault(); e.stopPropagation(); drag = { k: 't', i: i, off: Math.atan2(-knob[i]._kp[1], knob[i]._kp[0]) * 180 / Math.PI }; try { knob[i].setPointerCapture(e.pointerId); } catch (x) {} });
       [body[i], knob[i]].forEach(function (el2) {
@@ -1352,8 +1374,8 @@ window.OAOFrame = window.OAOFrame || (function () {
         e.preventDefault(); e.stopPropagation(); });
       knob[i].addEventListener('keyup', function (e) { if (/Arrow/.test(e.key) && !st.p[i].ok && !st.done) after(i, true); });
     });
-    host._tear = { P: P, W: W, H: H, A: A, R: R, st: st, moveTo: moveTo, turnTo: turnTo, knob: function (i) { return knob[i]._kp; } };
-    draw(); if (st.done) say('ok', 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.'); else status();
+    host._tear = { P: P, W: W, H: H, A: A, R: R, n: n, V: V, st: st, moveTo: moveTo, turnTo: turnTo, knob: function (i) { return knob[i]._kp; } };
+    draw(); if (st.done) say('ok', DONE); else status();
   }
 
   /* ── the four-sided stone, hands on (5.11.05, standing rule 4): the ruler and the set square from 5.11.03, plus the

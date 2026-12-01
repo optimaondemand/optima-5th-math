@@ -272,5 +272,14 @@
   "date": "about 1851–1900",
   "credit": "http://hdl.handle.net/10934/RM0001.COLLECT.255176",
   "page": "https://commons.wikimedia.org/wiki/File:Pisa_Campanile_Lato_Posteriore,_RP-F-F16898.jpg"
+ },
+ "g5d-elevation-base.jpg": {
+  "title": "Campanile di Pisa in elevazione e spaccato LCCN2003688771.jpg",
+  "license": "Public domain",
+  "artist": "Unknown printmaker (Library of Congress, Popular Graphic Arts)",
+  "date": "undated",
+  "credit": "Library of Congress Catalog: https://lccn.loc.gov/2003688771 Image download: https://cdn.loc.gov/service/pnp/pga/10800/10824v.jpg Original url: https://hdl.loc.gov/loc.pnp/pga.10824",
+  "page": "https://commons.wikimedia.org/wiki/File:Campanile_di_Pisa_in_elevazione_e_spaccato_LCCN2003688771.jpg",
+  "note": "Crop of g5d-elevation-print.jpg (the ground floor), made for 5.11.06"
  }
 }

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:32px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:21px;margin-left:12px}
+  #big{position:absolute;right:26px;top:58px;font-size:34px;font-weight:900;color:#1e7a4c;opacity:0;z-index:2}
+  #note{position:absolute;left:26px;top:62px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:400px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #recap{position:absolute;left:34px;right:34px;top:26px;bottom:22px;display:none;font-size:27px;font-weight:900;line-height:1.55;color:#0E1C42}
+  #recap li{opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Angles and Lines<small>LESSON 5.11.02 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="big"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+  <ol id="recap"><li>A straight line is a straight angle: 180&#176;.</li><li>Two angles side by side on a straight line make 180&#176;: 46&#176; + 134&#176; = 180&#176;.</li><li>Know one? Take it away from 180&#176;: 180 &#8722; 25 = 155.</li><li>Where two lines cross, the angles across from each other are equal: 25&#176; and 25&#176;.</li></ol>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:9.5,T:91.95,OUTRO:82.7};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire lays a protractor along a straight beam. Watch the two numbers where the rope crosses: together they make 180.';
+var VC='Galileo: Side by side on a straight line, two angles make 180 degrees. Across from each other, the angles are equal. Your turn.';
+var CAPS=[[0,'A straight line is a straight angle: 180 degrees.'],[4.88,'A rope comes down to a straight beam and makes two angles, one on each side.'],[10.8,'Put the protractor’s center hole where the rope meets the beam, and lay the flat edge along the beam.'],[17.28,'Now both zeros sit on the beam.'],[20.16,'Where the rope crosses, the outer scale reads 46: the angle on the right.'],[25.84,'At the same crossing, the inner scale reads 134: the angle on the left.'],[32.08,'46 plus 134 is 180, the whole straight line.'],[38.0,'So if you know one angle, take it away from 180: 180 minus 46 is 134.'],
+[46.96,'Now two beams cross and make four angles.'],[50.56,'The top right angle is 25 degrees.'],[53.84,'The angle next to it shares a straight beam, so it is 180 minus 25, which is 155.'],[62.44,'Turn the protractor all the way around to the angle across from 25 degrees.'],[67.44,'It reads 25 again.'],[69.56,'Across from each other, angles are equal.']];
+var RECAP=72.6;
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=280,V=[430,420];
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function pol(cx,cy,t,r){var q=t*Math.PI/180;return [cx+r*Math.cos(q),cy-r*Math.sin(q)]}
+function prot(cx,cy,th,hl){
+  var g=E('g',{transform:'translate('+cx+' '+cy+') rotate('+(-th)+')'});
+  E('path',{d:'M'+(-R)+' 0 A'+R+' '+R+' 0 0 1 '+R+' 0Z',fill:'rgba(214,232,250,.85)',stroke:'#5b7fae','stroke-width':2.5},g);
+  var fo=R>250?38:30,fi=R>250?68:54;
+  if(hl&&hl.outer)E('path',{d:'M'+(R-fo-8)+' 0 A'+(R-fo-8)+' '+(R-fo-8)+' 0 0 0 '+(-(R-fo-8))+' 0',fill:'none',stroke:'#F2B705','stroke-width':24,opacity:.35},g);
+  if(hl&&hl.inner)E('path',{d:'M'+(R-fi-8)+' 0 A'+(R-fi-8)+' '+(R-fi-8)+' 0 0 0 '+(-(R-fi-8))+' 0',fill:'none',stroke:'#F2B705','stroke-width':20,opacity:.35},g);
+  for(var t=0;t<=180;t++){var big=t%10===0,mid=t%5===0,L=big?20:mid?13:7,a=pol(0,0,t,R),b=pol(0,0,t,R-L);E('path',{d:'M'+a+' L'+b,stroke:'#2b4d7a','stroke-width':big?1.8:1},g);
+    if(big){var po=pol(0,0,t,R-fo),pi=pol(0,0,t,R-fi);E('text',{x:po[0],y:po[1]+6,'text-anchor':'middle','font-size':R>250?18:15,'font-weight':900,fill:'#14213D',text:t},g);E('text',{x:pi[0],y:pi[1]+6,'text-anchor':'middle','font-size':R>250?15:13,'font-weight':800,fill:'#9a6a12',text:180-t},g);}}
+  E('circle',{cx:0,cy:0,r:10,fill:'rgba(255,255,255,.6)',stroke:hl&&hl.placed?'#1e7a4c':'#b03a2e','stroke-width':3},g);
+  if(hl&&hl.zeros){var z1=pol(0,0,0,R-fo),z2=pol(0,0,180,R-fi);E('circle',{cx:z1[0],cy:z1[1]-1,r:17,fill:'none',stroke:'#1e7a4c','stroke-width':4},g);E('circle',{cx:z2[0],cy:z2[1]-1,r:17,fill:'none',stroke:'#1e7a4c','stroke-width':4},g);}
+  if(hl&&hl.mk)hl.mk.forEach(function(m){var p=pol(0,0,m[0],m[1]?R-fo:R-fi);E('circle',{cx:p[0],cy:p[1]-1,r:17,fill:'none',stroke:m[2]||'#1e7a4c','stroke-width':4},g);});
+  return g;
+}
+function ray(b,col,w){E('path',{d:'M'+V+' L'+pol(V[0],V[1],b,R+60),stroke:col||'#14213D','stroke-width':w||6,'stroke-linecap':'round',opacity:.92});}
+function dot(){E('circle',{cx:V[0],cy:V[1],r:7,fill:'#C7922C'});}
+function arc(a0,a1,lab,col,r){r=r||80;col=col||'#1e7a4c';var p0=pol(V[0],V[1],a0,r),p1=pol(V[0],V[1],a1,r),pm=pol(V[0],V[1],(a0+a1)/2,r+34),lg=(a1-a0)>180?1:0;E('path',{d:'M'+p0+' A'+r+' '+r+' 0 '+lg+' 0 '+p1,fill:'none',stroke:col,'stroke-width':5});if(lab)E('text',{x:pm[0],y:pm[1]+8,'text-anchor':'middle','font-size':26,'font-weight':900,fill:col,text:lab});}
+function render(t){
+  setTimeout(function(){},0);
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  var showRecap=c>=RECAP;$('#recap').style.display=showRecap?'block':'none';['#lead','#big','#note'].forEach(function(s){$(s).style.display=showRecap?'none':''});
+  var xs=document.querySelector('#lead .x');if(xs)xs.style.opacity=1;
+  if(showRecap){[].forEach.call(document.querySelectorAll('#recap li'),function(li,i){li.style.opacity=c>=RECAP+i*0.8?1:0;});return;}
+  $('#big').style.opacity=0;$('#note').textContent='';
+  if(c<46.96){ // a rope on a straight beam: 46 and 134
+    R=280;V=[430,400];
+    if(c<4.88){$('#lead').textContent='A straight line is 180°';ray(0);ray(180);dot();if(c>=1.2)arc(0,180*seg(c,1.2,3.2),c>=3.2?'180°':'', '#C7922C',110);return;}
+    $('#lead').innerHTML='A rope on a straight beam <span class="x">two angles, one on each side</span>';
+    var m=seg(c,11.2,13.6),r=seg(c,14.8,16.6),cx=V[0]+(1-m)*260,th=-14*(1-r);
+    ray(0);ray(180);ray(46,'#8a5a2a',6);dot();
+    if(c<10.8){arc(0,46,'?','#1e7a4c');arc(46,180,'?','#b05a12',70);}
+    if(c>=10.8){
+      var mk=[];if(c>=20.16)mk.push([46,true]);if(c>=25.84)mk.push([46,false,'#b05a12']);
+      prot(cx,V[1],th,{placed:m>=1,zeros:c>=17.28&&c<20.16,outer:c>=20.16&&c<25.84,inner:c>=25.84&&c<32.08,mk:mk});
+      ray(0,'#14213D',4);ray(180,'#14213D',4);ray(46,'#8a5a2a',4);dot();
+    }
+    if(c>=12.0&&c<14.8)$('#note').textContent='center hole where the rope meets the beam';
+    else if(c>=14.8&&c<17.28)$('#note').textContent='flat edge along the beam';
+    else if(c>=17.28&&c<20.16)$('#note').textContent='both zeros sit on the beam';
+    if(c>=20.16){arc(0,46,'46°');if(c<25.84)$('#note').textContent='outer scale, from the right 0: 46';}
+    if(c>=25.84){arc(46,180,'134°','#b05a12',62);if(c<32.08)$('#note').textContent='inner scale, from the left 0, same crossing: 134';}
+    if(c>=32.08){$('#big').textContent='46° + 134° = 180°';$('#big').style.opacity=1;$('#note').textContent='together they fill the straight line';}
+    if(c>=38.0){$('#big').textContent='180 − 46 = 134';$('#note').textContent='know one angle? take it away from 180';}
+    return;
+  }
+  // two beams cross: 25 / 155 / 25 across
+  R=190;V=[430,250];
+  $('#lead').innerHTML='Two beams cross <span class="x">four angles</span>';
+  ray(0);ray(180);ray(25,'#8a5a2a');ray(205,'#8a5a2a');dot();
+  var turn=seg(c,63.0,65.6),th2=180*turn,mk2=[];
+  if(c>=50.56&&c<62.44)mk2.push([25,true]);
+  if(c>=67.44)mk2.push([25,true]);
+  if(c>=48.2)prot(V[0],V[1],th2,{placed:true,outer:(c>=50.56&&c<53.84)||(c>=67.44&&c<69.56),mk:mk2});
+  ray(0,'#14213D',4);ray(180,'#14213D',4);ray(25,'#8a5a2a',4);ray(205,'#8a5a2a',4);dot();
+  if(c>=50.56)arc(0,25,'25°','#1e7a4c',70);
+  if(c>=53.84){arc(25,180,'155°','#b05a12',56);if(c<62.44){$('#big').textContent='180 − 25 = 155';$('#big').style.opacity=1;$('#note').textContent='next to it, on the same straight beam';}}
+  if(c>=62.44&&c<67.44)$('#note').textContent='turn the protractor all the way around';
+  if(c>=67.44){arc(180,205,'25°','#1e7a4c',70);$('#note').textContent='across from 25°: 25° again';}
+  if(c>=69.56){arc(205,360,'155°','#b05a12',56);$('#big').textContent='across from each other: equal';$('#big').style.opacity=1;}
+}
+render(0);
+</script></body></html>

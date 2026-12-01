@@ -858,32 +858,54 @@ window.OAOFrame = window.OAOFrame || (function () {
        State: ST['prot-'+id] = {x, y, th, done}. The thing to do now carries .cue for the bouncing hand. ── */
   function ProtPlace(host) {
     var id = host.id, key = 'prot-' + id, st = ST[key] || {};
-    var deg = Math.max(1, Math.min(179, +host.getAttribute('data-deg') || 45)), zr = host.getAttribute('data-zero') !== 'left';
+    var zr = host.getAttribute('data-zero') !== 'left';
     var turn = Math.max(-30, Math.min(30, +host.getAttribute('data-turn') || 0)), off = +host.getAttribute('data-off') || 0;
     var nm = host.getAttribute('data-name') || 'the angle';
     var R = 215, W = 640, RR = R + 36, SNAP = 18, TSNAP = 5;
     function nrm(a) { a %= 360; return a < 0 ? a + 360 : a; }
     function dif(a, b) { var d = nrm(a - b); return d > 180 ? d - 360 : d; }
-    var b1 = zr ? turn : 180 + turn, b2 = zr ? b1 + deg : b1 - deg, rays = [nrm(b1), nrm(b2)];
-    var th0 = zr ? b1 : b1 - 180;                       // the natural placement: flat edge along the first ray
-    /* fit the picture around the half disc of the natural placement */
+    /* 5.11.02: data-rays="0,39,180" draws several rays from one point (a straight line and a ray, or two crossing lines);
+       data-ask="0,1;1,2" lists the angles to measure, in order, each named by its two rays and shaded while it is asked.
+       Without data-rays the piece is the 5.11.01 two-ray angle, unchanged. */
+    var multi = host.hasAttribute('data-rays'), rays, asks;
+    if (multi) {
+      rays = host.getAttribute('data-rays').split(',').map(function (s) { return nrm(+s + turn); });
+      asks = (host.getAttribute('data-ask') || '0,1').split(';').map(function (s) { return s.split(',').map(Number); });
+    } else {
+      var deg0 = Math.max(1, Math.min(179, +host.getAttribute('data-deg') || 45)), b1 = zr ? turn : 180 + turn, b2 = zr ? b1 + deg0 : b1 - deg0;
+      rays = [nrm(b1), nrm(b2)]; asks = [[0, 1]];
+    }
+    var names = nm.split('|');
+    function tgt(k) {
+      var a = asks[k], ra = rays[a[0]], rb = rays[a[1]], d = nrm(rb - ra), o = d <= 180;
+      return { a: a[0], b: a[1], deg: Math.round(o ? d : 360 - d), th0: o ? ra : ra - 180, s0: o ? ra : rb, outer: o, nm: names[Math.min(k, names.length - 1)] };
+    }
+    st.k = st.k || 0; if (st.k >= asks.length) st.k = asks.length - 1;
+    var T = tgt(st.k), deg = T.deg, T0 = tgt(0);
+    var th0 = T0.th0;                                   // the natural placement: flat edge along the first ray
+    /* fit the picture around the half disc of the natural placement (and, with several rays, every ray) */
     var mnx = 0, mxx = 0, mny = 0, mxy = 0;
-    for (var a = 0; a <= 180; a += 5) { var aa = (th0 + a) * Math.PI / 180, px = RR * Math.cos(aa), py = -RR * Math.sin(aa); mnx = Math.min(mnx, px); mxx = Math.max(mxx, px); mny = Math.min(mny, py); mxy = Math.max(mxy, py); }
+    function fit(px, py) { mnx = Math.min(mnx, px); mxx = Math.max(mxx, px); mny = Math.min(mny, py); mxy = Math.max(mxy, py); }
+    [th0].forEach(function (t0) {
+      for (var a = 0; a <= 180; a += 5) { var aa = (t0 + a) * Math.PI / 180; fit(RR * Math.cos(aa), -RR * Math.sin(aa)); }
+    });
+    if (multi) rays.forEach(function (r) { var q = r * Math.PI / 180; fit((R + 40) * Math.cos(q), -(R + 40) * Math.sin(q)); });
     var H = Math.round(mxy - mny + 40 + (off ? 0 : 70)), V = [Math.round((W - (mxx - mnx)) / 2 - mnx), Math.round(20 - mny)];
     function wxy(t, r) { var q = t * Math.PI / 180; return [V[0] + r * Math.cos(q), V[1] - r * Math.sin(q)]; }
     function lxy(t, r) { var q = t * Math.PI / 180; return [r * Math.cos(q), -r * Math.sin(q)]; }
     function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
     /* where the protractor starts */
     if (st.x == null) {
-      if (off) { st.x = V[0]; st.y = V[1]; st.th = th0 + (zr ? -off : off); }
+      if (off) { st.x = V[0]; st.y = V[1]; st.th = th0 + (T0.outer ? -off : off); }
       else { var side = V[0] <= W / 2 ? 1 : -1; st.x = V[0] + side * 80; st.y = Math.min(H - 14, V[1] + 62); st.th = th0 - 15 * side; }
     }
+    var what = multi ? 'the shaded angle' : 'the angle', meet = multi ? 'where the lines meet' : 'where the two rays meet';
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-psvg bd-pplace', role: 'application', tabindex: 0,
-      'aria-label': 'An angle, ' + nm + ', and a protractor. Drag the protractor so its center hole sits on the corner of the angle. Turn it with the round handle until one ray lies on 0. Then tap the mark where the other ray crosses the scale that starts at that 0. Keyboard: Tab to the protractor and use the arrow keys to move it, Tab to the handle and use the arrow keys to turn it, then on the picture use the arrow keys to move along the scale, Up and Down to switch scales, and Enter to pick.' }, host);
+      'aria-label': (multi ? 'Lines that meet at one point, and a protractor. Measure ' + names.join(', then ') + '. ' : 'An angle, ' + nm + ', and a protractor. ') + 'Drag the protractor so its center hole sits on the corner of the angle. Turn it with the round handle until one ray lies on 0. Then tap the mark where the other ray crosses the scale that starts at that 0. Keyboard: Tab to the protractor and use the arrow keys to move it, Tab to the handle and use the arrow keys to turn it, then on the picture use the arrow keys to move along the scale, Up and Down to switch scales, and Enter to pick.' }, host);
     /* the angle on the stone */
-    NS('path', { d: 'M' + f(V) + ' L' + f(wxy(rays[0], R + 40)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
-    NS('path', { d: 'M' + f(V) + ' L' + f(wxy(rays[1], R + 40)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    rays.forEach(function (r) { NS('path', { d: 'M' + f(V) + ' L' + f(wxy(r, R + 40)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg); });
     NS('circle', { cx: V[0], cy: V[1], r: 6, fill: '#C7922C' }, svg);
+    var arcs = NS('g', { 'pointer-events': 'none' }, svg);
     var arc = NS('path', { d: '', fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, svg), alab = NS('text', { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#1e7a4c' }, svg);
     /* the protractor, drawn around its own centre */
     var P = NS('g', { class: 'pp' }, svg);
@@ -908,13 +930,28 @@ window.OAOFrame = window.OAOFrame || (function () {
     NS('circle', { cx: 0, cy: -R - 30, r: 17, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, hdl);
     NS('path', { d: 'M-8 ' + (-R - 33) + ' A8 8 0 1 1 6 ' + (-R - 25) + ' M6 ' + (-R - 25) + ' l0 -7 M6 ' + (-R - 25) + ' l-7 1', fill: 'none', stroke: '#14213D', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, hdl);
     /* the rays show through the clear protractor */
-    NS('path', { d: 'M' + f(V) + ' L' + f(wxy(rays[0], R + 40)) + ' M' + f(V) + ' L' + f(wxy(rays[1], R + 40)), stroke: '#14213D', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .8, 'pointer-events': 'none' }, svg);
+    NS('path', { d: rays.map(function (r) { return 'M' + f(V) + ' L' + f(wxy(r, R + 40)); }).join(' '), stroke: '#14213D', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .8, 'pointer-events': 'none' }, svg);
+    /* the asked angle is shaded on top of the clear protractor, inside its scales, so it shows plainly; done angles keep their green arcs */
+    var shade = NS('path', { d: '', fill: 'rgba(242,183,5,.38)', stroke: '#c9952e', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', 'pointer-events': 'none' }, svg);
+    if (multi) svg.appendChild(arcs);
     var mark = NS('g', { 'pointer-events': 'none' }, P), fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function arcOf(k, g) {      // the green arc and label of an asked angle
+      var q = tgt(k), p0 = wxy(q.s0, 70), p1 = wxy(q.s0 + q.deg, 70), pm = wxy(q.s0 + q.deg / 2, 98);
+      if (g) { NS('path', { d: 'M' + f(p0) + ' A70 70 0 0 0 ' + f(p1), fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, g); NS('text', { x: pm[0], y: pm[1] + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#1e7a4c', text: q.deg + '°' }, g); return; }
+      arc.setAttribute('d', 'M' + f(p0) + ' A70 70 0 0 0 ' + f(p1)); alab.setAttribute('x', pm[0]); alab.setAttribute('y', pm[1] + 7); alab.textContent = q.deg + '°';
+    }
+    function shadeOn() {
+      if (!multi || st.done) { shade.setAttribute('d', ''); return; }
+      var p0 = wxy(T.s0, 118), p1 = wxy(T.s0 + T.deg, 118);
+      shade.setAttribute('d', 'M' + f(V) + ' L' + f(p0) + ' A118 118 0 0 0 ' + f(p1) + ' Z');
+    }
     /* state questions */
     function placed() { return Math.abs(st.x - V[0]) < 0.5 && Math.abs(st.y - V[1]) < 0.5; }
-    function zeroRay() {          // {ray index, outer?} when a ray lies on a 0 and the other ray is under the protractor
-      for (var i = 0; i < 2; i++) {
-        var o = rays[1 - i], tl = nrm(o - st.th);
+    function pair() { return [T.a, T.b]; }
+    function zeroRay() {          // {ray index, outer?} when a ray of the asked angle lies on a 0 and its other ray is under the protractor
+      var pr = pair();
+      for (var j = 0; j < 2; j++) {
+        var i = pr[j], o = rays[pr[1 - j]], tl = nrm(o - st.th);
         if (Math.abs(dif(rays[i], st.th)) < 0.5 && tl <= 180) return { i: i, outer: true, other: tl };
         if (Math.abs(dif(rays[i], st.th + 180)) < 0.5 && tl <= 180) return { i: i, outer: false, other: tl };
       }
@@ -922,12 +959,12 @@ window.OAOFrame = window.OAOFrame || (function () {
     }
     function nearestZero() {      // how far the nearest ray sits from a 0, read on the scale that starts there
       var best = null;
-      rays.forEach(function (r, i) { [[0, true], [180, false]].forEach(function (z) { var d = z[1] ? dif(r, st.th) : -dif(r, st.th + 180); if (!best || Math.abs(d) < Math.abs(best.d)) best = { d: d, outer: z[1], i: i }; }); });
+      pair().forEach(function (i) { var r = rays[i]; [[0, true], [180, false]].forEach(function (z) { var d = z[1] ? dif(r, st.th) : -dif(r, st.th + 180); if (!best || Math.abs(d) < Math.abs(best.d)) best = { d: d, outer: z[1], i: i }; }); });
       return best;
     }
     function snapTurn() {
-      var cands = [];
-      rays.forEach(function (r, i) { var o = rays[1 - i]; if (nrm(o - r) <= 180) cands.push(r); if (nrm(o - (r - 180)) <= 180) cands.push(r - 180); });
+      var cands = [], pr = pair();
+      pr.forEach(function (i, j) { var r = rays[i], o = rays[pr[1 - j]]; if (nrm(o - r) <= 180) cands.push(r); if (nrm(o - (r - 180)) <= 180) cands.push(r - 180); });
       cands.forEach(function (c) { if (Math.abs(dif(st.th, c)) < TSNAP) st.th = c; });
     }
     function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
@@ -939,39 +976,54 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (st.done) cueOn(null); else cueOn(!pl ? body : !z ? hdl : svg);
     }
     function say(c, s) { fb.className = 'bd-fb' + (c ? ' ' + c : ''); fb.textContent = s; }
-    function status() {
-      if (st.done) return;
-      if (!placed()) say('', 'Drag the protractor so its center hole sits on the corner of the angle, where the two rays meet.');
-      else if (!zeroRay()) say('', 'The center hole is on the corner. Now turn the protractor with the round handle until one ray lies on 0.');
-      else say('', 'One ray lies on 0. Find where the other ray crosses the scale that starts at that 0, and tap that mark.');
+    function statusText() {
+      if (!placed()) return 'Drag the protractor so its center hole sits on the corner of ' + what + ', ' + meet + '.';
+      if (!zeroRay()) return multi ? 'The center hole is on the corner. Now turn the protractor with the round handle until one side of the shaded angle lies on 0.' : 'The center hole is on the corner. Now turn the protractor with the round handle until one ray lies on 0.';
+      return multi ? 'One side of the shaded angle lies on 0. Find where its other side crosses the scale that starts at that 0, and tap that mark.' : 'One ray lies on 0. Find where the other ray crosses the scale that starts at that 0, and tap that mark.';
     }
+    function status() { if (!st.done) say('', statusText()); }
     function finish() {
       host.classList.add('done'); svg.classList.add('fin');
-      svg.appendChild(arc); svg.appendChild(alab);
-      var a0 = Math.min(rays[0], rays[1]), a1 = Math.max(rays[0], rays[1]); if (a1 - a0 > 180) { var tt = a0; a0 = a1; a1 = tt + 360; }
-      var p0 = wxy(a0, 70), p1 = wxy(a1, 70), pm = wxy((a0 + a1) / 2, 98);
-      arc.setAttribute('d', 'M' + f(p0) + ' A70 70 0 0 0 ' + f(p1)); alab.setAttribute('x', pm[0]); alab.setAttribute('y', pm[1] + 7); alab.textContent = deg + '°';
-      say('ok', 'Yes! ' + deg + '°. The center hole is on the corner, one ray lies on 0, and you read the scale that starts at that 0.');
+      svg.appendChild(arcs); svg.appendChild(arc); svg.appendChild(alab);
+      arcs.innerHTML = ''; for (var k = 0; k < asks.length - 1; k++) arcOf(k, arcs);
+      arcOf(asks.length - 1);
+      shadeOn();
+      say('ok', multi ? 'Yes! ' + asks.map(function (_, k) { return tgt(k).deg + '°'; }).join(' and ') + '. Center hole on the corner, one side on 0, and the scale that starts at that 0 every time.' : 'Yes! ' + deg + '°. The center hole is on the corner, one ray lies on 0, and you read the scale that starts at that 0.');
       draw();
+    }
+    function nextAsk() {          // one asked angle done, more to go: keep its arc, shade the next one; the protractor stays where it is
+      svg.insertBefore(arcs, shade.nextSibling); arcs.innerHTML = ''; for (var k = 0; k < st.k; k++) arcOf(k, arcs);
+      T = tgt(st.k); deg = T.deg; shadeOn(); draw();
     }
     function dot(t, outer, ok) { mark.innerHTML = ''; var p = lxy(t, outer ? R - 32 : R - 58); NS('circle', { cx: p[0], cy: p[1], r: 14, fill: 'none', stroke: ok ? '#1e7a4c' : '#b03a2e', 'stroke-width': 3 }, mark); }
     function pick(t, outer) {
       if (st.done) return;
       t = Math.max(0, Math.min(180, Math.round(t)));
       var read = outer ? t : 180 - t;
-      if (!placed()) { dot(t, outer, false); say('bad', 'That mark is ' + read + '°, but the center hole is not on the corner yet, so the reading does not measure this angle. Drag the protractor until its center hole sits on the corner where the rays meet.'); return; }
+      if (!placed()) { dot(t, outer, false); say('bad', 'That mark is ' + read + '°, but the center hole is not on the corner yet, so the reading does not measure ' + (multi ? 'the shaded angle' : 'this angle') + '. Drag the protractor until its center hole sits on the corner ' + (multi ? 'where the lines meet' : 'where the rays meet') + '.'); return; }
       var z = zeroRay();
       if (!z) {
         var nz = nearestZero(), k = Math.round(Math.abs(nz.d));
         dot(t, outer, false);
-        say('bad', 'That mark reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but no ray lies on 0. ' + (nz.d > 0 ? 'The nearest ray sits on ' + k + ', so the reading counts ' + k + ' extra degrees that are not part of the angle.' : 'The nearest ray sits ' + k + ' degrees below the flat edge, so ' + k + ' degrees of the angle are missing from the reading.') + ' Turn the protractor with the round handle until a ray lies on 0.');
+        if (multi && Math.abs(nz.d) < 0.5) { say('bad', 'One side of the shaded angle lies on 0, but its other side is behind the flat edge, so the protractor is not over the shaded angle. Turn the protractor around until the shaded angle sits under it, with one of its sides on 0.'); return; }
+        say('bad', 'That mark reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but no ' + (multi ? 'side of the shaded angle' : 'ray') + ' lies on 0. ' + (nz.d > 0 ? 'The nearest ray sits on ' + k + ', so the reading counts ' + k + ' extra degrees that are not part of the angle.' : 'The nearest ray sits ' + k + ' degrees below the flat edge, so ' + k + ' degrees of the angle are missing from the reading.') + ' Turn the protractor until a ray lies on 0.');
         return;
       }
       var near = Math.abs(t - z.other) <= 3, right = outer === z.outer;
-      if (near && right) { dot(z.other, outer, true); st.done = 1; ST[key] = st; save(); finish(); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return; }
+      if (near && right) {
+        dot(z.other, outer, true);
+        if (st.k < asks.length - 1) {
+          var was = T.deg; st.k++; ST[key] = st; save(); nextAsk(); mark.innerHTML = '';
+          say('ok', 'Yes! ' + was + '°. Now measure ' + T.nm + ', the new shaded angle. ' + statusText());
+          host.dispatchEvent(new CustomEvent('bd-prot-step', { bubbles: true, detail: { k: st.k } }));
+          return;
+        }
+        st.done = 1; ST[key] = st; save(); finish(); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return;
+      }
       dot(t, outer, false);
-      if (near) say('bad', 'That reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but that scale starts at 0 on the other side. Use the scale whose 0 sits on the ray, and count up from there.');
-      else say('bad', 'That mark is ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale. Find where the other ray crosses the scale, then read that mark.');
+      if (near && multi) say('bad', 'That reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale. That scale starts at the 0 on the other end of the flat edge, so it counts the angle on the other side of the ray, not the shaded one. Use the scale whose 0 sits on a side of the shaded angle.');
+      else if (near) say('bad', 'That reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but that scale starts at 0 on the other side. Use the scale whose 0 sits on the ray, and count up from there.');
+      else say('bad', 'That mark is ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale. Find where the other ' + (multi ? 'side of the shaded angle' : 'ray') + ' crosses the scale, then read that mark.');
     }
     function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
     function local(p) { var dx = p[0] - st.x, dy = st.y - p[1], q = st.th * Math.PI / 180; return [dx * Math.cos(q) + dy * Math.sin(q), -dx * Math.sin(q) + dy * Math.cos(q)]; }
@@ -1023,8 +1075,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       e.preventDefault(); mark.innerHTML = ''; var p = lxy(kt, ko ? R - 32 : R - 58); NS('circle', { cx: p[0], cy: p[1], r: 14, fill: 'none', stroke: '#1f3f8f', 'stroke-width': 3 }, mark);
       say('', (ko ? 'Outer' : 'Inner') + ' scale, ' + (ko ? kt : 180 - kt) + '°');
     });
-    host._pp = { V: V, W: W, H: H, R: R, rays: rays, st: st, pick: pick, moveTo: moveTo, turnTo: turnTo };
-    draw(); if (st.done) finish(); else status();
+    host._pp = { V: V, W: W, H: H, R: R, rays: rays, asks: asks, st: st, pick: pick, moveTo: moveTo, turnTo: turnTo, ask: function () { return T; } };
+    shadeOn(); if (st.done) finish(); else { if (st.k) { nextAsk(); } draw(); status(); }
   }
 
   /* ── same amount: shade hundredths, then cut each into 10 thousandths ── */

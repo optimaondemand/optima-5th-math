@@ -1,112 +1,34 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Optima Academy Online — Grade 5 Math Lesson 5.11.01</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
-*{box-sizing:border-box;margin:0;padding:0} body{font-family:'Nunito','Century Gothic',Verdana,sans-serif;background:#F0F2F8;color:#0E1C42;line-height:1.6}.page-wrap{max-width:920px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(14,28,66,.08)}
-.progress-wrap{position:sticky;top:0;z-index:200;background:#0E1C42;padding:8px 20px 10px;display:flex;align-items:center;gap:14px}.progress-label{font-size:12px;color:#F5C518;font-weight:800;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}.progress-track{flex:1;height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#B87333,#2DB87A,#F5C518);border-radius:10px;transition:width .4s}.progress-pct{font-size:13px;color:#F5C518;font-weight:800;min-width:36px;text-align:right}
-.header{background:#0E1C42;border-bottom:6px solid #55C8E8;padding:20px 28px 18px;position:relative;overflow:hidden}.header::after{content:'';position:absolute;bottom:6px;left:0;right:0;height:3px;background:linear-gradient(90deg,#55C8E8,#7FD8F0,#55C8E8)}.header-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}.header-logo{width:52px;height:52px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}.header-logo img{width:48px;height:38px;display:block}.header-org{font-size:22px;color:#fff;font-weight:800;line-height:1.15}.header-sub{font-size:11px;color:#55C8E8;letter-spacing:.5px}.header-title{font-family:'Lora',Georgia,serif;font-size:28px;color:#fff;font-weight:700;line-height:1.2;margin-bottom:10px}.header-title em{color:#A0E8DA;font-style:italic}.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(85,200,232,.15);border:1.5px solid rgba(85,200,232,.35);border-radius:28px;padding:6px 16px}.header-badge-icon{font-size:22px}.header-badge-text{font-size:18px;color:#fff;font-weight:800}
-.quote-strip{background:linear-gradient(135deg,#FFF8F0,#FFF3DC);border-bottom:2px solid #F5E6C8;padding:14px 28px;text-align:center}.quote-strip-text{font-family:'Lora',Georgia,serif;font-size:16px;font-style:italic;color:#5A4A3A;line-height:1.6}.quote-strip-attr{font-size:11px;color:#7A88A8;font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}.info-strip{display:flex;flex-wrap:wrap;background:#fff;border-bottom:2px solid #E2E8F4}.info-cell{flex:1;min-width:150px;padding:12px 16px;border-right:1px solid #E2E8F4;display:flex;align-items:center;gap:10px}.info-cell:last-child{border-right:none}.info-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.info-label{font-size:10px;color:#7A88A8;text-transform:uppercase;letter-spacing:.5px;font-weight:700}.info-value{font-size:16px;color:#0E1C42;font-weight:800;line-height:1.2}.info-detail{font-size:11px;color:#3A4A6B;line-height:1.3}.explorer-strip{display:flex;align-items:center;gap:16px;padding:12px 28px;background:linear-gradient(135deg,#1A2340,#0E1C42);border-bottom:3px solid #B87333}.explorer-compass{font-size:28px;flex-shrink:0}.explorer-mission-label{font-size:10px;color:#F5C518;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:2px}.explorer-mission-text{font-size:15px;color:#fff;font-weight:700;line-height:1.3}
-.intro-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 28px 4px}.intro-card{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04)}.intro-card-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid}.intro-card-head-icon{width:40px;height:40px;border-radius:50%;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.intro-card-head-label{font-size:10px;color:#7A88A8;text-transform:uppercase;letter-spacing:.8px;font-weight:700}.intro-card-head-title{font-size:18px;color:#0E1C42;font-weight:800;line-height:1.2}.intro-card-body{padding:14px 18px}.intro-card-body p{font-size:15px;color:#3A4A6B;line-height:1.65;margin-bottom:8px}.obj-line{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:#0E1C42;line-height:1.55;margin-bottom:8px}.obj-icon{flex-shrink:0;font-size:17px}.theme-question .intro-card-head{background:#FFF8E6;border-color:#F5E6C8}.theme-question .intro-card-head-icon{background:#F5C518}.theme-objectives .intro-card-head{background:#FFF3DC;border-color:#E6C09A}.theme-objectives .intro-card-head-icon{background:#B87333}.need-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 28px 18px}.need-strip-label{font-size:13px;color:#3A4A6B;font-weight:700;white-space:nowrap}.need-chip{display:inline-flex;align-items:center;gap:5px;background:#E3F8ED;border:1.5px solid #B8E8CF;border-radius:20px;padding:5px 12px;font-size:13px;color:#0E1C42;font-weight:700}
-.tab-bar{position:sticky;top:38px;z-index:100;background:#fff;border-bottom:3px solid #E2E8F4;display:flex;overflow-x:auto;box-shadow:0 -4px 0 0 #0E1C42}.tab-btn{flex:1;min-width:130px;padding:12px 8px 11px;background:transparent;border:none;border-bottom:4px solid transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:#7A88A8;cursor:pointer;transition:all .2s;white-space:nowrap;line-height:1.3;text-align:center}.tab-btn:hover{color:#0E1C42;background:#FFF8F0}.tab-btn.active{color:#0E1C42;border-bottom-color:#B87333;background:#fff}.tab-panel{display:none;padding:24px 28px 36px}.tab-panel.active{display:block}
-/* ═══ VIDEO PLACEHOLDER ═══ */
-.video-placeholder-wrap {
-  display: none;
-  border-radius: 14px; overflow: hidden; margin: 0 0 18px;
-  border: 2px dashed rgba(107,63,160,0.4);
-  background: linear-gradient(135deg, #0E1C42, #1A2D5A);
-}
-.video-placeholder-inner {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 28px 20px;
-}
-.video-placeholder-inner .vp-icon { font-size: 34px; margin-bottom: 6px; }
-.video-placeholder-inner .vp-label {
-  font-size: 10px; color: #F5C518; text-transform: uppercase;
-  letter-spacing: 2px; font-weight: 800; margin-bottom: 4px;
-}
-.video-placeholder-inner .vp-title {
-  font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 8px;
-}
-.video-placeholder-inner .vp-slot {
-  font-family: monospace; font-size: 11px; color: #6B3FA0;
-  background: rgba(107,63,160,0.15);
-  padding: 3px 10px; border-radius: 4px;
-}
-.video-placeholder-inner .vp-notes {
-  font-size: 12px; color: rgba(255,255,255,0.8); font-style: italic;
-  margin-top: 10px; text-align: left; padding: 10px 12px;
-  background: rgba(0,0,0,0.25); border-radius: 6px; border-left: 3px solid #6B3FA0;
-}
-.activity{background:#fff;border:2px solid #E2E8F4;border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04)}.activity.bl-violet{border-left:6px solid #6B3FA0}.activity.bl-green{border-left:6px solid #2DB87A}.activity.bl-yellow{border-left:6px solid #F5C518}.activity.bl-orange{border-left:6px solid #E07B39}.activity.bl-slate{border-left:6px solid #3A6B9A}.activity.bl-navy{border-left:6px solid #0E1C42}.activity.bl-bronze{border-left:6px solid #B87333}.activity-head{display:flex;align-items:center;gap:12px;padding:14px 20px 14px 18px;border-bottom:1.5px solid #E2E8F4}.activity-num{width:38px;height:38px;border-radius:14px;color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}.activity-title{font-size:19px;color:#0E1C42;font-weight:800;line-height:1.2}.activity-sub{font-size:12px;color:#7A88A8}.activity-time{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;margin-left:auto}.activity-body{padding:18px 22px}.activity-body p{font-size:17px;color:#3A4A6B;line-height:1.75;margin-bottom:12px}.callout{border-radius:14px;padding:16px 18px;display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.callout-icon{font-size:28px;flex-shrink:0;margin-top:2px}.callout p{font-size:16px;color:#0E1C42;line-height:1.65;margin:0}.callout-info{background:#EAF8FD;border:2px solid #D6F2FB}.callout-think{background:#FFF8E6;border:2px solid #F5E6C8}.callout-tip{background:#E3F8ED;border:2px solid #B8E8CF}.key-concept{background:#FFF8F0;border:2px solid #E6C09A;border-radius:14px;padding:16px 18px;margin-bottom:14px}.key-concept-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:8px}.key-concept p{font-size:15px;color:#0E1C42;line-height:1.7;margin-bottom:6px}.socratic-box{background:linear-gradient(135deg,#FFF8F0,#FFF3DC);border:2px solid #E6C09A;border-radius:14px;padding:16px 18px;margin-bottom:14px}.socratic-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}.socratic-q{font-size:16px;color:#0E1C42;line-height:1.7;font-style:italic;margin-bottom:8px}.journal-label{font-size:13px;color:#3A4A6B;font-weight:700;margin:10px 0 4px;display:flex;align-items:center;gap:6px}.journal-box,.answer-box{width:100%;min-height:80px;border:2px solid #E2E8F4;border-radius:12px;padding:12px 14px;font-family:'Nunito',sans-serif;font-size:15px;color:#0E1C42;resize:vertical;transition:border-color .2s;line-height:1.6}.answer-box{min-height:auto;resize:none}.journal-box:focus,.answer-box:focus{outline:none;border-color:#B87333;box-shadow:0 0 0 3px rgba(184,115,51,.12)}.saved-dot{width:8px;height:8px;border-radius:50%;background:#E2E8F4;display:inline-block;transition:background .3s}.saved-dot.saved{background:#2DB87A}.check-btn,.purple-btn,.green-btn,.orange-btn,.bronze-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:10px}.check-btn{background:#3A6B9A}.purple-btn{background:#6B3FA0}.green-btn{background:#2DB87A}.orange-btn{background:#E07B39}.bronze-btn{background:#B87333}.reveal-box,.feedback-branch{display:none;background:#E3F8ED;border:2px solid #B8E8CF;border-radius:12px;padding:14px 16px;margin-top:10px;font-size:15px;color:#0E1C42;line-height:1.6;font-weight:600}.reveal-box.show,.feedback-branch.show{display:block}.feedback-retry{background:#FFF0E6;border:2px solid #F5C8A0}.task-box{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;padding:16px 18px;margin-bottom:14px}.task-label{font-size:12px;color:#B87333;text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-bottom:10px}.q-block{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;padding:14px 18px;margin-bottom:14px}.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#B87333;color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}.q-text{font-size:16px;color:#0E1C42;line-height:1.65;margin-bottom:4px}.gathered-box{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;margin-top:24px}.gathered-head{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0E1C42,#1A2D5A);padding:18px 22px}.gathered-head-icon{font-size:32px}.gathered-head-label{font-size:11px;color:#F5C518;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}.gathered-head-title{font-size:18px;color:#fff;font-weight:800}.gathered-body{padding:16px 22px}.gathered-output{width:100%;min-height:180px;border:2px solid #E2E8F4;border-radius:12px;padding:14px;font-family:'Courier New',monospace;font-size:13px;color:#0E1C42;resize:vertical;background:#FAFBFF}.gathered-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tab-next-wrap{text-align:center;padding:24px 0 8px}.tab-transition-voice{font-family:'Lora',Georgia,serif;font-size:15px;font-style:italic;color:#5A4A3A;margin-bottom:12px;line-height:1.6}.tab-next-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#B87333,#D4943A);color:#fff;border:none;border-radius:28px;padding:13px 28px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 14px rgba(184,115,51,.3);transition:all .2s}.turn-in-card{background:#fff;border:2px solid #E2E8F4;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(14,28,66,.04);margin-top:18px}.turn-in-header{display:flex;align-items:center;gap:14px;background:#EAF8FD;padding:18px 22px;border-bottom:2px solid #D6F2FB}.turn-in-header-icon{font-size:36px}.turn-in-header-label{font-size:11px;color:#1A6B8E;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}.turn-in-header-title{font-family:'Lora',Georgia,serif;font-size:22px;color:#0E1C42;font-weight:700}.turn-in-body{padding:18px 22px 20px}.turn-in-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#FAFBFF;border:1.5px solid #E2E8F4;border-radius:12px;cursor:pointer;transition:.2s;margin-bottom:10px}.turn-in-item.checked{background:#E3F8ED;border-color:#B8E8CF}.turn-in-check{width:26px;height:26px;border-radius:8px;border:2px solid #D8CCF0;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}.turn-in-item.checked .turn-in-check{background:#2DB87A;border-color:#2DB87A;color:#fff}.footer{background:#0E1C42;border-top:4px solid #55C8E8;padding:18px 28px;text-align:center}.footer-main{font-size:14px;color:#fff;margin-bottom:4px}.footer-main span{color:#55C8E8;font-weight:700}.footer-sub{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:2px}.footer-copy{font-size:11px;color:rgba(255,255,255,.3)}
-.vocab-section{background:#fff;border:2px solid #E6C09A;border-left:6px solid #B87333;border-radius:18px;padding:18px 20px 20px;margin:0 0 20px;box-shadow:0 2px 10px rgba(14,28,66,.04)}.vocab-section-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.vocab-section-icon{width:42px;height:42px;border-radius:50%;color:#fff;background:#B87333;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}.vocab-section-label{font-size:11px;color:#B87333;text-transform:uppercase;letter-spacing:.9px;font-weight:900;margin-bottom:3px}.vocab-section-title{font-size:21px;color:#0E1C42;font-weight:900;line-height:1.2}.vocab-section-directions{font-size:15px;color:#3A4A6B;line-height:1.55;font-weight:700;margin:0 0 14px}.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 0}.flip-card{perspective:900px;height:180px;cursor:pointer}.flip-card-inner{position:relative;width:100%;height:100%;transition:transform .5s ease;transform-style:preserve-3d}.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}.flip-card-front,.flip-card-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 18px;text-align:center;border:2px solid #E2E8F4;box-shadow:0 2px 10px rgba(14,28,66,.06)}.flip-card-front{background:#FAFBFF;border-top:5px solid #B87333}.flip-card-front .fc-emoji{font-size:30px;margin-bottom:8px}.flip-card-front .fc-word{font-size:22px;font-weight:900;color:#0E1C42;margin-bottom:6px;line-height:1.15}.flip-card-front .fc-tap{font-size:11px;color:#B87333;font-weight:900;letter-spacing:.6px;text-transform:uppercase}.flip-card-back{background:linear-gradient(145deg,#0E1C42,#1A2D5A);border-color:#0E1C42;transform:rotateY(180deg)}.flip-card-back .fc-word-back{font-size:11px;color:#55C8E8;text-transform:uppercase;letter-spacing:1px;font-weight:900;margin-bottom:8px}.flip-card-back .fc-def{font-size:15px;color:#fff;line-height:1.5;font-weight:700}.flip-card-back .fc-tap-back{font-size:11px;color:rgba(255,255,255,.55);margin-top:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
-.bubble-row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;align-items:flex-start}.bubble{display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;max-width:340px;background:#fff;border:2px solid #E2E8F4;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(14,28,66,.05);position:relative}.bubble.atlas{border-left:5px solid #55C8E8;background:linear-gradient(135deg,#fff,#F4F8FC)}.bubble.hazel{border-left:5px solid #F5C518;background:linear-gradient(135deg,#fff,#FEFBEB)}.bubble.felix{border-left:5px solid #2DB87A;background:linear-gradient(135deg,#fff,#F4FBF7)}.bubble.cora{border-left:5px solid #E07B39;background:linear-gradient(135deg,#fff,#FFF8F0)}.bubble-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;font-family:'Lora',Georgia,serif}.bubble.atlas .bubble-avatar{background:#55C8E8;color:#0E1C42}.bubble.hazel .bubble-avatar{background:#F5C518;color:#0E1C42}.bubble.felix .bubble-avatar{background:#2DB87A}.bubble.cora .bubble-avatar{background:#E07B39}.bubble-name{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px;color:#B87333}.bubble-text{font-size:14.5px;color:#0E1C42;line-height:1.5;font-weight:600;font-family:'Lora',Georgia,serif;font-style:italic}
-.notice-wonder-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.notice-wonder-box{background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px 14px;min-height:98px}.notice-wonder-box h4{font-size:13px;color:#B87333;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}.visual-equation{font-size:28px;font-weight:900;text-align:center;color:#0E1C42;background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px;margin:10px 0}.strategy-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.strategy-chip{border:2px solid #E2E8F4;background:#fff;border-radius:999px;padding:10px 14px;font-family:'Nunito',sans-serif;font-weight:900;color:#0E1C42;cursor:pointer;transition:.18s}.strategy-chip.selected{border-color:#2DB87A;background:#E3F8ED}
-/* Unit 10 tactile models */.place-rows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.place-row{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:14px;overflow:hidden;min-height:124px}.place-row h4{background:#5A3A24;color:#fff;text-align:center;padding:8px;font-size:12px;text-transform:uppercase}.tray{padding:10px;min-height:80px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;justify-content:center}.piece{width:24px;height:24px;border-radius:8px;background:#D4943A;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}.piece.whole{width:42px;height:42px;background:#B87333}.piece.tenth{background:#D4943A}.piece.hundredth{background:#55C8E8}.piece.thousandth{background:#C9B6FF}.piece.remove{opacity:.35;outline:3px dashed #E07B39}.model-readout{background:#0E1C42;color:#fff;border-radius:16px;padding:14px;text-align:center;margin:14px 0}.model-readout .big-num{font-family:'Lora',Georgia,serif;font-size:34px;font-weight:800;letter-spacing:1px}.algorithm-box{border:2px solid #E2E8F4;background:#FAFBFF;border-radius:16px;padding:14px;font-family:'Courier New',monospace;font-size:23px;line-height:1.45;text-align:right;margin:12px 0}.digit-mat{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.digit-col{border:2px solid #E2E8F4;border-radius:14px;background:#FAFBFF;text-align:center;min-height:95px;overflow:hidden}.digit-col h4{background:#5A3A24;color:#fff;font-size:11px;padding:7px}.digit-val{font-size:30px;font-weight:900;color:#B87333;padding:14px}.shrink-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:16px;padding:18px;margin:12px 0}.bar-shell{height:48px;border:3px solid #5A3A24;border-radius:14px;background:#fff;overflow:hidden}.bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#B87333,#D4943A);transition:width .65s}.area-model{display:grid;grid-template-columns:1.4fr .45fr;grid-template-rows:1.2fr .45fr;width:min(680px,100%);height:340px;border:3px solid #5A3A24;margin:16px auto}.area-cell{border:2px solid #5A3A24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;cursor:pointer;padding:10px}.area-cell.done{box-shadow:inset 0 0 0 5px rgba(45,184,122,.35)}.a1{background:#FFF3DC}.a2{background:#F5D5AA}.a3{background:#EAF8FD}.a4{background:#F0E8FF}.partials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.partial{border:2px solid #E2E8F4;background:#FAFBFF;border-radius:12px;padding:10px;text-align:center;font-weight:900;font-size:13px}#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10000}.page-feedback{display:none;margin:12px 0;padding:12px 14px;border-radius:12px;border:2px solid #F5E6C8;background:#FFF8F0;color:#0E1C42;font-weight:800;line-height:1.45}.page-feedback.show{display:block}.page-feedback.good{background:#E3F8ED;border-color:#B8E8CF}.page-feedback.warn{background:#FFF3DC;border-color:#F5E6C8}@media(max-width:720px){.intro-2col,.place-rows,.digit-mat,.vocab-grid{grid-template-columns:1fr}.tab-panel{padding:20px 18px}.activity-head{align-items:flex-start}.activity-time{display:none}.header-title{font-size:24px}.notice-wonder-grid{grid-template-columns:1fr}.partials{grid-template-columns:1fr}.area-model{height:280px}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.11.01 Measuring Angles · Master Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/builders/bd.css?v=86930ac3">
+</head>
+<body>
+<div class="bd-prog" aria-label="Progress"><span class="k">📐 GALILEO'S TOWER</span><span class="bar"><i></i></span><span class="n">0 of 8 jobs</span></div>
+<div class="wrap">
 
-/* Unit 11 v2 visual model upgrades */
-.vis-model-note{background:#FFF8E6;border:2px solid #F5E6C8;border-radius:14px;padding:10px 14px;font-weight:800;color:#0E1C42;margin:10px 0}.pro-align-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;min-height:390px;position:relative;overflow:hidden;margin:14px 0}.pro-angle-layer{position:absolute;inset:0}.pro-ray{position:absolute;left:170px;top:250px;height:8px;border-radius:8px;transform-origin:left center;background:#0E1C42}.pro-ray-base{width:360px}.pro-ray-open{width:320px;transform:rotate(-62deg);background:#C8506B}.pro-vertex{position:absolute;left:160px;top:240px;width:28px;height:28px;border-radius:50%;background:#F5C518;border:4px solid #0E1C42;z-index:4}.pro-tool{position:absolute;left:270px;top:140px;width:270px;height:135px;border:9px solid rgba(200,80,107,.45);border-bottom:0;border-radius:270px 270px 0 0;background:repeating-radial-gradient(circle at 50% 100%, rgba(200,80,107,.07) 0 10px, rgba(255,255,255,.4) 10px 20px);transform-origin:50% 100%;transition:all .45s ease;z-index:3}.pro-tool::after{content:'';position:absolute;left:50%;bottom:-12px;width:20px;height:20px;border-radius:50%;background:#55C8E8;border:3px solid #0E1C42;transform:translateX(-50%)}.pro-tool::before{content:'0° baseline';position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;font-weight:900;color:#0E1C42;background:rgba(255,255,255,.75);border-radius:999px;padding:3px 8px}.pro-tool.step1{left:35px;top:116px}.pro-tool.step2{left:35px;top:116px;transform:rotate(0deg);border-color:rgba(45,184,122,.8)}.pro-read-line{position:absolute;left:170px;top:250px;width:300px;height:4px;background:#55C8E8;transform-origin:left center;transform:rotate(-62deg);opacity:0;transition:.35s;z-index:2}.pro-read-line.on{opacity:1}.check-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.align-check{background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:10px;text-align:center;font-weight:900;color:#7A88A8}.align-check.good{background:#E3F8ED;border-color:#2DB87A;color:#0E1C42}.pro-degree-read{position:absolute;left:315px;top:95px;background:#FFF0F4;border:2px solid #C8506B;border-radius:18px;padding:12px 16px;font-size:26px;font-weight:900;color:#0E1C42;display:none;z-index:5}.pro-degree-read.show{display:block}.line-lab-stage{height:420px;background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;position:relative;overflow:hidden;margin:14px 0}.lab-line{position:absolute;left:80px;top:205px;width:560px;height:8px;border-radius:8px;background:#0E1C42;transform-origin:center}.lab-line.base{transform:rotate(0deg)}.lab-line.rotate{background:#C8506B;transform:rotate(var(--lab-angle,50deg));transition:transform .2s}.wedge{position:absolute;width:112px;height:74px;border-radius:999px 999px 0 0;border:4px solid transparent;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#0E1C42;background:rgba(255,240,244,.92);transition:all .45s ease;box-shadow:0 2px 10px rgba(14,28,66,.08)}.wedge.a{left:338px;top:120px;border-color:#C8506B}.wedge.b{left:220px;top:200px;border-color:#55C8E8}.wedge.c{left:338px;top:258px;border-color:#C8506B}.wedge.d{left:455px;top:200px;border-color:#55C8E8}.wedge.matching{background:#E3F8ED;border-color:#2DB87A;transform:scale(1.05)}.straight-builder{position:absolute;left:145px;right:145px;bottom:28px;height:74px;border:2px dashed #D8CCF0;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;gap:0;font-weight:900}.straight-builder .piece{display:none;height:38px;min-width:120px;align-items:center;justify-content:center;border:3px solid;border-radius:20px;margin:0 -4px;background:#FFF8E6}.straight-builder.on .piece{display:flex}.straight-builder.on .piece:first-child{border-color:#C8506B}.straight-builder.on .piece:nth-child(2){border-color:#55C8E8}.straight-label{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-weight:900;color:#0E1C42}.angle-slider-wrap{background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px;margin:10px 0}.angle-slider-wrap input{width:100%}.tear-proof-stage{height:390px;background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;position:relative;overflow:hidden;margin:14px 0}.tear-triangle{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.tear-corner{position:absolute;width:78px;height:54px;border:4px solid;border-radius:0 0 45px 45px;background:rgba(255,255,255,.92);font-weight:900;display:flex;align-items:center;justify-content:center;transition:all .65s ease;z-index:5}.tear-corner.red{left:184px;top:235px;border-color:#C8506B;color:#C8506B}.tear-corner.blue{left:500px;top:235px;border-color:#55C8E8;color:#1A6B8E}.tear-corner.yellow{left:335px;top:74px;border-color:#F5C518;color:#8A6D2B}.tear-corner.torn.red{left:230px;top:295px;transform:rotate(0deg)}.tear-corner.torn.blue{left:328px;top:295px;transform:rotate(0deg)}.tear-corner.torn.yellow{left:426px;top:295px;transform:rotate(0deg)}.tear-baseline{position:absolute;left:205px;right:205px;top:325px;height:7px;background:#0E1C42;border-radius:8px;opacity:.25}.tear-baseline.on{opacity:1}.triangle-shape2{fill:rgba(200,80,107,.13);stroke:#C8506B;stroke-width:4}.tear-status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.tear-status div{background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:9px;text-align:center;font-weight:900}.tear-status div.good{background:#E3F8ED;border-color:#2DB87A}@media(max-width:720px){.check-row,.tear-status{grid-template-columns:1fr}.pro-align-stage,.line-lab-stage,.tear-proof-stage{transform:scale(.88);transform-origin:top left;width:114%;}.straight-builder{left:50px;right:50px}.pro-ray{left:120px}.pro-vertex{left:110px}.pro-tool.step1,.pro-tool.step2{left:-15px}.pro-read-line{left:120px}.tear-corner.torn.red{left:120px}.tear-corner.torn.blue{left:220px}.tear-corner.torn.yellow{left:320px}}
-
-
-/* Unit 11 v3 corrected visual models */
-.real-protractor-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;position:relative;overflow:hidden;margin:14px 0;padding:12px;min-height:430px}.real-protractor-svg{width:100%;max-width:760px;display:block;margin:0 auto}.protractor-body{fill:rgba(85,200,232,.22);stroke:#0E1C42;stroke-width:3}.protractor-inner{fill:none;stroke:#0E1C42;stroke-width:2;opacity:.8}.protractor-tick{stroke:#0E1C42;stroke-width:1}.protractor-tick.major{stroke-width:2}.protractor-num{font:700 12px Nunito,Arial,sans-serif;fill:#0E1C42;text-anchor:middle}.protractor-zero{stroke:#2DB87A;stroke-width:5;stroke-linecap:round}.angle-ray-base{stroke:#0E1C42;stroke-width:8;stroke-linecap:round}.angle-ray-open{stroke:#C8506B;stroke-width:8;stroke-linecap:round}.angle-arc{fill:none;stroke:#F5C518;stroke-width:7;stroke-linecap:round}.pro-step-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pro-step-card{border:2px solid #E2E8F4;background:#fff;border-radius:14px;padding:10px;font-weight:900;color:#3A4A6B;text-align:center}.pro-step-card.on{border-color:#2DB87A;background:#E3F8ED;color:#0E1C42}.pro-readout{display:none;background:#0E1C42;color:#fff;border-radius:16px;padding:14px;text-align:center;font-weight:900;font-size:22px;margin:12px 0}.pro-readout.show{display:block}.protractor-overlay{transition:transform .5s ease,opacity .3s ease;opacity:.72;transform:translate(-26px,20px) rotate(-9deg);transform-origin:330px 300px}.protractor-overlay.step1{transform:translate(0,0) rotate(-9deg)}.protractor-overlay.step2,.protractor-overlay.step3{transform:translate(0,0) rotate(0deg);opacity:.9}.protractor-read-line{opacity:0;transition:opacity .3s}.protractor-overlay.step3 .protractor-read-line{opacity:1}.angle-plain-board{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;padding:16px;margin:14px 0}.angle-plain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.angle-demo-card{background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:14px;text-align:center}.angle-demo-card svg{width:100%;max-width:340px;height:220px}.angle-note-big{font-size:20px;font-weight:900;color:#0E1C42;margin:10px 0}.no-click-note{background:#EAF8FD;border:2px solid #D6F2FB;border-radius:14px;padding:12px 14px;font-weight:800;color:#0E1C42;margin:12px 0}.triangle-proof-board{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;padding:16px;margin:14px 0}.triangle-proof-svg{width:100%;max-width:720px;display:block;margin:0 auto}.copy-arrow{stroke:#7A88A8;stroke-width:3;stroke-dasharray:6 6;fill:none}.corner-a{fill:#FFE1E8;stroke:#C8506B}.corner-b{fill:#EAF8FD;stroke:#55C8E8}.corner-c{fill:#FFF8E6;stroke:#F5C518}.straight-proof-strip{display:flex;justify-content:center;align-items:flex-end;gap:0;margin:10px auto;max-width:520px;background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:16px}.straight-angle-piece{height:72px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0E1C42;border:3px solid;border-bottom:6px solid #0E1C42}.straight-angle-piece.a{width:110px;background:#FFE1E8;border-color:#C8506B}.straight-angle-piece.b{width:180px;background:#EAF8FD;border-color:#55C8E8}.straight-angle-piece.c{width:130px;background:#FFF8E6;border-color:#F5C518}.straight-proof-label{text-align:center;font-size:20px;font-weight:900;color:#0E1C42;margin-top:8px}@media(max-width:720px){.pro-step-panel,.angle-plain-grid{grid-template-columns:1fr}.straight-proof-strip{transform:scale(.9);transform-origin:center}.real-protractor-stage{min-height:360px}}
-/* ═══════ STANDARDS TOGGLE BAR ═══════ */
-.standards-toggle-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1a2a3a,#1e3448);padding:10px 28px;cursor:pointer;user-select:none;border-bottom:1px solid rgba(85,200,232,.12);}
-.standards-toggle-bar:hover{background:linear-gradient(135deg,#1e3044,#23394d);}
-.standards-toggle-label{font-size:12px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;font-weight:700;display:flex;align-items:center;gap:8px;}
-.standards-toggle-arrow{font-size:10px;color:rgba(255,255,255,.35);transition:transform .25s ease;}
-.standards-toggle-bar.open .standards-toggle-arrow{transform:rotate(180deg);}
-.standards-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#14212e;border-bottom:1px solid rgba(85,200,232,.08);}
-.standards-panel.open{max-height:200px;}
-.standards-panel-inner{display:flex;gap:32px;padding:14px 28px 16px;flex-wrap:wrap;}
-.standards-group{display:flex;flex-direction:column;gap:6px;}
-.standards-group-label{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;font-weight:700;}
-.standards-codes{font-size:12px;color:rgba(255,255,255,.65);line-height:1.7;font-weight:500;}
-.standards-codes .fl-code{color:#80CBC4;}
-.standards-codes .tx-code{color:#FFD54F;}
-.footer-standards{font-size:10px;color:rgba(255,255,255,.3);margin-top:6px;letter-spacing:.3px;}
-
-.practice-note { font-size: 12px; color: #8899AA; text-align: center; margin: 6px 0 2px; font-style: italic; line-height: 1.4; }
-</style>
-<style id="fluencyStyles">
-.fluency-box{background:#fff;border:2px solid #F5C518;border-radius:18px;overflow:hidden;margin-bottom:22px;font-family:'Nunito',sans-serif}
-.fluency-head{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#F5C518,#E8B723);padding:14px 20px;flex-wrap:wrap}
-.fluency-head-icon{font-size:26px;line-height:1}
-.fluency-head-label{font-size:10px;color:#0E1C42;font-weight:800;text-transform:uppercase;letter-spacing:0.5px}
-.fluency-head-title{font-size:15px;color:#0E1C42;font-weight:800}
-.fluency-timer-ui{margin-left:auto;display:flex;align-items:center;gap:10px}
-.fluency-timer-display{font-size:20px;font-weight:800;color:#0E1C42;min-width:52px;text-align:center}
-.fluency-start-btn{background:#0E1C42;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer}
-.fluency-start-btn:disabled{opacity:0.55;cursor:default}
-.fluency-body{padding:16px 20px}
-.fluency-instructions{font-size:13px;color:#4A5568;margin:0 0 12px}
-.fluency-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.fluency-item{display:flex;align-items:center;gap:6px;background:#FAFBFF;border:1.5px solid #E2E8F4;border-radius:10px;padding:8px 10px;flex-wrap:wrap}
-.fluency-item.fluency-correct{border-color:#2DB87A;background:#EAFBF3}
-.fluency-item.fluency-wrong{border-color:#E07B39;background:#FDF1E9}
-.fluency-q{font-size:13px;font-weight:700;color:#0E1C42;white-space:normal}
-.fluency-input{width:64px;border:1.5px solid #CBD5E8;border-radius:6px;padding:4px;font-size:14px;text-align:center;font-family:'Nunito',sans-serif}
-.fluency-input:disabled{background:#F0F2F8}
-.fluency-check-btn{background:#2DB87A;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer}
-.fluency-check-btn:disabled{opacity:0.55;cursor:default}
-.fluency-result{margin-top:10px;font-size:14px;color:#0E1C42;font-weight:700}
-.vfrac{display:inline-flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.05;vertical-align:middle;margin:0 2px}
-.vfrac .vf-num{padding:0 3px;border-bottom:1.5px solid #0E1C42}
-.vfrac .vf-den{padding:0 3px}
-</style><style>
-    .progress-fill{background:linear-gradient(90deg,#C8506B,#F5C518,#55C8E8)!important}.explorer-strip{border-bottom-color:#C8506B!important}.theme-objectives .intro-card-head-icon,.activity.bl-bronze .activity-num,.bronze-btn{background:#C8506B!important}.theme-objectives .intro-card-head{background:#FFF0F4!important;border-color:#F3C7D1!important}.key-concept{background:#FFF0F4!important;border-color:#F3C7D1!important}.key-concept-label,.socratic-label{color:#C8506B!important}.tab-btn.active{border-bottom-color:#C8506B!important}.journal-box:focus,.answer-box:focus{border-color:#C8506B!important;box-shadow:0 0 0 3px rgba(200,80,107,.12)!important}
-    .geometry-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;padding:16px;margin:14px 0;min-height:260px;position:relative;overflow:hidden}.geo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.protractor{width:240px;height:120px;border:8px solid rgba(200,80,107,.45);border-bottom:0;border-radius:240px 240px 0 0;position:relative;background:repeating-radial-gradient(circle at 50% 100%, rgba(200,80,107,.05) 0 12px, transparent 12px 24px);margin:20px auto 8px;transition:transform .4s}.protractor.aligned{transform:translateY(12px) rotate(0deg);border-color:rgba(45,184,122,.75)}.raybox{width:280px;height:160px;position:relative;margin:0 auto}.ray{position:absolute;left:45px;bottom:35px;height:6px;background:#0E1C42;border-radius:6px;transform-origin:left center}.ray.base{width:190px}.ray.angle{width:170px;transform:rotate(-55deg);background:#C8506B}.vertex{position:absolute;left:38px;bottom:28px;width:20px;height:20px;border-radius:50%;background:#F5C518;border:3px solid #0E1C42}.angle-label{position:absolute;left:125px;bottom:80px;background:#FFF0F4;border:2px solid #F3C7D1;border-radius:999px;padding:8px 12px;font-weight:900;color:#0E1C42}.line-field{height:260px;position:relative;background:#fff;border:2px dashed #E2E8F4;border-radius:16px;overflow:hidden}.line{position:absolute;left:90px;top:125px;width:520px;height:6px;background:#0E1C42;border-radius:6px;transform-origin:center}.line.one{transform:rotate(18deg)}.line.two{transform:rotate(-32deg);background:#C8506B}.angle-chip{position:absolute;border:2px solid #F3C7D1;background:#FFF0F4;border-radius:999px;padding:8px 10px;font-weight:900;cursor:pointer}.tri-canvas,.quad-canvas{width:100%;height:320px;background-image:radial-gradient(#CBD5E1 1.5px,transparent 1.5px);background-size:24px 24px;border:2px solid #E2E8F4;border-radius:16px;position:relative;overflow:hidden}.drag-point{position:absolute;width:26px;height:26px;border-radius:50%;background:#C8506B;border:3px solid #fff;box-shadow:0 0 0 2px #0E1C42;cursor:grab;z-index:5}.shape-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.measure-card{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.measure-card div{background:#FFF0F4;border:2px solid #F3C7D1;border-radius:12px;padding:10px;text-align:center;font-weight:900}.tear-stage{height:280px;background:#FAFBFF;border:2px solid #E2E8F4;border-radius:16px;position:relative;overflow:hidden}.tri-piece{position:absolute;width:0;height:0;border-style:solid;transition:all .7s ease}.corner{position:absolute;background:#FFF0F4;border:2px solid #C8506B;border-radius:999px;padding:8px 10px;font-weight:900;transition:all .7s ease}.straight-line{position:absolute;left:120px;right:120px;bottom:64px;height:6px;background:#0E1C42;border-radius:8px;opacity:.15}.corner.torn{bottom:45px!important;top:auto!important}.corner.c1.torn{left:210px!important}.corner.c2.torn{left:315px!important}.corner.c3.torn{left:420px!important}.feedback-pill{display:inline-block;background:#E3F8ED;border:2px solid #B8E8CF;border-radius:999px;padding:8px 12px;font-weight:900;margin-top:8px}@media(max-width:720px){.measure-card{grid-template-columns:1fr}.line{left:-70px}.corner.c1.torn{left:80px!important}.corner.c2.torn{left:175px!important}.corner.c3.torn{left:270px!important}}
-    
-/* Unit 11 v2 visual model upgrades */
-.vis-model-note{background:#FFF8E6;border:2px solid #F5E6C8;border-radius:14px;padding:10px 14px;font-weight:800;color:#0E1C42;margin:10px 0}.pro-align-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;min-height:390px;position:relative;overflow:hidden;margin:14px 0}.pro-angle-layer{position:absolute;inset:0}.pro-ray{position:absolute;left:170px;top:250px;height:8px;border-radius:8px;transform-origin:left center;background:#0E1C42}.pro-ray-base{width:360px}.pro-ray-open{width:320px;transform:rotate(-62deg);background:#C8506B}.pro-vertex{position:absolute;left:160px;top:240px;width:28px;height:28px;border-radius:50%;background:#F5C518;border:4px solid #0E1C42;z-index:4}.pro-tool{position:absolute;left:270px;top:140px;width:270px;height:135px;border:9px solid rgba(200,80,107,.45);border-bottom:0;border-radius:270px 270px 0 0;background:repeating-radial-gradient(circle at 50% 100%, rgba(200,80,107,.07) 0 10px, rgba(255,255,255,.4) 10px 20px);transform-origin:50% 100%;transition:all .45s ease;z-index:3}.pro-tool::after{content:'';position:absolute;left:50%;bottom:-12px;width:20px;height:20px;border-radius:50%;background:#55C8E8;border:3px solid #0E1C42;transform:translateX(-50%)}.pro-tool::before{content:'0° baseline';position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;font-weight:900;color:#0E1C42;background:rgba(255,255,255,.75);border-radius:999px;padding:3px 8px}.pro-tool.step1{left:35px;top:116px}.pro-tool.step2{left:35px;top:116px;transform:rotate(0deg);border-color:rgba(45,184,122,.8)}.pro-read-line{position:absolute;left:170px;top:250px;width:300px;height:4px;background:#55C8E8;transform-origin:left center;transform:rotate(-62deg);opacity:0;transition:.35s;z-index:2}.pro-read-line.on{opacity:1}.check-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.align-check{background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:10px;text-align:center;font-weight:900;color:#7A88A8}.align-check.good{background:#E3F8ED;border-color:#2DB87A;color:#0E1C42}.pro-degree-read{position:absolute;left:315px;top:95px;background:#FFF0F4;border:2px solid #C8506B;border-radius:18px;padding:12px 16px;font-size:26px;font-weight:900;color:#0E1C42;display:none;z-index:5}.pro-degree-read.show{display:block}.line-lab-stage{height:420px;background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;position:relative;overflow:hidden;margin:14px 0}.lab-line{position:absolute;left:80px;top:205px;width:560px;height:8px;border-radius:8px;background:#0E1C42;transform-origin:center}.lab-line.base{transform:rotate(0deg)}.lab-line.rotate{background:#C8506B;transform:rotate(var(--lab-angle,50deg));transition:transform .2s}.wedge{position:absolute;width:112px;height:74px;border-radius:999px 999px 0 0;border:4px solid transparent;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#0E1C42;background:rgba(255,240,244,.92);transition:all .45s ease;box-shadow:0 2px 10px rgba(14,28,66,.08)}.wedge.a{left:338px;top:120px;border-color:#C8506B}.wedge.b{left:220px;top:200px;border-color:#55C8E8}.wedge.c{left:338px;top:258px;border-color:#C8506B}.wedge.d{left:455px;top:200px;border-color:#55C8E8}.wedge.matching{background:#E3F8ED;border-color:#2DB87A;transform:scale(1.05)}.straight-builder{position:absolute;left:145px;right:145px;bottom:28px;height:74px;border:2px dashed #D8CCF0;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;gap:0;font-weight:900}.straight-builder .piece{display:none;height:38px;min-width:120px;align-items:center;justify-content:center;border:3px solid;border-radius:20px;margin:0 -4px;background:#FFF8E6}.straight-builder.on .piece{display:flex}.straight-builder.on .piece:first-child{border-color:#C8506B}.straight-builder.on .piece:nth-child(2){border-color:#55C8E8}.straight-label{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-weight:900;color:#0E1C42}.angle-slider-wrap{background:#fff;border:2px solid #E2E8F4;border-radius:14px;padding:12px;margin:10px 0}.angle-slider-wrap input{width:100%}.tear-proof-stage{height:390px;background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;position:relative;overflow:hidden;margin:14px 0}.tear-triangle{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.tear-corner{position:absolute;width:78px;height:54px;border:4px solid;border-radius:0 0 45px 45px;background:rgba(255,255,255,.92);font-weight:900;display:flex;align-items:center;justify-content:center;transition:all .65s ease;z-index:5}.tear-corner.red{left:184px;top:235px;border-color:#C8506B;color:#C8506B}.tear-corner.blue{left:500px;top:235px;border-color:#55C8E8;color:#1A6B8E}.tear-corner.yellow{left:335px;top:74px;border-color:#F5C518;color:#8A6D2B}.tear-corner.torn.red{left:230px;top:295px;transform:rotate(0deg)}.tear-corner.torn.blue{left:328px;top:295px;transform:rotate(0deg)}.tear-corner.torn.yellow{left:426px;top:295px;transform:rotate(0deg)}.tear-baseline{position:absolute;left:205px;right:205px;top:325px;height:7px;background:#0E1C42;border-radius:8px;opacity:.25}.tear-baseline.on{opacity:1}.triangle-shape2{fill:rgba(200,80,107,.13);stroke:#C8506B;stroke-width:4}.tear-status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.tear-status div{background:#fff;border:2px solid #E2E8F4;border-radius:12px;padding:9px;text-align:center;font-weight:900}.tear-status div.good{background:#E3F8ED;border-color:#2DB87A}@media(max-width:720px){.check-row,.tear-status{grid-template-columns:1fr}.pro-align-stage,.line-lab-stage,.tear-proof-stage{transform:scale(.88);transform-origin:top left;width:114%;}.straight-builder{left:50px;right:50px}.pro-ray{left:120px}.pro-vertex{left:110px}.pro-tool.step1,.pro-tool.step2{left:-15px}.pro-read-line{left:120px}.tear-corner.torn.red{left:120px}.tear-corner.torn.blue{left:220px}.tear-corner.torn.yellow{left:320px}}
-
-
-/* Unit 11 v3 corrected visual models */
-.real-protractor-stage{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;position:relative;overflow:hidden;margin:14px 0;padding:12px;min-height:430px}.real-protractor-svg{width:100%;max-width:760px;display:block;margin:0 auto}.protractor-body{fill:rgba(85,200,232,.22);stroke:#0E1C42;stroke-width:3}.protractor-inner{fill:none;stroke:#0E1C42;stroke-width:2;opacity:.8}.protractor-tick{stroke:#0E1C42;stroke-width:1}.protractor-tick.major{stroke-width:2}.protractor-num{font:700 12px Nunito,Arial,sans-serif;fill:#0E1C42;text-anchor:middle}.protractor-zero{stroke:#2DB87A;stroke-width:5;stroke-linecap:round}.angle-ray-base{stroke:#0E1C42;stroke-width:8;stroke-linecap:round}.angle-ray-open{stroke:#C8506B;stroke-width:8;stroke-linecap:round}.angle-arc{fill:none;stroke:#F5C518;stroke-width:7;stroke-linecap:round}.pro-step-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pro-step-card{border:2px solid #E2E8F4;background:#fff;border-radius:14px;padding:10px;font-weight:900;color:#3A4A6B;text-align:center}.pro-step-card.on{border-color:#2DB87A;background:#E3F8ED;color:#0E1C42}.pro-readout{display:none;background:#0E1C42;color:#fff;border-radius:16px;padding:14px;text-align:center;font-weight:900;font-size:22px;margin:12px 0}.pro-readout.show{display:block}.protractor-overlay{transition:transform .5s ease,opacity .3s ease;opacity:.72;transform:translate(-26px,20px) rotate(-9deg);transform-origin:330px 300px}.protractor-overlay.step1{transform:translate(0,0) rotate(-9deg)}.protractor-overlay.step2,.protractor-overlay.step3{transform:translate(0,0) rotate(0deg);opacity:.9}.protractor-read-line{opacity:0;transition:opacity .3s}.protractor-overlay.step3 .protractor-read-line{opacity:1}.angle-plain-board{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;padding:16px;margin:14px 0}.angle-plain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.angle-demo-card{background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:14px;text-align:center}.angle-demo-card svg{width:100%;max-width:340px;height:220px}.angle-note-big{font-size:20px;font-weight:900;color:#0E1C42;margin:10px 0}.no-click-note{background:#EAF8FD;border:2px solid #D6F2FB;border-radius:14px;padding:12px 14px;font-weight:800;color:#0E1C42;margin:12px 0}.triangle-proof-board{background:#FAFBFF;border:2px solid #E2E8F4;border-radius:18px;padding:16px;margin:14px 0}.triangle-proof-svg{width:100%;max-width:720px;display:block;margin:0 auto}.copy-arrow{stroke:#7A88A8;stroke-width:3;stroke-dasharray:6 6;fill:none}.corner-a{fill:#FFE1E8;stroke:#C8506B}.corner-b{fill:#EAF8FD;stroke:#55C8E8}.corner-c{fill:#FFF8E6;stroke:#F5C518}.straight-proof-strip{display:flex;justify-content:center;align-items:flex-end;gap:0;margin:10px auto;max-width:520px;background:#fff;border:2px solid #E2E8F4;border-radius:16px;padding:16px}.straight-angle-piece{height:72px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0E1C42;border:3px solid;border-bottom:6px solid #0E1C42}.straight-angle-piece.a{width:110px;background:#FFE1E8;border-color:#C8506B}.straight-angle-piece.b{width:180px;background:#EAF8FD;border-color:#55C8E8}.straight-angle-piece.c{width:130px;background:#FFF8E6;border-color:#F5C518}.straight-proof-label{text-align:center;font-size:20px;font-weight:900;color:#0E1C42;margin-top:8px}@media(max-width:720px){.pro-step-panel,.angle-plain-grid{grid-template-columns:1fr}.straight-proof-strip{transform:scale(.9);transform-origin:center}.real-protractor-stage{min-height:360px}}
-</style></head><body data-lesson-key="g5-5.11.01" id="pageTop"><div class="page-wrap"><div class="progress-wrap"><span class="progress-label">📐 Lesson Progress</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-pct" id="progressPct">0%</span></div><div class="header"><div class="header-brand"><div class="header-logo"><img alt="Optima Academy" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"/></div><div><div class="header-org">Optima Academy Online</div><div class="header-sub">An Education Experience Company</div></div></div><div class="header-title"><em>Measuring Angles</em></div><div class="header-badge"><span class="header-badge-icon">🦉</span><span class="header-badge-text">Lesson 5.11.01</span></div></div><div class="quote-strip"><div class="quote-strip-text">"A protractor only works when its center and baseline are placed carefully."</div><div class="quote-strip-attr">Geometry Big Idea</div></div>
-
+<header class="bd-head">
+  <svg class="bd-skyline" viewBox="0 0 1300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="bdsheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="bdskm"><rect width="1300" height="200" fill="#fff"/></mask></defs><path class="ground" d="M0 190 H1300"/><g class="bld" data-unit="9"><path d="M30 190 L120 52 L210 190"/><path d="M120 52 L150 190" class="t"/><path class="t" d="M40 175 L200 175"/><path class="t" d="M50 160 L190 160"/><path class="t" d="M59 145 L181 145"/><path class="t" d="M69 130 L171 130"/><path class="t" d="M79 115 L161 115"/><path class="t" d="M89 100 L151 100"/><path class="t" d="M98 85 L142 85"/><path class="t" d="M108 70 L132 70"/><path d="M200 190 L240 130 L280 190" class="t"/></g><g class="bld" data-unit="10"><path d="M300 190 V96 Q395 80 490 96 V190"/><path class="t" d="M300 162 Q395 148 490 162"/><path class="t" d="M300 132 Q395 118 490 132"/><path class="t" d="M300 104 Q395 90 490 104"/><path class="t" d="M306 190 V176 Q314 166 322 176 V190"/><path class="t" d="M330 190 V176 Q338 166 346 176 V190"/><path class="t" d="M353 190 V176 Q361 166 369 176 V190"/><path class="t" d="M376 190 V176 Q384 166 392 176 V190"/><path class="t" d="M400 190 V176 Q408 166 416 176 V190"/><path class="t" d="M424 190 V176 Q432 166 440 176 V190"/><path class="t" d="M447 190 V176 Q455 166 463 176 V190"/><path class="t" d="M470 190 V176 Q478 166 486 176 V190"/><path class="t" d="M306 162 V146 Q314 136 322 146 V162"/><path class="t" d="M330 162 V146 Q338 136 346 146 V162"/><path class="t" d="M353 162 V146 Q361 136 369 146 V162"/><path class="t" d="M376 162 V146 Q384 136 392 146 V162"/><path class="t" d="M400 162 V146 Q408 136 416 146 V162"/><path class="t" d="M424 162 V146 Q432 136 440 146 V162"/><path class="t" d="M447 162 V146 Q455 136 463 146 V162"/><path class="t" d="M470 162 V146 Q478 136 486 146 V162"/><path class="t" d="M306 132 V118 Q314 108 322 118 V132"/><path class="t" d="M330 132 V118 Q338 108 346 118 V132"/><path class="t" d="M353 132 V118 Q361 108 369 118 V132"/><path class="t" d="M376 132 V118 Q384 108 392 118 V132"/><path class="t" d="M400 132 V118 Q408 108 416 118 V132"/><path class="t" d="M424 132 V118 Q432 108 440 118 V132"/><path class="t" d="M447 132 V118 Q455 108 463 118 V132"/><path class="t" d="M470 132 V118 Q478 108 486 118 V132"/><path class="t" d="M460 96 V84 L470 86 L478 78 L490 82 V96"/></g><g class="bld" data-unit="11"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><g class="bld" data-unit="12"><path d="M600 190 V74 H740 V190"/><path class="t" d="M600 74 V66 H740 V74"/><path class="t" d="M602 66 V58 H607 V66"/><path class="t" d="M612 66 V58 H617 V66"/><path class="t" d="M622 66 V58 H627 V66"/><path class="t" d="M632 66 V58 H637 V66"/><path class="t" d="M642 66 V58 H647 V66"/><path class="t" d="M652 66 V58 H657 V66"/><path class="t" d="M662 66 V58 H667 V66"/><path class="t" d="M672 66 V58 H677 V66"/><path class="t" d="M682 66 V58 H687 V66"/><path class="t" d="M692 66 V58 H697 V66"/><path class="t" d="M702 66 V58 H707 V66"/><path class="t" d="M712 66 V58 H717 V66"/><path class="t" d="M722 66 V58 H727 V66"/><path class="t" d="M732 66 V58 H737 V66"/><path class="t" d="M612 128 V96 Q618 86 624 96 V128"/><path class="t" d="M633 128 V96 Q639 86 645 96 V128"/><path class="t" d="M654 128 V96 Q660 86 666 96 V128"/><path class="t" d="M675 128 V96 Q681 86 687 96 V128"/><path class="t" d="M696 128 V96 Q702 86 708 96 V128"/><path class="t" d="M717 128 V96 Q723 86 729 96 V128"/><path class="t" d="M600 140 H740"/><path class="t" d="M664 190 V160 Q670 152 676 160 V190"/></g><g class="bld" data-unit="13"><path d="M760 190 H960 M766 184 H954 M772 178 H948"/><path d="M776 92 H944 V104 H776 Z"/><path d="M772 92 L860 62 L948 92 Z"/><path class="t" d="M784 104 V178 M793 104 V178"/><path class="t" d="M806 104 V178 M816 104 V178"/><path class="t" d="M829 104 V178 M838 104 V178"/><path class="t" d="M852 104 V178 M860 104 V178"/><path class="t" d="M874 104 V178 M883 104 V178"/><path class="t" d="M896 104 V178 M906 104 V178"/><path class="t" d="M919 104 V178 M928 104 V178"/><path class="t" d="M942 104 V178 M950 104 V178"/></g><g class="bld" data-unit="14"><path d="M975 190 Q1010 150 1040 158 T1110 132"/><path d="M975 178 Q1010 138 1040 146 T1110 120"/><path class="t" d="M1040 146 V112 H1072 V140"/><path class="t" d="M1040 112 V104 H1046 V112 M1052 112 V104 H1060 V112 M1066 112 V104 H1072 V112"/><path class="t" d="M1050 140 V128 Q1056 120 1062 128 V140"/><path class="t" d="M980 174 V168 H986 V174"/><path class="t" d="M994 164 V158 H1000 V164"/><path class="t" d="M1008 154 V148 H1014 V154"/><path class="t" d="M1022 148 V142 H1028 V148"/><path class="t" d="M1036 144 V138 H1042 V144"/><path class="t" d="M1050 140 V134 H1056 V140"/><path class="t" d="M1064 132 V126 H1070 V132"/><path class="t" d="M1078 124 V118 H1084 V124"/><path class="t" d="M1092 118 V112 H1098 V118"/></g><g class="bld" data-unit="15"><path d="M1150 190 V120 H1250 V190"/><path d="M1168 120 Q1168 90 1200 74 Q1232 90 1232 120"/><path d="M1200 74 V58"/><circle cx="1200" cy="56" r="2.5"/><path class="t" d="M1186 190 V146 Q1200 128 1214 146 V190"/><path class="t" d="M1150 132 H1250"/><path d="M1123 190 V92 H1133 V190"/><path class="t" d="M1121 92 Q1128 80 1135 92 M1128 82 V76 M1121 120 H1135 M1121 150 H1135"/><path d="M1267 190 V92 H1277 V190"/><path class="t" d="M1265 92 Q1272 80 1279 92 M1272 82 V76 M1265 120 H1279 M1265 150 H1279"/><path class="t" d="M1150 120 Q1158 104 1166 120"/><path class="t" d="M1234 120 Q1242 104 1250 120"/></g></svg>
+  <svg class="bd-herob" viewBox="478 22 134 172" aria-hidden="true"><g class="bld now"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><path class="ground" d="M478 190 H612"/></svg>
+  <div class="bd-brand"><img alt="" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"><div><b>Optima Academy Online</b><small>An Education Experience Company</small></div></div>
+  <h1 class="bd-title">Measuring Angles</h1>
+  <div class="bd-chips">
+    <span class="bd-chip lead">Lesson 5.11.01 · Unit 11 · Lesson 1</span>
+    <button type="button" class="bd-chip" id="bd-read">🔊 Read aloud</button>
+    <button type="button" class="bd-chip" data-pop="#bd-std" aria-expanded="false">Standards ▾</button>
+    <button type="button" class="bd-chip" id="bd-wins" aria-pressed="true">🏛️ Builder's windows <b>ON</b></button>
+    <button type="button" class="bd-chip" id="bd-motion" aria-pressed="true">✨ Motion: <b>on</b></button>
+  </div>
+  <div class="bd-pop" id="bd-std"><b>MA.4.GR.1.2</b> (Grade 4 review) Use a protractor to measure angles in whole-number degrees. Estimate angle measures using benchmark angles.<br><small>Dimensions Math 5B, Chapter 11, Lesson 1 · Measuring Angles · MTR.2.1 · MTR.5.1 · TEKS 4.7.C (Grade 4 review)</small></div>
+</header>
 <!-- ═══════════════════════════════════════════════════════════════════════
      OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
      ═══════════════════════════════════════════════════════════════════════ -->
-<div id="optima-read-aloud">
+<div id="optima-read-aloud" hidden>
 <style>
     #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
     #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
@@ -126,8 +48,6 @@
     <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
         <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
-<p class="practice-note">Interactive practice tools on this page won't save if you leave — your written answers below are saved automatically.</p>
-
         <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
         <label class="ora-speed">Speed
             <select id="ora-rate" aria-label="Reading speed">
@@ -307,234 +227,513 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<!-- ═══════════ STANDARDS ALIGNMENT ═══════════ -->
-<div class="standards-toggle-bar" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open');">
-  <span class="standards-toggle-label">Standards Alignment</span>
-  <span class="standards-toggle-arrow">&#9660;</span>
-</div>
-<div class="standards-panel">
-  <div class="standards-panel-inner">
-    <div class="standards-group">
-      <div class="standards-group-label">Florida B.E.S.T.</div>
-      <div class="standards-codes"><span class="fl-code">MA.4.GR.1.2 (Grade 4 review)</span> &middot; <span class="fl-code">MTR.2.1</span> &middot; <span class="fl-code">MTR.5.1</span></div>
+
+
+
+<!-- the site board: the unit's title page -->
+<div class="bd-board" aria-label="Unit 11 title page: The Leaning Tower of Pisa">
+ <div class="bd-stage">
+  <div class="bd-board-in">
+    <div class="bd-pg">
+      <figure class="bd-plate"><div class="ph" role="img" aria-label="An old photograph of the Leaning Tower of Pisa: a round white tower of stacked arches, tipped to one side, with a row of stone posts in front" style="background-image:url(images/builders/g5d-alinari-campanile.jpg)"></div><figcaption>The Leaning Tower of Pisa, photographed by the Alinari brothers in the 1850s</figcaption></figure>
     </div>
-    <div class="standards-group">
-      <div class="standards-group-label">Texas TEKS</div>
-      <div class="standards-codes"><span class="tx-code">5.5.A</span></div>
+    <div class="bd-pg r">
+      <div class="bd-band" aria-hidden="true"></div>
+      <div class="bd-chap">Unit 11 &#183; Master Builders</div>
+      <div class="bd-chap-t">The Leaning Tower</div>
+      <p class="bd-chap-s">Pisa, Italy &#183; around 1590</p>
+      <svg class="bd-blue" viewBox="0 0 360 150" role="img" aria-label="A blueprint sketch of the bell tower, tipped to one side, with 8 stories and a stair of 251 steps inside">
+        <g class="grid"><path d="M0 30H360M0 60H360M0 90H360M0 120H360M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150"/></g>
+        <g transform="rotate(6 150 136)"><path class="ink draw" pathLength="1" d="M128 136 V30 H172 V136" fill="none"/>
+          <path class="ink draw d2" pathLength="1" d="M132 30 V18 H168 V30 M128 123 H172 M128 110 H172 M128 97 H172 M128 84 H172 M128 71 H172 M128 58 H172 M128 44 H172" fill="none"/></g>
+        <path class="ink draw d2" pathLength="1" d="M60 136 H300" fill="none"/>
+        <g class="dim"><rect x="214" y="40" width="96" height="18" rx="3" fill="#fbf4e3"/><text x="262" y="53.5" text-anchor="middle">8 stories</text></g>
+        <g class="dim"><rect x="214" y="84" width="96" height="18" rx="3" fill="#fbf4e3"/><text x="262" y="97.5" text-anchor="middle">251 steps</text></g>
+      </svg>
+      <div class="bd-today"><span class="seal"><b>Day 1</b></span><div><small>Today&#8217;s job with Galileo</small><b>Measure the angles on the tower &#183; Measuring angles</b></div></div>
+      <div class="bd-band b" aria-hidden="true"></div>
     </div>
   </div>
+
+  <div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-p-section.jpg" alt=""></span><span class="cap">The tower cut open</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-p-plan.jpg" alt=""></span><span class="cap">A measured plan</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-p-piazza.jpg" alt=""></span><span class="cap">The tower and the cathedral</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-p-east.jpg" alt=""></span><span class="cap">The tower from the east</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="images/builders/leaf-p-galileo.jpg" alt=""></span><span class="cap">Galileo, when he was old</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div>
+  <button type="button" class="bd-cover" aria-label="Open the book: Master Builders, Unit 11, The Leaning Tower">
+    <span class="front">
+      <svg class="frame" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="14" y="14" width="372" height="492" rx="6" fill="none" stroke="url(#bdg)" stroke-width="3"/>
+        <rect x="26" y="26" width="348" height="468" rx="4" fill="none" stroke="url(#bdg)" stroke-width="1.2"/>
+        <defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".45" stop-color="#c9952e"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs>
+        <g fill="url(#bdg)"><path id="bdcorner" d="M26 26h46l-6 6H32v34l-6 6z M40 40c14 0 22 8 22 22-8-4-14-10-22-22z M40 40c0 14 8 22 22 22-4-8-10-14-22-22z"/>
+          <use href="#bdcorner" transform="translate(400 0) scale(-1 1)"/><use href="#bdcorner" transform="translate(0 520) scale(1 -1)"/><use href="#bdcorner" transform="translate(400 520) scale(-1 -1)"/></g>
+      </svg>
+      <span class="kick">Master Builders</span>
+      <span class="medal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#bdg)" stroke-width="3"/><circle cx="60" cy="60" r="48" fill="none" stroke="url(#bdg)" stroke-width="1"/>
+        <g transform="rotate(7 60 96)"><rect x="47" y="30" width="26" height="66" rx="2" fill="url(#bdg)"/><rect x="50" y="22" width="20" height="9" fill="url(#bdg)"/><path d="M47 44h26M47 56h26M47 68h26M47 80h26" stroke="#5a3d0c" stroke-width="1" opacity=".6"/></g>
+        <path d="M30 96h60" stroke="url(#bdg)" stroke-width="2"/></svg></span>
+      <span class="ttl">The Leaning<br>Tower</span>
+      <span class="sub">Unit 11 &#183; Pisa, Italy</span>
+      <span class="tap">Tap to open &#10022;</span>
+    </span>
+    <span class="back" aria-hidden="true"></span>
+  </button>
+ </div>
+  <div class="bd-guide ph" id="bd-guide" title="Galileo, the tower's measurer"></div>
 </div>
-  <div class="info-strip"><div class="info-cell"><div class="info-icon" style="background:#FFF3DC;">🧭</div><div><div class="info-label">Unit</div><div class="info-value">Unit 11</div><div class="info-detail">Geometry</div></div></div><div class="info-cell"><div class="info-icon" style="background:#E3F8ED;">📅</div><div><div class="info-label">Lesson</div><div class="info-value">5.11.01</div><div class="info-detail">Protractor Placer</div></div></div><div class="info-cell"><div class="info-icon" style="background:#EAF0FF;">📐</div><div><div class="info-label">Standard</div><div class="info-value">MA.4.GR.1.2</div><div class="info-detail">Grade 4 review · Geometric reasoning</div></div></div><div class="info-cell"><div class="info-icon" style="background:#FFF8E6;">🔢</div><div><div class="info-label">Focus</div><div class="info-value">Measure Angles</div><div class="info-detail">MTR.2.1 · MTR.5.1</div></div></div></div><div class="explorer-strip"><span class="explorer-compass">🧭</span><div><div class="explorer-mission-label">Today's Mission</div><div class="explorer-mission-text">Place a protractor on an angle, align it with the baseline, and read the degree measure.</div></div></div><div class="intro-2col"><div class="intro-card theme-question"><div class="intro-card-head"><div class="intro-card-head-icon">❓</div><div><div class="intro-card-head-label">Essential Question</div><div class="intro-card-head-title">How do we measure an angle accurately?</div></div></div><div class="intro-card-body"><p>Today the protractor is the model. You will move it into position first, then read the angle where the second ray crosses the scale.</p></div></div><div class="intro-card theme-objectives"><div class="intro-card-head"><div class="intro-card-head-icon">🎯</div><div><div class="intro-card-head-label">Today's Objectives</div><div class="intro-card-head-title">You will…</div></div></div><div class="intro-card-body"><div class="obj-line"><span class="obj-icon">🧱</span><span><strong>Line up</strong> a protractor on the vertex and one ray.</span></div><div class="obj-line"><span class="obj-icon">🧮</span><span><strong>Read</strong> the correct scale.</span></div><div class="obj-line"><span class="obj-icon">💬</span><span><strong>Measure</strong> an angle in degrees.</span></div></div></div></div><div class="need-strip"><span class="need-strip-label">You'll need:</span><span class="need-chip">📓 Math Journal</span><span class="need-chip">✏️ Pencil</span><span class="need-chip">📐 Geometry tools</span></div><div class="tab-bar" id="tabBar"><button class="tab-btn active" data-tab="warmup" onclick="switchTab('warmup')">🔍 Warm-Up</button><button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📐 Learn</button><button class="tab-btn" data-tab="assignment" onclick="switchTab('assignment')">🌟 Show What You Know</button></div><div class="tab-panel active" id="tab-warmup">
-<!-- ═══ INTRODUCTION VIDEO ═══ -->
-<div class="video-placeholder-wrap">
+
+
+
+
+<div class="bd-intro">
+  <div class="bd-card bd-eq">
+    <span class="bd-k">Essential Question</span>
+    <h3>How do we measure an angle with a protractor?</h3>
+    <svg viewBox="0 0 440 210" role="img" aria-label="An angle of 57 degrees with a protractor on it. The center hole sits on the vertex, the bottom ray lies on the outer 0, and the other ray crosses the outer scale at 57." style="width:100%;max-width:400px">
+      <g font-family="Nunito,Arial,sans-serif" font-weight="900">
+        <path d="M60 180 A160 160 0 0 1 380 180 Z" fill="rgba(214,232,250,.8)" stroke="#5b7fae" stroke-width="2"/>
+        <g stroke="#2b4d7a" stroke-width="1.4"><path d="M380 180 h-14"/><path d="M220 20 v14"/><path d="M60 180 h14"/><path d="M333.1 66.9 l-9.9 9.9"/><path d="M106.9 66.9 l9.9 9.9"/></g>
+        <text x="352" y="172" font-size="13" fill="#14213D">0</text><text x="214" y="50" font-size="13" fill="#14213D">90</text><text x="70" y="172" font-size="13" fill="#14213D">180</text>
+        <path d="M220 180 H420" stroke="#14213D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M220 180 L329 12" stroke="#14213D" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="220" cy="180" r="6" fill="#C7922C"/>
+        <path d="M270 180 A50 50 0 0 0 247.2 138" fill="none" stroke="#1e7a4c" stroke-width="4"/>
+        <text x="276" y="158" font-size="18" fill="#1e7a4c">57&#176;</text>
+        <text x="12" y="204" font-size="12" fill="#1e7a4c">Center hole on the vertex, one ray on 0, read the scale that starts at that 0.</text>
+      </g>
+    </svg>
+    <p style="margin:4px 0 0">A protractor has two scales. The outer numbers count up from 0 on the right, and the inner numbers count up from 0 on the left. Put the center hole on the vertex, turn the protractor until one ray lies on 0, and read the scale that starts at that 0.</p>
+  </div>
+  <div class="bd-card bd-obj">
+    <span class="bd-k">Today's Objectives</span>
+    <h3>You will&#8230;</h3>
+    <ul>
+      <li><b>Place</b> a protractor: its center hole on the vertex, and one ray on 0.</li>
+      <li><b>Read</b> the scale that starts at that 0, and check the size against a square corner, 90&#176;.</li>
+      <li><b>Name</b> the angle: acute, right, obtuse or straight.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="bd-tabs" role="tablist" aria-label="Lesson sections">
+  <button class="bd-tab" role="tab" data-tab="warmup" aria-selected="true">&#128269; Warm-Up <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="learn" aria-selected="false">&#128208; Lesson <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="swyk" aria-selected="false">&#127775; Show What You Know <span class="ck">&#10003;</span></button>
+</div>
+
+<main>
+<div class="bd-panel tab-panel" data-panel="warmup">
+  <div class="video-placeholder-wrap" style="display:none">
 <!-- slot: g5math-11-01 -->
-<div class="video-placeholder-inner">
-  <span class="vp-icon">&#x1F3AC;</span>
-  <div class="vp-label">Introduction Video</div>
-  <div class="vp-title">Optima Academy Online — Grade 5 Math Lesson 5.11.01</div>
-  <div class="vp-slot">g5math-11-01</div>
-  <div class="vp-notes">
-    <strong>Teacher recording notes:</strong> Welcome to today&#x27;s lesson: Optima Academy Online — Grade 5 Math Lesson 5.11.01. You&#x27;ll start with a fluency warm-up: Estimating Fraction Sums. Pay close attention to each step and use your math tools to work through the problems. Show your thinking in the journal boxes.
+  </div>
+  <section class="bd-sec" id="w1">
+    <h2><span class="n">WARM-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win1"></div>
+  </section>
+
+  <section class="bd-sec" id="j1">
+    <h2><span class="n">JOB 1</span> Think: how steep is the stair step? <span class="bd-kind">&#128296; Do</span></h2>
+    <div class="bd-card bd-job">
+      <p class="bd-story">Inside the tower, <b>251</b> stone steps wind up to the bells. Piero the stonecutter must cut a new step that matches the old ones. At the end of an old step, the <b>slanted edge</b> rises from the <b>flat bottom</b>. Galileo measures that angle so Piero can cut the new step the same. If the angle is different, the new step will not sit flat with its neighbors.</p>
+      <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>The end of the step, drawn as an angle: the flat bottom and the slanted edge are its two rays, and the gold dot is the vertex, where they meet. The protractor lies to one side. Its center hole is the small ring on its flat edge, and the round handle on top turns it. The outer numbers count up from 0 on the right. The inner numbers count up from 0 on the left.</p></details>
+      <div class="bd-steps" data-id="s1">
+        <div class="bd-step" data-t="Drag the protractor so its center hole sits on the vertex. Turn it with the handle until the flat bottom lies on 0. Then tap where the slanted edge crosses the scale." data-need="#p1" data-keep>
+          <div class="bd-prot" id="p1" data-place data-deg="34" data-zero="right" data-name="the end of the stair step"></div>
+        </div>
+        <div class="bd-step" data-t="How many degrees does the edge rise from the flat bottom?">
+          <button type="button" class="bd-tipbtn" data-who="cora" data-tip="The flat bottom lies on the 0 on the right. The outer numbers start at that 0, so read the outer numbers."></button>
+          <p class="bd-eq">The edge rises <input class="bd-ans" id="a1" data-a="34" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The flat bottom lies on the outer 0, on the right, so read the outer numbers. Count up from that 0 by tens, 10, 20, 30, then 4 small marks: 34.">&#176; from the flat bottom.</p>
+        </div>
+        <div class="bd-step" data-t="Name the angle.">
+          <p class="bd-eq">34&#176; is smaller than a square corner, so the angle is <select class="bd-sel" data-a="acute" data-hint="A square corner is 90&#176;. 34&#176; is less than 90&#176;, so the angle is acute." aria-label="Name the angle"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option><option>straight</option></select>.</p>
+        </div>
+      </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=protractor&amp;st=1" target="_blank" rel="noopener" title="Open the Protractor: drag the green arm to make an angle, then read the scale that starts at 0."><span aria-hidden="true">&#129518;</span> Try the <b>Protractor</b> <span aria-hidden="true">&#8599;</span></a></div>
+    </div>
+  </section>
+
+  <section class="bd-sec">
+    <details class="bd-mdet"><summary><span class="ic">&#127963;&#65039;</span><span class="tx"><b>From the museum</b><small>The leaning tower, drawn by Jean-Baptiste Isabey on a trip in 1822 &#183; a look-closely hunt &#183; optional</small></span><span class="op">Open</span></summary>
+      <div class="bd-gallery" id="museum"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bd-panel" data-panel="learn" hidden>
+  <nav class="bd-path" aria-label="Lesson stations"><button type="button" data-st="1">1 &#183; Learn it</button><button type="button" data-st="2">2 &#183; Fix the mix-ups</button><button type="button" data-st="3">3 &#183; On your own</button></nav>
+
+  <div class="bd-station" data-st="1">
+    <div class="bd-say2"><span class="f" data-face></span><p>Three stops today. First, learn to measure an angle: put the center hole on the vertex, lay one ray on 0, and read the scale that starts at that 0. Next, fix three measurements my helpers got wrong. A wrong angle means Piero cuts a stone that leaves a gap in the wall. Then measure the stones of the base yourself.</p></div>
+    <section class="bd-sec" id="learn">
+      <h2><span class="n">LEARN IT</span> Center on the vertex, one ray on 0, read from that 0</h2>
+      <div class="bd-video"><video controls preload="metadata" playsinline poster="assets/video/g5math-11-01-learn-poster.jpg" src="assets/video/g5math-11-01-learn.mp4" aria-label="Video: Galileo and Claire measure two angles on the tower's stones, 57 degrees opening to the right and 129 degrees opening to the left, and check each against a square corner"></video></div>
+      <div class="bd-card bd-crewcard">
+        <h3>&#128101; Math Crew: four ways to see the 129&#176; wedge</h3>
+        <div class="bd-crew">
+          <div class="bd-mate" data-who="atlas">I put the center hole on the vertex and turn until the bottom ray lies on the inner 0, on the left. Then I count up the inner numbers to the other ray: 129&#176;.</div>
+          <div class="bd-mate" data-who="felix">I count by tens from the 0 on the ray: 10, 20, all the way to 120, then 9 small marks. That makes 129&#176;.</div>
+          <div class="bd-mate" data-who="hazel">I check against a square corner. The wedge opens wider than a square corner, so it is more than 90&#176;. 129 fits. 51 does not.</div>
+          <div class="bd-mate" data-who="cora">I see that the two scales always add to 180. Where the ray crosses, the numbers are 129 and 51, and 129 + 51 = 180. The one that starts at the ray&#8217;s 0 is the angle.</div>
+        </div>
+        <p class="q">&#9999;&#65039; Which Crew way is most like yours? Why?</p>
+        <textarea class="bd-w" id="crew-w" aria-label="Which Crew way is most like yours? Why?"></textarea>
+      </div>
+    </section>
+    <section class="bd-sec" id="j2">
+      <h2><span class="n">JOB 2</span> Your Turn: the stone over the door <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-say2"><span class="f" data-face></span><p>Over the door at the bottom of the tower, a wedge stone holds up the arch. Its first edge runs <b>to the left</b> and tips up a little. Piero needs its corner angle to cut a spare. Because the first edge points left, the 0 that sits on it belongs to the <b>inner</b> scale, so you will count up the inner numbers.</p></div>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>The corner of the wedge stone, drawn as an angle with the whole picture tipped a little. Drag the protractor onto the vertex, then turn it until the first edge lies on 0. A tipped angle is measured the same way: turn the protractor with the angle.</p></details>
+        <div class="bd-steps" data-id="s2">
+          <div class="bd-step" data-t="The first edge points to the left. Which scale has its 0 on the left?">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="Look at the left end of the protractor's flat edge. The small gold numbers start at 0 there."></button>
+            <p class="bd-eq">The 0 on the left belongs to the <select class="bd-sel" data-a="inner scale" data-hint="The outer numbers start at 0 on the right end. The inner numbers start at 0 on the left end, so a ray that points left is read on the inner scale." aria-label="Which scale has its 0 on the left?"><option value="">?</option><option>outer scale</option><option>inner scale</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Drag the protractor onto the vertex. Turn it until the first edge lies on 0, then tap where the other edge crosses." data-need="#p2" data-keep>
+            <div class="bd-prot" id="p2" data-place data-deg="66" data-zero="left" data-turn="-20" data-name="the corner of the wedge stone"></div>
+          </div>
+          <div class="bd-step" data-t="Write the angle of the wedge stone's corner.">
+            <p class="bd-eq">The corner measures <input class="bd-ans" id="a2" data-a="66" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The first edge lies on the inner 0, so count up the inner numbers: 10, 20, 30, 40, 50, 60, then 6 small marks: 66.">&#176;.</p>
+          </div>
+          <div class="bd-step" data-t="Check the size and name the angle.">
+            <p class="bd-eq">66&#176; is <select class="bd-sel" data-a="less than 90&#176;" data-hint="66 is less than 90, so the corner is smaller than a square corner." aria-label="Compare 66 degrees with 90 degrees"><option value="">?</option><option>less than 90&#176;</option><option>more than 90&#176;</option></select>, so the angle is <select class="bd-sel" data-a="acute" data-hint="Smaller than a square corner, less than 90&#176;, is acute." aria-label="Name the angle"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option><option>straight</option></select>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-rules">
+      <h3>&#128208; Galileo&#8217;s Rules for measuring an angle</h3>
+      <svg viewBox="0 0 220 120" aria-hidden="true" style="width:200px;float:right;margin:0 0 6px 10px"><path d="M20 110 A90 90 0 0 1 200 110 Z" fill="rgba(214,232,250,.85)" stroke="#5b7fae" stroke-width="2"/><path d="M110 110 H214" stroke="#14213D" stroke-width="3"/><path d="M110 110 L168 30" stroke="#14213D" stroke-width="3"/><circle cx="110" cy="110" r="5" fill="#C7922C"/><text x="188" y="104" font-size="11" font-weight="900" fill="#1e7a4c">0</text><text x="26" y="104" font-size="11" font-weight="900" fill="#9a6a12">0</text></svg>
+      <ul>
+        <li>Put the protractor&#8217;s <b>center hole on the vertex</b>, the corner where the two rays meet.</li>
+        <li><b>Turn</b> the protractor until <b>one ray lies on 0</b>. If the angle is tipped, tip the protractor with it.</li>
+        <li>Read the <b>scale that starts at that 0</b>: the outer numbers if the 0 is on the right end, the inner numbers if it is on the left end.</li>
+        <li><b>Check the size.</b> Smaller than a square corner: <b>acute</b>, less than 90&#176;. A square corner: <b>right</b>, 90&#176;. Wider: <b>obtuse</b>, between 90&#176; and 180&#176;. A straight line: <b>straight</b>, 180&#176;.</li>
+        <li>The length of the rays does not matter. Only how far apart they open.</li>
+      </ul>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="2">Next station: Fix the mix-ups &#8594;</button>
+  </div>
+
+  <div class="bd-station" data-st="2" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Marco read the scale that starts on the wrong side. Lucia judged an angle by how long its rays are. Piero left his ray on 10 instead of 0. Each mistake gives a wrong angle, and a stone cut to a wrong angle leaves a gap in the tower. Study the solved one first, then fix each.</p></div>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: a 24&#176; angle, measured two ways</h3>
+      <p class="bd-mini">Already solved. Read both ways, then fix the mix-ups.</p>
+      <div class="bd-two">
+        <div><b>Way 1: the bottom ray on 0</b><p>The center hole sits on the vertex. The bottom ray lies on the outer 0, on the right. The slanted ray crosses the outer scale at <b>24</b>. The inner scale says 156 at that spot, but the inner numbers start at the other end, so 156 is not this angle.</p></div>
+        <div><b>Way 2: the slanted ray on 0</b><p>Turn the protractor so the slanted ray lies on 0 instead. Now the 0 on that ray is the inner 0, so read the inner numbers where the bottom ray crosses: <b>24</b> again.</p><p>Either ray can lie on 0. The angle is the same, as long as you read the scale that starts at the ray on 0.</p></div>
+      </div>
+    </div>
+    <section class="bd-sec" id="j3">
+      <h2><span class="n">JOB 3</span> Read the scale that starts at the ray <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Marco, the mason&#8217;s apprentice, measured the corner of a window ledge. Its first edge points to the left, so that edge lies on the inner 0. Marco read the outer number where the other edge crosses. He wrote: <span class="bd-wrong">The ledge corner is 139&#176;.</span> Is he right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>The window ledge&#8217;s corner as an angle, opening to the left. Place the protractor and read it yourself. Watch which end of the flat edge has the 0 that sits on the ray.</p></details>
+        <div class="bd-steps" data-id="s3">
+          <div class="bd-step" data-t="Drag the protractor onto the vertex, turn it until the left edge lies on 0, then tap the reading." data-need="#p3" data-keep>
+            <div class="bd-prot" id="p3" data-place data-deg="41" data-zero="left" data-name="the corner of the window ledge"></div>
+          </div>
+          <div class="bd-step" data-t="Compare the right reading with Marco&#8217;s.">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="The ledge corner is smaller than a square corner, so it must be less than 90&#176;. 139 is more than 90."></button>
+            <p class="bd-eq"><b>Right:</b> the ledge corner is <input class="bd-ans" id="a3" data-a="41" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The left edge lies on the inner 0, so count up the inner numbers: 10, 20, 30, 40, then 1 small mark: 41. Marco&#8217;s 139 is on the outer scale, which starts at the other end.">&#176;, an <select class="bd-sel" data-a="acute" data-hint="41&#176; is less than 90&#176;, so the angle is acute. Marco&#8217;s 139&#176; would have made it obtuse." aria-label="Name the angle"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select> angle.</p>
+            <p class="bd-eq"><b>Marco&#8217;s:</b> the outer numbers start at 0 on the right end, where no edge lies. Counting from that 0 measured the space outside the corner, not the corner itself: 139 + 41 = 180, the whole straight edge. A ledge cut to 139&#176; would stick out and leave rain to run into the wall.</p>
+          </div>
+          <div class="bd-step" data-t="Two more. Drag, turn, then read the scale that starts at the ray on 0." data-need="#p4" data-keep>
+            <div class="bd-prot" id="p4" data-place data-deg="22" data-zero="left" data-turn="10" data-name="the corner of a roof tile"></div>
+          </div>
+          <div class="bd-step" data-t="Write this angle.">
+            <p class="bd-eq">The roof tile&#8217;s corner is <input class="bd-ans" id="a4" data-a="22" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The left edge lies on the inner 0. Count up the inner numbers: 10, 20, then 2 small marks: 22. The outer scale says 158 at that spot, but it starts at the other end.">&#176;.</p>
+          </div>
+          <div class="bd-step" data-t="And this one." data-need="#p5" data-keep>
+            <div class="bd-prot" id="p5" data-place data-deg="149" data-zero="right" data-turn="-15" data-name="the corner of a step block"></div>
+          </div>
+          <div class="bd-step" data-t="Write this angle.">
+            <p class="bd-eq">The step block&#8217;s corner is <input class="bd-ans" id="a5" data-a="149" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The first edge lies on the outer 0, on the right. Count up the outer numbers to 140, then 9 small marks: 149. It is wider than a square corner, so it must be more than 90. The inner scale says 31 at that spot.">&#176;.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j4">
+      <h2><span class="n">JOB 4</span> Long rays do not make a big angle <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Lucia, the bell-ringer&#8217;s niece, looks at two corner stones. Stone A has <b>long</b> edges, and stone B has <b>short</b> edges. She says: <span class="bd-wrong">Stone A has the bigger angle, because its edges are longer.</span> Is she right? Let&#8217;s check.</p>
+        <svg viewBox="0 0 520 170" role="img" aria-label="Stone A: an angle with long rays. Stone B: an angle with short rays that opens wider." style="width:100%;max-width:520px;display:block;margin:4px auto 10px">
+          <g stroke="#14213D" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 150 H254"/><path d="M24 150 L122 5"/></g>
+          <g stroke="#14213D" stroke-width="4" stroke-linecap="round" fill="none"><path d="M350 150 H440"/><path d="M350 150 L382.3 65.9"/></g>
+          <circle cx="24" cy="150" r="5" fill="#C7922C"/><circle cx="350" cy="150" r="5" fill="#C7922C"/>
+          <text x="150" y="140" font-size="18" font-weight="900" fill="#0E1C42" font-family="Nunito,Arial,sans-serif">A</text><text x="410" y="140" font-size="18" font-weight="900" fill="#0E1C42" font-family="Nunito,Arial,sans-serif">B</text>
+        </svg>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>The two corners drawn above, then each one again under a protractor. On the protractor both edges are drawn long enough to reach the scale, so you can read them.</p></details>
+        <div class="bd-steps" data-id="s4">
+          <div class="bd-step" data-t="Measure stone A, the one with long edges. Drag, turn, then read." data-need="#p6" data-keep>
+            <div class="bd-prot" id="p6" data-place data-deg="56" data-zero="right" data-name="the corner of stone A"></div>
+          </div>
+          <div class="bd-step" data-t="Write stone A&#8217;s angle.">
+            <p class="bd-eq">Stone A: <input class="bd-ans" id="a6" data-a="56" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The bottom edge lies on the outer 0. Count up the outer numbers: 50, then 6 small marks: 56.">&#176;</p>
+          </div>
+          <div class="bd-step" data-t="Now stone B, the one with short edges." data-need="#p7" data-keep>
+            <div class="bd-prot" id="p7" data-place data-deg="69" data-zero="left" data-name="the corner of stone B"></div>
+          </div>
+          <div class="bd-step" data-t="Write stone B&#8217;s angle, then compare.">
+            <p class="bd-eq">Stone B: <input class="bd-ans" id="a7" data-a="69" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The bottom edge points left and lies on the inner 0. Count up the inner numbers: 60, then 9 small marks: 69.">&#176;</p>
+            <p class="bd-eq"><b>Right:</b> the bigger angle is <select class="bd-sel" data-a="stone B" data-hint="69&#176; is more than 56&#176;, so stone B opens wider, even though its edges are shorter." aria-label="Which stone has the bigger angle?"><option value="">?</option><option>stone A</option><option>stone B</option></select>.</p>
+            <p class="bd-eq"><b>Lucia&#8217;s:</b> an angle measures how far apart the two edges open at the vertex, not how far they reach. Longer edges only run farther out at the same opening. If Piero cut stone B&#8217;s corner to match stone A&#8217;s, it would be 13&#176; too narrow and leave a wedge-shaped gap.</p>
+          </div>
+          <div class="bd-step" data-t="Two more. Use the size of the opening, not the length of the edges.">
+            <button type="button" class="bd-tipbtn" data-who="cora" data-tip="A right angle is exactly 90&#176;, a square corner. Anything less, even a little less, is acute."></button>
+            <p class="bd-eq">A corner measures 89&#176;. It is <select class="bd-sel" data-a="acute" data-hint="Right means exactly 90&#176;. 89&#176; is 1&#176; less than a square corner, so it is acute. A stone cut to 89&#176; would not sit square." aria-label="Name an angle of 89 degrees"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select>.</p>
+            <p class="bd-eq">One corner measures 79&#176; and has long edges. Another measures 86&#176; and has short edges. The bigger angle is <select class="bd-sel" data-a="86&#176;" data-hint="Compare the degrees, not the edges: 86 is more than 79, so the 86&#176; corner opens wider." aria-label="Which angle is bigger?"><option value="">?</option><option>79&#176;</option><option>86&#176;</option></select>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j5">
+      <h2><span class="n">JOB 5</span> Start at 0, not at 10 <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Piero the stonecutter measured a corner of a base stone. He put the center hole on the vertex, but the bottom edge sat on the <b>10</b> mark, not on 0. He read where the other edge crossed and wrote: <span class="bd-wrong">The corner is 73&#176;.</span> Is he right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Piero&#8217;s protractor, left the way he left it: the center hole on the vertex, but the bottom edge on 10. Turn it with the handle until that edge lies on 0, then read.</p></details>
+        <div class="bd-steps" data-id="s5">
+          <div class="bd-step" data-t="This is how Piero left it. Turn the protractor with the handle until the bottom edge lies on 0, then tap the reading." data-need="#p8" data-keep>
+            <div class="bd-prot" id="p8" data-place data-deg="63" data-zero="right" data-off="10" data-name="the corner of the base stone"></div>
+          </div>
+          <div class="bd-step" data-t="Compare the right reading with Piero&#8217;s.">
+            <button type="button" class="bd-tipbtn" data-who="felix" data-tip="Piero started counting at 0, but his edge was already on 10. Those 10 degrees are not part of the corner."></button>
+            <p class="bd-eq"><b>Right:</b> the corner is <input class="bd-ans" id="a8" data-a="63" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="With the bottom edge on 0, the other edge crosses the outer scale at 63. Piero&#8217;s reading counted the 10 degrees between 0 and his edge too: 73 &#8722; 10 = 63.">&#176;.</p>
+            <p class="bd-eq"><b>Piero&#8217;s:</b> his edge sat on 10, so his reading counted the 10 degrees between 0 and the edge, which are not part of the corner. 73 &#8722; 10 = 63. A stone cut to 73&#176; would be 10&#176; too wide and push the next stone out of line.</p>
+          </div>
+          <div class="bd-step" data-t="Two more. This edge sits on 15. Turn it to 0, then read." data-need="#p9" data-keep>
+            <div class="bd-prot" id="p9" data-place data-deg="27" data-zero="left" data-off="15" data-name="the corner of a chip of stone"></div>
+          </div>
+          <div class="bd-step" data-t="Write this angle.">
+            <p class="bd-eq">The chip&#8217;s corner is <input class="bd-ans" id="a9" data-a="27" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Turned to 0, the other edge crosses the inner scale at 27. Left on 15, it read 42, and 42 &#8722; 15 = 27.">&#176;.</p>
+          </div>
+          <div class="bd-step" data-t="No protractor this time. Take away the extra degrees.">
+            <p class="bd-eq">One edge sits on 18. The other edge crosses the same scale at 109. The angle is <input class="bd-ans" id="a10" data-a="91" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The reading counts from 0, but the edge starts at 18. Take away the 18 degrees that are not part of the angle: 109 &#8722; 18 = 91.">&#176;, an <select class="bd-sel" data-a="obtuse" data-hint="91&#176; is 1&#176; more than a square corner, so it is obtuse." aria-label="Name the angle"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select> angle.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=geoboard&amp;st=1" target="_blank" rel="noopener" title="Open the Geoboard: stretch a band into an angle with long sides and one with short sides, and compare how wide they open."><span aria-hidden="true">&#129518;</span> Try the <b>Geoboard</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="3">Next station: On your own &#8594;</button>
+  </div>
+
+  <div class="bd-station" data-st="3" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Now measure the base yourself. Some stones around the bottom of the tower have cracked, and Piero will cut new ones. Each new stone must match the old angle, or it leaves a gap: the wedge stone over a doorway, the corner of a door step, and a thin chip that fills a crack. Name each angle, too, so Piero knows its shape.</p></div>
+    <section class="bd-sec" id="j6">
+      <h2><span class="n">JOB 6</span> Measure the stones of the base <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Three cracked stones: a <b>doorway wedge</b>, a <b>door step</b> and a <b>thin chip</b>. Then the straight cord along the base.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Three corners, some tipped. For each one, drag the protractor onto the vertex, turn it until one edge lies on 0, and read the scale that starts at that 0.</p></details>
+        <div class="bd-steps" data-id="s6">
+          <div class="bd-step" data-t="Estimate first. The doorway wedge opens wider than a square corner.">
+            <p class="bd-eq">So it measures <select class="bd-sel" data-a="more than 90&#176;" data-hint="Wider than a square corner means more than 90&#176;. Use that to check your reading." aria-label="More or less than 90 degrees?"><option value="">?</option><option>less than 90&#176;</option><option>more than 90&#176;</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Measure the doorway wedge. Drag, turn, then read." data-need="#p10" data-keep>
+            <div class="bd-prot" id="p10" data-place data-deg="127" data-zero="right" data-turn="20" data-name="the doorway wedge"></div>
+          </div>
+          <div class="bd-step" data-t="Write the doorway wedge&#8217;s angle.">
+            <p class="bd-eq">The doorway wedge is <input class="bd-ans" id="a11" data-a="127" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The first edge lies on the outer 0. Count up the outer numbers to 120, then 7 small marks: 127. More than 90, as you estimated.">&#176;.</p>
+          </div>
+          <div class="bd-step" data-t="Measure the door step." data-need="#p11" data-keep>
+            <div class="bd-prot" id="p11" data-place data-deg="87" data-zero="left" data-turn="-25" data-name="the door step"></div>
+          </div>
+          <div class="bd-step" data-t="Write the door step&#8217;s angle and name it.">
+            <button type="button" class="bd-tipbtn" data-who="hazel" data-tip="It looks almost square. Only exactly 90&#176; is a right angle."></button>
+            <p class="bd-eq">The door step is <input class="bd-ans" id="a12" data-a="87" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The first edge points left and lies on the inner 0. Count up the inner numbers to 80, then 7 small marks: 87.">&#176;, an <select class="bd-sel" data-a="acute" data-hint="87&#176; is 3&#176; less than a square corner, so it is acute, not right." aria-label="Name the angle"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select> angle.</p>
+          </div>
+          <div class="bd-step" data-t="Measure the thin chip." data-need="#p12" data-keep>
+            <div class="bd-prot" id="p12" data-place data-deg="14" data-zero="right" data-name="the thin chip"></div>
+          </div>
+          <div class="bd-step" data-t="Write the chip&#8217;s angle.">
+            <p class="bd-eq">The chip is <input class="bd-ans" id="a13" data-a="14" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The bottom edge lies on the outer 0. Count up the outer numbers: 10, then 4 small marks: 14. The chip is very thin, so its angle is small.">&#176;.</p>
+          </div>
+          <div class="bd-step" data-t="Last, the cord along the base. It runs straight through a peg.">
+            <p class="bd-eq">Two parts of a straight cord meet at a peg and point opposite ways. That angle is <input class="bd-ans" id="a14" data-a="180" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="A straight line is a straight angle. On the protractor it runs from one 0 to the other end, 180.">&#176;, a <select class="bd-sel" data-a="straight" data-hint="Two rays that make one straight line form a straight angle, 180&#176;." aria-label="Name the angle"><option value="">?</option><option>right</option><option>obtuse</option><option>straight</option></select> angle.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=setsquare&amp;st=1" target="_blank" rel="noopener" title="Open the Set Squares: hold the square corner of a triangle against an angle to see if it is less or more than 90 degrees."><span aria-hidden="true">&#129518;</span> Try the <b>Set Squares</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: check the size before you trust the reading</h3>
+      <p>Where a ray crosses the protractor, it always crosses two numbers, one on each scale, and they add to 180. Only one of them is the angle. A square corner, 90&#176;, tells you which.</p>
+      <p>The thin chip is much smaller than a square corner, so its angle is less than 90&#176;. Where its edge crosses, the scales say 14 and 166. The angle is <b>14&#176;</b>. If you ever read 166 for a thin chip, you read the scale that starts at the other end.</p>
+    </div>
+    <section class="bd-sec" id="j7">
+      <h2><span class="n">JOB 7</span> Which number is the angle? <span class="bd-kind">&#9999;&#65039; Write</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Marco and Piero measure one more corner. The bottom edge lies on the <b>inner</b> 0. Where the other edge crosses, the outer scale says <b>36</b> and the inner scale says <b>144</b>. Marco says 36. Piero says 144.</p>
+        <div class="bd-steps" data-id="s7">
+          <div class="bd-step" data-t="Pick the reading that is the angle.">
+            <button type="button" class="bd-tipbtn" data-who="atlas" data-tip="The edge lies on the inner 0. Which numbers start at that 0?"></button>
+            <p class="bd-eq">The angle is <select class="bd-sel" data-a="144&#176;" data-hint="The bottom edge lies on the inner 0, so the inner numbers count this angle: 144&#176;. 36 is on the outer scale, which starts at the other end." aria-label="Which reading is the angle?"><option value="">?</option><option>36&#176;</option><option>144&#176;</option></select>, so it is <select class="bd-sel" data-a="obtuse" data-hint="144&#176; is more than 90&#176; and less than 180&#176;, so it is obtuse." aria-label="Name the angle"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Explain how you knew." data-keep>
+            <p class="q">&#9999;&#65039; Why must you read the scale that starts at the ray on 0? Use a stone, one of the mix-ups or the protractor in your answer.</p>
+            <textarea class="bd-w" id="why01" aria-label="Why must you read the scale that starts at the ray on 0?"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-onepic">
+      <h3>&#128444;&#65039; The whole lesson in one picture</h3>
+      <svg viewBox="0 0 300 170" aria-hidden="true" style="width:260px;float:right;margin:0 0 6px 10px"><path d="M30 150 A120 120 0 0 1 270 150 Z" fill="rgba(214,232,250,.85)" stroke="#5b7fae" stroke-width="2"/><path d="M150 150 H284" stroke="#14213D" stroke-width="4" stroke-linecap="round"/><path d="M150 150 V18" stroke="#14213D" stroke-width="4" stroke-linecap="round"/><path d="M150 132 h18 v18" fill="none" stroke="#1e7a4c" stroke-width="3"/><circle cx="150" cy="150" r="6" fill="#C7922C"/><text x="244" y="144" font-size="14" font-weight="900" fill="#14213D">0</text><text x="158" y="46" font-size="14" font-weight="900" fill="#14213D">90</text><text x="176" y="128" font-size="16" font-weight="900" fill="#1e7a4c">90&#176;</text></svg>
+      <p class="big">A square corner is 90&#176;. To measure any angle, put the center hole on the vertex, lay one ray on 0, and read the scale that starts at that 0. Then check the size: smaller than a square corner is acute, exactly a square corner is right, wider is obtuse, and a straight line is a straight angle, 180&#176;.</p>
+      <p class="q">&#9999;&#65039; Put the big idea in your own words. Draw or describe an angle of your own.</p>
+      <textarea class="bd-w" id="onepic" aria-label="The big idea in your own words"></textarea>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="swyk">Go to Show What You Know &#8594;</button>
   </div>
 </div>
+<div class="bd-panel" data-panel="swyk" hidden>
+  <section class="bd-sec" id="j8">
+    <h2><span class="n">JOB 8</span> Show what you know</h2>
+    <div class="bd-card bd-job">
+      <p class="bd-mini">Remember: center hole on the vertex, one ray on 0, then read the scale that starts at that 0. Check the size against a square corner.</p>
+      <p class="bd-eq"><b>1.</b> Measure the corner of a window frame.</p>
+      <div class="bd-prot" id="p13" data-place data-deg="121" data-zero="left" data-name="the corner of a window frame"></div>
+      <p class="bd-eq">The window frame&#8217;s corner is <input class="bd-ans" id="a15" data-a="121" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="The bottom edge points left and lies on the inner 0. Count up the inner numbers to 120, then 1 small mark: 121.">&#176;.</p>
+      <p class="bd-eq"><b>2.</b> Measure the corner of a cut slab.</p>
+      <div class="bd-prot" id="p14" data-place data-deg="16" data-zero="right" data-turn="15" data-name="the corner of a cut slab"></div>
+      <p class="bd-eq">The slab&#8217;s corner is <input class="bd-ans" id="a16" data-a="16" inputmode="decimal" autocomplete="off" aria-label="answer" data-hint="Turn the protractor with the slab until the first edge lies on the outer 0. Count up: 10, then 6 small marks: 16.">&#176;.</p>
+      <p class="bd-eq"><b>3.</b> A corner measures 93&#176;. It is <select class="bd-sel" data-a="obtuse" data-hint="93&#176; is 3&#176; more than a square corner, so it is obtuse." aria-label="Name an angle of 93 degrees"><option value="">?</option><option>acute</option><option>right</option><option>obtuse</option><option>straight</option></select>.</p>
+      <p class="q" style="margin-top:14px"><b>Prove it.</b> Marco put the bottom ray on the inner 0, then read 154 on the outer scale. He says the angle is 154&#176;. Explain what he did wrong and what the angle measures.</p>
+      <textarea class="bd-w" id="prove" aria-label="Prove it: is Marco's angle 154 degrees?"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="w3">
+    <h2><span class="n">WRAP-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win3"></div>
+  </section>
+  <section class="bd-sec" id="bd-site">
+    <h2><span class="n">END OF DAY 1</span> The build site</h2>
+    <div class="bd-site"><div class="lab"><b>Day 1 of 8</b><span id="bd-day">Drive four measuring pegs along the base of the tower.</span></div><div class="svgbox"></div></div>
+    <p id="bd-site-msg" class="bd-fb" role="status"></p>
+    <button class="bd-btn ghost" id="bd-reveal" type="button" aria-pressed="false">Peek at the tower, fully measured</button>
+    <div class="bd-reel" aria-label="The eight measuring days of Unit 11"></div>
+  </section>
+  <section class="bd-sec" id="journal">
+    <h2><span class="n">TURN IN</span> Your work</h2>
+    <div class="bd-card">
+      <ol class="bd-turnin"><li>Finish Jobs 1&#8211;8.</li><li>Press <b>Gather my work</b>, then <b>Copy</b>.</li><li>Open this lesson's assignment in Canvas, paste, and Submit.</li></ol>
+      <button type="button" class="bd-btn" id="gather">Gather my work</button> <button type="button" class="bd-btn ghost" id="copy">Copy</button> <button type="button" class="bd-btn ghost" id="print">Print or save as PDF</button>
+      <textarea class="bd-w" id="gathered" readonly aria-label="Your gathered work" style="margin-top:10px;min-height:140px"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="bd-next">
+    <h2><span class="n">COMING UP NEXT</span> Lesson 5.11.02 &#183; Angles and Lines</h2>
+    <div class="bd-card"><p style="margin:0">Galileo hangs a plumb line from the tower: a string with a weight that hangs straight down. You will measure the angles it makes with the ground and find out what the angles along a straight line add up to.</p></div>
+  </section>
 </div>
-<div class="fluency-box" data-timed="false">
-<div class="fluency-head">
-<div class="fluency-head-icon">✍️</div>
-<div><div class="fluency-head-label">FLUENCY WARM-UP</div><div class="fluency-head-title">Estimating Fraction Sums</div></div>
+</main>
+  <footer class="bd-foot"><details><summary>Picture credits and sources</summary>
+    <b>Pictures</b> (all public domain, CC0 or free of known copyright restrictions, from Wikimedia Commons):
+    <ul>
+      <li><i>Campanile, Pisa</i>, photograph by the Alinari Brothers, about the 1850s (public domain)</li>
+      <li><i>Portrait of Galileo Galilei</i>, Justus Sustermans, 1636 &#183; Royal Museums Greenwich (public domain). This is how Galileo looked when he was old. In this unit&#8217;s story he is about 26.</li>
+      <li><i>La tour pench&#233;e</i>, from <i>Voyage en Italie en 1822</i>, Jean-Baptiste Isabey &#183; Cleveland Museum of Art (CC0)</li>
+      <li>Book pages: <i>Campanile di Pisa in elevazione e spaccato</i> (Library of Congress, public domain); W. H. Goodyear&#8217;s measured plan of the tower, 1910 (Brooklyn Museum, no known restrictions); the tower and cathedral, photograph about 1860&#8211;80, and <i>Campanile di Pisa dalla parte orientale</i>, print about 1831&#8211;54 (Rijksmuseum, CC0)</li>
+      <li>Work on the bell tower began in 1173, and it began to lean once the third story was built. The bell chamber was added about 1372. Who designed it is not known for certain. Galileo was born in Pisa in 1564 and taught mathematics at the University of Pisa from 1589 to 1592; this unit&#8217;s story is set around 1590. Marco, Lucia and Piero are made up, and the angles in this lesson are made up for practice. The lean in the build-site drawing is drawn larger than it really is so you can see it; it is not a measurement.</li>
+    </ul>
+    Aligned to Dimensions Math 5B, Chapter 11, Lesson 1.
+  </details></footer>
 </div>
-<div class="fluency-body">
-<p class="fluency-instructions">Warm up your fact fluency before today’s lesson. Work through these, then check your answers.</p>
-<div class="fluency-grid" id="fluencyGrid">
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">4</span><span class="vf-den">5</span></span> + <span class="vfrac"><span class="vf-num">7</span><span class="vf-den">8</span></span> (about 1, about 1.5, or about 2?)</span><input autocomplete="off" class="fluency-input" data-answer="about 2" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">8</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">10</span></span> (about 0, about 1/2, or about 1?)</span><input autocomplete="off" class="fluency-input" data-answer="about 0" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">5</span><span class="vf-den">6</span></span> + <span class="vfrac"><span class="vf-num">5</span><span class="vf-den">8</span></span> (about 1, about 1.5, or about 2?)</span><input autocomplete="off" class="fluency-input" data-answer="about 1.5" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">3</span><span class="vf-den">5</span></span> + <span class="vfrac"><span class="vf-num">7</span><span class="vf-den">8</span></span> (about 1, about 1.5, or about 2?)</span><input autocomplete="off" class="fluency-input" data-answer="about 1.5" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">9</span><span class="vf-den">10</span></span> + <span class="vfrac"><span class="vf-num">11</span><span class="vf-den">12</span></span> (about 1, about 1.5, or about 2?)</span><input autocomplete="off" class="fluency-input" data-answer="about 2" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">6</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">5</span></span> (about 0, about 1/2, or about 1?)</span><input autocomplete="off" class="fluency-input" data-answer="about 0" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">3</span><span class="vf-den">8</span></span> + <span class="vfrac"><span class="vf-num">4</span><span class="vf-den">9</span></span> (about 0, about 1/2, or about 1?)</span><input autocomplete="off" class="fluency-input" data-answer="about 1" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">7</span><span class="vf-den">8</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">10</span></span> (about 1/2, about 1, or about 1.5?)</span><input autocomplete="off" class="fluency-input" data-answer="about 1" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">5</span><span class="vf-den">9</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">2</span></span> (about 1/2, about 1, or about 1.5?)</span><input autocomplete="off" class="fluency-input" data-answer="about 1" inputmode="text" type="text"/></div>
-<div class="fluency-item"><span class="fluency-q">Estimate <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">12</span></span> + <span class="vfrac"><span class="vf-num">1</span><span class="vf-den">10</span></span> (about 0, about 1/2, or about 1?)</span><input autocomplete="off" class="fluency-input" data-answer="about 0" inputmode="text" type="text"/></div>
-</div>
-<button class="fluency-check-btn" id="fluencyCheckBtn" onclick="fluencyCheck()">Check My Answers</button>
-<div class="fluency-result" id="fluencyResult"></div>
-</div>
-<textarea class="journal-box" data-label="Fluency Warm-Up (Estimating Fraction Sums)" id="fluencyJournal" readonly="" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"></textarea>
-</div>
-<div class="activity bl-yellow"><div class="activity-head"><div class="activity-num" style="background:#F5C518;color:#0E1C42;">🤔</div><div><div class="activity-title">Think About It</div><div class="activity-sub">Notice first. Then predict.</div></div></div><div class="activity-body"><div class="callout callout-think"><span class="callout-icon">🧠</span><p>Look at an angle like a door opening. What changes when the door opens wider?</p></div><div class="visual-equation">∠ = ?°</div><div class="notice-wonder-grid"><div class="notice-wonder-box"><h4>🔍 I Notice…</h4><textarea class="journal-box" data-label="Warm-Up — Notice" id="notice" oninput="autoSave(this,'dot-notice')"></textarea></div><div class="notice-wonder-box"><h4>❓ I Wonder…</h4><textarea class="journal-box" data-label="Warm-Up — Wonder" id="wonder" oninput="autoSave(this,'dot-wonder')"></textarea></div></div><p><strong>Guess first:</strong> Will a wider opening have a larger or smaller angle measure?</p><div class="strategy-chip-row"><button class="strategy-chip" onclick="markStrategy(this)">The answer will be larger.</button><button class="strategy-chip" onclick="markStrategy(this)">The answer will be smaller.</button><button class="strategy-chip" onclick="markStrategy(this)">The answer will stay close.</button></div><div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=protractor&amp;st=1" target="_blank" rel="noopener" title="Open the Protractor to build the angle and read its size."><span aria-hidden="true">🧮</span> Try the <b>Protractor</b> <span aria-hidden="true">↗</span></a></div><div class="journal-label">✏️ My prediction <span class="saved-dot" id="dot-predict"></span></div><textarea class="journal-box" data-label="Warm-Up — Prediction" id="prediction" oninput="autoSave(this,'dot-predict')"></textarea></div></div><div class="tab-next-wrap"><p class="tab-transition-voice">You warmed up your geometry thinking. Now build the new idea with a visual model.</p><button class="tab-next-btn" onclick="switchTab('learn')">Continue to 📐 Learn →</button></div></div><div class="tab-panel" id="tab-learn"><div class="vocab-section"><div class="vocab-section-head"><div class="vocab-section-icon">📚</div><div><div class="vocab-section-label">Daily Vocabulary</div><div class="vocab-section-title">Tap to Build Today’s Math Language</div></div></div><p class="vocab-section-directions">Tap each card to flip it. Read the word, then read the meaning. You will use these words in today’s models and explanations.</p><div class="vocab-grid"><div class="flip-card fc-color-1" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">📐</div><div class="fc-word">angle</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">angle</div><div class="fc-def">the opening between two rays that meet at a point</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-2" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">📍</div><div class="fc-word">vertex</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">vertex</div><div class="fc-def">the point where the rays meet</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-3" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">°</div><div class="fc-word">degree</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">degree</div><div class="fc-def">the unit used to measure angles</div><div class="fc-tap-back">tap to flip back</div></div></div></div><div class="flip-card fc-color-4" onclick="this.classList.toggle('flipped')" role="button" tabindex="0"><div class="flip-card-inner"><div class="flip-card-front"><div class="fc-emoji">🧭</div><div class="fc-word">protractor</div><div class="fc-tap">tap to flip</div></div><div class="flip-card-back"><div class="fc-word-back">protractor</div><div class="fc-def">a tool for measuring angles</div><div class="fc-tap-back">tap to flip back</div></div></div></div></div></div><div class="activity bl-bronze"><div class="activity-head"><div class="activity-num" style="background:#C8506B;">📐</div><div><div class="activity-title">Centerpiece: Real Protractor Alignment</div><div class="activity-sub">Line up the actual tool before reading the scale.</div></div></div><div class="activity-body"><div class="no-click-note">This model now shows a real semicircle protractor with tick marks and degree numbers. The angle is 62°. Use the three steps to see why the placement matters.</div><div class="real-protractor-stage"><svg aria-label="A real-style protractor aligned to a 62 degree angle" class="real-protractor-svg" role="img" viewbox="0 0 760 430"><defs><marker id="arrowHead" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L0,6 L9,3 z" fill="#7A88A8"></path></marker></defs><line class="angle-ray-base" x1="330" x2="655" y1="300" y2="300"></line><line class="angle-ray-open" x1="330" x2="483" y1="300" y2="17"></line><path class="angle-arc" d="M390 300 A60 60 0 0 0 358 247"></path><text fill="#0E1C42" font-size="18" font-weight="900" x="402" y="268">62°</text><circle cx="330" cy="300" fill="#0E1C42" r="9"></circle><text fill="#0E1C42" font-size="13" font-weight="900" x="315" y="325">vertex</text><g class="protractor-overlay" id="realProtractorOverlay"><path class="protractor-body" d="M115 300 A215 215 0 0 1 545 300 L330 300 Z"></path><path class="protractor-inner" d="M155 300 A175 175 0 0 1 505 300"></path><line class="protractor-zero" x1="330" x2="545" y1="300" y2="300"></line><circle cx="330" cy="300" fill="#2DB87A" r="8" stroke="#0E1C42" stroke-width="2"></circle><text class="protractor-num" x="330" y="320">center</text><line class="protractor-tick major" x1="140.0" x2="115.0" y1="300.0" y2="300.0"></line>
-<line class="protractor-tick" x1="132.8" x2="115.8" y1="282.7" y2="281.3"></line>
-<line class="protractor-tick major" x1="142.9" x2="118.3" y1="267.0" y2="262.7"></line>
-<line class="protractor-tick" x1="138.7" x2="122.3" y1="248.8" y2="244.4"></line>
-<line class="protractor-tick major" x1="151.5" x2="128.0" y1="235.0" y2="226.5"></line>
-<line class="protractor-tick" x1="150.6" x2="135.1" y1="216.3" y2="209.1"></line>
-<line class="protractor-tick major" x1="165.5" x2="143.8" y1="205.0" y2="192.5"></line>
-<line class="protractor-tick" x1="167.8" x2="153.9" y1="186.4" y2="176.7"></line>
-<line class="protractor-tick major" x1="184.5" x2="165.3" y1="177.9" y2="161.8"></line>
-<line class="protractor-tick" x1="190.0" x2="178.0" y1="160.0" y2="148.0"></line>
-<line class="protractor-tick major" x1="207.9" x2="191.8" y1="154.5" y2="135.3"></line>
-<line class="protractor-tick" x1="216.4" x2="206.7" y1="137.8" y2="123.9"></line>
-<line class="protractor-tick major" x1="235.0" x2="222.5" y1="135.5" y2="113.8"></line>
-<line class="protractor-tick" x1="246.3" x2="239.1" y1="120.6" y2="105.1"></line>
-<line class="protractor-tick major" x1="265.0" x2="256.5" y1="121.5" y2="98.0"></line>
-<line class="protractor-tick" x1="278.8" x2="274.4" y1="108.7" y2="92.3"></line>
-<line class="protractor-tick major" x1="297.0" x2="292.7" y1="112.9" y2="88.3"></line>
-<line class="protractor-tick" x1="312.7" x2="311.3" y1="102.8" y2="85.8"></line>
-<line class="protractor-tick major" x1="330.0" x2="330.0" y1="110.0" y2="85.0"></line>
-<line class="protractor-tick" x1="347.3" x2="348.7" y1="102.8" y2="85.8"></line>
-<line class="protractor-tick major" x1="363.0" x2="367.3" y1="112.9" y2="88.3"></line>
-<line class="protractor-tick" x1="381.2" x2="385.6" y1="108.7" y2="92.3"></line>
-<line class="protractor-tick major" x1="395.0" x2="403.5" y1="121.5" y2="98.0"></line>
-<line class="protractor-tick" x1="413.7" x2="420.9" y1="120.6" y2="105.1"></line>
-<line class="protractor-tick major" x1="425.0" x2="437.5" y1="135.5" y2="113.8"></line>
-<line class="protractor-tick" x1="443.6" x2="453.3" y1="137.8" y2="123.9"></line>
-<line class="protractor-tick major" x1="452.1" x2="468.2" y1="154.5" y2="135.3"></line>
-<line class="protractor-tick" x1="470.0" x2="482.0" y1="160.0" y2="148.0"></line>
-<line class="protractor-tick major" x1="475.5" x2="494.7" y1="177.9" y2="161.8"></line>
-<line class="protractor-tick" x1="492.2" x2="506.1" y1="186.4" y2="176.7"></line>
-<line class="protractor-tick major" x1="494.5" x2="516.2" y1="205.0" y2="192.5"></line>
-<line class="protractor-tick" x1="509.4" x2="524.9" y1="216.3" y2="209.1"></line>
-<line class="protractor-tick major" x1="508.5" x2="532.0" y1="235.0" y2="226.5"></line>
-<line class="protractor-tick" x1="521.3" x2="537.7" y1="248.8" y2="244.4"></line>
-<line class="protractor-tick major" x1="517.1" x2="541.7" y1="267.0" y2="262.7"></line>
-<line class="protractor-tick" x1="527.2" x2="544.2" y1="282.7" y2="281.3"></line>
-<line class="protractor-tick major" x1="520.0" x2="545.0" y1="300.0" y2="300.0"></line>
-<text class="protractor-num" x="158.0" y="304.0">0</text>
-<text class="protractor-num" x="160.6" y="274.1">10</text>
-<text class="protractor-num" x="168.4" y="245.2">20</text>
-<text class="protractor-num" x="181.0" y="218.0">30</text>
-<text class="protractor-num" x="198.2" y="193.4">40</text>
-<text class="protractor-num" x="219.4" y="172.2">50</text>
-<text class="protractor-num" x="244.0" y="155.0">60</text>
-<text class="protractor-num" x="271.2" y="142.4">70</text>
-<text class="protractor-num" x="300.1" y="134.6">80</text>
-<text class="protractor-num" x="330.0" y="132.0">90</text>
-<text class="protractor-num" x="359.9" y="134.6">100</text>
-<text class="protractor-num" x="388.8" y="142.4">110</text>
-<text class="protractor-num" x="416.0" y="155.0">120</text>
-<text class="protractor-num" x="440.6" y="172.2">130</text>
-<text class="protractor-num" x="461.8" y="193.4">140</text>
-<text class="protractor-num" x="479.0" y="218.0">150</text>
-<text class="protractor-num" x="491.6" y="245.2">160</text>
-<text class="protractor-num" x="499.4" y="274.1">170</text>
-<text class="protractor-num" x="502.0" y="304.0">180</text><line class="protractor-read-line" stroke="#C8506B" stroke-dasharray="7 6" stroke-width="3" x1="330" x2="483" y1="300" y2="17"></line><text class="protractor-num protractor-read-line" fill="#C8506B" x="500" y="36">read here</text></g></svg></div><div class="pro-step-panel"><div class="pro-step-card" id="realProStep1">1. Center dot on vertex</div><div class="pro-step-card" id="realProStep2">2. Zero line on one ray</div><div class="pro-step-card" id="realProStep3">3. Other ray crosses 62°</div></div><div class="geo-toolbar"><button class="green-btn" onclick="realProStep(1)">1. Match center</button><button class="green-btn" onclick="realProStep(2)">2. Match zero line</button><button class="check-btn" onclick="realProStep(3)">3. Read the scale</button><button class="orange-btn" onclick="realProReset()">Reset</button></div><div class="pro-readout" id="realProReadout">Measured angle: 62°</div><div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=geoboard&amp;st=1" target="_blank" rel="noopener" title="Open the Geoboard to stretch bands into shapes and check the sides."><span aria-hidden="true">🧮</span> Try the <b>Geoboard</b> <span aria-hidden="true">↗</span></a></div><div class="journal-label">✏️ Why do the center dot and zero line have to be aligned before the degree number makes sense? <span class="saved-dot" id="dot-model"></span></div><textarea class="journal-box" data-label="Learn — Real protractor alignment" id="modelExplain" oninput="autoSave(this,'dot-model')"></textarea></div></div><div class="key-concept"><div class="key-concept-label">📐 What You Just Saw</div><p><strong>A protractor has to match the angle before the number means anything.</strong> Center on vertex. Baseline on one ray. Then read where the other ray crosses the scale.</p></div><div class="activity bl-violet"><div class="activity-head"><div class="activity-num" style="background:#6B3FA0;">👥</div><div><div class="activity-title">Math Crew — What Do They Think?</div><div class="activity-sub">Four ways to think about the same model.</div></div></div><div class="activity-body"><div class="bubble-row"><div class="bubble atlas"><div class="bubble-avatar">A</div><div><div class="bubble-name">Atlas — pattern spotter</div><div class="bubble-text">“I line up the tool before I try to read any number.”</div></div></div><div class="bubble felix"><div class="bubble-avatar">F</div><div><div class="bubble-name">Felix — method tester</div><div class="bubble-text">“I check that the angle is acute, so the answer should be less than 90°.”</div></div></div></div><div class="bubble-row"><div class="bubble hazel"><div class="bubble-avatar">H</div><div><div class="bubble-name">Hazel — visual thinker</div><div class="bubble-text">“I picture the angle as an opening. Wider opening, bigger degree measure.”</div></div></div><div class="bubble cora"><div class="bubble-avatar">C</div><div><div class="bubble-name">Cora — precise explainer</div><div class="bubble-text">“The degree measure describes the size of the turn from one ray to the other.”</div></div></div></div></div></div><div class="tab-next-wrap"><p class="tab-transition-voice">You saw the model and named the math. Now try a few carefully chosen problems.</p><button class="tab-next-btn" onclick="switchTab('assignment')">Continue to 🌟 Show What You Know →</button></div></div><div class="tab-panel" id="tab-assignment"><div class="activity bl-navy"><div class="activity-head"><div class="activity-num" style="background:#0E1C42;">📬</div><div><div class="activity-title">Show What You Know</div><div class="activity-sub">Two focused checks.</div></div></div><div class="activity-body"><div class="q-block"><p class="q-text"><span class="q-num">1</span>Describe the two alignment steps you must do before reading a protractor.</p><textarea class="journal-box" data-label="Show What You Know — Protractor alignment" id="swyk1" oninput="autoSave(this,'dot-s1')"></textarea></div><div class="q-block"><p class="q-text"><span class="q-num">2</span>An angle looks like it is about 120°. Is it acute, right, or obtuse? How do you know?</p><textarea class="journal-box" data-label="Show What You Know — Angle type by measure" id="swyk2" oninput="autoSave(this,'dot-s2')"></textarea></div><div class="activity bl-slate" style="margin-top:18px;border-left-color:#55C8E8;"><div class="activity-head"><div class="activity-num" style="background:#55C8E8;color:#0E1C42;">🗺️</div><div><div class="activity-title">Connection Forward: What Comes Next</div><div class="activity-sub">Keep the model in your toolkit.</div></div></div><div class="activity-body"><p>Next you will use angle measurements to discover relationships made by intersecting lines.</p></div></div><div class="gathered-box"><div class="gathered-head"><div class="gathered-head-icon">📋</div><div><div class="gathered-head-label">Your Math Journal</div><div class="gathered-head-title">All Answers from Today</div></div></div><div class="gathered-body"><textarea class="gathered-output" id="gatheredOutput" readonly="">Click "Gather My Answers" to collect your work.</textarea><div class="gathered-actions"><button class="purple-btn" onclick="gatherAnswers()">📋 Gather My Answers</button><button class="green-btn" onclick="copyAnswers()">Copy All Answers</button><button class="check-btn" onclick="downloadJournal()">Download My Math Journal</button></div></div></div><div class="turn-in-card"><div class="turn-in-header"><div class="turn-in-header-icon">✅</div><div><div class="turn-in-header-label">Turn-In Checklist</div><div class="turn-in-header-title">Ready to Submit?</div></div></div><div class="turn-in-body"><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I completed the Show What You Know checks.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I explained my thinking with place-value words.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I reviewed my gathered Math Journal answers.</span></div></div></div></div></div></div><div class="footer"><div class="footer-main">🏫 <span>Optima Academy Online</span></div><div class="footer-sub">Math · Grade 5 · 5.11.01</div><div class="footer-standards">FL: MA.4.GR.1.2, MTR.2.1, MTR.5.1 &middot; TX: 5.5.A</div>
-<div class="footer-copy">© 2025 Optima Academy Online</div></div></div><canvas id="confettiCanvas"></canvas><script>
-const STORE_PREFIX=document.body.dataset.lessonKey||'g5-unit10';
-function showPageFeedback(message,type){var panel=document.querySelector('.tab-panel.active')||document.querySelector('.page-wrap')||document.body;var box=panel.querySelector(':scope > .page-feedback');if(!box){box=document.createElement('div');box.className='page-feedback';panel.insertBefore(box,panel.firstChild);}box.className='page-feedback show '+(type||'warn');box.innerHTML=message;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function switchTab(tab){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.tab===tab){b.classList.add('active');b.classList.add('visited')}});updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
-function updateProgress(){const tabs=['warmup','learn','assignment'];let active=[...document.querySelectorAll('.tab-btn')].findIndex(b=>b.classList.contains('active'));let pct=Math.round(((active+1)/tabs.length)*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressPct').textContent=pct+'%'}
-function autoSave(el,dotId){localStorage.setItem(STORE_PREFIX+'-'+el.id,el.value);let dot=document.getElementById(dotId);if(dot){dot.classList.add('saved');setTimeout(()=>dot.classList.remove('saved'),900)}updateProgress()}
-function restoreJournals(){document.querySelectorAll('textarea[data-label],input[data-label],select[data-label]').forEach(t=>{let v=localStorage.getItem(STORE_PREFIX+'-'+t.id);if(v!==null)t.value=v})}
-function gatherAnswers(){let out=document.querySelector('.header-title').innerText+'\n\n';document.querySelectorAll('textarea[data-label],input[data-label],select[data-label]').forEach(t=>{out+=t.dataset.label+'\n'+(t.value.trim()||'[No answer yet]')+'\n\n'});document.getElementById('gatheredOutput').value=out}
-function copyAnswers(){gatherAnswers();navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('gatheredOutput').value);showPageFeedback('Your answers were copied.','good')}
-function downloadJournal(){gatherAnswers();let text=document.getElementById('gatheredOutput').value;let blob=new Blob([text],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(STORE_PREFIX+'-journal.txt');a.click();URL.revokeObjectURL(a.href)}
-function toggleCheck(item){item.classList.toggle('checked');const check=item.querySelector('.turn-in-check');if(check)check.textContent=item.classList.contains('checked')?'✓':'';const items=[...document.querySelectorAll('.turn-in-item')];const allChecked=items.length>0&&items.every(x=>x.classList.contains('checked'));if(allChecked&&!window._turnInConfettiFired){window._turnInConfettiFired=true;fireConfetti()}if(!allChecked){window._turnInConfettiFired=false}}
-function markStrategy(btn){btn.classList.toggle('selected')}
-function showBranch(id,type,msg){let el=document.getElementById(id);if(!el)return;el.className='reveal-box show '+(type==='retry'?'feedback-retry':'');el.innerHTML=msg;if(type!=='retry')fireConfetti(40)}
-function fireConfetti(){var canvas=document.getElementById('confettiCanvas');if(!canvas)return;var ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;var particles=[];var colors=['#55C8E8','#D4943A','#2DB87A','#F5C518','#E07B39'];var emojis=['✖️','➖','➗','🟰','➕','🧠','🤔','🧮'];for(var i=0;i<90;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,r:Math.random()*6+3,c:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-.5)*4,vy:Math.random()*3+2,rot:Math.random()*360,rv:(Math.random()-.5)*8,type:'rect'})}for(var j=0;j<12;j++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,emoji:emojis[Math.floor(Math.random()*emojis.length)],size:Math.random()*14+24,vx:(Math.random()-.5)*3,vy:Math.random()*2.5+1.5,rot:Math.random()*360,rv:(Math.random()-.5)*5,type:'emoji'})}var frames=0;function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(function(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);if(p.type==='emoji'){ctx.font=p.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.emoji,0,0)}else{ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r)}ctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.vy+=0.04});frames++;if(frames<180){requestAnimationFrame(animate)}else{ctx.clearRect(0,0,canvas.width,canvas.height)}}animate()}
-window.addEventListener('DOMContentLoaded',()=>{restoreJournals();updateProgress();if(typeof initLesson==='function')initLesson()});
 
-function alignProtractor(){document.getElementById('protractor').classList.add('aligned');document.getElementById('angleRead').textContent='Aligned';}function readAngle(){document.getElementById('angleRead').textContent='55°';let f=document.getElementById('angleFb');f.classList.add('show');f.innerHTML='<strong>Measured angle: 55°.</strong> The angle is acute because it is less than 90°.';fireConfetti()}function resetAngle(){document.getElementById('protractor').classList.remove('aligned');document.getElementById('angleRead').textContent='Not measured yet';document.getElementById('angleFb').classList.remove('show')}
-function proStepOne(){document.getElementById('proTool').classList.add('step1');document.getElementById('proCheck1').classList.add('good');document.getElementById('proFb').className='reveal-box show';document.getElementById('proFb').innerHTML='<strong>Good first move.</strong> The blue center dot is now sitting on the yellow vertex.';}
-function proStepTwo(){var tool=document.getElementById('proTool');tool.classList.add('step1','step2');document.getElementById('proCheck1').classList.add('good');document.getElementById('proCheck2').classList.add('good');document.getElementById('proFb').className='reveal-box show';document.getElementById('proFb').innerHTML='<strong>Now the baseline is aligned.</strong> The flat 0° line is sitting on the bottom ray.';}
-function proRead(){var tool=document.getElementById('proTool');if(!tool.classList.contains('step2')){document.getElementById('proFb').className='reveal-box show';document.getElementById('proFb').innerHTML='<strong>Not yet.</strong> Place the center and baseline before reading the number.';return;}document.getElementById('proReadLine').classList.add('on');document.getElementById('proDegreeRead').classList.add('show');document.getElementById('proCheck3').classList.add('good');document.getElementById('proFb').className='reveal-box show';document.getElementById('proFb').innerHTML='<strong>Measured angle: 62°.</strong> The second ray crosses the scale near 62 degrees, so this is an acute angle.';}
-function proReset(){['proCheck1','proCheck2','proCheck3'].forEach(id=>document.getElementById(id).classList.remove('good'));document.getElementById('proTool').className='pro-tool';document.getElementById('proReadLine').classList.remove('on');document.getElementById('proDegreeRead').classList.remove('show');document.getElementById('proFb').className='reveal-box';document.getElementById('proFb').innerHTML='';}
-
-
-function realProStep(n){
-  var overlay=document.getElementById('realProtractorOverlay');
-  if(!overlay)return;
-  overlay.classList.remove('step1','step2','step3');
-  if(n>=1) overlay.classList.add('step1');
-  if(n>=2) overlay.classList.add('step2');
-  if(n>=3) overlay.classList.add('step3');
-  for(var i=1;i<=3;i++){var c=document.getElementById('realProStep'+i); if(c){c.classList.toggle('on',i<=n)}}
-  var r=document.getElementById('realProReadout'); if(r){r.classList.toggle('show',n>=3)}
-}
-function realProReset(){
-  var overlay=document.getElementById('realProtractorOverlay');
-  if(overlay) overlay.classList.remove('step1','step2','step3');
-  for(var i=1;i<=3;i++){var c=document.getElementById('realProStep'+i); if(c)c.classList.remove('on')}
-  var r=document.getElementById('realProReadout'); if(r)r.classList.remove('show');
-}
-</script>
-<script id="fluencyScript">
-(function(){
-var FLUENCY_TIMED = false;
-var FLUENCY_TITLE = "Estimating Fraction Sums";
-var FLUENCY_SECONDS = 60;
-var fluencyInterval = null;
-var fluencySecondsLeft = FLUENCY_SECONDS;
-
-function fluencyFmt(s){
-  if(s < 60) return s + 's';
-  var m = Math.floor(s/60), r = s%60;
-  return r === 0 ? (m + 'm') : (m + 'm ' + r + 's');
-}
-
-window.fluencyStart = function(){
-  if(!FLUENCY_TIMED) return;
-  var grid = document.getElementById('fluencyGrid');
-  if(!grid) return;
-  grid.querySelectorAll('.fluency-input').forEach(function(i){ i.disabled = false; });
-  var btn = document.getElementById('fluencyStartBtn');
-  if(btn){ btn.disabled = true; btn.textContent = 'Timer Running\u2026'; }
-  var checkBtn = document.getElementById('fluencyCheckBtn');
-  if(checkBtn) checkBtn.disabled = false;
-  fluencySecondsLeft = FLUENCY_SECONDS;
-  fluencyUpdateDisplay();
-  fluencyInterval = setInterval(function(){
-    fluencySecondsLeft--;
-    fluencyUpdateDisplay();
-    if(fluencySecondsLeft <= 0){
-      clearInterval(fluencyInterval);
-      grid.querySelectorAll('.fluency-input').forEach(function(i){ i.disabled = true; });
-      window.fluencyCheck();
-    }
-  }, 1000);
+<script>
+window.BD_IMG = { face: 'images/builders/galileo-face.webp', full: 'images/builders/galileo-full.webp', walk: 'images/builders/galileo-block.webp' };
+window.BD_CFG = {
+  key: 'g5bd-5-11-01', unit: 11, day: 1,
+  jobs: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 'j8'],
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you thought the edge rises 34&#176;', b: 'you thought the edge rises 146&#176;', c: 'you thought the edge rises about 90&#176;, like a square corner', ns: '' };
+    return (p && p !== 'ns' ? 'Before you measured, ' + map[p] + '. ' : '') + 'With the center hole on the vertex and the flat bottom on the outer 0, the edge crosses the outer scale at <b>34&#176;</b>. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '146 is on the inner scale at the same spot, but the inner numbers start at the other end of the protractor, where no edge lies. The step is much smaller than a square corner, so its angle must be less than 90&#176;.' : p === 'c' ? 'A square corner would be a wall, not a step. The edge leans well under a square corner, so it is less than 90&#176;.' : 'The step leans well under a square corner, so its angle is less than 90&#176;.'); } }
 };
-
-function fluencyUpdateDisplay(){
-  var el = document.getElementById('fluencyTimerDisplay');
-  if(el) el.textContent = fluencyFmt(fluencySecondsLeft);
-}
-
-function fluencyNormalize(s){
-  return (s||'').trim().toLowerCase().replace(/,/g,'').replace(/\s+/g,' ');
-}
-
-window.fluencyCheck = function(){
-  if(fluencyInterval){ clearInterval(fluencyInterval); fluencyInterval = null; }
-  var items = document.querySelectorAll('#fluencyGrid .fluency-item');
-  var correct = 0, attempted = 0, total = items.length;
-  var lines = [];
-  items.forEach(function(item){
-    var input = item.querySelector('.fluency-input');
-    var qText = item.querySelector('.fluency-q').textContent;
-    var given = (input.value || '').trim();
-    var ans = input.dataset.answer;
-    var ok = given !== '' && fluencyNormalize(given) === fluencyNormalize(ans);
-    if(given !== '') attempted++;
-    item.classList.remove('fluency-correct','fluency-wrong');
-    if(ok){ correct++; item.classList.add('fluency-correct'); }
-    else if(given !== ''){ item.classList.add('fluency-wrong'); }
-    lines.push(qText + '  answer: ' + ans + '   [answered: ' + (given || 'blank') + ']' + (ok ? ' \u2713' : (given ? ' \u2717' : '')));
+window.BD_INIT = [function () {
+  var IMG = { tower: 'images/builders/g5d-alinari-campanile.jpg', old: 'images/builders/g5d-galileo-portrait-wide.jpg' };
+  var siteSvg = '<svg class="sitesvg" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"></svg>';
+  /* the end of a stair step: flat bottom and a slanted edge rising 34 degrees (drawn, not to be measured here) */
+  var stoneSvg = '<svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">' +
+    '<rect width="1000" height="440" fill="#efe6d2"/><path d="M0 372 H1000" stroke="#c9b48a" stroke-width="3"/>' +
+    '<g transform="translate(-150 0)"><path d="M250 360 L850 360 L850 112 L617.7 112 Z" fill="#d9c7a0" stroke="#8a7350" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M300 352 H840 M420 300 H840 M520 240 H840 M600 180 H840" stroke="#bfa97c" stroke-width="2" opacity=".7"/>' +
+    '<path d="M250 360 H900" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><path d="M250 360 L691.2 62.4" stroke="#14213D" stroke-width="6" stroke-linecap="round"/>' +
+    '<circle cx="250" cy="360" r="11" fill="#C7922C"/></g>' +
+    '<text x="250" y="404" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="30" fill="#5a4630">flat bottom</text>' +
+    '<text x="150" y="170" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="30" fill="#5a4630" transform="rotate(-34 270 200)">slanted edge</text></svg>';
+  BD.Win(document.getElementById('win1'), {
+    id: 'w1', title: 'Pisa, Day 1', tag: 'Window 1 of 2',
+    teaser: 'Press play. A new tower, and a new guide.',
+    scenes: [
+      { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The tower and the square, day 1 (illustration)' },
+      { id: 'tower', img: IMG.tower, ar: 1200 / 1612, cap: 'The Leaning Tower of Pisa &#183; photograph by the Alinari brothers, about the 1850s (public domain)' },
+      { id: 'old', img: IMG.old, ar: 1600 / 700, cap: 'Galileo when he was old &#183; Justus Sustermans, 1636 (public domain)' },
+      { id: 'stone', img: '', ar: 1000 / 440, svg: stoneSvg, cap: 'The end of a stair step (illustration)' }
+    ],
+    lines: [
+      { scene: 'site', audio: 'audio/builders/galileo-01-w1-01.mp3', cam: [0, 0, 1], say: 'Builder, I am Galileo. I was born here in Pisa, and I teach mathematics at the university, a short walk from this tower.' },
+      { scene: 'tower', audio: 'audio/builders/galileo-01-w1-02.mp3', cam: [0, 0, 1], say: 'I did not build this tower. Builders worked on it for about two hundred years, long before I was born. It started to lean when only three stories stood.',
+        hot: [{ x: 0.5, y: 0.5, label: 'The tipped stories', close: { img: IMG.tower, fit: '260%', pos: '50% 55%', title: 'Why it leans', text: 'Every story is tipped the same way. The ground under the tower is soft clay and sand, and one side sank when only three stories stood. The builders kept going, so all the stories above lean too.', credit: 'Detail, the Alinari brothers&#8217; photograph, about the 1850s (public domain)' } }] },
+      { scene: 'old', audio: 'audio/builders/galileo-01-w1-03.mp3', cam: [0, 0, 1], say: 'This is how I will look when I am old. Today I am a young math teacher, and my work is measuring. Angles tell us how things stand and lean.' },
+      { scene: 'site', audio: 'audio/builders/galileo-01-w1-04.mp3', cam: [0, 0, 1], say: 'For eight days, you and I will measure this tower, angle by angle. Today Piero the stonecutter cuts a new stair step, and it must match the old ones.' },
+      { scene: 'stone', audio: 'audio/builders/galileo-01-w1-05.mp3', cam: [0, 0, 1], say: 'Look at the end of an old step. Its slanted edge rises from its flat bottom. How many degrees does it rise?',
+        tags: [{ x: 0.2, y: 0.72, text: '? &#176;' }],
+        choice: { prompt: 'The edge rises:', opts: [{ id: 'a', text: '34&#176;' }, { id: 'b', text: '146&#176;' }, { id: 'c', text: 'about 90&#176;' }, { id: 'ns', text: 'I&#8217;m not sure yet' }] } },
+      { scene: 'stone', audio: 'audio/builders/galileo-01-w1-06.mp3', cam: [0, 0, 1], say: 'Put the protractor&#8217;s center hole on the corner, where the edge meets the bottom. Turn it until the bottom lies on 0. Then read the scale that starts at that 0. Begin.',
+        task: { text: 'Measure how many degrees the step&#8217;s edge rises.' } }
+    ]
   });
-  var pct = total ? Math.round((correct/total)*100) : 0;
-  var timeStr = FLUENCY_TIMED ? (' in ' + fluencyFmt(FLUENCY_SECONDS - fluencySecondsLeft)) : '';
-  var summary = 'Fluency Warm-Up \u2014 ' + FLUENCY_TITLE + '\n' + correct + ' / ' + total + ' correct (' + pct + '%)' + timeStr + '\n\n' + lines.join('\n');
-  var j = document.getElementById('fluencyJournal');
-  if(j) j.value = summary;
-  var resEl = document.getElementById('fluencyResult');
-  if(resEl) resEl.innerHTML = correct + ' / ' + total + ' correct (' + pct + '%)' + timeStr;
-  var checkBtn = document.getElementById('fluencyCheckBtn');
-  if(checkBtn) checkBtn.disabled = true;
-  var startBtn = document.getElementById('fluencyStartBtn');
-  if(startBtn) startBtn.textContent = 'Done';
-};
-})();
+  BD.Win(document.getElementById('win3'), {
+    id: 'w3', title: 'Pisa, end of Day 1', tag: 'Window 2 of 2',
+    teaser: 'Press play. Galileo checks the day&#8217;s measures.',
+    scenes: [ { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The tower and the square, end of day 1 (illustration)' } ],
+    lines: [
+      { scene: 'site', audio: 'audio/builders/galileo-01-w3-01.mp3', cam: [0, 0, 1], say: 'Today you measured a stair step, a door stone and the stones of the base. Piero can cut every one to match.' },
+      { scene: 'site', audio: 'audio/builders/galileo-01-w3-02.mp3', cam: [0.15, 0.25, 1.3], say: 'Each time, the center hole went on the corner and one ray went on 0. Read the other scale, and Piero cuts a stone too wide or too narrow, and it leaves a gap.' },
+      { scene: 'site', audio: 'audio/builders/galileo-01-w3-03.mp3', cam: [0, 0, 1], say: 'Tomorrow I hang a plumb line from the tower, and we measure angles along a straight line. Thank you, builder.',
+        task: { text: 'Drive the four pegs along the base to finish Day 1.' } }
+    ]
+  });
+  var s = document.querySelector('#win1 .sitesvg'); BD.drawSite(s, 1, { id: 'win', static: true, stakes: true, drawCords: true });
+  s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  var s3 = document.querySelector('#win3 .sitesvg'); BD.drawSite(s3, 1, { id: 'win3s', static: true, stakes: true, drawCords: true });
+  s3.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  BD.Museum(document.getElementById('museum'), {
+    id: 'mus111', img: 'images/builders/g5d-isabey-1822.jpg', alt: 'A drawing of the Leaning Tower of Pisa beside the round end of the cathedral, with a crowd of people walking in the square in front of it. The tower tips clearly to the right.',
+    title: 'The leaning tower, 1822', meta: 'La tour pench&#233;e, from Voyage en Italie en 1822, Jean-Baptiste Isabey &#183; Cleveland Museum of Art, CC0',
+    intro: 'Jean-Baptiste Isabey drew the tower on a trip to Italy in 1822, more than two hundred years after Galileo. Move the magnifier over the drawing. Can you find all four?',
+    finds: [
+      { x: 0.67, y: 0.33, name: 'The bell chamber', say: 'The narrow top story holds the bells. It was added last, about two hundred years after the first stones were laid.' },
+      { x: 0.64, y: 0.69, name: 'The ground floor', say: 'The bottom story, a ring of tall arches. Its stones sit on soft ground, and that is where the lean began.' },
+      { x: 0.13, y: 0.62, name: 'The cathedral', say: 'The round end of Pisa Cathedral. The tower is its bell tower, so the bells call people to this church.' },
+      { x: 0.42, y: 0.78, name: 'People in the square', say: 'Visitors stroll in the square. Even in 1822, people came from far away to see a tower that leans.' }],
+    done: 'You found them all! The tower leans, but every stone in it was cut to an angle someone measured.'
+  });
+  BD.helper([
+    { sel: '.bd-head', say: 'Welcome to Pisa, builder. Start with the window.', ask: [{ q: 'What is today&#8217;s job?', a: 'Measure the angles on the tower&#8217;s stones with a protractor, so Piero can cut new stones to match.' }] },
+    { sel: '#w1', say: 'Press play. Tap the glowing ring on the tower.', ask: [{ q: 'Did Galileo build the tower?', a: 'No. Builders worked on it for about two hundred years before he was born. Galileo measures it.' }] },
+    { sel: '#j1', say: 'Drag the protractor so its center hole sits on the gold vertex first.', ask: [{ q: 'Which numbers do I read?', a: 'The flat bottom lies on the 0 on the right. The outer numbers start at that 0, so read the outer numbers.' }] },
+    { sel: '#museum', say: 'Move the magnifier slowly. Find the bell chamber first.', ask: [] },
+    { sel: '#learn', say: 'Watch Claire measure two stones: one opens right, one opens left.', ask: [{ q: 'How do I know which scale to read?', a: 'Look at which end of the flat edge has the 0 that sits on the ray. The right end starts the outer numbers. The left end starts the inner numbers.' }] },
+    { sel: '#j2', say: 'The first edge points left. Use the 0 on the left.', ask: [{ q: 'The angle is tipped. Does that change anything?', a: 'No. Turn the protractor with the angle until the first edge lies on 0, then read as usual.' }] },
+    { sel: '#j3', say: 'Marco read the outer numbers. Which 0 is on his ray?', ask: [{ q: 'How can I tell Marco is wrong?', a: 'The ledge corner is smaller than a square corner, so it must be less than 90&#176;. 139 is more than 90.' }] },
+    { sel: '#j4', say: 'Measure both stones. Then compare the degrees, not the edges.', ask: [{ q: 'Why does the length not matter?', a: 'An angle measures how far apart the edges open at the vertex. Longer edges just reach farther at the same opening.' }] },
+    { sel: '#j5', say: 'Turn Piero&#8217;s protractor until his edge lies on 0.', ask: [{ q: 'What if I can&#8217;t put the edge on 0?', a: 'Then take away the extra degrees: read both edges and subtract. 73 &#8722; 10 = 63.' }] },
+    { sel: '#j6', say: 'Estimate first: wider or narrower than a square corner?', ask: [{ q: 'Is 87&#176; a right angle?', a: 'No. Only exactly 90&#176; is a right angle. 87&#176; is acute.' }] },
+    { sel: '#j7', say: 'Find the 0 on the edge first. Then pick the reading.', ask: [] },
+    { sel: '#j8', say: 'You have done all of this today. Take your time.', ask: [] },
+    { sel: '#w3', say: 'Press play. Galileo checks the day&#8217;s measures.', ask: [] },
+    { sel: '#bd-site', say: 'Drive the four pegs along the base.', ask: [{ q: 'What happens next?', a: 'Tomorrow Galileo hangs a plumb line from the tower, and you measure angles along a straight line.' }] }
+  ]);
+}];
 </script>
-<!-- Video Manifest Loader -->
+
+
+<script src="assets/builders/bd.js?v=86930ac3"></script>
+<script>
+/* Read aloud chip opens the Optima read-aloud player and starts it */
+(function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;
+c.addEventListener('click',function(){if(box.hidden){box.hidden=false;var p=document.getElementById('ora-play');if(p&&!p.disabled)p.click();}else{var s=document.getElementById('ora-stop');if(s&&!s.disabled)s.click();box.hidden=true;}c.setAttribute('aria-pressed',String(!box.hidden));});})();
+</script>
+<!-- Video Manifest Loader (welcome video slot g5math-11-01) -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   fetch('https://raw.githubusercontent.com/bbirchum1/optima-5th-math/main/video-manifest.json?v=' + Date.now())
@@ -561,54 +760,8 @@ document.addEventListener('DOMContentLoaded', function() {
     .catch(function(err) { console.warn('Video manifest load failed:', err); });
 });
 </script>
-<!-- OAO copy fix -->
-<script>
-(function(){
-  function say(text, ok){
-    var btn = document.querySelector('[onclick*="copyAnswers"]');
-    var box = document.getElementById('oaoCopyStatus');
-    if(!box){
-      box = document.createElement('p');
-      box.id = 'oaoCopyStatus';
-      box.setAttribute('role','status');
-      box.setAttribute('aria-live','polite');
-      box.style.cssText = 'margin:10px 0 0;padding:10px 14px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.5;';
-      var anchor = btn ? (btn.parentNode || btn) : document.getElementById('gatheredOutput');
-      if(anchor && anchor.parentNode){ anchor.parentNode.insertBefore(box, anchor.nextSibling); } else { document.body.appendChild(box); }
-    }
-    box.textContent = text;
-    box.style.background = ok ? '#E3F8ED' : '#FFF8E6';
-    box.style.border = ok ? '2px solid #B8E8CF' : '2px solid #F5E6C8';
-    box.style.color = '#0E1C42';
-  }
-  window.copyAnswers = function(){
-    var out = document.getElementById('gatheredOutput');
-    var text = '';
-    try { var r = gatherAnswers(); text = (typeof r === 'string' && r) ? r : ''; } catch(e) {}
-    if(!text && out) text = out.value || '';
-    if(out && !out.value && text) out.value = text;
-    function fallback(){
-      var ok = false;
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly','');
-        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
-        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch(e) { ok = false; }
-      if(ok){ say('Copied! Now paste your answers where your teacher asked you to turn them in.', true); }
-      else {
-        if(out){ out.focus(); out.select(); }
-        say('Your answers are highlighted in the box above. Press Ctrl + C (or Command + C on a Mac) to copy them.', false);
-      }
-    }
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){ say('Copied! Now paste your answers where your teacher asked you to turn them in.', true); }, fallback);
-    } else { fallback(); }
-  };
-})();
-</script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="https://optimaondemand.github.io/optima-4th-math/manipulatives/lesson-tools.js" defer></script>
-</body></html>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:32px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:21px;margin-left:12px}
+  #big{position:absolute;right:26px;top:14px;font-size:44px;font-weight:900;color:#1e7a4c;opacity:0;z-index:2}
+  #note{position:absolute;left:26px;top:62px;font-size:19px;font-weight:800;color:#1E6B45;z-index:2;max-width:520px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #recap{position:absolute;left:34px;right:34px;top:26px;bottom:22px;display:none;font-size:27px;font-weight:900;line-height:1.55;color:#0E1C42}
+  #recap li{opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Measuring Angles<small>LESSON 5.11.01 &middot; UNIT 11 &middot; THE LEANING TOWER OF PISA</small></div>
+<div id="gal"><img src="../../../images/builders/galileo-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="lead"></div><div id="big"></div><div id="note"></div>
+  <svg id="P" viewBox="0 0 860 470"></svg>
+  <ol id="recap"><li>Put the center hole on the vertex.</li><li>Turn the protractor until one ray lies on 0.</li><li>Read the scale that starts at that 0: 0 on the right &#8594; outer numbers, 0 on the left &#8594; inner numbers.</li><li>Check against a square corner: 57&#176; &lt; 90&#176;, acute. 129&#176; &gt; 90&#176;, obtuse.</li></ol>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:9.6,T:94.77,OUTRO:83.93};
+var $=function(s){return document.querySelector(s)};
+var VO='Galileo: Claire measures two stones. One angle opens to the right, one opens to the left. Watch which 0 she starts from.';
+var VC='Galileo: Center hole on the corner, one ray on 0, then read the scale that starts at that 0. Check it against a square corner. Your turn.';
+var CAPS=[[0,'A protractor has two scales.'],[2.76,'The outer numbers count up from 0 on the right.'],[6.44,'The inner numbers count up from 0 on the left.'],[10.16,'Here is the corner of a stair step.'],[12.72,'First, put the center hole on the vertex, where the two rays meet.'],[17.76,'Then turn the protractor until one ray lies on 0.'],[22.32,'This ray lies on the outer 0, so we read the outer scale.'],[27.0,'Follow the other ray to the scale: 50, then 7 small marks.'],[32.32,'The angle is 57 degrees.'],
+[35.2,'Now a wedge stone that opens to the left.'],[38.48,'Center hole on the vertex.'],[40.56,'Turn until the bottom ray lies on 0.'],[43.68,'This time that 0 belongs to the inner scale, so count up the inner numbers: the other ray crosses at 129.'],[52.4,'Not 51: 51 is on the outer scale, which starts on the other side.'],[57.92,'Check the size.'],[59.48,'This angle is wider than a square corner, so it must be more than 90 degrees, and 129 is.'],[67.04,'The first angle is smaller than a square corner, and 57 is less than 90. It checks.']];
+var NS='http://www.w3.org/2000/svg',S=$('#P'),R=280,V=[430,420];
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function pol(cx,cy,t,r){var q=t*Math.PI/180;return [cx+r*Math.cos(q),cy-r*Math.sin(q)]}
+function prot(cx,cy,th,hl){ // hl: {outer:bool glow, inner:bool glow, z0:'outer'|'inner'}
+  var g=E('g',{transform:'translate('+cx+' '+cy+') rotate('+(-th)+')'});
+  E('path',{d:'M'+(-R)+' 0 A'+R+' '+R+' 0 0 1 '+R+' 0Z',fill:'rgba(214,232,250,.85)',stroke:'#5b7fae','stroke-width':2.5},g);
+  if(hl&&hl.outer)E('path',{d:'M'+(R-46)+' 0 A'+(R-46)+' '+(R-46)+' 0 0 0 '+(-(R-46))+' 0',fill:'none',stroke:'#F2B705','stroke-width':26,opacity:.35},g);
+  if(hl&&hl.inner)E('path',{d:'M'+(R-76)+' 0 A'+(R-76)+' '+(R-76)+' 0 0 0 '+(-(R-76))+' 0',fill:'none',stroke:'#F2B705','stroke-width':22,opacity:.35},g);
+  for(var t=0;t<=180;t++){var big=t%10===0,mid=t%5===0,L=big?20:mid?13:7,a=pol(0,0,t,R),b=pol(0,0,t,R-L);E('path',{d:'M'+a+' L'+b,stroke:'#2b4d7a','stroke-width':big?1.8:1},g);
+    if(big){var po=pol(0,0,t,R-38),pi=pol(0,0,t,R-68);E('text',{x:po[0],y:po[1]+6,'text-anchor':'middle','font-size':18,'font-weight':900,fill:'#14213D',text:t},g);E('text',{x:pi[0],y:pi[1]+6,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#9a6a12',text:180-t},g);}}
+  E('circle',{cx:0,cy:0,r:10,fill:'rgba(255,255,255,.6)',stroke:hl&&hl.placed?'#1e7a4c':'#b03a2e','stroke-width':3},g);
+  if(hl&&hl.z0){var zp=hl.z0==='outer'?pol(0,0,0,R-38):pol(0,0,180,R-68);E('circle',{cx:zp[0],cy:zp[1]-1,r:17,fill:'none',stroke:'#1e7a4c','stroke-width':4},g);}
+  return g;
+}
+function angle(b1,b2,c){E('path',{d:'M'+V+' L'+pol(V[0],V[1],b1,R+40),stroke:'#14213D','stroke-width':5,'stroke-linecap':'round',opacity:.9});E('path',{d:'M'+V+' L'+pol(V[0],V[1],b2,R+40),stroke:'#14213D','stroke-width':5,'stroke-linecap':'round',opacity:.9});E('circle',{cx:V[0],cy:V[1],r:7,fill:'#C7922C'});}
+function arc(a0,a1,lab){var p0=pol(V[0],V[1],a0,80),p1=pol(V[0],V[1],a1,80),pm=pol(V[0],V[1],(a0+a1)/2,112);E('path',{d:'M'+p0+' A80 80 0 0 0 '+p1,fill:'none',stroke:'#1e7a4c','stroke-width':5});E('text',{x:pm[0],y:pm[1]+8,'text-anchor':'middle','font-size':26,'font-weight':900,fill:'#1e7a4c',text:lab});}
+function marker(th,t,outer,col){var p=pol(V[0],V[1],th+t,outer?R-38:R-68);E('circle',{cx:p[0],cy:p[1]-1,r:18,fill:'none',stroke:col||'#1e7a4c','stroke-width':4});}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#gal').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;S.innerHTML='';
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(c<0)line=VO;if(t>=TL.OUTRO)line=VC;$('#cap').textContent=line;
+  var showRecap=c>=67.04;$('#recap').style.display=showRecap?'block':'none';['#lead','#big','#note'].forEach(function(s){$(s).style.display=showRecap?'none':''});
+  if(showRecap){[].forEach.call(document.querySelectorAll('#recap li'),function(li,i){li.style.opacity=c>=67.04+i*0.8?1:0;});return;}
+  $('#big').style.opacity=0;$('#note').textContent='';
+  if(c<10.16){ // the two scales
+    $('#lead').textContent='A protractor has two scales';
+    prot(V[0],V[1],0,{outer:c>=2.76&&c<6.44,inner:c>=6.44,z0:c>=2.76&&c<6.44?'outer':c>=6.44?'inner':null});
+    $('#note').textContent=c>=6.44?'inner numbers: 0 on the left':c>=2.76?'outer numbers: 0 on the right':'';
+    return;
+  }
+  if(c<35.2){ // Example A: 57, zero on the right
+    $('#lead').innerHTML='The stair step <span class="x">opens to the right</span>';
+    angle(0,57);
+    var m=seg(c,12.9,15.6),r=seg(c,18.2,20.6);
+    var cx=V[0]+(1-m)*250,cy=V[1]+(1-m)*0,th=-16*(1-r);
+    var placed=m>=1,lined=r>=1;
+    prot(cx,cy,th,{placed:placed,z0:c>=22.32?'outer':null,outer:c>=22.32&&c<32.32});
+    angle(0,57);
+    if(c>=12.72&&c<17.76)$('#note').textContent='center hole on the vertex';
+    else if(c>=17.76&&c<22.32)$('#note').textContent='turn until one ray lies on 0';
+    else if(c>=22.32&&c<27)$('#note').textContent='the ray lies on the outer 0 → read the outer numbers';
+    if(c>=27&&c<32.32){var k=c<29.9?50*seg(c,27.6,29.9):50+7*seg(c,30.4,31.6);marker(0,k,true,'#1f3f8f');$('#note').textContent=c<30.2?'count up from that 0: 10, 20, 30, 40, 50':'then 7 small marks: 57';}
+    if(c>=32.32){marker(0,57,true);arc(0,57,'57°');$('#big').textContent='57°';$('#big').style.opacity=1;$('#note').textContent='outer scale, starting at the 0 on the ray';}
+    return;
+  }
+  // Example B: 129, zero on the left (bottom ray points left)
+  $('#lead').innerHTML='The wedge stone <span class="x">opens to the left</span>';
+  var b1=180,b2=180-129;
+  var m2=seg(c,38.7,40.3),r2=seg(c,41.0,43.0),cx2=V[0]-(1-m2)*250,th2=14*(1-r2);
+  angle(b1,b2);
+  prot(cx2,V[1],th2,{placed:m2>=1,z0:c>=43.68?'inner':null,inner:c>=43.68&&c<52.4});
+  angle(b1,b2);
+  if(c>=38.48&&c<40.56)$('#note').textContent='center hole on the vertex';
+  else if(c>=40.56&&c<43.68)$('#note').textContent='turn until the bottom ray lies on 0';
+  if(c>=43.68&&c<50.56){var k2=129*seg(c,46.8,50.4);marker(0,180-k2,false,'#1f3f8f');$('#note').textContent='the 0 on the left is the inner 0 → count up the inner numbers';}
+  if(c>=50.56){marker(0,51,false);arc(51,180,'129°');$('#big').textContent='129°';$('#big').style.opacity=1;}
+  if(c>=52.4&&c<57.92){marker(0,51,true,'#b03a2e');var p=pol(V[0],V[1],51,R+70);E('text',{x:p[0]+70,y:p[1],'text-anchor':'end','font-size':22,'font-weight':900,fill:'#b03a2e',text:'not 51: wrong scale'});$('#note').textContent='51 is on the outer scale, which starts at the right';}
+  if(c>=57.92){var q=pol(V[0],V[1],90,R+30);E('path',{d:'M'+V+' L'+q,stroke:'#C7922C','stroke-width':4,'stroke-dasharray':'12 8'});E('path',{d:'M'+(V[0]-26)+' '+V[1]+' v-26 h26',fill:'none',stroke:'#C7922C','stroke-width':3});
+    $('#note').textContent=c>=59.48?'wider than a square corner → more than 90° → 129° ✓':'a square corner is 90°';}
+}
+render(0);
+</script></body></html>

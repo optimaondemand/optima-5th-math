@@ -793,6 +793,7 @@ window.OAOFrame = window.OAOFrame || (function () {
        A tap on the ray but on the other scale gets the wrong-scale message; a tap away from the ray names the mark tapped.
        State: ST['prot-'+id] = {done}. Adds .done and fires bd-done like the meter stick. ── */
   function Prot(host) {
+    if (host.hasAttribute('data-place')) return ProtPlace(host);
     var id = host.id, deg = Math.max(1, Math.min(179, +host.getAttribute('data-deg') || 45)), zr = host.getAttribute('data-zero') !== 'left';
     var nm = host.getAttribute('data-name') || 'the angle', key = 'prot-' + id, st = ST[key] || {};
     var cx = 260, cy = 262, R = 232, rayT = zr ? deg : 180 - deg;           // rayT: the moving ray's direction, counted from the right
@@ -844,6 +845,186 @@ window.OAOFrame = window.OAOFrame || (function () {
       fb.className = 'bd-fb'; fb.textContent = (ko ? 'Outer' : 'Inner') + ' scale, ' + (ko ? kt : 180 - kt) + '°';
     });
     if (st.done) { dot(rayT, zr, true); done(); }
+  }
+
+  /* ── the protractor, hands on (5.11.01, standing rule 4: handle it like the real thing).
+       <div class="bd-prot" id="p1" data-place data-deg="34" data-zero="right|left" [data-turn="-30..30"] [data-off="10"] [data-name="…"]></div>
+       The angle is drawn; the protractor lies to one side, a little crooked. The student DRAGS it so its centre hole
+       snaps onto the vertex, TURNS it by the round handle until one ray lies on 0 (it snaps within 5°), then taps the
+       mark where the other ray crosses the scale that starts at that 0. Either ray may go on 0; both placements count.
+       data-turn tilts the whole angle; data-off starts the protractor on the vertex with the first ray on that mark
+       (Piero's mix-up: his ray sits on 10, not 0). Keyboard: arrows move the protractor (Shift = small steps),
+       arrows on the handle turn it, arrows on the picture move along the scale and Enter picks.
+       State: ST['prot-'+id] = {x, y, th, done}. The thing to do now carries .cue for the bouncing hand. ── */
+  function ProtPlace(host) {
+    var id = host.id, key = 'prot-' + id, st = ST[key] || {};
+    var deg = Math.max(1, Math.min(179, +host.getAttribute('data-deg') || 45)), zr = host.getAttribute('data-zero') !== 'left';
+    var turn = Math.max(-30, Math.min(30, +host.getAttribute('data-turn') || 0)), off = +host.getAttribute('data-off') || 0;
+    var nm = host.getAttribute('data-name') || 'the angle';
+    var R = 215, W = 640, RR = R + 36, SNAP = 18, TSNAP = 5;
+    function nrm(a) { a %= 360; return a < 0 ? a + 360 : a; }
+    function dif(a, b) { var d = nrm(a - b); return d > 180 ? d - 360 : d; }
+    var b1 = zr ? turn : 180 + turn, b2 = zr ? b1 + deg : b1 - deg, rays = [nrm(b1), nrm(b2)];
+    var th0 = zr ? b1 : b1 - 180;                       // the natural placement: flat edge along the first ray
+    /* fit the picture around the half disc of the natural placement */
+    var mnx = 0, mxx = 0, mny = 0, mxy = 0;
+    for (var a = 0; a <= 180; a += 5) { var aa = (th0 + a) * Math.PI / 180, px = RR * Math.cos(aa), py = -RR * Math.sin(aa); mnx = Math.min(mnx, px); mxx = Math.max(mxx, px); mny = Math.min(mny, py); mxy = Math.max(mxy, py); }
+    var H = Math.round(mxy - mny + 40 + (off ? 0 : 70)), V = [Math.round((W - (mxx - mnx)) / 2 - mnx), Math.round(20 - mny)];
+    function wxy(t, r) { var q = t * Math.PI / 180; return [V[0] + r * Math.cos(q), V[1] - r * Math.sin(q)]; }
+    function lxy(t, r) { var q = t * Math.PI / 180; return [r * Math.cos(q), -r * Math.sin(q)]; }
+    function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    /* where the protractor starts */
+    if (st.x == null) {
+      if (off) { st.x = V[0]; st.y = V[1]; st.th = th0 + (zr ? -off : off); }
+      else { var side = V[0] <= W / 2 ? 1 : -1; st.x = V[0] + side * 80; st.y = Math.min(H - 14, V[1] + 62); st.th = th0 - 15 * side; }
+    }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-psvg bd-pplace', role: 'application', tabindex: 0,
+      'aria-label': 'An angle, ' + nm + ', and a protractor. Drag the protractor so its center hole sits on the corner of the angle. Turn it with the round handle until one ray lies on 0. Then tap the mark where the other ray crosses the scale that starts at that 0. Keyboard: Tab to the protractor and use the arrow keys to move it, Tab to the handle and use the arrow keys to turn it, then on the picture use the arrow keys to move along the scale, Up and Down to switch scales, and Enter to pick.' }, host);
+    /* the angle on the stone */
+    NS('path', { d: 'M' + f(V) + ' L' + f(wxy(rays[0], R + 40)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    NS('path', { d: 'M' + f(V) + ' L' + f(wxy(rays[1], R + 40)), stroke: '#14213D', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    NS('circle', { cx: V[0], cy: V[1], r: 6, fill: '#C7922C' }, svg);
+    var arc = NS('path', { d: '', fill: 'none', stroke: '#1e7a4c', 'stroke-width': 4 }, svg), alab = NS('text', { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#1e7a4c' }, svg);
+    /* the protractor, drawn around its own centre */
+    var P = NS('g', { class: 'pp' }, svg);
+    var body = NS('path', { class: 'ppbody', d: 'M' + (-R) + ' 0 A' + R + ' ' + R + ' 0 0 1 ' + R + ' 0Z', fill: 'rgba(214,232,250,.78)', stroke: '#5b7fae', 'stroke-width': 2, tabindex: 0, role: 'slider',
+      'aria-label': 'The protractor. Arrow keys move it.' }, P);
+    NS('path', { d: 'M' + (-128) + ' 0 A128 128 0 0 1 128 0', fill: 'none', stroke: '#9db5d6', 'stroke-width': 1.2, 'pointer-events': 'none' }, P);
+    var base = NS('path', { d: 'M' + (-R) + ' 0 H' + R, stroke: '#5b7fae', 'stroke-width': 2.4, 'pointer-events': 'none' }, P);
+    for (var t = 0; t <= 180; t++) {
+      var big = t % 10 === 0, mid = t % 5 === 0, L = big ? 18 : mid ? 12 : 7;
+      NS('path', { d: 'M' + f(lxy(t, R)) + ' L' + f(lxy(t, R - L)), stroke: '#2b4d7a', 'stroke-width': big ? 1.6 : 1, 'pointer-events': 'none' }, P);
+      if (big) {
+        var po = lxy(t, R - 32), pi = lxy(t, R - 58);
+        NS('text', { x: po[0], y: po[1] + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', class: 'so', 'pointer-events': 'none', text: t }, P);
+        NS('text', { x: pi[0], y: pi[1] + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#9a6a12', class: 'si', 'pointer-events': 'none', text: 180 - t }, P);
+      }
+    }
+    var hole = NS('g', { class: 'pphole', 'pointer-events': 'none' }, P);
+    var ring = NS('circle', { cx: 0, cy: 0, r: 9, fill: 'rgba(255,255,255,.55)', stroke: '#b03a2e', 'stroke-width': 2.5 }, hole);
+    NS('path', { d: 'M-14 0 H14 M0 -14 V4', stroke: '#b03a2e', 'stroke-width': 1.4 }, hole);
+    var hdl = NS('g', { class: 'pphdl', tabindex: 0, role: 'slider', 'aria-label': 'The turning handle. Arrow keys turn the protractor.' }, P);
+    NS('path', { d: 'M0 ' + (-R) + ' V' + (-R - 16), stroke: '#5b7fae', 'stroke-width': 3, 'pointer-events': 'none' }, hdl);
+    NS('circle', { cx: 0, cy: -R - 30, r: 17, fill: '#F2B705', stroke: '#14213D', 'stroke-width': 2 }, hdl);
+    NS('path', { d: 'M-8 ' + (-R - 33) + ' A8 8 0 1 1 6 ' + (-R - 25) + ' M6 ' + (-R - 25) + ' l0 -7 M6 ' + (-R - 25) + ' l-7 1', fill: 'none', stroke: '#14213D', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, hdl);
+    /* the rays show through the clear protractor */
+    NS('path', { d: 'M' + f(V) + ' L' + f(wxy(rays[0], R + 40)) + ' M' + f(V) + ' L' + f(wxy(rays[1], R + 40)), stroke: '#14213D', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .8, 'pointer-events': 'none' }, svg);
+    var mark = NS('g', { 'pointer-events': 'none' }, P), fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    /* state questions */
+    function placed() { return Math.abs(st.x - V[0]) < 0.5 && Math.abs(st.y - V[1]) < 0.5; }
+    function zeroRay() {          // {ray index, outer?} when a ray lies on a 0 and the other ray is under the protractor
+      for (var i = 0; i < 2; i++) {
+        var o = rays[1 - i], tl = nrm(o - st.th);
+        if (Math.abs(dif(rays[i], st.th)) < 0.5 && tl <= 180) return { i: i, outer: true, other: tl };
+        if (Math.abs(dif(rays[i], st.th + 180)) < 0.5 && tl <= 180) return { i: i, outer: false, other: tl };
+      }
+      return null;
+    }
+    function nearestZero() {      // how far the nearest ray sits from a 0, read on the scale that starts there
+      var best = null;
+      rays.forEach(function (r, i) { [[0, true], [180, false]].forEach(function (z) { var d = z[1] ? dif(r, st.th) : -dif(r, st.th + 180); if (!best || Math.abs(d) < Math.abs(best.d)) best = { d: d, outer: z[1], i: i }; }); });
+      return best;
+    }
+    function snapTurn() {
+      var cands = [];
+      rays.forEach(function (r, i) { var o = rays[1 - i]; if (nrm(o - r) <= 180) cands.push(r); if (nrm(o - (r - 180)) <= 180) cands.push(r - 180); });
+      cands.forEach(function (c) { if (Math.abs(dif(st.th, c)) < TSNAP) st.th = c; });
+    }
+    function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
+    function draw() {
+      P.setAttribute('transform', 'translate(' + st.x.toFixed(1) + ' ' + st.y.toFixed(1) + ') rotate(' + (-st.th).toFixed(2) + ')');
+      var pl = placed(), z = pl && zeroRay();
+      ring.setAttribute('stroke', pl ? '#1e7a4c' : '#b03a2e'); base.setAttribute('stroke', z ? '#1e7a4c' : '#5b7fae');
+      host.classList.toggle('placed', !!pl); host.classList.toggle('lined', !!z);
+      if (st.done) cueOn(null); else cueOn(!pl ? body : !z ? hdl : svg);
+    }
+    function say(c, s) { fb.className = 'bd-fb' + (c ? ' ' + c : ''); fb.textContent = s; }
+    function status() {
+      if (st.done) return;
+      if (!placed()) say('', 'Drag the protractor so its center hole sits on the corner of the angle, where the two rays meet.');
+      else if (!zeroRay()) say('', 'The center hole is on the corner. Now turn the protractor with the round handle until one ray lies on 0.');
+      else say('', 'One ray lies on 0. Find where the other ray crosses the scale that starts at that 0, and tap that mark.');
+    }
+    function finish() {
+      host.classList.add('done'); svg.classList.add('fin');
+      svg.appendChild(arc); svg.appendChild(alab);
+      var a0 = Math.min(rays[0], rays[1]), a1 = Math.max(rays[0], rays[1]); if (a1 - a0 > 180) { var tt = a0; a0 = a1; a1 = tt + 360; }
+      var p0 = wxy(a0, 70), p1 = wxy(a1, 70), pm = wxy((a0 + a1) / 2, 98);
+      arc.setAttribute('d', 'M' + f(p0) + ' A70 70 0 0 0 ' + f(p1)); alab.setAttribute('x', pm[0]); alab.setAttribute('y', pm[1] + 7); alab.textContent = deg + '°';
+      say('ok', 'Yes! ' + deg + '°. The center hole is on the corner, one ray lies on 0, and you read the scale that starts at that 0.');
+      draw();
+    }
+    function dot(t, outer, ok) { mark.innerHTML = ''; var p = lxy(t, outer ? R - 32 : R - 58); NS('circle', { cx: p[0], cy: p[1], r: 14, fill: 'none', stroke: ok ? '#1e7a4c' : '#b03a2e', 'stroke-width': 3 }, mark); }
+    function pick(t, outer) {
+      if (st.done) return;
+      t = Math.max(0, Math.min(180, Math.round(t)));
+      var read = outer ? t : 180 - t;
+      if (!placed()) { dot(t, outer, false); say('bad', 'That mark is ' + read + '°, but the center hole is not on the corner yet, so the reading does not measure this angle. Drag the protractor until its center hole sits on the corner where the rays meet.'); return; }
+      var z = zeroRay();
+      if (!z) {
+        var nz = nearestZero(), k = Math.round(Math.abs(nz.d));
+        dot(t, outer, false);
+        say('bad', 'That mark reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but no ray lies on 0. ' + (nz.d > 0 ? 'The nearest ray sits on ' + k + ', so the reading counts ' + k + ' extra degrees that are not part of the angle.' : 'The nearest ray sits ' + k + ' degrees below the flat edge, so ' + k + ' degrees of the angle are missing from the reading.') + ' Turn the protractor with the round handle until a ray lies on 0.');
+        return;
+      }
+      var near = Math.abs(t - z.other) <= 3, right = outer === z.outer;
+      if (near && right) { dot(z.other, outer, true); st.done = 1; ST[key] = st; save(); finish(); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return; }
+      dot(t, outer, false);
+      if (near) say('bad', 'That reads ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale, but that scale starts at 0 on the other side. Use the scale whose 0 sits on the ray, and count up from there.');
+      else say('bad', 'That mark is ' + read + '° on the ' + (outer ? 'outer' : 'inner') + ' scale. Find where the other ray crosses the scale, then read that mark.');
+    }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    function local(p) { var dx = p[0] - st.x, dy = st.y - p[1], q = st.th * Math.PI / 180; return [dx * Math.cos(q) + dy * Math.sin(q), -dx * Math.sin(q) + dy * Math.cos(q)]; }
+    function moveTo(x, y) {
+      st.x = Math.max(10, Math.min(W - 10, x)); st.y = Math.max(10, Math.min(H - 10, y));
+      if (Math.hypot(st.x - V[0], st.y - V[1]) < SNAP) { st.x = V[0]; st.y = V[1]; }
+      ST[key] = st; save(); draw();
+    }
+    function turnTo(a) { st.th = a; if (placed()) snapTurn(); ST[key] = st; save(); draw(); }
+    var drag = null;
+    body.addEventListener('pointerdown', function (e) {
+      if (st.done) return; e.preventDefault(); var p = pt(e); drag = { k: 'm', p0: p, dx: st.x - p[0], dy: st.y - p[1], moved: 0 };
+      try { body.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    hdl.addEventListener('pointerdown', function (e) {
+      if (st.done) return; e.preventDefault(); e.stopPropagation(); drag = { k: 't' };
+      try { hdl.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    function mv(e) {
+      if (!drag) return; var p = pt(e);
+      if (drag.k === 'm') { drag.moved = Math.max(drag.moved, Math.hypot(p[0] - drag.p0[0], p[1] - drag.p0[1])); if (drag.moved > 4) moveTo(p[0] + drag.dx, p[1] + drag.dy); }
+      else turnTo(Math.atan2(st.y - p[1], p[0] - st.x) * 180 / Math.PI - 90);
+    }
+    function up(e) {
+      if (!drag) return; var d = drag; drag = null;
+      if (d.k === 'm' && d.moved <= 4) { var l = local(pt(e)), r = Math.hypot(l[0], l[1]); if (l[1] >= -8 && r >= 120 && r <= R + 6) pick(Math.atan2(Math.max(0, l[1]), l[0]) * 180 / Math.PI, r > R - 45); else status(); return; }
+      status();
+    }
+    body.addEventListener('pointermove', mv); hdl.addEventListener('pointermove', mv);
+    body.addEventListener('pointerup', up); hdl.addEventListener('pointerup', up);
+    body.addEventListener('pointercancel', function () { drag = null; }); hdl.addEventListener('pointercancel', function () { drag = null; });
+    /* the keyboard path for every drag */
+    body.addEventListener('keydown', function (e) {
+      if (st.done) return; var s = e.shiftKey ? 1 : 8, k = e.key;
+      if (k === 'ArrowLeft') moveTo(st.x - s, st.y); else if (k === 'ArrowRight') moveTo(st.x + s, st.y);
+      else if (k === 'ArrowUp') moveTo(st.x, st.y - s); else if (k === 'ArrowDown') moveTo(st.x, st.y + s); else return;
+      e.preventDefault(); e.stopPropagation(); status();
+    });
+    hdl.addEventListener('keydown', function (e) {
+      if (st.done) return; var s = e.shiftKey ? 5 : 1, k = e.key;
+      if (k === 'ArrowLeft' || k === 'ArrowUp') turnTo(st.th + s); else if (k === 'ArrowRight' || k === 'ArrowDown') turnTo(st.th - s); else return;
+      e.preventDefault(); e.stopPropagation(); status();
+    });
+    var kt = 90, ko = true;
+    svg.addEventListener('keydown', function (e) {
+      if (st.done || e.target !== svg) return;
+      if (e.key === 'ArrowLeft') kt = Math.min(180, kt + 1); else if (e.key === 'ArrowRight') kt = Math.max(0, kt - 1);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') ko = !ko; else if (e.key === 'Enter' || e.key === ' ') { pick(kt, ko); e.preventDefault(); return; } else return;
+      e.preventDefault(); mark.innerHTML = ''; var p = lxy(kt, ko ? R - 32 : R - 58); NS('circle', { cx: p[0], cy: p[1], r: 14, fill: 'none', stroke: '#1f3f8f', 'stroke-width': 3 }, mark);
+      say('', (ko ? 'Outer' : 'Inner') + ' scale, ' + (ko ? kt : 180 - kt) + '°');
+    });
+    host._pp = { V: V, W: W, H: H, R: R, rays: rays, st: st, pick: pick, moveTo: moveTo, turnTo: turnTo };
+    draw(); if (st.done) finish(); else status();
   }
 
   /* ── same amount: shade hundredths, then cut each into 10 thousandths ── */
@@ -1627,6 +1808,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (host && host.classList.contains('bd-point')) { var cu = $('.cue', host); if (cu && shown(cu)) return cu; }
     /* a sharing chart (5.10.05): the piece marks Share or Break with .cue */
     if (host && host.classList.contains('bd-share')) { var cs = $('.cue', host); if (cs && shown(cs)) return cs; }
+    /* the hands-on protractor (5.11.01): drag it, turn it, then read; the piece marks the thing to do now with .cue */
+    if (host && host.classList.contains('bd-prot') && host.hasAttribute('data-place')) { var cq = $('.cue', host); if (cq && shown(cq)) return cq; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -1663,7 +1846,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place]') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -1672,7 +1855,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place]')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

@@ -159,6 +159,40 @@
   "credit": "https://www.rmg.co.uk/collections/objects/rmgc-object-14174",
   "page": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg"
  },
+ "g5d-galileo-portrait-wide.jpg": {
+  "title": "Justus Sustermans - Portrait of Galileo Galilei, 1636.jpg",
+  "license": "Public domain",
+  "artist": "Justus Sustermans",
+  "date": "1636",
+  "credit": "https://www.rmg.co.uk/collections/objects/rmgc-object-14174",
+  "page": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg",
+  "note": "Head-and-shoulders crop on a wide dark background, for the builder's window (5.11.01)"
+ },
+ "leaf-p-section.jpg": {
+  "title": "Campanile di Pisa in elevazione e spaccato (crop)",
+  "license": "Public domain",
+  "note": "260 px book-page crop of g5d-elevation-print.jpg"
+ },
+ "leaf-p-plan.jpg": {
+  "title": "W. H. Goodyear, measured plan of the tower, 1910 (crop)",
+  "license": "No known copyright restrictions",
+  "note": "260 px book-page crop of g5d-goodyear-1910a.jpg"
+ },
+ "leaf-p-piazza.jpg": {
+  "title": "Pisa: the tower and the cathedral, photograph about 1860-80 (crop)",
+  "license": "CC0",
+  "note": "260 px book-page crop of g5d-rijks-piazza.jpg"
+ },
+ "leaf-p-east.jpg": {
+  "title": "Campanile di Pisa dalla parte orientale (crop)",
+  "license": "CC0",
+  "note": "260 px book-page crop of g5d-rijks-east.jpg"
+ },
+ "leaf-p-galileo.jpg": {
+  "title": "Justus Sustermans - Portrait of Galileo Galilei, 1636 (crop)",
+  "license": "Public domain",
+  "note": "260 px book-page crop of g5d-galileo-portrait.jpg"
+ },
  "g5d-elevation-print.jpg": {
   "title": "Campanile di Pisa in elevazione e spaccato LCCN2003688771.jpg",
   "license": "Public domain",

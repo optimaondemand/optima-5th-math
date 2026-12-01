@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #vesp{position:absolute;left:38px;bottom:0;width:300px;opacity:0}
+  #vesp img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;padding:22px 30px;box-sizing:border-box}
+  #rows{position:absolute;left:30px;top:22px;width:520px}
+  .row{display:flex;align-items:flex-start;gap:12px;min-height:58px;opacity:0;margin-bottom:6px}
+  .k{width:118px;flex:none;font-size:14px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#5B6478;padding-top:10px}
+  .v{font-size:36px;font-weight:900}
+  .v.sm{font-size:24px;line-height:1.3}
+  .v .old{display:block;font-size:18px;color:#8a93a8}
+  .ok{color:#1E6B45}
+  #groups{display:flex;flex-wrap:wrap;gap:8px}
+  .g{min-width:62px;padding:6px 6px 4px;border:2.5px dashed #b9a27a;border-radius:10px;background:#fffaf0;text-align:center;font-size:21px;font-weight:900;color:#14213D}
+  .g small{display:block;font-size:11px;color:#6b4f1d;letter-spacing:.05em}
+  #ld{position:absolute;right:34px;top:70px;width:270px}
+  #ld table{border-collapse:collapse;font-size:46px;font-weight:900;margin:0 auto}
+  #ld td{min-width:38px;height:62px;text-align:center;padding:0 2px}
+  #ld td.p{min-width:14px;color:#C7922C}
+  #ld tr.dv td.b{border-top:4px solid #0E1C42}
+  #ld tr.dv td.b1{border-left:4px solid #0E1C42}
+  #ld td.new{color:#b0336a}
+  #ld td.add{color:#b0336a}
+  #ld .lab{font-size:15px;font-weight:800;color:#5B6478;text-align:center;margin-top:10px;min-height:40px}
+  .pulse{background:#fde7a6;border-radius:8px}
+  #recap{position:absolute;left:34px;right:34px;top:22px;bottom:22px;display:none;font-size:30px;font-weight:900;line-height:1.55}
+  #recap li{opacity:0}
+  #cap{position:absolute;left:52px;right:52px;bottom:26px;text-align:center;font-size:23px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Dividing by a Whole Number, Part 2<small>LESSON 5.10.06 &middot; UNIT 10 &middot; THE COLOSSEUM</small></div>
+<div id="vesp"><img src="../../../images/builders/vespasian-full.webp" alt=""></div>
+<div id="stage"><div class="card">
+  <div id="rows">
+    <div class="row" id="rD"><span class="k">Divide</span><span class="v" id="div"></span></div>
+    <div class="row" id="rE"><span class="k">Estimate</span><span class="v sm" id="est"></span></div>
+    <div class="row" id="rS"><span class="k">Share</span><span class="v sm" id="shr"></span></div>
+    <div class="row" id="rG"><span class="k">Each group</span><span id="groups"></span></div>
+    <div class="row" id="rK"><span class="k">Check</span><span class="v sm ok" id="chk"></span></div>
+  </div>
+  <div id="ld"><table><tr class="q" id="qrow"></tr><tr class="dv" id="drow"></tr></table><div class="lab" id="ldlab"></div></div>
+  <ol id="recap"><li>Estimate first.</li><li>Share every place, ones first.</li><li>Last digit leaves a leftover? Write a 0 after it.</li><li>Trade the leftover into the new place and keep sharing.</li><li>Stop only when nothing is left. The point stays above the point.</li></ol>
+</div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var TL={CS:11.8,T:111.93,OUTRO:100.44};
+var $=function(s){return document.querySelector(s)};
+var CAPS=[[0,'When the last digit leaves a leftover, we write a 0 and keep sharing.'],[5.12,'Let’s find 10.7 divided by 2.'],[8.72,'Estimate: 10 divided by 2 is 5, so the answer is a little more than 5.'],[15.44,'Share the 10 ones: each group gets 5.'],[19.04,'Share the 7 tenths: each group gets 3, and 1 tenth is left over.'],[24.48,'10.7 has no hundredths, so write a 0: 10.70.'],[30.56,'That 0 does not change the number.'],[33.2,'Trade the tenth for 10 hundredths and share them: each group gets 5.'],[38.32,'The answer is 5.35, a little more than 5.'],
+[43.12,'Now a harder one: 0.5 divided by 4.'],[47.52,'Estimate: 0.4 divided by 4 is 0.1, so the answer is a little more than 0.1.'],[56.08,'There are no ones, so write 0 in the ones place.'],[60.16,'Share the 5 tenths: 1 each, with 1 left over.'],[64.16,'Write a 0 to make 0.50, and trade the tenth for 10 hundredths: 2 each, with 2 left over.'],[72.4,'Write another 0 to make 0.500, and trade them for 20 thousandths: 5 each.'],[80.0,'The answer is 0.125.'],[83.4,'Keep sharing until nothing is left, and keep the point above the point.']];
+/* whole/frac = the dividend's digits; add = zeros written after the last digit [time]; qw/qf = quotient digits over whole/frac+added columns [time,digit] */
+var EX=[
+ {t0:5.12,dv:'10.7 ÷ 2',n:2,whole:['1','0'],frac:['7'],add:[27.68],est:[8.72,'10 ÷ 2 = 5, so a little more than 5'],
+  sh:[[15.44,'10 ones ÷ 2 = 5 ones each'],[19.04,'7 tenths ÷ 2 = 3 each, 1 left over'],[24.48,'10.7 has no hundredths: write a 0'],[30.56,'10.70 is the same number as 10.7'],[33.2,'1 tenth = 10 hundredths'],[35.6,'10 hundredths ÷ 2 = 5 each']],
+  qw:[null,[18.08,'5']],qf:[[21.76,'3'],[37.44,'5']],gv:[[18.08,'5'],[21.76,'5.3'],[37.44,'5.35']],pt:39.28,chk:[38.32,'5.35 is a little more than 5 ✓']},
+ {t0:43.12,dv:'0.5 ÷ 4',n:4,whole:['0'],frac:['5'],add:[64.56,73.2],est:[47.52,'0.4 ÷ 4 = 0.1, so a little more than 0.1'],
+  sh:[[56.08,'No ones: write 0 in the ones place'],[60.16,'5 tenths ÷ 4 = 1 each, 1 left over'],[64.16,'Write a 0: 0.50'],[67.52,'1 tenth = 10 hundredths: 2 each, 2 left'],[72.4,'Write another 0: 0.500'],[76.64,'20 thousandths ÷ 4 = 5 each']],
+  qw:[[58.16,'0']],qf:[[62.04,'1'],[70.2,'2'],[78.96,'5']],gv:[[58.16,'0'],[62.04,'0.1'],[70.2,'0.12'],[78.96,'0.125']],pt:80.96,chk:[80.96,'0.125 is a little more than 0.1 ✓']}];
+function show(id,on){$(id).style.opacity=on?1:0;}
+function cell(q,c,cls){var got=q&&c>=q[0],fresh=got&&c<q[0]+2.2;return '<td class="'+(fresh?'new ':'')+(cls||'')+'">'+(got?q[1]:'')+'</td>';}
+function render(t){
+  $('#prog').style.width=Math.min(100,t/TL.T*100)+'%';
+  $('#vesp').style.opacity=((t<TL.CS-0.2)||(t>TL.OUTRO-0.3))?1:0;
+  var c=t-TL.CS;
+  if(c<0){$('#cap').textContent='Vespasian: Some loads do not share evenly. When the last digit leaves a leftover, write a 0 after it and keep sharing, so nothing is left over. Claire shows you how.';['#rD','#rE','#rS','#rG','#rK'].forEach(function(r){show(r,0)});$('#ld').style.opacity=0;$('#recap').style.display='none';$('#rows').style.display='block';return;}
+  var line='';CAPS.forEach(function(x){if(c>=x[0])line=x[1];});if(t>=TL.OUTRO)line='Vespasian: Share every place. When the last digit leaves a leftover, write a 0, trade the leftover down, and keep sharing until nothing is left. Your turn.';$('#cap').textContent=line;
+  if(c>=83.4){$('#rows').style.display='none';$('#ld').style.opacity=0;$('#recap').style.display='block';[].forEach.call(document.querySelectorAll('#recap li'),function(li,i){li.style.opacity=c>=[83.4,84.0,84.6,85.4,86.2][i]?1:0;});return;}
+  $('#rows').style.display='block';$('#recap').style.display='none';
+  if(c<5.12){['#rE','#rS','#rG','#rK'].forEach(function(r){show(r,0)});show('#rD',1);$('#div').innerHTML='<span style="font-size:26px">write a 0 and keep sharing</span>';$('#ld').style.opacity=0;return;}
+  var e=c<43.12?EX[0]:EX[1];
+  show('#rD',1);$('#div').textContent=e.dv;
+  show('#rE',c>=e.est[0]);$('#est').textContent=e.est[1];
+  var sh=e.sh.filter(function(q){return c>=q[0]});show('#rS',sh.length>0);
+  $('#shr').innerHTML=sh.length?(sh.length>1?'<span class="old">'+sh[sh.length-2][1]+'</span>':'')+sh[sh.length-1][1]:'';
+  var gv='';e.gv.forEach(function(q){if(c>=q[0])gv=q[1];});show('#rG',sh.length>0);
+  var g='';for(var i=0;i<e.n;i++)g+='<span class="g"><small>GROUP '+(i+1)+'</small>'+(gv||'&nbsp;')+'</span>';$('#groups').innerHTML=g;
+  show('#rK',c>=e.chk[0]);$('#chk').textContent=e.chk[1];
+  $('#ld').style.opacity=1;
+  var pp=c>=e.pt&&c<e.pt+2.6?' pulse':'';
+  var q='<td></td>',d='<td>'+e.n+'</td>';
+  e.whole.forEach(function(w,k){q+=cell(e.qw[k],c);d+='<td class="b'+(k===0?' b1':'')+'">'+w+'</td>';});
+  q+='<td class="p'+pp+'">.</td>';d+='<td class="p b'+pp+'">.</td>';
+  e.frac.forEach(function(f,k){q+=cell(e.qf[k],c);d+='<td class="b">'+f+'</td>';});
+  e.add.forEach(function(at,k){var on=c>=at;q+=cell(e.qf[e.frac.length+k],c);d+='<td class="b add">'+(on?'0':'')+'</td>';});
+  $('#qrow').innerHTML=q;$('#drow').innerHTML=d;
+  $('#ldlab').textContent=c>=e.pt?'The point stays right above the point.':(e.add.some(function(a){return c>=a})?'The pink 0 gives the leftover a place to go.':'Each digit goes above its own place.');
+}
+render(0);
+</script></body></html>

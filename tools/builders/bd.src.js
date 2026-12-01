@@ -576,12 +576,18 @@ window.OAOFrame = window.OAOFrame || (function () {
   function diagnose(inp, ans, v) {
     var a = parseFloat(String(ans).replace(/,/g, '')), x = parseFloat(String(v).replace(/[\s,]/g, '')), h = inp.getAttribute('data-hint'), lab = inp.getAttribute('aria-label') || '';
     inp._tries = (inp._tries || 0) + 1;
+    /* division pages (a sharing chart is on the page, 5.10.05+): a remainder or a point in the wrong place (5.10.06) */
+    var DIV = !!document.querySelector('.bd-share');
+    if (DIV && /\d\s*r\s*\d/i.test(String(v))) return 'Do not stop at a remainder. Write a 0 after the last digit, trade the leftover down into that place, and keep sharing.' + (h ? ' ' + h : '');
     if (isNaN(x)) return 'Type a number.';
     var isDec = /\./.test(String(ans)), near = function (p, q) { return Math.abs(p - q) < 1e-9; };
     if (isDec) {
       var pl = (String(ans).split('.')[1] || '').length, unit = ['tenths', 'hundredths', 'thousandths'][pl - 1] || 'thousandths', ord = ['1st', '2nd', '3rd'][pl - 1] || '3rd', P10 = Math.pow(10, pl);
       if (String(x).replace(/0/g, '') === String(a).replace(/0/g, '') && x > a && String(x).replace('.', '').replace(/^0+/, '') !== String(a).replace('.', '').replace(/^0+/, '')) return 'Check for an empty place. It needs a 0 to hold it.' + (h ? ' ' + h : '');
       if (near(x, a * P10) && a < 1) return 'That counts the ' + unit + '. Now write it as a decimal: ' + Math.round(a * P10) + ' ' + unit + ' = 0.___ . The last digit goes in the ' + ord + ' place after the point.';
+      if (DIV && x < a && String(a).indexOf(String(x)) === 0 && /\./.test(String(x))) return 'Not finished yet: a leftover is still waiting. Write a 0 after the last digit, trade the leftover down, and keep sharing until nothing is left.' + (h ? ' ' + h : '');
+      if (DIV) { var f = [10, 100, 1000].filter(function (m) { return near(x, a * m) || near(x, a / m); })[0];
+        if (f) return 'Too ' + (x > a ? 'big' : 'small') + ' by ' + (f === 1000 ? '1,000' : f) + ' times. Keep the point in the answer right above the point in the number you are sharing.' + (h ? ' ' + h : ''); }
       if (near(x, a * 10)) return a < 0.1 ? 'Too big by 10 times. Is there a 0 in the tenths place?' : 'Too big by 10 times. Check where the point goes: ' + unit + ' are the ' + ord + ' place after the point.';
       if (near(x, a / 10)) return String(x).replace(/^0\.0*|\./g, '') === String(a).replace(/^0\.0*|\./g, '') && !/^0\.0/.test(String(x)) ? 'Too small by 10 times. The point is one place too far left: count the places after the point again.' : 'Too small by 10 times. You have one zero too many.';
       if (near(x, a * 100) || near(x, a * 1000)) return 'Check the places. ' + unit.charAt(0).toUpperCase() + unit.slice(1) + ' are the ' + ord + ' place after the point.';
@@ -964,6 +970,10 @@ window.OAOFrame = window.OAOFrame || (function () {
     var unit = host.getAttribute('data-unit') || '', gn = host.getAttribute('data-gname') || 'group', gns = host.getAttribute('data-gnames') || gn + 's';
     var st = ST['disc-' + id] || {}; if (!st.c || !st.g || !st.sh) st = { c: S0.slice(), g: [0, 0, 0, 0], sh: [0, 0, 0, 0] };
     var c = st.c, g = st.g, sh = st.sh, last = 3; while (last > 0 && S0[last] === 0 && T[last] === 0) last--;
+    /* the dividend's last digit; a leftover traded past it goes into a place the dividend does not have: write a 0 there (5.10.06) */
+    var dlast = 3; while (dlast > 0 && S0[dlast] === 0) dlast--;
+    var dtxt = dval(S0);
+    function withZeros(k) { var t = dtxt.indexOf('.') < 0 ? dtxt + '.' : dtxt; return t + Array(k - dlast + 1).join('0'); }
     host.classList.add('bd-share');
     host.innerHTML = '<div class="bd-dmat" role="group" aria-label="Place-value chart: the amount to share into ' + n + ' equal ' + gns + '">' + DCOL.map(function (d, k) {
       return '<div class="col ' + d.c + '" data-k="' + k + '"><div class="hd">' + d.N + (k === 0 ? '<b class="pt" aria-hidden="true">•</b>' : '') + '</div><div class="pile" aria-live="polite"></div>' +
@@ -984,6 +994,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       $$('.col', host).forEach(function (col, k) {
         var d = DCOL[k], p = $('.pile', col);
         p.innerHTML = Array.apply(null, Array(Math.min(c[k], 20))).map(function (_, i) { return '<i class="dk ' + d.c + (pop === k && i === c[k] - 1 ? ' pop' : '') + '">' + d.lab + '</i>'; }).join('') + (c[k] > 20 ? '<small>+' + (c[k] - 20) + '</small>' : '');
+        if (k > dlast && (c[k] > 0 || sh[k])) p.insertAdjacentHTML('afterbegin', '<span class="z0">0 added</span>');
         p.setAttribute('aria-label', c[k] + ' ' + d.lab + ' discs left to share');
         $('.brk', col) && ($('.brk', col).disabled = c[k] === 0);
         $('.shr', col).disabled = !!sh[k] && c[k] < n;
@@ -1015,9 +1026,9 @@ window.OAOFrame = window.OAOFrame || (function () {
         var q = Math.floor(c[k] / n), had = c[k];
         g[k] += q; c[k] -= q * n; sh[k] = 1;
         msg = q === 0 ? (had === 0 ? 'No ' + DCOL[k].n + ' to share: each ' + gn + ' gets 0 ' + DCOL[k].n + '. Write 0 in the ' + DCOL[k].n + ' place so it is not skipped.' : pl(had, k) + ' cannot be shared into ' + n + ' ' + gns + ': each gets 0 ' + DCOL[k].n + '. Write 0 there, then break ' + (had === 1 ? 'it' : 'them') + ' into ' + pl(had * 10, k + 1) + '.')
-          : 'Each ' + gn + ' gets ' + pl(q, k) + '. ' + (c[k] ? pl(c[k], k) + ' left over: break ' + (c[k] === 1 ? 'it' : 'them') + ' into ' + pl(c[k] * 10, k + 1) + '.' : 'Nothing left over in the ' + DCOL[k].n + '.');
+          : 'Each ' + gn + ' gets ' + pl(q, k) + '. ' + (c[k] ? pl(c[k], k) + ' left over: break ' + (c[k] === 1 ? 'it' : 'them') + ' into ' + pl(c[k] * 10, k + 1) + '.' + (k >= dlast && k < 3 ? ' ' + dtxt + ' has no ' + DCOL[k + 1].n + ', so write a 0 there first: ' + withZeros(k + 1) + '.' : '') : 'Nothing left over in the ' + DCOL[k].n + '.');
         if (c[k] && k === 3) msg = pl(c[k], k) + ' left over and no smaller place on this chart.';
-      } else if (b.classList.contains('brk')) { c[k]--; c[k + 1] += 10; pop = k + 1; msg = '1 ' + PL1[k] + ' = 10 ' + PL1[k + 1] + 's. Now there are ' + pl(c[k + 1], k + 1) + ' to share.'; }
+      } else if (b.classList.contains('brk')) { c[k]--; c[k + 1] += 10; pop = k + 1; msg = '1 ' + PL1[k] + ' = 10 ' + PL1[k + 1] + 's.' + (k >= dlast ? ' The 0 you wrote (' + withZeros(k + 1) + ') holds the new place.' : '') + ' Now there are ' + pl(c[k + 1], k + 1) + ' to share.'; }
       else return;
       draw(pop); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true }));
     });

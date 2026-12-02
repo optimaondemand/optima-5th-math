@@ -2008,10 +2008,13 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (kind === 'patch') one = 'patch';
     var PILE = kind === 'sack' ? 'pile' : 'stack';
     var nm = host.getAttribute('data-name') || 'the stacks', STEP = +(host.getAttribute('data-step') || 0.25);
-    var st = ST[key] || {}; if (!st.v) { st.v = V0.slice(); st.p = 0; st.fr = V0.map(function () { return 0; }); st.b = 0; st.g = 0; }
-    var HEAP = GO.indexOf('pile') >= 0, BOWL = GO.indexOf('total') >= 0;
+    var TGT = +(host.getAttribute('data-target') || 0), MISS = host.hasAttribute('data-missing') ? +host.getAttribute('data-missing') : -1, SUP = +(host.getAttribute('data-supply') || 0);
+    var st = ST[key] || {}; if (!st.v) { st.v = V0.slice(); st.p = GO[0] === 'fill' ? SUP : 0; st.fr = V0.map(function () { return 0; }); st.b = 0; st.g = 0; st.lab = LB.slice(); }
+    if (!st.lab) st.lab = LB.slice();
+    var HEAP = GO.indexOf('pile') >= 0 || GO.indexOf('fill') >= 0, BOWL = GO.indexOf('total') >= 0;
     var W = 640, H = 380, BASE = 318, slotW = Math.min(96, (HEAP || BOWL ? 470 : 600) / N), x0 = 24 + slotW / 2;
-    var MAXH = Math.max.apply(null, V0.concat([Math.ceil(TOT / N) + 1])), CAP = JAR ? Math.max(Math.ceil(Math.max.apply(null, V0)) + 1, Math.ceil(TOT / N) + 1) : MAXH + 1;
+    var MAXH = Math.max.apply(null, V0.concat([Math.ceil(TOT / N) + 1, TGT])), CAP = JAR ? Math.max(Math.ceil(Math.max.apply(null, V0)) + 1, Math.ceil(TOT / N) + 1) : MAXH + 1;
+    if (MISS >= 0) MAXH = Math.max(MAXH, TGT * N - (TOT - V0[MISS])), CAP = MAXH + 1;
     var uh = JAR ? Math.min(22, 230 / CAP) : Math.min(24, 236 / CAP), iw = Math.min(64, slotW - 18);
     var HX = 560, BCAP = Math.ceil((TOT + 2) / 5) * 5, bh = 236 / BCAP;
     function sx(i) { return i === 'H' ? HX : x0 + i * slotW; }
@@ -2026,28 +2029,41 @@ window.OAOFrame = window.OAOFrame || (function () {
     function eq(a, b) { return Math.abs(a - b) < 1e-6; }
     function levelNow() { if (JAR) return st.v.every(function (x) { return eq(x, st.v[0]); }); return st.v.every(function (x, i) { return x === st.v[0] && st.fr[i] === st.fr[0]; }); }
     /* ── drawing ── */
-    var COL = { sack: ['#d8c49a', '#8a6f3c'], bucket: ['#c9ccd2', '#5c6370'], patch: ['#f1e8d6', '#a8916a'] }[kind] || ['#d8c49a', '#8a6f3c'];
+    var COL = { sack: ['#d8c49a', '#8a6f3c'], bucket: ['#c9ccd2', '#5c6370'], patch: ['#f1e8d6', '#a8916a'], plank: ['#c8955a', '#7a4b1b'], pot: ['#d9a37a', '#8a4f2a'] }[kind] || ['#d8c49a', '#8a6f3c'];
     function item(g, x, y, w, h, extra) {
       if (kind === 'sack') { NS('path', { d: 'M' + (x - w / 2 + 3) + ' ' + (y) + ' q-3 ' + (-h / 2) + ' 2 ' + (-h + 3) + ' h' + (w - 10) + ' q5 ' + (h / 2 - 3) + ' 2 ' + (h - 3) + 'z', fill: COL[0], stroke: COL[1], 'stroke-width': 1.6 }, g);
         NS('path', { d: 'M' + (x - 6) + ' ' + (y - h + 3) + ' l3 -3 l3 3 l3 -3 l3 3', fill: 'none', stroke: COL[1], 'stroke-width': 1.2 }, g); }
       else if (kind === 'bucket') { NS('path', { d: 'M' + (x - w / 2 + 2) + ' ' + (y - h + 2) + ' h' + (w - 4) + ' l-4 ' + (h - 3) + ' h' + (-(w - 12)) + 'z', fill: COL[0], stroke: COL[1], 'stroke-width': 1.6 }, g);
         NS('path', { d: 'M' + (x - w / 2 + 4) + ' ' + (y - h + 5) + ' h' + (w - 8), stroke: '#f4f1ea', 'stroke-width': 3 }, g); }
+      else if (kind === 'plank') { NS('rect', { x: x - w / 2 - 4, y: y - h + 3, width: w + 8, height: h - 5, rx: 2, fill: COL[0], stroke: COL[1], 'stroke-width': 1.6 }, g);
+        NS('path', { d: 'M' + (x - w / 2) + ' ' + (y - h / 2) + ' h' + (w * .6) + ' M' + (x - w / 4) + ' ' + (y - h / 2 + 3) + ' h' + (w * .6), stroke: '#a8743c', 'stroke-width': 1 }, g); }
+      else if (kind === 'pot') { NS('path', { d: 'M' + (x - w / 2 + 6) + ' ' + (y - h + 2) + ' h' + (w - 12) + ' q8 ' + (h / 2) + ' 0 ' + (h - 3) + ' h' + (-(w - 12)) + ' q-8 ' + (-(h / 2)) + ' 0 ' + (-(h - 3)) + 'z', fill: COL[0], stroke: COL[1], 'stroke-width': 1.6 }, g);
+        NS('path', { d: 'M' + (x - w / 2 + 6) + ' ' + (y - h + 4) + ' h' + (w - 12), stroke: '#2f55b4', 'stroke-width': 3 }, g); }
       else { NS('rect', { x: x - w / 2 + 1, y: y - h + 1, width: w - 2, height: h - 2, rx: 3, fill: COL[0], stroke: COL[1], 'stroke-width': 1.6 }, g);
         NS('path', { d: 'M' + (x - w / 2 + 6) + ' ' + (y - h / 2) + ' q' + (w / 4) + ' -4 ' + (w / 2) + ' 0', fill: 'none', stroke: '#cdbb98', 'stroke-width': 1.4 }, g); }
       if (extra) NS('path', { d: extra, fill: 'none', stroke: '#b03a2e', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }, g);
     }
     function sliver(g, x, y, w, h) { NS('rect', { x: x - w / 2 + 1, y: y - h, width: w - 2, height: Math.max(2, h - 1), rx: 1.5, fill: COL[0], stroke: COL[1], 'stroke-width': 1.3 }, g); }
-    function heapPos(k) { var col = Math.floor(k / 10), row = k % 10; return [HX - 48 + col * 32, BASE - row * 23]; }
+    var HCOLS = Math.max(4, Math.ceil(Math.max(TOT, SUP) / 10)), HS = Math.min(32, 150 / HCOLS), HW = Math.min(30, HS - 2);
+    function heapPos(k) { var col = Math.floor(k / 10), row = k % 10; return [HX - 75 + HS / 2 + col * HS, BASE - row * 23]; }
     function heapN(k) { return Math.min(st.p - 1, Math.floor(k / 10) * 10 + 9) - k + 1; }   // grab a thing in the heap: it and the things above it in its column
     function drawBase() {
       gBase.innerHTML = '';
       if (!JAR) NS('path', { d: 'M8 ' + (BASE + 2) + ' H' + (HEAP ? 500 : 632), stroke: '#8a6f44', 'stroke-width': 8, 'stroke-linecap': 'round' }, gBase);   // the scaffold plank
       for (var i = 0; i < N; i++) {
-        var lab = LB[i] || (JAR ? 'jar ' + (i + 1) : '');
+        var lab = st.lab[i] || (JAR ? 'jar ' + (i + 1) : '');
         if (lab) NS('text', { x: sx(i), y: BASE + 28, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#14213D', text: lab }, gBase);
       }
-      if (HEAP && (goal() === 'pile' || goal() === 'deal' || st.p)) { NS('ellipse', { cx: HX, cy: BASE + 4, rx: 70, ry: 9, fill: '#e9dcc0', stroke: '#b9a77f', 'stroke-width': 2 }, gBase);
-        NS('text', { x: HX, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'the heap: ' + st.p }, gBase); }
+      if (HEAP && (goal() === 'pile' || goal() === 'deal' || goal() === 'fill' || st.p)) { NS('ellipse', { cx: HX, cy: BASE + 4, rx: 78, ry: 9, fill: '#e9dcc0', stroke: '#b9a77f', 'stroke-width': 2 }, gBase);
+        NS('text', { x: HX, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: GO.indexOf('fill') >= 0 ? 'the spare ' + unit : 'the heap: ' + st.p }, gBase); }
+      if (TGT && (goal() === 'fill' || goal() === 'missing')) {          // the level line at the average, with empty slots under it
+        var ly = BASE - TGT * uh, xr = sx(N - 1) + slotW / 2;
+        for (var gi = 0; gi < N; gi++) for (var gk = st.v[gi]; gk < TGT; gk++) NS('rect', { x: sx(gi) - iw / 2 + 2, y: BASE - (gk + 1) * uh + 2, width: iw - 4, height: uh - 4, rx: 3, fill: 'rgba(176,58,46,.05)', stroke: '#b03a2e', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, gBase);
+        NS('path', { d: 'M8 ' + ly + ' H' + xr, stroke: '#b03a2e', 'stroke-width': 3, 'stroke-dasharray': '9 6' }, gBase);
+      }
+      if (GO.indexOf('order') >= 0 && st.g > GO.indexOf('order') && N % 2) {   // the middle pile, once they are in order
+        var mx = sx((N - 1) / 2); NS('path', { d: 'M' + mx + ' ' + (BASE + 40) + ' l-9 12 h18z', fill: '#1e7a4c' }, gBase);
+        NS('text', { x: mx, y: BASE + 66, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: '#1e7a4c', text: 'the middle' }, gBase); }
     }
     function drawJar(g, x, v, cap, big) {
       var w = big ? 110 : iw, hh = big ? 236 : cap * uh, top = BASE - hh, u = big ? bh : uh;
@@ -2070,21 +2086,22 @@ window.OAOFrame = window.OAOFrame || (function () {
           for (var k = 0; k < st.v[i]; k++) { var it = NS('g', { class: 'litem', 'data-k': k }, g); item(it, x, BASE - k * uh, iw, uh); }
           for (var f = 0; f < st.fr[i]; f++) sliver(g, x, BASE - st.v[i] * uh - f * uh / N, iw, uh / N);
           if (st.v[i] || st.fr[i]) NS('text', { x: x, y: BASE - st.v[i] * uh - st.fr[i] * uh / N - 8, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: fmt(st.v[i], st.fr[i]) }, g);
-          else NS('text', { x: x, y: BASE - 10, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#8a8f99', text: '0' }, g);
-          g.setAttribute('aria-label', (LB[i] ? LB[i] + ': ' : 'Stack ' + (i + 1) + ': ') + fmt(st.v[i], st.fr[i]) + ' ' + unit + '.');
+          else NS('text', { x: x, y: BASE - 10, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#8a8f99', text: i === MISS && goal() === 'missing' ? '?' : '0' }, g);
+          g.setAttribute('aria-label', (st.lab[i] ? st.lab[i] + ': ' : 'Stack ' + (i + 1) + ': ') + fmt(st.v[i], st.fr[i]) + ' ' + unit + '.');
         }
       }
-      if (HEAP && (goal() === 'pile' || goal() === 'deal' || st.p)) {
+      if (HEAP && (goal() === 'pile' || goal() === 'deal' || goal() === 'fill' || st.p)) {
         var hg = NS('g', { class: 'lstack lheap', 'data-i': 'H', tabindex: 0, role: 'button', 'aria-label': 'The heap: ' + st.p + ' ' + unit + '.' }, gItems);
         NS('rect', { x: HX - 80, y: 40, width: 160, height: BASE - 34, fill: 'transparent' }, hg);
         var cut = st.p > 0 && st.p < N && levelNow() ? cutPath : null;
-        for (var h = 0; h < st.p; h++) { var q = heapPos(h), hi = NS('g', { class: 'litem', 'data-k': h }, hg); item(hi, q[0], q[1], 30, 22, cut ? cut(q[0], q[1], 30, 22) : null); }
+        for (var h = 0; h < st.p; h++) { var q = heapPos(h), hi = NS('g', { class: 'litem', 'data-k': h }, hg); item(hi, q[0], q[1], HW, 22, cut ? cut(q[0], q[1], HW, 22) : null); }
       }
       if (BOWL && goal() !== 'level') {
         var bg = NS('g', { class: 'lstack lbowl', 'data-i': 'H', tabindex: 0, role: 'button', 'aria-label': 'The big bowl. Pick it up to pour it back into the jars.' }, gItems);
         drawJar(bg, HX, st.b, BCAP, true);
         NS('text', { x: HX, y: BASE + 28, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#14213D', text: 'the big bowl' }, bg);
       }
+      if (TGT && (goal() === 'fill' || goal() === 'missing')) NS('text', { x: 10, y: BASE - TGT * uh - 7, 'pointer-events': 'none', 'font-size': 15, 'font-weight': 900, fill: '#b03a2e', stroke: '#fffaf0', 'stroke-width': 4, 'paint-order': 'stroke', text: 'average ' + TGT }, gItems);
       cue();
     }
     function cutPath(x, y, w, h) { var d = ''; for (var k = 1; k < N; k++) { var xx = x - w / 2 + w * k / N; d += 'M' + xx.toFixed(1) + ' ' + (y - h + 2) + ' V' + (y - 2) + ' '; } return d; }
@@ -2093,7 +2110,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (st.done) return cueOn(null);
       var G = goal(), s;
       if (G === 'pile' || G === 'total') { for (var i = 0; i < N; i++) if (st.v[i] > 0) { s = $('.lstack[data-i="' + i + '"]', svg); break; } }
-      else if (G === 'deal' || G === 'share') s = $('.lstack[data-i="H"]', svg);
+      else if (G === 'deal' || G === 'share' || G === 'fill') s = $('.lstack[data-i="H"]', svg);
+      else if (G === 'order') { for (var oi = 1; oi < N; oi++) if (st.v[oi] < st.v[oi - 1]) { var lo = oi; for (var oj = oi; oj < N; oj++) if (st.v[oj] < st.v[lo]) lo = oj; s = $('.lstack[data-i="' + lo + '"]', svg); break; } }
       else { var hi = 0; st.v.forEach(function (x, i) { if (x > st.v[hi]) hi = i; }); s = $('.lstack[data-i="' + hi + '"]', svg); }
       cueOn(s || null);
     }
@@ -2102,16 +2120,25 @@ window.OAOFrame = window.OAOFrame || (function () {
       pile: 'Drag each stack onto the heap. Grab the bottom ' + one + ' to carry the whole stack.',
       deal: 'Now deal the heap back out: drag ' + unit + ' from the heap onto the stacks until every stack is the same.',
       total: 'Drag each jar over the big bowl and hold it there, until every jar is empty.',
-      share: 'Now drag the big bowl over each jar and pour, until the bowl is empty and every jar shows the same level.' };
+      share: 'Now drag the big bowl over each jar and pour, until the bowl is empty and every jar shows the same level.',
+      fill: 'Drag ' + unit + ' from the spare pile into the empty slots until every ' + PILE + ' reaches the level line. Grab lower in the pile to carry more at once.',
+      missing: 'Move ' + unit + ' from the ' + PILE + 's above the line down into the empty slots, until no ' + PILE + ' is above the line.',
+      order: 'Drag whole ' + PILE + 's along the plank (grab the bottom ' + one + ') until they stand in order, shortest to tallest.' };
     function status() { if (!st.done) say('', TODO[goal()]); }
     function met(msg) {
-      host.classList.add('g-' + goal()); st.g++; ST[key] = st; save();
+      host.classList.add('g-' + goal()); st.g++;
+      if (goal() === 'order' && MISS >= 0) { st.v = V0.slice(); st.v[MISS] = TGT * N - (TOT - V0[MISS]); st.fr = V0.map(function () { return 0; }); st.lab = LB.slice();
+        msg += ' The missing ' + (LB[MISS] || PILE) + ' had ' + st.v[MISS] + '. Here is the whole record again, with it filled in.'; }
+      ST[key] = st; save();
       if (st.g >= GO.length) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', msg + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : '')); }
       else { draw(); say('ok', msg + ' ' + TODO[goal()]); }
       host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true }));
     }
     function check() {
       var G = goal(), lv = levelNow();
+      if (G === 'fill' && st.v.every(function (x) { return x === TGT; })) return met('Every ' + PILE + ' reaches the level line: ' + N + ' ' + PILE + 's of ' + TGT + '.');
+      if (G === 'missing' && st.v.every(function (x) { return x <= TGT; })) return met('No ' + PILE + ' is above the line. The empty slots that are left are what the missing ' + PILE + ' must fill.');
+      if (G === 'order' && st.v.every(function (x, i) { return !i || x >= st.v[i - 1]; })) return met('In order, shortest to tallest' + (N % 2 ? ': the middle ' + PILE + ' holds ' + st.v[(N - 1) / 2] + '.' : '.'));
       if (G === 'level' && lv) return met(JAR ? 'Level! Every jar shows ' + jfmt(st.v[0]) + ' ' + unit + '. Nothing was added and nothing was spilled.' : 'Level! Every ' + PILE + ' holds ' + st.v[0] + ' ' + unit + '. Nothing was added and nothing was taken away.');
       if (G === 'pile' && st.v.every(function (x) { return x === 0; })) return met('All ' + st.p + ' ' + unit + ' are in one heap: that is the total.');
       if (G === 'deal' && st.p === 0 && lv) return met('Every stack holds ' + fmt(st.v[0], st.fr[0]) + ' ' + unit + '.');
@@ -2126,6 +2153,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (from === to || st.done) return false;
       var G = goal(), n;
       if (from === 'H') { n = hn || 1; if (n <= 0 || st.p <= 0) return false; n = Math.min(n, st.p);
+        if (G === 'fill') { if (to === 'H') return false; if (st.v[to] + n > TGT) { say('bad', 'Fill up to the level line, not past it. That ' + PILE + ' needs ' + (TGT - st.v[to]) + ' more.'); return false; }
+          st.p -= n; st.v[to] += n; ST[key] = st; save(); draw(); check(); return true; }
         if (G !== 'deal') { say('bad', 'Today the heap stays put. Move ' + unit + ' between the stacks.'); return false; }
         if (st.p < N && levelNow() && n >= 1) {     // leftovers: cut one into N slivers, one for each stack
           st.p -= 1; for (var j = 0; j < N; j++) st.fr[j] += 1;
@@ -2134,6 +2163,10 @@ window.OAOFrame = window.OAOFrame || (function () {
         if (st.v[to] + n > CAP) { say('bad', 'That ' + PILE + ' can’t hold that many. Deal a few at a time.'); return false; }
         st.p -= n; st.v[to] += n; ST[key] = st; save(); draw(); check(); return true; }
       n = st.v[from] - k; if (n <= 0) return false;
+      if (G === 'fill') { say('bad', 'Take ' + unit + ' from the spare pile.'); return false; }
+      if (G === 'order') { if (to === 'H') return false; if (k !== 0) { say('bad', 'Grab the bottom ' + one + ' to carry the whole ' + PILE + '.'); return false; }
+        [st.v, st.fr, st.lab].forEach(function (a) { var t = a[from]; a[from] = a[to]; a[to] = t; }); ST[key] = st; save(); draw(); check(); return true; }
+      if (G === 'missing' && to !== 'H' && st.v[to] + n > TGT) { say('bad', 'No ' + PILE + ' may go above the level line. That one has room for ' + Math.max(0, TGT - st.v[to]) + '.'); return false; }
       if (to === 'H') { if (G !== 'pile') { say('bad', G === 'deal' ? 'Deal from the heap onto the stacks now.' : 'Move ' + unit + ' from stack to stack.'); return false; }
         st.v[from] -= n; st.p += n; ST[key] = st; save(); draw(); check(); return true; }
       if (G === 'pile') { say('bad', 'Carry the stacks onto the heap first.'); return false; }
@@ -2207,9 +2240,9 @@ window.OAOFrame = window.OAOFrame || (function () {
       var from = held;
       if (JAR) { pour(from, i, STEP); draw(); check(); if ((from === 'H' ? st.b : st.v[from]) <= 0 || st.done) held = null;
         var n2 = held !== null && $('.lstack[data-i="' + from + '"]', svg); if (n2) n2.classList.add('held'); var f3 = $('.lstack[data-i="' + i + '"]', svg); if (f3) f3.focus(); }
-      else { var top = goal() === 'pile' && from !== 'H' ? 0 : (from === 'H' ? st.p : st.v[from]) - 1; held = null; move(from, i, top); var f2 = $('.lstack[data-i="' + i + '"]', svg); if (f2) f2.focus(); }
+      else { var top = (goal() === 'pile' || goal() === 'order') && from !== 'H' ? 0 : (from === 'H' ? st.p : st.v[from]) - 1; held = null; move(from, i, top); var f2 = $('.lstack[data-i="' + i + '"]', svg); if (f2) f2.focus(); }
     });
-    host._level = { st: st, N: N, move: move, pour: function (a, b, x) { var r = pour(a, b, x); draw(); check(); return r; }, sx: sx, HX: HX, BASE: BASE, uh: uh, W: W, H: H, goal: goal };
+    host._level = { st: st, N: N, TGT: TGT, heapPos: heapPos, move: move, pour: function (a, b, x) { var r = pour(a, b, x); draw(); check(); return r; }, sx: sx, HX: HX, BASE: BASE, uh: uh, W: W, H: H, goal: goal };
     draw(); if (st.done) { host.classList.add('done'); GO.forEach(function (g) { host.classList.add('g-' + g); }); say('ok', host.getAttribute('data-done') || 'Done.'); }
     else { for (var gi = 0; gi < st.g; gi++) host.classList.add('g-' + GO[gi]); status(); }
   }

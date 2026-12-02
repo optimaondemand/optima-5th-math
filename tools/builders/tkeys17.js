@@ -16,11 +16,11 @@ await key('L2',2,'Enter');for(let i=0;i<2;i++)await key('L2',3,'Enter');for(let 
 console.log('L2 level',await st('L2'));
 for(const j of [0,1,2,3]){await key('L2',j,'Enter');for(let i=0;i<27;i++){const has=await p.evaluate(j=>document.getElementById('L2')._level.st.v[j]>0,j);if(!has)break;await key('L2','H','Enter');}await p.keyboard.press('Escape');}
 console.log('L2 total',await st('L2'));
-for(let r=0;r<140;r++){const s=JSON.parse((await st('L2')).split(' ')[0]);if(s.b<=0)break;const lo=s.v.indexOf(Math.min(...s.v));await key('L2','H','Enter');await key('L2',lo,'Enter');await p.keyboard.press('Escape');}
+for(let r=0;r<140;r++){const s=JSON.parse((await st('L2')).split('} ')[0]+'}');if(s.b<=0)break;const lo=s.v.indexOf(Math.min(...s.v));await key('L2','H','Enter');await key('L2',lo,'Enter');await p.keyboard.press('Escape');}
 console.log('L2 share',await st('L2'));
 // L5 pile + deal by keys
 for(const f of [0,1,2,3]){await key('L5',f,'Enter');await key('L5','H','Enter');}
 console.log('L5 pile',await st('L5'));
-for(let r=0;r<30;r++){const s=JSON.parse((await st('L5')).split(' ')[0]);if(s.p<=0)break;const tot=s.v.map((x,i)=>x+s.fr[i]/4);const lo=tot.indexOf(Math.min(...tot));await key('L5','H','Enter');await key('L5',lo,'Enter');}
+for(let r=0;r<30;r++){const s=JSON.parse((await st('L5')).split('} ')[0]+'}');if(s.p<=0)break;const tot=s.v.map((x,i)=>x+s.fr[i]/4);const lo=tot.indexOf(Math.min(...tot));await key('L5','H','Enter');await key('L5',lo,'Enter');}
 console.log('L5 deal',await st('L5'));
 console.log('ERR',errs);await b.close();})();

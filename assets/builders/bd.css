@@ -782,3 +782,15 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-lpsvg{touch-action:none;user-select:none}.bd-lpsvg .lpcard{cursor:grab;outline:none}.bd-lpsvg .lpcard:active{cursor:grabbing}
 .bd-lpsvg .lpcard:focus-visible rect,.bd-lpsvg .lpcard.cue rect{stroke:#F2B705;stroke-width:3.5}
 .bd-lplot.done .lpcard{cursor:default}
+
+/* the squared grid and the brass pin (5.12.04) */
+.bd-coord{max-width:540px;margin:6px auto 0}
+.bd-cosvg{touch-action:none;user-select:none;outline:none}.bd-cosvg:focus-visible{outline:3px solid #F2B705;outline-offset:3px;border-radius:8px}
+.bd-cosvg .copin{cursor:grab}.bd-coord.held .copin{cursor:grabbing}
+.bd-cosvg .copin.cue>circle:nth-child(3){stroke:#F2B705;stroke-width:3.5}
+.bd-cosvg .cohole.pk>circle:first-child{animation:coPrick .4s ease-out}
+@keyframes coPrick{0%{r:14;opacity:.2}100%{r:7;opacity:1}}
+.bd-cosvg .dust{animation:coDust .5s ease-out both}
+@keyframes coDust{0%{opacity:0;r:4}100%{opacity:1;r:2.1}}
+@media (prefers-reduced-motion:reduce){.bd-cosvg .dust,.bd-cosvg .cohole.pk>circle:first-child{animation:none}}
+.bd-coord.static{margin-bottom:6px}

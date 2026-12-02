@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.12.04 Learn video: SILENT captioned cut (Unit 12 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-12-04-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Coordinate Graphs<small>LESSON 5.12.04 &middot; UNIT 12 &middot; THE SISTINE CHAPEL CEILING</small></div>
+<div id="gal"><img src="../../../images/builders/michelangelo-full.webp" alt=""></div>
+<div id="stage"><div class="card"><div id="lead"></div><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Matteo has called out the holes for a new panel. Watch how Claire finds them.'],
+ ['C','This is a coordinate grid. The line across the bottom is the x-axis. The line going up is the y-axis.'],
+ ['C','They meet at the origin, the point (0, 0). Every point is named by an ordered pair.'],
+ ['C','To plot (6, 2), start at the origin. Go across 6, then up 2. Prick the hole.'],
+ ['C','Now plot (2, 6). Across 2, then up 6. The same two numbers make a different point.'],
+ ['C','The first number always tells how far across. The second tells how far up.'],
+ ['C','Plot (6, 11): across 6, up 11. It sits straight above (6, 2), because both have x equal to 6.'],
+ ['C','When two points share a number, subtract the other numbers to find the distance: 11 minus 2 is 9 spaces.'],
+ ['C','Count the spaces between points, not the lines.'],
+ ['M','Every hole needs the same simple code, or the painting comes out crooked. Across, then up.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].replace(/&#8217;/g,"'").split(/\s+/).length;T0.push(t);t+=Math.max(3.2,w*0.42+1.4);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[4]+2.6};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var CS=28,OX=330,OY=400,MX=12;function X(x){return OX+x*CS}function Y(y){return OY-y*CS}
+function hole(x,y,lab,col){E('circle',{cx:X(x),cy:Y(y),r:8,fill:'#fff8e6',stroke:'#6b4700','stroke-width':2.5});E('circle',{cx:X(x),cy:Y(y),r:3.5,fill:'#1d1d24'});if(lab)E('text',{x:X(x)+13,y:Y(y)-8,'font-size':20,'font-weight':900,fill:col||'#14213D','paint-order':'stroke',stroke:'#FAFBFF','stroke-width':5,text:lab});}
+function path(x,y,k,col){var ax=x*Math.min(1,k*2),uy=y*Math.max(0,k*2-1);E('path',{d:'M'+X(0)+' '+Y(0)+' H'+X(ax)+(k>0.5?' V'+Y(uy):''),fill:'none',stroke:col||'#F2B705','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9});
+  E('g',{transform:'translate('+X(ax)+','+Y(uy)+')'}).innerHTML='<path d="M0 0 L13 -21" stroke="#6d5a2a" stroke-width="3"/><circle cx="15" cy="-24" r="9" fill="#d9a632" stroke="#7a5410" stroke-width="2"/>';}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Michelangelo:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';$('#lead').innerHTML='Matteo&#8217;s holes';
+  E('rect',{x:X(0)-8,y:Y(MX)-8,width:MX*CS+16,height:MX*CS+16,rx:6,fill:'#f6ecd6',stroke:'#c9b48a','stroke-width':2});
+  for(var g=0;g<=MX;g++){E('path',{d:'M'+X(g)+' '+Y(0)+' V'+Y(MX),stroke:'#c7a978','stroke-width':1.2});E('path',{d:'M'+X(0)+' '+Y(g)+' H'+X(MX),stroke:'#c7a978','stroke-width':1.2});
+    E('text',{x:X(g),y:OY+22,'text-anchor':'middle','font-size':15,'font-weight':900,fill:'#14213D',text:g});if(g)E('text',{x:OX-12,y:Y(g)+5,'text-anchor':'end','font-size':15,'font-weight':900,fill:'#14213D',text:g});}
+  var ax=tt>=T0[1];
+  E('path',{d:'M'+X(0)+' '+Y(0)+' H'+(X(MX)+24),stroke:ax&&tt<T0[2]?'#1e5aa8':'#14213D','stroke-width':ax&&tt<T0[2]?6:3});
+  E('path',{d:'M'+X(0)+' '+Y(0)+' V'+(Y(MX)-24),stroke:ax&&tt<T0[2]?'#b03a2e':'#14213D','stroke-width':ax&&tt<T0[2]?6:3});
+  if(ax){E('text',{x:X(MX)+30,y:OY+6,'font-size':22,'font-style':'italic','font-weight':900,fill:'#1e5aa8',text:'x'});E('text',{x:OX-6,y:Y(MX)-30,'text-anchor':'middle','font-size':22,'font-style':'italic','font-weight':900,fill:'#b03a2e',text:'y'});}
+  if(tt>=T0[2]){E('circle',{cx:X(0),cy:Y(0),r:9,fill:'#F2B705'});E('text',{x:X(0)-14,y:OY+44,'font-size':17,'font-weight':900,fill:'#6b4700',text:'origin (0, 0)'});}
+  // (6,2)
+  if(tt>=T0[3]){var k1=seg(tt,T0[3]+0.6,T0[3]+3.4);if(k1<1)path(6,2,k1);else hole(6,2,'(6, 2)');}
+  if(tt>=T0[4]){var k2=seg(tt,T0[4]+0.6,T0[4]+3.4);if(k2<1)path(2,6,k2,'#e08a2a');else hole(2,6,'(2, 6)','#a8560c');}
+  if(tt>=T0[5]&&tt<T0[6]){E('text',{x:640,y:120,'font-size':24,'font-weight':900,fill:'#1e5aa8',text:'(across, up)'});E('text',{x:640,y:154,'font-size':20,'font-weight':800,fill:'#14213D',text:'( x , y )'});}
+  if(tt>=T0[6]){var k3=seg(tt,T0[6]+0.6,T0[6]+3.6);if(k3<1)path(6,11,k3);else hole(6,11,'(6, 11)');}
+  if(tt>=T0[7]){var k4=seg(tt,T0[7]+0.3,T0[7]+2.4);E('path',{d:'M'+(X(6)+18)+' '+Y(2)+' V'+(Y(2)-(Y(2)-Y(11))*k4),stroke:'#1e7a4c','stroke-width':5,'stroke-dasharray':'8 6'});
+    if(k4>=1){E('text',{x:X(6)+76,y:(Y(2)+Y(11))/2,'font-size':24,'font-weight':900,fill:'#1e7a4c',text:'11 \u2212 2 = 9'});}}
+  if(tt>=T0[8]&&tt<T0[9]){for(var q=2;q<11;q++){E('rect',{x:X(6)+40,y:Y(q+1)+3,width:22,height:CS-6,rx:4,fill:'rgba(30,122,76,.25)',stroke:'#1e7a4c'});E('text',{x:X(6)+51,y:Y(q)-9,'text-anchor':'middle','font-size':13,'font-weight':900,fill:'#1e7a4c',text:q-1});}}
+}
+render(0);
+</script></body></html>

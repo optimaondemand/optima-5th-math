@@ -2324,6 +2324,127 @@ window.OAOFrame = window.OAOFrame || (function () {
     drawLine(); draw(); if (st.done) { host.classList.add('done'); say('ok', 'Every card is an X.'); } else status();
   }
 
+  /* ── the squared grid and the brass pin (5.12.04, standing rule 4): the artist's squared drawing laid over the plaster.
+       <div class="bd-coord" id="C1" data-max="12" data-pts="1,1;9,1;5,7" [data-names="1st|2nd|3rd"] [data-join="close|open"]
+            [data-given="11,6;0,9"] [data-gnames="J|K"] [data-gshow="1"] [data-wrong="7,2"] [data-wname="Nico's hole"]
+            [data-seg="4,8;9,8"] [data-name] [data-done]></div>
+       The brass pin waits at the origin. Drag it ACROSS along the x-axis (it slides only sideways) and let go on a grid line:
+       the right line unlocks it, and then it slides only UP that line. Let go on the right point and it pricks a hole there.
+       A gold L shows the path (across, then up). A wrong first number sends the pin back to 0 with a message; a wrong second
+       number drops it back to the bottom of its line. data-join: when the last hole is pricked, the holes are joined in order
+       (close = back to the first) and dusted: charcoal dots along the lines. data-given: holes already pricked (named;
+       data-gshow shows their pairs too). data-wrong: a red-ringed wrong hole to fix. data-seg: a dashed chalk line between two
+       given holes. No data-pts = a picture to read (done at once). Keyboard: focus the grid, Left/Right to slide across,
+       Enter to lock, Up/Down to slide up, Enter to prick, Escape to send the pin home.
+       State ST['co-'+id] = { n: holes pricked, done }. host._co for tests. 5.12.05 plan: data-string snaps a chalk line through pins. ── */
+  function Coord(host) {
+    var id = host.id, key = 'co-' + id, st = ST[key] || {};
+    var MAX = +(host.getAttribute('data-max') || 10);
+    function pairs(a) { var s = host.getAttribute(a); return s ? s.split(';').map(function (p) { var q = p.split(','); return [+q[0], +q[1]]; }) : []; }
+    var PTS = pairs('data-pts'), GIV = pairs('data-given'), WR = pairs('data-wrong'), SEG = pairs('data-seg');
+    var NAMES = (host.getAttribute('data-names') || '').split('|'), GN = (host.getAttribute('data-gnames') || '').split('|');
+    var JOIN = host.getAttribute('data-join'), GSHOW = host.hasAttribute('data-gshow'), SEC = host.hasAttribute('data-secret'), HINT = host.getAttribute('data-hint') || '';
+    var nm = host.getAttribute('data-name') || 'the squared drawing';
+    if (!st.n) st.n = 0;
+    var W = 540, H = 520, L = 58, B = 462, CS = 400 / MAX;
+    function gx(x) { return L + x * CS; } function gy(y) { return B - y * CS; }
+    function P(p) { return '(' + p[0] + ', ' + p[1] + ')'; }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-cosvg', role: 'application', tabindex: 0,
+      'aria-label': nm + '. A squared grid from 0 to ' + MAX + ' across and up, with the origin, 0, at the bottom left.' + (PTS.length ? ' A brass pin waits at the origin. Drag it across first, then up, and let go on the point to prick a hole. Keyboard: Left and Right arrows to slide across, Enter to lock it, Up and Down arrows to slide up, Enter to prick.' : '') }, host);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var gG = NS('g', {}, svg), gJ = NS('g', {}, svg), gH = NS('g', {}, svg), gP = NS('g', { 'pointer-events': 'none' }, svg), gN = NS('g', {}, svg);
+    function grid() {
+      NS('rect', { x: L - 8, y: gy(MAX) - 8, width: MAX * CS + 16, height: MAX * CS + 16, rx: 6, fill: '#f6ecd6', stroke: '#c9b48a', 'stroke-width': 2 }, gG);
+      for (var k = 0; k <= MAX; k++) {
+        NS('path', { d: 'M' + gx(k) + ' ' + gy(0) + ' V' + gy(MAX), stroke: '#c7a978', 'stroke-width': 1.2 }, gG);
+        NS('path', { d: 'M' + gx(0) + ' ' + gy(k) + ' H' + gx(MAX), stroke: '#c7a978', 'stroke-width': 1.2 }, gG);
+        NS('text', { x: gx(k), y: B + 24, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#14213D', text: k }, gG);
+        if (k) NS('text', { x: L - 16, y: gy(k) + 5, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 900, fill: '#14213D', text: k }, gG);
+      }
+      NS('path', { d: 'M' + gx(0) + ' ' + gy(0) + ' H' + (gx(MAX) + 22), stroke: '#14213D', 'stroke-width': 3 }, gG);
+      NS('path', { d: 'M' + (gx(MAX) + 22) + ' ' + gy(0) + ' l-9 -6 v12z', fill: '#14213D' }, gG);
+      NS('path', { d: 'M' + gx(0) + ' ' + gy(0) + ' V' + (gy(MAX) - 22), stroke: '#14213D', 'stroke-width': 3 }, gG);
+      NS('path', { d: 'M' + gx(0) + ' ' + (gy(MAX) - 22) + ' l-6 9 h12z', fill: '#14213D' }, gG);
+      NS('text', { x: gx(MAX) + 26, y: B + 24, 'font-size': 16, 'font-style': 'italic', 'font-weight': 900, fill: '#1e5aa8', text: 'x' }, gG);
+      NS('text', { x: L - 4, y: gy(MAX) - 28, 'text-anchor': 'middle', 'font-size': 16, 'font-style': 'italic', 'font-weight': 900, fill: '#1e5aa8', text: 'y' }, gG);
+      NS('text', { x: L - 12, y: B + 40, 'font-size': 11, 'font-weight': 800, fill: '#6b4700', text: 'origin' }, gG);
+    }
+    function hole(p, lab, cls) {
+      var g = NS('g', { class: 'cohole ' + (cls || '') }, gH), x = gx(p[0]), y = gy(p[1]);
+      if (cls === 'wr') { NS('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: '#b03a2e', 'stroke-width': 3 }, g); NS('path', { d: 'M' + (x - 6) + ' ' + (y - 6) + ' l12 12 m0 -12 l-12 12', stroke: '#b03a2e', 'stroke-width': 3 }, g); }
+      else { NS('circle', { cx: x, cy: y, r: 7, fill: '#fff8e6', stroke: '#6b4700', 'stroke-width': 2 }, g); NS('circle', { cx: x, cy: y, r: 3.2, fill: '#1d1d24' }, g); }
+      if (lab) { var right = p[0] < MAX - 2, ty = p[1] > MAX - 1 ? y + 22 : y - 10;
+        var t = NS('text', { x: x + (right ? 12 : -12), y: ty, 'text-anchor': right ? 'start' : 'end', 'font-size': 14, 'font-weight': 900, fill: cls === 'wr' ? '#b03a2e' : '#14213D', 'paint-order': 'stroke', stroke: '#f6ecd6', 'stroke-width': 4, text: lab }, g); }
+      return g;
+    }
+    function joined() { if (!JOIN || st.n < PTS.length || !PTS.length) return; var all = PTS.slice(); if (JOIN === 'close') all.push(PTS[0]);
+      var d = all.map(function (p, i) { return (i ? 'L' : 'M') + gx(p[0]) + ' ' + gy(p[1]); }).join(' ');
+      NS('path', { d: d, fill: 'none', stroke: '#6b4700', 'stroke-width': 1.5, 'stroke-dasharray': '3 4', opacity: .6 }, gJ);
+      for (var i = 0; i + 1 < all.length; i++) { var a = all[i], b = all[i + 1], x0 = gx(a[0]), y0 = gy(a[1]), x1 = gx(b[0]), y1 = gy(b[1]), len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(len / 9));
+        for (var j = 0; j <= n; j++) NS('circle', { class: 'dust', cx: x0 + (x1 - x0) * j / n, cy: y0 + (y1 - y0) * j / n, r: 2.1, fill: '#1d1d24', style: 'animation-delay:' + ((i * n + j) * 12) + 'ms' }, gJ); } }
+    function drawHoles() { gH.innerHTML = ''; gJ.innerHTML = '';
+      SEG.length === 2 && NS('path', { d: 'M' + gx(SEG[0][0]) + ' ' + gy(SEG[0][1]) + ' L' + gx(SEG[1][0]) + ' ' + gy(SEG[1][1]), stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .95, class: 'coseg' }, gJ) && NS('path', { d: 'M' + gx(SEG[0][0]) + ' ' + gy(SEG[0][1]) + ' L' + gx(SEG[1][0]) + ' ' + gy(SEG[1][1]), stroke: '#8a7a55', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, gJ);
+      GIV.forEach(function (p, i) { hole(p, (GN[i] || '') + (GSHOW ? ' ' + P(p) : ''), 'gv'); });
+      WR.forEach(function (p) { hole(p, host.getAttribute('data-wname') || 'wrong hole', 'wr'); });
+      for (var i = 0; i < st.n; i++) hole(PTS[i], (NAMES[i] && NAMES[i] !== '' ? NAMES[i] + ' ' : '') + P(PTS[i]), 'pk');
+      joined(); }
+    // the pin
+    var phase = 'x', px = 0, py = 0;
+    function T() { return PTS[st.n]; }
+    function drawPin() { gP.innerHTML = ''; gN.innerHTML = ''; if (!PTS.length || st.done || !T()) return;
+      var x = gx(px), y = gy(py);
+      if (px > 0 || py > 0) NS('path', { d: 'M' + gx(0) + ' ' + gy(0) + ' H' + x + ' V' + y, fill: 'none', stroke: '#F2B705', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .85 }, gP);
+      if (phase === 'y') NS('path', { d: 'M' + x + ' ' + gy(0) + ' V' + gy(MAX), stroke: '#F2B705', 'stroke-width': 2, 'stroke-dasharray': '4 5', opacity: .9 }, gP);
+      var t = T(); NS('text', { x: gx(MAX), y: gy(MAX) - 18, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: SEC ? (phase === 'y' ? 'Now slide up' : 'Find the missing hole') : 'Next hole: ' + P(t) + (phase === 'y' ? '  ↑ now up ' + t[1] : '  → across ' + t[0]) }, gP);
+      var pin = NS('g', { class: 'copin' + (phase === 'x' && px === 0 ? ' cue' : ''), transform: 'translate(' + x + ',' + y + ')', 'aria-hidden': 'true' }, gN);
+      NS('circle', { r: 24, fill: 'transparent' }, pin);
+      NS('path', { d: 'M0 0 L13 -21', stroke: '#6d5a2a', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, pin);
+      NS('circle', { cx: 15, cy: -24, r: 9, fill: '#d9a632', stroke: '#7a5410', 'stroke-width': 2 }, pin);
+      NS('circle', { cx: 12.5, cy: -26.5, r: 3, fill: '#fff3c4' }, pin);
+      NS('circle', { r: 3, fill: '#7a5410' }, pin); }
+    function draw() { drawHoles(); drawPin(); }
+    function home(msg, cl) { phase = 'x'; px = 0; py = 0; drawPin(); if (msg) say(cl || '', msg); }
+    function status() { if (st.done || !PTS.length) return; var t = T(); if (SEC) { say('', host.getAttribute('data-ask') || 'Work out where the missing hole goes, then drag the pin across first and up.'); return; } say('', (PTS.length > 1 ? 'Hole ' + (st.n + 1) + ' of ' + PTS.length + ': ' : '') + P(t) + '. ' + (t[0] || t[1] ? 'Drag the brass pin across ' + t[0] + ', let go, then up ' + t[1] + '.' : 'That is the origin: across 0, up 0. Tap the pin where it stands.')); }
+    function finish() { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', host.getAttribute('data-done') || (JOIN ? 'Every hole is pricked, and the dust shows the outline on the plaster.' : 'Every hole is in the right place.')); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); }
+    function release() {            // let go: snap to the nearest grid line and judge it
+      var t = T(); if (!t) return;
+      if (phase === 'x') { px = Math.max(0, Math.min(MAX, Math.round(px))); py = 0;
+        if (px === 0 && t[0] !== 0) { home(); status(); return; }
+        if (px !== t[0]) { var bad = px; tweenHome(function () { if (SEC) { say('bad', 'Not ' + bad + ' across. ' + HINT); return; } say('bad', 'That is ' + bad + ' across. In ' + P(t) + ' the first number tells how far across: slide the pin across ' + t[0] + ' first.' + (bad === t[1] ? ' You used the second number first; it tells how far up.' : '')); }); return; }
+        if (t[1] !== 0) { phase = 'y'; drawPin(); say('', SEC ? 'Across ' + t[0] + '. Now slide the pin up to the missing corner.' : (t[0] ? 'Across ' + t[0] + '.' : 'Across 0: stay on the y-axis.') + ' Now slide the pin straight up ' + t[1] + '.'); return; }
+      } else {
+        py = Math.max(0, Math.min(MAX, Math.round(py)));
+        if (py === 0) { drawPin(); say('', 'Still on the bottom line. Slide the pin up ' + t[1] + '.'); return; }
+        if (py !== t[1]) { var b2 = py; py = 0; drawPin(); if (SEC) { say('bad', 'Across ' + t[0] + ' is right, but not ' + b2 + ' up. ' + HINT); return; } say('bad', 'Across ' + t[0] + ' is right, but that is ' + b2 + ' up. The second number in ' + P(t) + ' is ' + t[1] + ': slide up ' + t[1] + '.'); return; }
+      }
+      st.n++; ST[key] = st; save(); drawHoles();
+      if (st.n >= PTS.length) { home(); finish(); return; }
+      home(); var nx = T(); say('ok', 'Pricked ' + P(t) + '. ' + (PTS.length - st.n) + ' to go: ' + P(nx) + ' next' + (nx[0] || nx[1] ? ', across first.' : ': the origin. Tap the pin where it stands.'));
+    }
+    function tweenHome(after) { var x0 = px; phase = 'x'; py = 0; if (!x0) { home(); after(); return; }
+      tween(260, function (k) { px = x0 * (1 - k); drawPin(); }, function () { home(); after(); }); }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    var drag = false, off = [0, 0];               // off: where the hand holds the pin, from its point (the head sits up and to the right)
+    svg.addEventListener('pointerdown', function (e) { if (st.done || !PTS.length) return; if (!e.target.closest('.copin')) return; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} var q = pt(e); off = [q[0] - gx(px), q[1] - gy(py)]; drag = true; host.classList.add('held'); });
+    svg.addEventListener('pointermove', function (e) { if (!drag) return; var p = pt(e); p = [p[0] - off[0], p[1] - off[1]];
+      if (phase === 'x') { px = Math.max(0, Math.min(MAX, (p[0] - L) / CS)); py = 0;
+        if (T()[0] === 0 && px < .4 && (B - p[1]) / CS > .6) { phase = 'y'; px = 0; say('', 'Across 0: stay on the y-axis. Now slide the pin up ' + T()[1] + '.'); } } else { py = Math.max(0, Math.min(MAX, (B - p[1]) / CS)); } drawPin(); });
+    function end() { if (!drag) return; drag = false; host.classList.remove('held'); release(); }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', function () { drag = false; host.classList.remove('held'); drawPin(); });
+    svg.addEventListener('keydown', function (e) { if (st.done || !PTS.length) return; var k = e.key;
+      if (phase === 'x' && (k === 'ArrowRight' || k === 'ArrowLeft')) { e.preventDefault(); px = Math.max(0, Math.min(MAX, Math.round(px) + (k === 'ArrowRight' ? 1 : -1))); drawPin(); say('', px + ' across. Press Enter to lock it.'); }
+      else if (phase === 'y' && (k === 'ArrowUp' || k === 'ArrowDown')) { e.preventDefault(); py = Math.max(0, Math.min(MAX, Math.round(py) + (k === 'ArrowUp' ? 1 : -1))); drawPin(); say('', px + ' across, ' + py + ' up. Press Enter to prick the hole.'); }
+      else if (phase === 'y' && (k === 'ArrowRight' || k === 'ArrowLeft')) { e.preventDefault(); say('', 'The pin only slides up this line now. Press Escape to send it back to 0.'); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); release(); }
+      else if (k === 'Escape') { e.preventDefault(); home(); status(); } });
+    host._co = { st: st, PTS: PTS, MAX: MAX, W: W, H: H, gx: gx, gy: gy, phase: function () { return phase; }, pin: function () { return [px, py]; } };
+    grid(); draw();
+    if (!PTS.length) { host.classList.add('done', 'static'); svg.removeAttribute('tabindex'); svg.setAttribute('class', 'bd-cosvg'); svg.setAttribute('role', 'img'); fb.remove(); }
+    else if (st.done) { host.classList.add('done'); say('ok', host.getAttribute('data-done') || 'Every hole is in the right place.'); }
+    else status();
+  }
+
   /* ── the drawing board (5.11.08, standing rule 4): draw a triangle from a plan with a ruler, a pencil and a protractor,
        the way a draftsman does it on paper.
        <div class="bd-draw" id="d1" data-plan="6.3,46,63" [data-name] [data-done]></div>
@@ -3374,9 +3495,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     draw(st.s ? undefined : '');
   }
 
-  window.BD = { Level: Level, LPlot: LPlot, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
+  window.BD = { Level: Level, LPlot: LPlot, Coord: Coord, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -3451,7 +3572,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
-    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -3481,7 +3602,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -3489,7 +3610,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -3498,7 +3619,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

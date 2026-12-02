@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.13.02 Learn video: SILENT captioned cut (Unit 13 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-13-01-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Equivalent Ratios<small>LESSON 5.13.02 &middot; UNIT 13 &middot; THE PARTHENON</small></div>
+<div id="gal"><img src="../../../images/builders/ictinus-full.webp" alt=""></div>
+<div id="stage"><div class="card"><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Demos is loading wagons: 2 oxen for every 7 blocks of marble. Watch how Claire keeps that comparison as the loads grow.'],
+ ['C','One group is 2 oxen and 7 blocks. Copy the whole group, and both numbers grow together: 4 : 14, then 6 : 21, then 8 : 28.'],
+ ['C','Each line is the first group times 2, times 3, times 4. A list like this is called a ratio table.'],
+ ['C','All of these ratios make the same comparison as 2 : 7. They are equivalent ratios.'],
+ ['C','To go further, multiply both terms by the same number. For 26 oxen: 26 is 2 times 13, so the blocks are 7 times 13, which is 91.'],
+ ['C','Check by dividing both numbers by 13: 26 : 91 goes back to 2 : 7.'],
+ ['M','Multiply or divide both terms by the same number, and the comparison stays true.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.2,w*0.42+1.4);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[1]+5};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var COL=[['#efeae0','#8a8170'],['#e3c597','#8a6a3a']];
+function grp(y,m,hl){var bw=26;E('rect',{x:94,y:y-4,width:2*bw+16+7*bw+12,height:34,rx:7,fill:m===1?'rgba(242,183,5,.12)':'none',stroke:'#7a4b1b','stroke-width':m===1?2.6:1.4,'stroke-dasharray':m===1?'':'5 3'});
+  for(var a=0;a<2;a++)E('rect',{x:101+a*bw,y:y,width:bw-2,height:26,rx:3,fill:COL[0][0],stroke:COL[0][1]});
+  for(var b=0;b<7;b++)E('rect',{x:101+2*bw+16+b*bw,y:y,width:bw-2,height:26,rx:3,fill:COL[1][0],stroke:COL[1][1]});
+  E('text',{x:84,y:y+19,'text-anchor':'end','font-size':18,'font-weight':900,fill:'#6b4700',text:'×'+m});
+  E('text',{x:640,y:y+20,'text-anchor':'end','font-size':22,'font-weight':900,fill:hl?'#b03a2e':'#14213D',text:2*m});E('text',{x:660,y:y+20,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#7a4b1b',text:':'});E('text',{x:680,y:y+20,'font-size':22,'font-weight':900,fill:hl?'#b03a2e':'#14213D',text:7*m});}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Ictinus:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';
+  E('text',{x:40,y:46,'font-size':26,'font-weight':900,fill:'#14213D',text:'Oxen : blocks'});
+  E('text',{x:150,y:80,'font-size':16,'font-weight':900,fill:'#14213D',text:'oxen'});E('text',{x:320,y:80,'font-size':16,'font-weight':900,fill:'#14213D',text:'blocks'});
+  var n=1;if(tt>=T0[1])n=1+Math.min(3,Math.floor(seg(tt,T0[1]+1,T0[1]+5)*3+1e-6));
+  if(tt<T0[4]){for(var m=1;m<=n;m++)grp(100+(m-1)*44,m,tt>=T0[3]);
+    if(tt>=T0[2]&&tt<T0[3])E('text',{x:430,y:330,'text-anchor':'middle','font-size':30,'font-weight':900,fill:'#7a4b1b',text:'a ratio table: ×1, ×2, ×3, ×4'});
+    if(tt>=T0[3])E('text',{x:430,y:330,'text-anchor':'middle','font-size':30,'font-weight':900,fill:'#1e7a4c',text:'2 : 7 = 4 : 14 = 6 : 21 = 8 : 28'});}
+  else{grp(100,1,false);E('text',{x:120,y:170,'font-size':26,'font-weight':900,fill:'#7a4b1b',text:'⋮'});grp(190,13,true);
+    E('text',{x:430,y:300,'text-anchor':'middle','font-size':30,'font-weight':900,fill:'#14213D',text:'2 × 13 = 26    7 × 13 = 91'});
+    if(tt>=T0[5])E('text',{x:430,y:360,'text-anchor':'middle','font-size':30,'font-weight':900,fill:'#1e7a4c',text:'26 ÷ 13 = 2    91 ÷ 13 = 7'});}
+}
+render(0);
+</script></body></html>

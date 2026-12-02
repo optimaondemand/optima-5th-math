@@ -2873,6 +2873,7 @@ window.OAOFrame = window.OAOFrame || (function () {
        Keyboard: Tab to a row; + or Enter adds a block from the pile, - or Backspace puts one back. Tab to the loop knob:
        Left and Right change the group size, Enter lets go. State ST['ra-'+id] = { c: [counts], k: loop size, done }. ── */
   function Ratio(host) {
+    if (host.hasAttribute('data-copy')) return RCopy(host);
     var id = host.id, key = 'ra-' + id, st = ST[key] || {};
     var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '3,5').split(',').map(Number), R = ROWS.length;
     var PRE = host.hasAttribute('data-pre'), LOOP = host.hasAttribute('data-loop'), STAT = host.hasAttribute('data-static'), SHOW = +(host.getAttribute('data-show') || 0);
@@ -3045,6 +3046,92 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (STAT) return;
     if (st.done) { host.classList.add('done', 'g-build', 'g-loop'); say('ok', host.getAttribute('data-done') || 'Done.'); }
     else { if (built() && BUILD) host.classList.add('g-build'); status(); }
+  }
+
+  /* ── copy the group (5.13.02, standing rule 4): equivalent ratios as copies of one group of blocks.
+       <div class="bd-ratio" id="Q1" data-rows="Front|Side" data-n="4,9" data-copy="8" [data-name] [data-done] [data-unit]></div>
+       The ratio is one framed group (a row of A blocks, a row of B blocks on one line). Pull the tab under the stack down:
+       copies of the whole group come out one under another, as many as you pull; push it back up to put copies away.
+       Every line shows its running totals, so the stack is a ratio table (×1, ×2, ×3 …). data-copy="k": done at k copies
+       (too many → it says by how much, and you push back up). data-copy alone: free. data-static + data-show="1,2,3,11":
+       a picture of those lines (a ⋮ line stands for the skipped ones). Keyboard: Tab to the tab, Down / + adds a copy,
+       Up / − puts one away. State ST['rc-'+id] = { k, done }. ── */
+  function RCopy(host) {
+    var id = host.id, key = 'rc-' + id, st = ST[key] || {};
+    var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '2,3').split(',').map(Number);
+    var STAT = host.hasAttribute('data-static'), TGT = +(host.getAttribute('data-copy') || 0), nm = host.getAttribute('data-name') || 'Copies of a group of blocks';
+    var SHOW = STAT ? (host.getAttribute('data-show') || '1').split(',').map(Number) : null;
+    if (!st.k) st.k = 1;
+    var CAP = STAT ? 0 : TGT ? TGT + 3 : 20;
+    var W = 680, X0 = 70, AW = 400, LH = 32, BH = 24, TOP = 56;
+    var bw = Math.min(22, (AW - 16) / (N[0] + N[1])), gapAB = 16;
+    var lines = STAT ? SHOW.length + (SHOW.some(function (v, i) { return i && v !== SHOW[i - 1] + 1; }) ? 1 : 0) : CAP;
+    var H = TOP + lines * LH + (STAT ? 14 : 64);
+    var COL = [['#efeae0', '#8a8170'], ['#e3c597', '#8a6a3a']];
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rasvg bd-rcsvg', role: STAT ? 'img' : 'application',
+      'aria-label': nm + '. One group: ' + N[0] + ' ' + ROWS[0] + ' and ' + N[1] + ' ' + ROWS[1] + '.' + (STAT ? '' : ' Pull the tab under the group down to make copies of the whole group; each line shows the running totals. Keyboard: Tab to the tab, Down arrow adds a copy, Up arrow puts one away.') }, host);
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var g = NS('g', {}, svg), gT = NS('g', {}, svg);
+    function blk(x, y, i) { NS('rect', { x: x + 1, y: y, width: Math.max(1, bw - 2), height: BH, rx: 3, fill: COL[i][0], stroke: COL[i][1], 'stroke-width': 1.4 }, g); }
+    function line(row, mult, y, first) {
+      var xA = X0, xB = X0 + N[0] * bw + gapAB;
+      NS('rect', { x: xA - 6, y: y - 4, width: N[0] * bw + gapAB + N[1] * bw + 12, height: BH + 8, rx: 7, fill: first ? 'rgba(242,183,5,.12)' : 'none', stroke: '#7a4b1b', 'stroke-width': first ? 2.6 : 1.4, 'stroke-dasharray': first ? '' : '5 3' }, g);
+      for (var a = 0; a < N[0]; a++) blk(xA + a * bw, y, 0);
+      for (var b = 0; b < N[1]; b++) blk(xB + b * bw, y, 1);
+      NS('text', { x: X0 - 14, y: y + 18, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 900, fill: '#6b4700', text: '×' + mult }, g);
+      NS('text', { x: 560, y: y + 18, 'text-anchor': 'end', 'font-size': 17, 'font-weight': 900, fill: '#14213D', text: N[0] * mult }, g);
+      NS('text', { x: 580, y: y + 18, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 900, fill: '#7a4b1b', text: ':' }, g);
+      NS('text', { x: 600, y: y + 18, 'text-anchor': 'start', 'font-size': 17, 'font-weight': 900, fill: '#14213D', text: N[1] * mult }, g);
+    }
+    var live = null;
+    function draw() {
+      g.innerHTML = ''; gT.innerHTML = '';
+      var xB = X0 + N[0] * bw + gapAB;
+      NS('text', { x: X0 + N[0] * bw / 2, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: ROWS[0] }, g);
+      NS('text', { x: xB + N[1] * bw / 2, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: ROWS[1] }, g);
+      NS('text', { x: 580, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: ROWS[0] + ' : ' + ROWS[1] }, g);
+      NS('path', { d: 'M520 40 H660', stroke: '#c9b48a', 'stroke-width': 2 }, g);
+      if (STAT) { var y = TOP, prev = 0; SHOW.forEach(function (m) { if (prev && m !== prev + 1) { NS('text', { x: X0 + 60, y: y + 18, 'font-size': 20, 'font-weight': 900, fill: '#7a4b1b', text: '⋮' }, g); NS('text', { x: 580, y: y + 18, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#7a4b1b', text: '⋮' }, g); y += LH; } line(0, m, y, m === 1); y += LH; prev = m; }); read(); return; }
+      var k = live || st.k;
+      for (var m = 1; m <= k; m++) line(0, m, TOP + (m - 1) * LH, m === 1);
+      // the pull tab under the stack
+      var ty = TOP + k * LH + 2, tg = NS('g', { class: 'rctab', tabindex: st.done ? -1 : 0, role: 'slider', 'aria-label': 'Pull tab: ' + k + ' cop' + (k === 1 ? 'y' : 'ies') + ' of the group. Drag down for more copies, up to put some away. Keyboard: Down and Up arrows.', 'aria-valuemin': 1, 'aria-valuemax': CAP, 'aria-valuenow': k }, gT);
+      NS('rect', { x: X0 - 6, y: ty - 6, width: N[0] * bw + gapAB + N[1] * bw + 12, height: 36, fill: 'transparent' }, tg);
+      NS('rect', { x: X0 + (N[0] * bw + gapAB + N[1] * bw) / 2 - 46, y: ty, width: 92, height: 22, rx: 11, fill: '#c9954a', stroke: '#5a3a12', 'stroke-width': 2 }, tg);
+      NS('text', { x: X0 + (N[0] * bw + gapAB + N[1] * bw) / 2, y: ty + 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 900, fill: '#fff', text: st.done ? 'done' : 'pull ▼▲' }, tg);
+      read(); cue();
+    }
+    function read() { var k = STAT ? SHOW[SHOW.length - 1] : (live || st.k); rd.innerHTML = '×' + k + ': <b>' + ROWS[0] + ' : ' + ROWS[1] + '</b> = ' + N[0] * k + ' : ' + N[1] * k; }
+    function cue() { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); var t = $('.rctab', svg); if (t && !st.done) t.classList.add('cue'); }
+    var TODO = 'Pull the tab under the group down to make copies of the whole group. Each line adds one more group: watch both totals grow together.';
+    function setK(k, end) {
+      if (st.done) return; k = Math.max(1, Math.min(CAP, Math.round(k)));
+      if (!end) { if (k !== live) { live = k; draw(); } return; }
+      live = null; st.k = k; ST[key] = st; save(); draw();
+      if (TGT && k === TGT) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw();
+        say('ok', TGT + ' copies of the group: ' + ROWS[0] + ' : ' + ROWS[1] + ' = ' + N[0] * TGT + ' : ' + N[1] * TGT + '. Both numbers were multiplied by ' + TGT + ', so it is the same comparison as ' + N[0] + ' : ' + N[1] + '.' + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : ''));
+        host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return; }
+      if (TGT && k > TGT) { say('bad', k + ' copies give ' + N[0] * k + ' ' + ROWS[0].toLowerCase() + ', too many. Push the tab back up ' + (k - TGT) + ' line' + (k - TGT === 1 ? '' : 's') + '.'); return; }
+      say('', '×' + k + ': ' + N[0] * k + ' : ' + N[1] * k + '. ' + (TGT ? 'Keep pulling.' : 'Pull more, or push back up.'));
+    }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    var drag = null;
+    if (!STAT) {
+      svg.addEventListener('pointerdown', function (e) { if (st.done || !e.target.closest('.rctab')) return; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} drag = 1; host.classList.add('held'); });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; var p = pt(e); setK((p[1] - TOP) / LH, false); });
+      var end = function () { if (!drag) return; drag = null; host.classList.remove('held'); setK(live || st.k, true); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) { if (st.done || !(e.target.closest && e.target.closest('.rctab'))) return;
+        if (e.key === 'ArrowDown' || e.key === '+' || e.key === '=') { e.preventDefault(); setK(st.k + 1, true); }
+        else if (e.key === 'ArrowUp' || e.key === '-') { e.preventDefault(); setK(st.k - 1, true); } else return;
+        var f = $('.rctab', svg); if (f) f.focus(); });
+    }
+    host._rc = { st: st, N: N, TGT: TGT, setK: setK, W: W, get H() { return H; }, TOP: TOP, LH: LH };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done'); say('ok', host.getAttribute('data-done') || 'Done.'); } else say('', TODO);
   }
 
   /* ── the family of four-sided shapes (5.11.05, standing rule 4): drag each shape card into the smallest box it belongs in.
@@ -3280,20 +3367,26 @@ window.OAOFrame = window.OAOFrame || (function () {
     var card = el('div', 'bd-hcard'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', G().cardAria); card.hidden = true;
     document.body.appendChild(h); document.body.appendChild(card);
     var who = $('.who', h), cur = null, t = null, wrap = $('.wrap');
-    function lane() { var room = (innerWidth - wrap.getBoundingClientRect().width) / 2; h.classList.toggle('lane', room >= 150); }
+    /* Porter, 2 Dec 2026: in Canvas the lesson frame is too narrow for a lane on each side, so the standing guide never showed.
+       Wide screens keep the centred page with the guide in the right margin; a frame from 700 px up shifts the page left
+       (html.bd-gutter) to make a lane on the right for the guide; only phones get the small face in the corner. */
+    function lane() { var W = innerWidth, room = (W - Math.min(980, W)) / 2, gut = room < 150 && W >= 700;
+      document.documentElement.classList.toggle('bd-gutter', gut); h.classList.toggle('lane', room >= 150 || gut); }
     function spot() { var V = view(), y = V.top + V.h * .45, best = spots[0], el0 = null; spots.forEach(function (s) { var e = $(s.sel); if (!e || e.closest('[hidden]')) return; var r = e.getBoundingClientRect(); if (r.top < y) { best = s; el0 = e; } }); return { s: best, e: el0 }; }
     function settle() {
       var sp = spot(); if (sp.s !== cur) { cur = sp.s; if (!card.hidden) open(); }
       if (h.classList.contains('lane')) {
         var r = wrap.getBoundingClientRect(), V = view(), top = V.top + V.h * .42;
-        if (sp.e) { var er = sp.e.getBoundingClientRect(); top = Math.min(Math.max(er.top + 20, V.top + 80), Math.min(er.bottom - 120, V.top + V.h - 240)); top = Math.max(V.top + 80, top); }
+        if (sp.e) { var er = sp.e.getBoundingClientRect(); top = Math.min(Math.max(er.top + 20, V.top + 80), er.bottom - 120); }
+        var hh = h.offsetHeight || 200, lo = V.top + (V.h > hh + 170 ? 80 : 12), hi = V.top + V.h - hh - 12;   /* always fully on screen (2 Dec 2026) */
+        top = Math.max(lo, Math.min(top, hi));
         h.style.left = (r.right + 14) + 'px'; h.style.top = top + 'px';
         card.style.left = ''; card.style.top = (top + 10) + 'px'; card.style.right = (innerWidth - r.right + 6) + 'px';
       } else if (tallFrame() && VIS) { var V2 = view(); h.style.left = ''; h.style.bottom = 'auto'; h.style.top = (V2.top + V2.h - 90) + 'px'; card.style.right = ''; card.style.bottom = 'auto'; card.style.top = Math.max(V2.top + 10, V2.top + V2.h - 110 - (card.offsetHeight || 260)) + 'px'; }
       else { h.style.left = h.style.top = h.style.bottom = ''; card.style.top = card.style.right = card.style.bottom = ''; }
       h.classList.add('show');
     }
-    function onScroll() { if (h.classList.contains('lane')) h.classList.remove('show'); clearTimeout(t); t = setTimeout(settle, 450); }
+    function onScroll() { clearTimeout(t); t = setTimeout(settle, 120); }   /* the guide stays on screen and glides along (2 Dec 2026) */
     function open() {
       var s = cur || spot().s;
       card.innerHTML = '<div class="hd"><span class="f">' + face('') + '</span><div><b>' + G().name + '</b><small>' + G().role + '</small></div><button type="button" class="x" aria-label="Close">✕</button></div><p class="tip">' + s.say + '</p>' +
@@ -3912,7 +4005,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       '<p class="ht">Watch Opti show how a lesson works. Or take the tour and click along.</p>' +
       '<div class="bd-row2"><button type="button" class="bd-btn gold tour-go">🧭 Show me around</button><button type="button" class="bd-btn ghost how-x">Close</button></div></div>';
     k.parentNode.insertBefore(d, k.nextSibling);
-    d.open = !seen();
+    d.open = false;                                            /* starts closed (Porter, 2 Dec 2026) */
     var v = $('video', d), hv = $('.hv', d);
     v.addEventListener('loadedmetadata', function () { hv.hidden = false; });
     v.addEventListener('play', markSeen);

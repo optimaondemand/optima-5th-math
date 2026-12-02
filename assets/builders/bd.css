@@ -350,12 +350,12 @@ textarea.bd-w{width:100%;min-height:90px;border:2px solid #d8c9a6;border-radius:
 .bd-helper .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .bd-helper .who .stand{display:none}
 .bd-helper .who .ask{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#fff;font:900 10.5px/1.6 var(--sans);text-align:center}
-.bd-helper.lane{right:auto;bottom:auto;opacity:0;transform:translateY(12px) scale(.94);transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.bd-helper.lane{right:auto;bottom:auto;opacity:0;transform:translateY(12px) scale(.94);transform-origin:50% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1),top .5s ease}
 .bd-helper.lane.show{opacity:1;transform:none}
 .bd-helper.lane .who{width:110px;height:186px;border-radius:0;box-shadow:none;background:none;overflow:visible}
 .bd-helper.lane .who .facei{display:none}.bd-helper.lane .who .stand{display:block;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 .bd-helper.lane .who .ask{bottom:-24px;left:18px;right:18px;border-radius:99px;font-size:11px;line-height:20px}
-body.bd-inwin .bd-helper,body.bd-onbook .bd-helper{opacity:0!important;pointer-events:none}
+body.bd-inwin .bd-helper,body.bd-onbook .bd-helper:not(.lane){opacity:0!important;pointer-events:none}
 body.bd-onbook .bd-hcard{display:none}
 .bd-hcard{position:fixed;z-index:80;right:16px;bottom:100px;width:min(340px,calc(100vw - 32px));background:var(--card);border:2px solid var(--gold);border-radius:14px;box-shadow:0 14px 34px rgba(14,28,66,.25);padding:12px 14px;font-size:16px}
 .bd-helper.lane~.bd-hcard{bottom:auto}
@@ -506,7 +506,7 @@ body.bd-onbook .bd-hcard{display:none}
 .bd-story{font-size:18px}
 .bd-wrong{display:inline-block;background:#fff4e5;border:1.5px dashed #c98a2e;border-radius:6px;padding:0 6px;color:#7a4a00;font-family:'Caveat','Segoe Print',cursive;font-size:1.15em}
 .bd-job:has(.bd-steps.all) .bd-wrong{color:#b03a2e;text-decoration:line-through;text-decoration-thickness:2px;border-color:#b03a2e;background:#fdecea}
-.bd-sel{font:800 17px var(--sans);padding:5px 8px;border:2px solid #b79a62;border-radius:8px;background:#fff}
+.bd-sel{font:800 17px var(--sans);padding:5px 8px;border:2px solid #b79a62;border-radius:8px;background:#fff;max-width:100%}
 .bd-sel.ok{border-color:#1e8c5a;background:#e9f8ef}.bd-sel.bad{border-color:#b03a2e;background:#fdecea}
 .bd-steps[hidden]{display:none}
 .bd-build{margin:10px 0 12px}
@@ -815,3 +815,9 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-rasvg .raknob{outline:none}.bd-rasvg .raknob.cue circle:nth-child(2),.bd-rasvg .raknob:focus-visible circle:nth-child(2){stroke:#F2B705;stroke-width:4}
 .bd-ratio.done .rablk,.bd-ratio.done .raknob{cursor:default}
 .bd-rread{text-align:center;font-weight:800;font-size:1.05rem;margin:4px 0 0;color:#14213D}.bd-rread b{color:#7a4b1b}
+
+/* the guide's lane when the frame is narrow (Canvas, 2 Dec 2026): the page moves left, the guide walks down the right */
+html.bd-gutter .wrap{margin-left:max(8px,calc(100vw - 980px - 150px));margin-right:0;max-width:min(980px,calc(100vw - 150px))}
+/* copy the group (5.13.02): a stack of copies pulled down by a tab */
+.bd-rcsvg .rctab{cursor:ns-resize;outline:none}.bd-ratio.held .bd-rcsvg{cursor:ns-resize}
+.bd-rcsvg .rctab.cue rect:nth-child(2),.bd-rcsvg .rctab:focus-visible rect:nth-child(2){stroke:#F2B705;stroke-width:3.5}

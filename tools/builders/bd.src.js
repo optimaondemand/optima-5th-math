@@ -598,7 +598,7 @@ window.OAOFrame = window.OAOFrame || (function () {
          stakeAria: 'Set platform marker ', stakeTodo: 'Tap each marker to set it along the top step of the platform',
          stakeDone: 'All four markers are set. The cord runs straight along the top step: the platform is laid out.',
          stakeLab: 'Day 1 done: the platform is laid out.',
-         ghost: function (i, n) { return [PAX(0) + i * ((PAX(7) - PAX(0)) / Math.max(1, n - 1)), 262]; } }
+         ghost: function (i, n, d) { return [PAX(0) + i * ((PAX(7) - PAX(0)) / Math.max(1, n - 1)), d >= 3 ? PAT + 22 : 262]; } }
   };
   function S() { return SITES[CFG.unit || 9] || SITES[9]; }
   function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
@@ -643,7 +643,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     function ghosts() {
       $$('.gblk', svg).forEach(function (n) { n.remove(); });
       if (done.length >= N) return;
-      for (var i = 0; i < N; i++) { var q = S().ghost(i, N), on = done.indexOf(i) >= 0;
+      for (var i = 0; i < N; i++) { var q = S().ghost(i, N, DAY), on = done.indexOf(i) >= 0;
         var gb = NS('g', { class: 'gblk', 'data-i': i, transform: 'translate(' + q[0] + ',' + (q[1] - 6) + ')', tabindex: 0, role: 'button', 'aria-label': 'Set block ' + (i + 1), style: 'cursor:pointer' }, svg);
         NS('rect', { x: -26, y: -26, width: 52, height: 26, rx: 2, fill: on ? '#d8b06d' : 'rgba(255,255,255,.55)', stroke: on ? '#8a6417' : '#fff', 'stroke-width': 2, 'stroke-dasharray': on ? '' : '5 4' }, gb);
         if (!on) NS('text', { x: 0, y: -8, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'tap' }, gb); }
@@ -2874,6 +2874,7 @@ window.OAOFrame = window.OAOFrame || (function () {
        Left and Right change the group size, Enter lets go. State ST['ra-'+id] = { c: [counts], k: loop size, done }. ── */
   function Ratio(host) {
     if (host.hasAttribute('data-copy')) return RCopy(host);
+    if (host.hasAttribute('data-deal')) return RDeal(host);
     var id = host.id, key = 'ra-' + id, st = ST[key] || {};
     var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '3,5').split(',').map(Number), R = ROWS.length;
     var PRE = host.hasAttribute('data-pre'), LOOP = host.hasAttribute('data-loop'), STAT = host.hasAttribute('data-static'), SHOW = +(host.getAttribute('data-show') || 0);
@@ -3132,6 +3133,151 @@ window.OAOFrame = window.OAOFrame || (function () {
     draw();
     if (STAT) return;
     if (st.done) { host.classList.add('done'); say('ok', host.getAttribute('data-done') || 'Done.'); } else say('', TODO);
+  }
+
+  /* ── deal (5.13.03, standing rule 4): find one unit by dealing the known amount into the boxes of its row.
+       <div class="bd-ratio" id="D1" data-rows="Drum wagons|Wall wagons" data-n="7,11" data-deal="56" data-known="0"
+            [data-unit="wagons"] [data-total] [data-wrong="message"] [data-name] [data-done]></div>
+       Each row is a line of equal boxes (one box = 1 unit of the ratio). The known amount (data-deal) waits in a tray of
+       counters, rows of 10. Grab a counter in the tray: you carry it and every counter after it (grab the first to carry
+       them all). Drop the handful on a row: the counters are dealt one per box in turn, like dealing cards. Only the known
+       row (data-known) takes them; dropping on another row says whose counters these are (data-wrong). When the tray is
+       empty every box of the known row holds the same number: 1 unit. Then every box of the other row shows that value too.
+       The readout names 1 unit and the multiplication for the other row (the product is the student's to find).
+       data-total: a bracket around both rows marks the total (both rows together).
+       data-static (+ data-into="i"): a picture of data-deal already dealt into row i, the other row showing the same value.
+       data-read: the readout line under a picture (e.g. a character's wrong deal), in place of the computed one.
+       Keyboard: Tab to a row; Enter, + or Space deals one round (one counter per box). State ST['rd-'+id] = { t, done }. ── */
+  function RDeal(host) {
+    var id = host.id, key = 'rd-' + id, st = ST[key] || {};
+    var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '2,3').split(',').map(Number), R = ROWS.length;
+    var T = +(host.getAttribute('data-deal') || 0), STAT = host.hasAttribute('data-static');
+    var KN = +(host.getAttribute(STAT ? 'data-into' : 'data-known') || 0), TOT = host.hasAttribute('data-total');
+    var unit = host.getAttribute('data-unit') || 'counters', nm = host.getAttribute('data-name') || 'Dealing into equal boxes';
+    if (STAT) { st = { t: T, done: 1 }; }
+    if (!st.t) st.t = 0;
+    var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;                                 // phones: names above the rows, a narrower drawing
+    var W = CMP ? 420 : 680, LX = 150, AX = CMP ? 10 : 160, AW = CMP ? (TOT ? 372 : 400) : (TOT ? 466 : 500), RH = CMP ? 124 : 104, TOP = CMP ? 44 : 30, BH = 80;
+    var bw = Math.min(58, AW / Math.max.apply(null, N)), bg = bw > 30 ? 4 : 2;
+    var DS = CMP ? 21 : 22, PY0 = TOP + R * RH + (CMP ? 30 : 8), PX0 = CMP ? 26 : 196;
+    var COL = [['#f4e7c9', '#8a6a3a'], ['#dfe8f1', '#4f6a86'], ['#e9f1e2', '#4f7a3f']];
+    function ry(i) { return TOP + i * RH; }
+    function bx(j) { return AX + j * bw; }
+    function left() { return T - st.t; }
+    function val() { return T / N[KN]; }
+    function inBox(j) { var n = N[KN]; return Math.floor(st.t / n) + (j < st.t % n ? 1 : 0); }
+    function trayLines() { return Math.max(1, Math.ceil(left() / 10)); }
+    function H() { return st.done || STAT ? TOP + R * RH - (CMP ? 20 : 0) : PY0 + trayLines() * DS + (CMP ? 70 : 52); }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H(), class: 'bd-rsvg bd-rasvg bd-rdsvg', role: STAT ? 'img' : 'application',
+      'aria-label': nm + '. ' + ROWS.map(function (r, i) { return r + ': ' + N[i] + ' equal boxes'; }).join('; ') + '. ' +
+        (STAT ? T + ' ' + unit + ' dealt into the ' + ROWS[KN] + ' boxes: ' + val() + ' in each box.' :
+          T + ' ' + unit + ' wait in the tray. Drag them onto the ' + ROWS[KN] + ' row to deal them one per box in turn; grab the first counter to carry them all. Keyboard: Tab to a row and press Enter to deal one round.') }, host);
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var gB = NS('g', {}, svg), gP = NS('g', {}, svg), gF = NS('g', { 'pointer-events': 'none' }, svg);
+    var fresh = {};
+    function dots(g, x, y, w, n, c, faint) {                                   // n counters inside a box at (x, y)
+      var A = BH - 32, fit = function (k) { return Math.min(5.5, (w - 8) / (k * 2.5), A / (Math.ceil(n / k) * 2.5)); };   // the biggest dots that show all n above the number
+      var cols = w >= 30 && fit(3) > fit(2) ? 3 : 2, r = Math.max(2.2, fit(cols)), sp = r * 2.5, rows = Math.max(1, Math.floor(A / sp)), cap = cols * rows;
+      var ox = x + (w - (cols - 1) * sp) / 2;
+      for (var q = 0; q < Math.min(n, cap); q++) NS('circle', { cx: ox + (q % cols) * sp, cy: y + 6 + r * 1.25 + Math.floor(q / cols) * sp, r: r, fill: faint ? 'none' : c[1], stroke: c[1], 'stroke-width': faint ? 1.4 : 0, opacity: faint ? .75 : .9 }, g);
+    }
+    function draw() {
+      gB.innerHTML = ''; gP.innerHTML = '';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H()); if (host._rd) host._rd.H = H();
+      var done = st.done, v = done ? val() : 0;
+      for (var i = 0; i < R; i++) {
+        var y = ry(i), kn = i === KN, c = COL[i % COL.length];
+        var rg = NS('g', { class: 'rarow rdrow', 'data-i': i, tabindex: STAT || done ? -1 : 0, role: STAT ? 'presentation' : 'button',
+          'aria-label': ROWS[i] + ': ' + N[i] + ' boxes' + (kn && st.t ? ', ' + st.t + ' dealt so far' : '') + (done ? ', ' + v + ' in each box' : '') + '.' + (!STAT && !done ? ' Press Enter to deal one round here.' : '') }, gB);
+        NS('rect', { x: 4, y: y - (CMP ? 30 : 8), width: W - 8, height: BH + (CMP ? 38 : 16), rx: 10, fill: 'transparent', class: 'raband' }, rg);
+        if (CMP) { var tl = NS('text', { x: AX, y: y - 12, 'font-size': 17, 'font-weight': 900, fill: '#14213D', text: ROWS[i] }, rg); NS('tspan', { 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: ' · ' + N[i] + ' box' + (N[i] === 1 ? '' : 'es') }, tl); }
+        else { NS('text', { x: LX - 8, y: y + 30, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: ROWS[i] }, rg);
+          NS('text', { x: LX - 8, y: y + 52, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#6b4700', text: N[i] + ' box' + (N[i] === 1 ? '' : 'es') }, rg); }
+        for (var j = 0; j < N[i]; j++) {
+          var x = bx(j) + bg / 2, w = bw - bg, n = kn ? inBox(j) : (done ? v : 0);
+          var b = NS('g', { class: 'rdbox' + (kn && fresh[j] ? ' rdnew' : ''), 'data-i': i, 'data-j': j }, rg);
+          NS('rect', { x: x, y: y, width: w, height: BH, rx: 6, fill: n ? c[0] : '#fffdf7', stroke: c[1], 'stroke-width': 1.8, 'stroke-dasharray': !kn && !done ? '5 3' : '' }, b);
+          if (n) dots(b, x, y, w, n, c, !kn);
+          if (n) NS('text', { x: x + w / 2, y: y + BH - 7, 'text-anchor': 'middle', 'font-size': w > 30 ? 15 : 12, 'font-weight': 900, fill: kn ? '#14213D' : '#4f6a86', text: n }, b);
+        }
+      }
+      if (TOT) {
+        var bx0 = AX + AW + 10, y0 = ry(0), y1 = ry(R - 1) + BH;
+        NS('path', { d: 'M' + bx0 + ' ' + y0 + ' h8 V' + y1 + ' h-8 M' + (bx0 + 8) + ' ' + (y0 + y1) / 2 + ' h7', fill: 'none', stroke: '#7a4b1b', 'stroke-width': 2.6 }, gB);
+        NS('text', { x: CMP ? bx0 + 16 : bx0 + 2, y: y0 - (CMP ? 30 : 10), 'text-anchor': CMP ? 'end' : 'start', 'font-size': 12, 'font-weight': 900, fill: '#7a4b1b', text: 'total' }, gB);
+      }
+      if (!STAT && !done) tray();
+      fresh = {}; read(); cue();
+    }
+    function tray() {
+      var g = NS('g', { class: 'rdtray' }, gP), L = left(), lines = trayLines();
+      NS('rect', { x: PX0 - 16, y: PY0, width: 10 * DS + 22, height: lines * DS + 14, rx: 12, fill: '#efe5cf', stroke: '#b9a77f', 'stroke-width': 2 }, g);
+      for (var p = 0; p < L; p++) { var cg = NS('g', { class: 'rdc', 'data-p': p }, g);
+        NS('circle', { cx: PX0 + (p % 10) * DS, cy: PY0 + 14 + Math.floor(p / 10) * DS, r: 8, fill: COL[KN][1], stroke: '#3f2c10', 'stroke-width': 1.2 }, cg); }
+      if (CMP) { NS('text', { x: PX0 - 16, y: PY0 - 10, 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: L + ' ' + unit + (L ? ' to deal' : '') }, g);
+        if (L) NS('text', { x: PX0 - 16, y: PY0 + lines * DS + 36, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Grab the first counter to carry them all.' }, g); return; }
+      NS('text', { x: PX0 - 24, y: PY0 + 20, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: L + ' ' + unit }, g);
+      NS('text', { x: PX0 - 24, y: PY0 + 38, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 800, fill: '#6b4700', text: L ? 'to deal' : '' }, g);
+      if (L) NS('text', { x: PX0 + 10 * DS + 18, y: PY0 + 20, 'font-size': 12.5, 'font-weight': 800, fill: '#6b4700', text: 'Grab the first counter to carry them all.' }, g);
+    }
+    function read() {
+      var o = KN ? 0 : 1;
+      if (STAT && host.getAttribute('data-read')) { rd.innerHTML = host.getAttribute('data-read'); return; }
+      if (st.done) { var v = val(); rd.innerHTML = T + ' &#247; ' + N[KN] + ' boxes = <b>' + v + '</b> in each box, so <b>1 unit = ' + v + '</b>. ' + (R > 1 ? ROWS[o] + ': ' + N[o] + ' units of ' + v + ' = ' + N[o] + ' &#215; ' + v + '.' : ''); return; }
+      rd.innerHTML = '<b>' + ROWS.join(' : ') + '</b> = ' + N.join(' : ') + ' &#183; ' + T + ' ' + unit + ' belong to the ' + ROWS[KN] + ' row &#183; dealt so far: ' + st.t;
+    }
+    function cue() { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (!STAT && !st.done) { var c = $('.rdc[data-p="0"]', svg); if (c) c.classList.add('cue'); } }
+    var TODO = 'Drag the ' + unit + ' from the tray onto the ' + ROWS[KN] + ' row. They are dealt one per box in turn, so every box gets its fair share. Grab the first counter to carry them all, or a later one to carry fewer.';
+    function goal() { host.classList.add('g-deal'); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); }
+    function wrong(i) {
+      draw(); say('bad', host.getAttribute('data-wrong') || ('These ' + T + ' ' + unit + ' are counted in the ' + ROWS[KN] + ' row, not the ' + ROWS[i] + ' row. Deal them into the ' + N[KN] + ' ' + ROWS[KN] + ' boxes.'));
+      host.classList.add('g-wrong'); return false;
+    }
+    function deal(i, n) {                                                       // deal n counters onto row i
+      if (STAT || st.done) return false;
+      if (i !== KN) return wrong(i);
+      n = Math.max(0, Math.min(n, left())); if (!n) return false;
+      for (var q = 0; q < n; q++) fresh[(st.t + q) % N[KN]] = 1;
+      st.t += n; ST[key] = st; save();
+      if (!left()) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw();
+        var v = val(), o = KN ? 0 : 1;
+        say('ok', T + ' ' + unit + ' dealt into ' + N[KN] + ' boxes: ' + v + ' in every box. One box is 1 unit, so 1 unit = ' + v + '. Every box of the ratio is the same size, so each ' + ROWS[o] + ' box is worth ' + v + ' too: ' + N[o] + ' boxes of ' + v + '.' + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : ''));
+        goal(); return true; }
+      draw();
+      var lo = Math.floor(st.t / N[KN]), hi = st.t % N[KN] ? lo + 1 : lo;
+      say('', lo === hi ? 'Every box has ' + lo + ' so far. ' + left() + ' still in the tray: keep dealing.' : 'Dealt ' + st.t + ' of ' + T + '. Some boxes have ' + hi + ', some ' + lo + ': keep dealing in turn until the tray is empty.');
+      return true;
+    }
+    /* ── pointer ── */
+    function pt(e) { var r = svg.getBoundingClientRect(), h = H(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * h]; }
+    function rowAt(p) { for (var i = 0; i < R; i++) if (p[1] > ry(i) - (CMP ? 32 : 14) && p[1] < ry(i) + BH + 14 && p[0] > 2) return i; return null; }
+    var drag = null;
+    function fly(p) { gF.innerHTML = ''; if (!drag) return;
+      for (var q = 0; q < Math.min(drag.n, 12); q++) NS('circle', { cx: p[0] + (q % 4) * 7 - 10, cy: p[1] - Math.floor(q / 4) * 7, r: 8, fill: COL[KN][1], stroke: '#3f2c10', 'stroke-width': 1.2 }, gF);
+      NS('text', { x: p[0] + 30, y: p[1] - 14, 'font-size': 16, 'font-weight': 900, fill: '#6b4700', text: '× ' + drag.n }, gF); }
+    if (!STAT) {
+      svg.addEventListener('pointerdown', function (e) {
+        if (st.done) return; var c = e.target.closest('.rdc'); if (!c) return;
+        var p = pt(e); drag = { n: left() - +c.getAttribute('data-p'), p: p };
+        e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); fly(p);
+      });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; drag.p = pt(e); fly(drag.p); });
+      var end = function () { if (!drag) return; var d = drag; drag = null; gF.innerHTML = ''; host.classList.remove('held');
+        var t = rowAt(d.p); if (t === null) { draw(); return; } deal(t, d.n); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) {
+        if (st.done) return; var rg = e.target.closest && e.target.closest('.rdrow'); if (!rg) return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === '+' || e.key === '=') { e.preventDefault(); var i = +rg.getAttribute('data-i'); deal(i, N[KN]);
+          var f = $('.rdrow[data-i="' + i + '"]', svg); if (f && !st.done) f.focus(); } });
+    }
+    host._rd = { st: st, N: N, T: T, KN: KN, deal: deal, val: val, left: left, ry: ry, bx: bx, bw: bw, BH: BH, W: W, H: H(), AX: AX,
+      dot: function (p) { return [PX0 + (p % 10) * DS, PY0 + 14 + Math.floor(p / 10) * DS]; } };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done', 'g-deal'); say('ok', host.getAttribute('data-done') || 'Dealt: 1 unit = ' + val() + '.'); }
+    else say('', TODO);
   }
 
   /* ── the family of four-sided shapes (5.11.05, standing rule 4): drag each shape card into the smallest box it belongs in.
@@ -4054,7 +4200,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       return bun[bun.length - 1];
     }
     var brk = $$('button.brk', box).filter(live); if (brk.length) return brk[0];
-    var list = ['.bd-rsvg', '.bd-zsvg', 'svg[tabindex]', '[role=application]', '[role=slider]', '[role=button]', '[tabindex="0"]', 'button:not(.hint):not(.bd-tipbtn)'];
+    var list = ['.bd-rsvg:not([role=img])', '.bd-zsvg', 'svg[tabindex]', '[role=application]', '[role=slider]', '[role=button]', '[tabindex="0"]', 'button:not(.hint):not(.bd-tipbtn)'];
     for (var i = 0; i < list.length; i++) { var t = $$(list[i], box).filter(function (e) { return shown(e) && !e.disabled; })[0]; if (t) return t; }
     return null;
   }

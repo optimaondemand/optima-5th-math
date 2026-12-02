@@ -821,3 +821,7 @@ html.bd-gutter .wrap{margin-left:max(8px,calc(100vw - 980px - 150px));margin-rig
 /* copy the group (5.13.02): a stack of copies pulled down by a tab */
 .bd-rcsvg .rctab{cursor:ns-resize;outline:none}.bd-ratio.held .bd-rcsvg{cursor:ns-resize}
 .bd-rcsvg .rctab.cue rect:nth-child(2),.bd-rcsvg .rctab:focus-visible rect:nth-child(2){stroke:#F2B705;stroke-width:3.5}
+.bd-rdsvg .rdc{cursor:grab}.bd-rdsvg .rdc.cue circle{stroke:#F2B705;stroke-width:3.5}
+.bd-rdsvg .rdbox.rdnew rect{animation:rdnew .5s ease-out}
+@keyframes rdnew{0%{fill:#ffe9a8}100%{}}
+@media (prefers-reduced-motion:reduce){.bd-rdsvg .rdbox.rdnew rect{animation:none}}

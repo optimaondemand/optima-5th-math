@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.13.03 Learn video: SILENT captioned cut (Unit 13 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-13-03-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Finding a Quantity<small>LESSON 5.13.03 &middot; UNIT 13 &middot; THE PARTHENON</small></div>
+<div id="gal"><img src="../../../images/builders/ictinus-full.webp" alt=""></div>
+<div id="stage"><div class="card"><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Demos is counting stone for the steps and the floor: 7 step blocks for every 10 floor slabs. 70 step blocks are here. Watch how Claire finds the slabs.'],
+ ['C','Draw the ratio as parts. Step blocks get 7 equal boxes. Floor slabs get 10 boxes of the same size.'],
+ ['C','We know the step blocks: 70. Share 70 into the 7 step boxes. Each box gets 10. That is one unit.'],
+ ['C','Every box is worth 10, in both rows. Floor slabs are 10 boxes: 10 times 10 is 100.'],
+ ['C','For the total, add the two rows: 70 step blocks and 100 floor slabs make 170 pieces of stone.'],
+ ['C','Check: 70 : 100. Divide both by 10 and you get 7 : 10 again.'],
+ ['M','Find one unit from the row you know. Then multiply by the boxes you need.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.4,w*0.42+1.6);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[3]+2};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var COL=[['#f4e7c9','#8a6a3a'],['#dfe8f1','#4f6a86']];
+function row(y,n,lab,c,val,faint,hl){E('text',{x:150,y:y+40,'text-anchor':'end','font-size':20,'font-weight':900,fill:'#14213D',text:lab});
+  for(var j=0;j<n;j++){var x=170+j*56;E('rect',{x:x,y:y,width:50,height:76,rx:6,fill:val?c[0]:'#fffdf7',stroke:c[1],'stroke-width':2,'stroke-dasharray':val?'':'5 3'});
+    for(var q=0;q<Math.min(val,9);q++)E('circle',{cx:x+12+(q%3)*13,cy:y+12+Math.floor(q/3)*13,r:5,fill:faint?'none':c[1],stroke:c[1],'stroke-width':1.4});
+    if(val)E('text',{x:x+25,y:y+68,'text-anchor':'middle','font-size':17,'font-weight':900,fill:hl?'#b03a2e':'#14213D',text:val});}}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Ictinus:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';
+  E('text',{x:40,y:46,'font-size':26,'font-weight':900,fill:'#14213D',text:'Step blocks : floor slabs = 7 : 10'});
+  var dealt=tt<T0[2]?0:Math.round(seg(tt,T0[2]+0.6,T0[2]+4.6)*70), per=Math.floor(dealt/7);
+  var full=tt>=T0[3];
+  row(80,7,'Step',COL[0],per,false,tt>=T0[2]&&dealt===70);
+  row(190,10,'Floor',COL[1],full?10:0,true,false);
+  if(tt>=T0[2]&&tt<T0[3])E('text',{x:430,y:316,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#7a4b1b',text:'70 ÷ 7 = '+(dealt===70?'10 in each box: 1 unit = 10':'…')});
+  if(tt>=T0[3]&&tt<T0[4])E('text',{x:430,y:316,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#14213D',text:'floor slabs: 10 × 10 = 100'});
+  if(tt>=T0[4]&&tt<T0[5])E('text',{x:430,y:316,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#14213D',text:'total: 70 + 100 = 170'});
+  if(tt>=T0[5])E('text',{x:430,y:316,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#1e7a4c',text:'70 ÷ 10 = 7    100 ÷ 10 = 10    → 7 : 10'});
+  if(tt<T0[2]&&tt>=T0[0]){E('rect',{x:300,y:300,width:260,height:40,rx:10,fill:'#efe5cf',stroke:'#b9a77f'});E('text',{x:430,y:327,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#6b4700',text:'70 step blocks to share'});}
+}
+render(0);
+</script></body></html>

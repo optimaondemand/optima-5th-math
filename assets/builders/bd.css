@@ -825,3 +825,4 @@ html.bd-gutter .wrap{margin-left:max(8px,calc(100vw - 980px - 150px));margin-rig
 .bd-rdsvg .rdbox.rdnew rect{animation:rdnew .5s ease-out}
 @keyframes rdnew{0%{fill:#ffe9a8}100%{}}
 @media (prefers-reduced-motion:reduce){.bd-rdsvg .rdbox.rdnew rect{animation:none}}
+.bd-cvsvg .cvcloth{cursor:grab}.bd-cvsvg .cvcloth.cue rect{stroke:#F2B705;stroke-width:3.5}.bd-cvsvg .cvrow{cursor:pointer}

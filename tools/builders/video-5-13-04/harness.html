@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.13.04 Learn video: SILENT captioned cut (Unit 13 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-13-03-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Comparing Three Quantities<small>LESSON 5.13.04 &middot; UNIT 13 &middot; THE PARTHENON</small></div>
+<div id="gal"><img src="../../../images/builders/ictinus-full.webp" alt=""></div>
+<div id="stage"><div class="card"><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Lykon orders stone in three kinds: 7 step stones, 10 floor stones and 11 wall stones in every load. Watch Claire make a bigger order.'],
+ ['C','The ratio is 7 : 10 : 11. Each number belongs to its own row, always in the same order.'],
+ ['C','To grow the order, copy the whole group. Every copy adds 7, 10 and 11 together.'],
+ ['C','Ten copies: 7 times 10 is 70, 10 times 10 is 100, and 11 times 10 is 110. All three rows are multiplied by the same 10.'],
+ ['C','Now cover the floor row. Steps to walls is 70 : 110, and dividing both by 10 gives 7 : 11.'],
+ ['M','Multiply every row by the same number, and cover one row to compare the other two.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.4,w*0.42+1.6);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[3]+2};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var COL=[['#3f5f9a','#24396a'],['#c8664a','#7d3a24'],['#d8a547','#86601a']],N=[7,10,11],LAB=['Steps','Floor','Walls'];
+function row(i,y,mult,cover){var bw=24;E('text',{x:150,y:y+24,'text-anchor':'end','font-size':20,'font-weight':900,fill:'#14213D',text:LAB[i]});
+  for(var j=0;j<N[i];j++)E('rect',{x:170+j*bw,y:y,width:bw-3,height:34,rx:4,fill:COL[i][0],stroke:COL[i][1]});
+  E('text',{x:170+N[i]*bw+14,y:y+24,'font-size':20,'font-weight':900,fill:'#6b4700',text:(mult>1?N[i]+' × '+mult+' = ':'')+N[i]*mult});
+  if(cover){E('rect',{x:160,y:y-6,width:N[i]*bw+20,height:46,rx:8,fill:'#efe6d2',stroke:'#8a7350','stroke-width':2});E('text',{x:170+N[i]*bw/2,y:y+24,'text-anchor':'middle','font-size':18,'font-weight':900,fill:'#6b4700',text:'covered'});}}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Ictinus:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';
+  E('text',{x:40,y:46,'font-size':26,'font-weight':900,fill:'#14213D',text:'Steps : floor : walls = 7 : 10 : 11'});
+  var m=1;if(tt>=T0[2])m=1+Math.round(seg(tt,T0[2]+0.8,T0[3]+0.5)*9);
+  var cov=tt>=T0[4];
+  for(var r=0;r<3;r++)row(r,90+r*70,m,cov&&r===1);
+  if(tt>=T0[2]&&tt<T0[4])E('text',{x:430,y:340,'text-anchor':'middle','font-size':28,'font-weight':900,fill:m===10?'#1e7a4c':'#7a4b1b',text:m+' cop'+(m===1?'y':'ies')+': '+N.map(function(n){return n*m}).join(' : ')});
+  if(cov)E('text',{x:430,y:340,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#1e7a4c',text:'steps : walls = 70 : 110 = 7 : 11'});
+}
+render(0);
+</script></body></html>

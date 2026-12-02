@@ -598,7 +598,7 @@ window.OAOFrame = window.OAOFrame || (function () {
          stakeAria: 'Set platform marker ', stakeTodo: 'Tap each marker to set it along the top step of the platform',
          stakeDone: 'All four markers are set. The cord runs straight along the top step: the platform is laid out.',
          stakeLab: 'Day 1 done: the platform is laid out.',
-         ghost: function (i, n, d) { return [PAX(0) + i * ((PAX(7) - PAX(0)) / Math.max(1, n - 1)), d >= 3 ? PAT + 22 : 262]; } }
+         ghost: function (i, n, d) { return [PAX(0) + i * ((PAX(7) - PAX(0)) / Math.max(1, n - 1)), d >= 4 ? PAT - 18 : d >= 3 ? PAT + 22 : 262]; } }
   };
   function S() { return SITES[CFG.unit || 9] || SITES[9]; }
   function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
@@ -2875,6 +2875,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function Ratio(host) {
     if (host.hasAttribute('data-copy')) return RCopy(host);
     if (host.hasAttribute('data-deal')) return RDeal(host);
+    if (host.hasAttribute('data-cover')) return RCover(host);
     var id = host.id, key = 'ra-' + id, st = ST[key] || {};
     var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '3,5').split(',').map(Number), R = ROWS.length;
     var PRE = host.hasAttribute('data-pre'), LOOP = host.hasAttribute('data-loop'), STAT = host.hasAttribute('data-static'), SHOW = +(host.getAttribute('data-show') || 0);
@@ -2981,13 +2982,13 @@ window.OAOFrame = window.OAOFrame || (function () {
     }
     function add(i, n) {                                                       // n blocks from the pile onto row i
       if (st.done || phase() !== 'build') return false;
-      if (st.c[i] + n > N[i]) { say('bad', 'That would put ' + (st.c[i] + n) + ' blocks in the ' + ROWS[i] + ' row, more than it needs. Carry fewer, or drag some back to the pile. Count again.'); draw(); return false; }
+      if (st.c[i] + n > N[i]) { say('bad', 'That would put ' + (st.c[i] + n) + ' ' + unit + ' in the ' + ROWS[i] + ' row, more than it needs. Carry fewer, or drag some back to the pile. Count again.'); draw(); return false; }
       st.c[i] += n; ST[key] = st; save(); draw();
-      if (!afterBuild()) say('', st.c[i] === N[i] ? 'The ' + ROWS[i] + ' row is full: ' + N[i] + ' ' + unit + '. ' + (R > 1 ? 'Now the other row.' : '') : 'The ' + ROWS[i] + ' row has ' + st.c[i] + '. Keep going.');
+      if (!afterBuild()) say('', st.c[i] === N[i] ? 'The ' + ROWS[i] + ' row is full: ' + N[i] + ' ' + unit + '. ' + (R > 2 ? 'Now another row.' : R > 1 ? 'Now the other row.' : '') : 'The ' + ROWS[i] + ' row has ' + st.c[i] + '. Keep going.');
       return true;
     }
     function rem(i, n) { if (st.done || phase() !== 'build') return false; n = Math.min(n, st.c[i]); if (n <= 0) return false; st.c[i] -= n; ST[key] = st; save(); draw(); say('', n + ' back on the pile. The ' + ROWS[i] + ' row has ' + st.c[i] + '.'); return true; }
-    function move(i, t, n) { if (st.done || phase() !== 'build') return false; if (st.c[t] + n > N[t]) { say('bad', 'That would put ' + (st.c[t] + n) + ' blocks in the ' + ROWS[t] + ' row, more than it needs.'); draw(); return false; }
+    function move(i, t, n) { if (st.done || phase() !== 'build') return false; if (st.c[t] + n > N[t]) { say('bad', 'That would put ' + (st.c[t] + n) + ' ' + unit + ' in the ' + ROWS[t] + ' row, more than it needs.'); draw(); return false; }
       st.c[i] -= n; st.c[t] += n; ST[key] = st; save(); draw(); if (!afterBuild()) status(); return true; }
     function loop(kk) {                                                        // let go of the loop at size kk
       if (st.done || phase() !== 'loop') return false; live = null;
@@ -3061,27 +3062,31 @@ window.OAOFrame = window.OAOFrame || (function () {
     var id = host.id, key = 'rc-' + id, st = ST[key] || {};
     var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '2,3').split(',').map(Number);
     var STAT = host.hasAttribute('data-static'), TGT = +(host.getAttribute('data-copy') || 0), nm = host.getAttribute('data-name') || 'Copies of a group of blocks';
-    var SHOW = STAT ? (host.getAttribute('data-show') || '1').split(',').map(Number) : null;
+    var SHOW = STAT ? (host.getAttribute('data-show') || '1').split(',').map(Number) : null, TN = N.length, FRZ = host.hasAttribute('data-frozen') ? +host.getAttribute('data-frozen') : -1;   // FRZ: a term left uncopied (a slip picture)
+    var SUM = N.reduce(function (a, b) { return a + b; }, 0);
     if (!st.k) st.k = 1;
     var CAP = STAT ? 0 : TGT ? TGT + 3 : 20;
-    var W = 680, X0 = 70, AW = 400, LH = 32, BH = 24, TOP = 56;
-    var bw = Math.min(22, (AW - 16) / (N[0] + N[1])), gapAB = 16;
+    var TN0 = N.length, CMP = TN0 > 2 && (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;   // three terms on a phone: a narrower drawing
+    var W = CMP ? 430 : 680, X0 = CMP ? 34 : 70, AW = CMP ? 270 : 400, LH = 32, BH = 24, TOP = 56, TX = CMP ? 368 : 590;
+    var bw = Math.min(22, (AW - 16 * (TN - 1)) / SUM), gapAB = 16;
+    function xs(t) { var x = X0; for (var u = 0; u < t; u++) x += N[u] * bw + gapAB; return x; }
+    var GW = SUM * bw + gapAB * (TN - 1);
+    function tot(m) { return N.map(function (n, t) { return t === FRZ && m > 1 ? n : n * m; }); }
     var lines = STAT ? SHOW.length + (SHOW.some(function (v, i) { return i && v !== SHOW[i - 1] + 1; }) ? 1 : 0) : CAP;
     var H = TOP + lines * LH + (STAT ? 14 : 64);
-    var COL = [['#efeae0', '#8a8170'], ['#e3c597', '#8a6a3a']];
+    var COL = TN > 2 ? [['#3f5f9a', '#24396a'], ['#c8664a', '#7d3a24'], ['#d8a547', '#86601a']] : [['#efeae0', '#8a8170'], ['#e3c597', '#8a6a3a']];
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rasvg bd-rcsvg', role: STAT ? 'img' : 'application',
-      'aria-label': nm + '. One group: ' + N[0] + ' ' + ROWS[0] + ' and ' + N[1] + ' ' + ROWS[1] + '.' + (STAT ? '' : ' Pull the tab under the group down to make copies of the whole group; each line shows the running totals. Keyboard: Tab to the tab, Down arrow adds a copy, Up arrow puts one away.') }, host);
+      'aria-label': nm + '. One group: ' + N.map(function (n, t) { return n + ' ' + ROWS[t]; }).join(TN > 2 ? ', ' : ' and ') + '.' + (STAT ? '' : ' Pull the tab under the group down to make copies of the whole group; each line shows the running totals. Keyboard: Tab to the tab, Down arrow adds a copy, Up arrow puts one away.') }, host);
     var rd = el('p', 'bd-rread'); host.appendChild(rd);
     var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
     function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
     var g = NS('g', {}, svg), gT = NS('g', {}, svg);
     function blk(x, y, i) { NS('rect', { x: x + 1, y: y, width: Math.max(1, bw - 2), height: BH, rx: 3, fill: COL[i][0], stroke: COL[i][1], 'stroke-width': 1.4 }, g); }
     function line(row, mult, y, first) {
-      var xA = X0, xB = X0 + N[0] * bw + gapAB;
-      NS('rect', { x: xA - 6, y: y - 4, width: N[0] * bw + gapAB + N[1] * bw + 12, height: BH + 8, rx: 7, fill: first ? 'rgba(242,183,5,.12)' : 'none', stroke: '#7a4b1b', 'stroke-width': first ? 2.6 : 1.4, 'stroke-dasharray': first ? '' : '5 3' }, g);
-      for (var a = 0; a < N[0]; a++) blk(xA + a * bw, y, 0);
-      for (var b = 0; b < N[1]; b++) blk(xB + b * bw, y, 1);
+      NS('rect', { x: X0 - 6, y: y - 4, width: GW + 12, height: BH + 8, rx: 7, fill: first ? 'rgba(242,183,5,.12)' : 'none', stroke: '#7a4b1b', 'stroke-width': first ? 2.6 : 1.4, 'stroke-dasharray': first ? '' : '5 3' }, g);
+      for (var t = 0; t < TN; t++) if (!(t === FRZ && mult > 1)) for (var a = 0; a < N[t]; a++) blk(xs(t) + a * bw, y, t);
       NS('text', { x: X0 - 14, y: y + 18, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 900, fill: '#6b4700', text: '×' + mult }, g);
+      if (TN > 2) { NS('text', { x: TX, y: y + 18, 'text-anchor': 'middle', 'font-size': CMP ? 16 : 17, 'font-weight': 900, fill: '#14213D', text: tot(mult).join(' : ') }, g); return; }
       NS('text', { x: 560, y: y + 18, 'text-anchor': 'end', 'font-size': 17, 'font-weight': 900, fill: '#14213D', text: N[0] * mult }, g);
       NS('text', { x: 580, y: y + 18, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 900, fill: '#7a4b1b', text: ':' }, g);
       NS('text', { x: 600, y: y + 18, 'text-anchor': 'start', 'font-size': 17, 'font-weight': 900, fill: '#14213D', text: N[1] * mult }, g);
@@ -3089,22 +3094,20 @@ window.OAOFrame = window.OAOFrame || (function () {
     var live = null;
     function draw() {
       g.innerHTML = ''; gT.innerHTML = '';
-      var xB = X0 + N[0] * bw + gapAB;
-      NS('text', { x: X0 + N[0] * bw / 2, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: ROWS[0] }, g);
-      NS('text', { x: xB + N[1] * bw / 2, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: ROWS[1] }, g);
-      NS('text', { x: 580, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: ROWS[0] + ' : ' + ROWS[1] }, g);
-      NS('path', { d: 'M520 40 H660', stroke: '#c9b48a', 'stroke-width': 2 }, g);
-      if (STAT) { var y = TOP, prev = 0; SHOW.forEach(function (m) { if (prev && m !== prev + 1) { NS('text', { x: X0 + 60, y: y + 18, 'font-size': 20, 'font-weight': 900, fill: '#7a4b1b', text: '⋮' }, g); NS('text', { x: 580, y: y + 18, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#7a4b1b', text: '⋮' }, g); y += LH; } line(0, m, y, m === 1); y += LH; prev = m; }); read(); return; }
+      for (var t = 0; t < TN; t++) NS('text', { x: xs(t) + N[t] * bw / 2, y: 30, 'text-anchor': 'middle', 'font-size': TN > 2 ? 14 : 15, 'font-weight': 900, fill: '#14213D', text: ROWS[t] }, g);
+      if (!CMP) NS('text', { x: TN > 2 ? TX : 580, y: 30, 'text-anchor': 'middle', 'font-size': TN > 2 ? 13 : 15, 'font-weight': 900, fill: '#14213D', text: ROWS.join(' : ') }, g);
+      NS('path', { d: TN > 2 ? 'M' + (TX - 72) + ' 40 H' + (TX + 72) : 'M520 40 H660', stroke: '#c9b48a', 'stroke-width': 2 }, g);
+      if (STAT) { var y = TOP, prev = 0; SHOW.forEach(function (m) { if (prev && m !== prev + 1) { NS('text', { x: X0 + 60, y: y + 18, 'font-size': 20, 'font-weight': 900, fill: '#7a4b1b', text: '⋮' }, g); NS('text', { x: TN > 2 ? TX : 580, y: y + 18, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#7a4b1b', text: '⋮' }, g); y += LH; } line(0, m, y, m === 1); y += LH; prev = m; }); read(); return; }
       var k = live || st.k;
       for (var m = 1; m <= k; m++) line(0, m, TOP + (m - 1) * LH, m === 1);
       // the pull tab under the stack
       var ty = TOP + k * LH + 2, tg = NS('g', { class: 'rctab', tabindex: st.done ? -1 : 0, role: 'slider', 'aria-label': 'Pull tab: ' + k + ' cop' + (k === 1 ? 'y' : 'ies') + ' of the group. Drag down for more copies, up to put some away. Keyboard: Down and Up arrows.', 'aria-valuemin': 1, 'aria-valuemax': CAP, 'aria-valuenow': k }, gT);
-      NS('rect', { x: X0 - 6, y: ty - 6, width: N[0] * bw + gapAB + N[1] * bw + 12, height: 36, fill: 'transparent' }, tg);
-      NS('rect', { x: X0 + (N[0] * bw + gapAB + N[1] * bw) / 2 - 46, y: ty, width: 92, height: 22, rx: 11, fill: '#c9954a', stroke: '#5a3a12', 'stroke-width': 2 }, tg);
-      NS('text', { x: X0 + (N[0] * bw + gapAB + N[1] * bw) / 2, y: ty + 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 900, fill: '#fff', text: st.done ? 'done' : 'pull ▼▲' }, tg);
+      NS('rect', { x: X0 - 6, y: ty - 6, width: GW + 12, height: 36, fill: 'transparent' }, tg);
+      NS('rect', { x: X0 + GW / 2 - 46, y: ty, width: 92, height: 22, rx: 11, fill: '#c9954a', stroke: '#5a3a12', 'stroke-width': 2 }, tg);
+      NS('text', { x: X0 + GW / 2, y: ty + 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 900, fill: '#fff', text: st.done ? 'done' : 'pull ▼▲' }, tg);
       read(); cue();
     }
-    function read() { var k = STAT ? SHOW[SHOW.length - 1] : (live || st.k); rd.innerHTML = '×' + k + ': <b>' + ROWS[0] + ' : ' + ROWS[1] + '</b> = ' + N[0] * k + ' : ' + N[1] * k; }
+    function read() { var k = STAT ? SHOW[SHOW.length - 1] : (live || st.k); rd.innerHTML = '×' + k + ': <b>' + ROWS.join(' : ') + '</b> = ' + tot(k).join(' : '); }
     function cue() { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); var t = $('.rctab', svg); if (t && !st.done) t.classList.add('cue'); }
     var TODO = 'Pull the tab under the group down to make copies of the whole group. Each line adds one more group: watch both totals grow together.';
     function setK(k, end) {
@@ -3112,10 +3115,10 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (!end) { if (k !== live) { live = k; draw(); } return; }
       live = null; st.k = k; ST[key] = st; save(); draw();
       if (TGT && k === TGT) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw();
-        say('ok', TGT + ' copies of the group: ' + ROWS[0] + ' : ' + ROWS[1] + ' = ' + N[0] * TGT + ' : ' + N[1] * TGT + '. Both numbers were multiplied by ' + TGT + ', so it is the same comparison as ' + N[0] + ' : ' + N[1] + '.' + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : ''));
+        say('ok', TGT + ' copies of the group: ' + ROWS.join(' : ') + ' = ' + tot(TGT).join(' : ') + '. ' + (TN > 2 ? 'All three numbers' : 'Both numbers') + ' were multiplied by ' + TGT + ', so it is the same comparison as ' + N.join(' : ') + '.' + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : ''));
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return; }
       if (TGT && k > TGT) { say('bad', k + ' copies give ' + N[0] * k + ' ' + ROWS[0].toLowerCase() + ', too many. Push the tab back up ' + (k - TGT) + ' line' + (k - TGT === 1 ? '' : 's') + '.'); return; }
-      say('', '×' + k + ': ' + N[0] * k + ' : ' + N[1] * k + '. ' + (TGT ? 'Keep pulling.' : 'Pull more, or push back up.'));
+      say('', '×' + k + ': ' + tot(k).join(' : ') + '. ' + (TGT ? 'Keep pulling.' : 'Pull more, or push back up.'));
     }
     function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
     var drag = null;
@@ -3160,10 +3163,11 @@ window.OAOFrame = window.OAOFrame || (function () {
     var W = CMP ? 420 : 680, LX = 150, AX = CMP ? 10 : 160, AW = CMP ? (TOT ? 372 : 400) : (TOT ? 466 : 500), RH = CMP ? 124 : 104, TOP = CMP ? 44 : 30, BH = 80;
     var bw = Math.min(58, AW / Math.max.apply(null, N)), bg = bw > 30 ? 4 : 2;
     var DS = CMP ? 21 : 22, PY0 = TOP + R * RH + (CMP ? 30 : 8), PX0 = CMP ? 26 : 196;
-    var COL = [['#f4e7c9', '#8a6a3a'], ['#dfe8f1', '#4f6a86'], ['#e9f1e2', '#4f7a3f']];
+    var COL = R > 2 ? [['#dfe8f5', '#3f5f9a'], ['#f6ddd5', '#b0533a'], ['#f7ebcf', '#a87418']] : [['#f4e7c9', '#8a6a3a'], ['#dfe8f1', '#4f6a86'], ['#e9f1e2', '#4f7a3f']];   // three rows: the paint colors (5.13.04)
     function ry(i) { return TOP + i * RH; }
     function bx(j) { return AX + j * bw; }
     function left() { return T - st.t; }
+    function others() { var k = []; for (var q = 0; q < R; q++) if (q !== KN) k.push(q); return k; }
     function val() { return T / N[KN]; }
     function inBox(j) { var n = N[KN]; return Math.floor(st.t / n) + (j < st.t % n ? 1 : 0); }
     function trayLines() { return Math.max(1, Math.ceil(left() / 10)); }
@@ -3223,9 +3227,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (L) NS('text', { x: PX0 + 10 * DS + 18, y: PY0 + 20, 'font-size': 12.5, 'font-weight': 800, fill: '#6b4700', text: 'Grab the first counter to carry them all.' }, g);
     }
     function read() {
-      var o = KN ? 0 : 1;
       if (STAT && host.getAttribute('data-read')) { rd.innerHTML = host.getAttribute('data-read'); return; }
-      if (st.done) { var v = val(); rd.innerHTML = T + ' &#247; ' + N[KN] + ' boxes = <b>' + v + '</b> in each box, so <b>1 unit = ' + v + '</b>. ' + (R > 1 ? ROWS[o] + ': ' + N[o] + ' units of ' + v + ' = ' + N[o] + ' &#215; ' + v + '.' : ''); return; }
+      if (st.done) { var v = val(); rd.innerHTML = T + ' &#247; ' + N[KN] + ' boxes = <b>' + v + '</b> in each box, so <b>1 unit = ' + v + '</b>. ' + others().map(function (q) { return ROWS[q] + ': ' + N[q] + ' unit' + (N[q] === 1 ? '' : 's') + ' of ' + v + ' = ' + N[q] + ' &#215; ' + v + '.'; }).join(' '); return; }
       rd.innerHTML = '<b>' + ROWS.join(' : ') + '</b> = ' + N.join(' : ') + ' &#183; ' + T + ' ' + unit + ' belong to the ' + ROWS[KN] + ' row &#183; dealt so far: ' + st.t;
     }
     function cue() { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (!STAT && !st.done) { var c = $('.rdc[data-p="0"]', svg); if (c) c.classList.add('cue'); } }
@@ -3242,8 +3245,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       for (var q = 0; q < n; q++) fresh[(st.t + q) % N[KN]] = 1;
       st.t += n; ST[key] = st; save();
       if (!left()) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw();
-        var v = val(), o = KN ? 0 : 1;
-        say('ok', T + ' ' + unit + ' dealt into ' + N[KN] + ' boxes: ' + v + ' in every box. One box is 1 unit, so 1 unit = ' + v + '. Every box of the ratio is the same size, so each ' + ROWS[o] + ' box is worth ' + v + ' too: ' + N[o] + ' boxes of ' + v + '.' + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : ''));
+        var v = val(), os = others();
+        say('ok', T + ' ' + unit + ' dealt into ' + N[KN] + ' boxes: ' + v + ' in every box. One box is 1 unit, so 1 unit = ' + v + '. Every box of the ratio is the same size, so each ' + os.map(function (q) { return ROWS[q]; }).join(' box and each ') + ' box is worth ' + v + ' too: ' + os.map(function (q) { return N[q] + ' box' + (N[q] === 1 ? '' : 'es') + ' of ' + v; }).join(' and ') + '.' + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : ''));
         goal(); return true; }
       draw();
       var lo = Math.floor(st.t / N[KN]), hi = st.t % N[KN] ? lo + 1 : lo;
@@ -3278,6 +3281,99 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (STAT) return;
     if (st.done) { host.classList.add('done', 'g-deal'); say('ok', host.getAttribute('data-done') || 'Dealt: 1 unit = ' + val() + '.'); }
     else say('', TODO);
+  }
+
+  /* ── the cover cloth (5.13.04, standing rule 4): compare any two quantities of a three-part ratio.
+       <div class="bd-ratio" id="C1" data-rows="Blue|Red|Ochre" data-n="4,9,11" data-cover="1" [data-unit="jars"] [data-name] [data-done]></div>
+       The rows stand full of jars. A folded cloth waits beside them: drag it onto a row and it covers that row; the readout
+       then names the pair that is left, in row order (blue : ochre = 4 : 11). Drag the cloth off the rows (or onto another
+       row) to move it. data-cover="i": done when row i is covered; data-cover alone: free. data-static + data-show="i":
+       a picture with row i covered. Keyboard: Tab to a row, Enter covers it (Enter again uncovers).
+       State ST['cv-'+id] = { c: covered row or -1, done }. ── */
+  function RCover(host) {
+    var id = host.id, key = 'cv-' + id, st = ST[key] || {};
+    var ROWS = (host.getAttribute('data-rows') || 'A|B|C').split('|'), N = (host.getAttribute('data-n') || '1,2,3').split(',').map(Number), R = ROWS.length;
+    var STAT = host.hasAttribute('data-static'), TG = host.getAttribute('data-cover'), TGT = TG === '' || TG === null ? -1 : +TG;
+    var unit = host.getAttribute('data-unit') || 'jars', nm = host.getAttribute('data-name') || 'Three rows with a cloth to cover one';
+    if (STAT) st = { c: +(host.getAttribute('data-show') || 0), done: 1 };
+    if (st.c === undefined) st.c = -1;
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
+    var W = CMP ? 420 : 680, LX = 130, AX = CMP ? 10 : 140, AW = CMP ? 400 : 420, RH = CMP ? 78 : 64, TOP = CMP ? 34 : 18, BH = 40;
+    var bw = Math.min(34, AW / Math.max.apply(null, N)), gap = bw > 12 ? 3 : 1;
+    var CX = CMP ? 140 : 590, CY = TOP + R * RH + (CMP ? 24 : -R * RH / 2 - 22), CW = 92, CH = 46;     // the folded cloth's home
+    var H = STAT ? TOP + R * RH : (CMP ? TOP + R * RH + 80 : TOP + R * RH + 6);
+    var COL = [['#3f5f9a', '#24396a'], ['#c8664a', '#7d3a24'], ['#d8a547', '#86601a'], ['#7a9a5a', '#44602e']];
+    function ry(i) { return TOP + i * RH; }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rasvg bd-cvsvg', role: STAT ? 'img' : 'application',
+      'aria-label': nm + '. ' + ROWS.map(function (r, i) { return r + ': ' + N[i] + ' ' + unit; }).join('; ') + '.' + (STAT ? (st.c >= 0 ? ' The ' + ROWS[st.c] + ' row is covered.' : '') : ' Drag the cloth onto a row to cover it and compare the other two. Keyboard: Tab to a row, Enter covers it.') }, host);
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var gB = NS('g', {}, svg), gC = NS('g', {}, svg);
+    function jar(g, x, y, w, c) {
+      NS('rect', { x: x + gap / 2, y: y + 6, width: Math.max(1, w - gap), height: BH - 6, rx: Math.min(6, w / 3), fill: c[0], stroke: c[1], 'stroke-width': 1.4 }, g);
+      NS('rect', { x: x + gap / 2 + w * .18, y: y, width: Math.max(1, w * .64 - gap), height: 7, rx: 2, fill: '#efe3c6', stroke: c[1], 'stroke-width': 1 }, g);
+    }
+    function cloth(g, x, y, w, h, over) {
+      NS('rect', { x: x, y: y, width: w, height: h, rx: 8, fill: '#efe6d2', stroke: '#8a7350', 'stroke-width': 2, class: 'cvcloth-r' }, g);
+      for (var k = 1; k < 4; k++) NS('path', { d: 'M' + (x + 6) + ' ' + (y + h * k / 4) + ' Q' + (x + w / 2) + ' ' + (y + h * k / 4 + 4) + ' ' + (x + w - 6) + ' ' + (y + h * k / 4), fill: 'none', stroke: '#c9b48a', 'stroke-width': 1.4 }, g);
+      NS('text', { x: x + w / 2, y: y + h / 2 + 5, 'text-anchor': 'middle', 'font-size': over ? 15 : 14, 'font-weight': 900, fill: '#6b4700', text: over ? 'covered' : 'cloth' }, g);
+    }
+    function pair() { var k = []; for (var i = 0; i < R; i++) if (i !== st.c) k.push(i); return k; }
+    function draw() {
+      gB.innerHTML = ''; gC.innerHTML = '';
+      for (var i = 0; i < R; i++) {
+        var y = ry(i), rg = NS('g', { class: 'rarow cvrow', 'data-i': i, tabindex: STAT ? -1 : 0, role: STAT ? 'presentation' : 'button',
+          'aria-label': ROWS[i] + ': ' + N[i] + ' ' + unit + (st.c === i ? ', covered' : '') + '.' + (STAT ? '' : ' Press Enter to ' + (st.c === i ? 'uncover' : 'cover') + ' this row.') }, gB);
+        NS('rect', { x: 4, y: y - (CMP ? 26 : 6), width: W - 8, height: BH + (CMP ? 32 : 12), rx: 10, fill: 'transparent', class: 'raband' }, rg);
+        if (CMP) { var tl = NS('text', { x: AX, y: y - 8, 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: ROWS[i] }, rg); NS('tspan', { 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: ' · ' + N[i] }, tl); }
+        else { NS('text', { x: LX - 8, y: y + 20, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: ROWS[i] }, rg);
+          NS('text', { x: LX - 8, y: y + 38, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: N[i] + ' ' + unit }, rg); }
+        for (var j = 0; j < N[i]; j++) jar(rg, AX + j * bw, y, bw, COL[i % COL.length]);
+        if (st.c === i) cloth(rg, AX - 6, y - 4, N[i] * bw + 12, BH + 8, true);
+      }
+      if (!STAT && !st.done && st.c < 0) { var cg = NS('g', { class: 'cvcloth cue' }, gC); cloth(cg, CX - CW / 2, CY - CH / 2, CW, CH, false); }
+      else if (!STAT && !st.done) { var cg2 = NS('g', { class: 'cvcloth' }, gC); NS('rect', { x: CX - CW / 2, y: CY - CH / 2, width: CW, height: CH, rx: 8, fill: 'none', stroke: '#c9b48a', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, cg2); }
+      read();
+    }
+    function read() {
+      if (st.c < 0) { rd.innerHTML = '<b>' + ROWS.join(' : ') + '</b> = ' + N.join(' : '); return; }
+      var k = pair(), a = N[k[0]], b = N[k[1]], g = gcd(a, b);
+      rd.innerHTML = ROWS[st.c] + ' covered: <b>' + ROWS[k[0]] + ' : ' + ROWS[k[1]] + '</b> = ' + a + ' : ' + b + (g > 1 ? ' = ' + a / g + ' : ' + b / g : '') + ' &#183; the whole batch is still ' + N.join(' : ');
+    }
+    function cover(i) {
+      if (STAT || st.done) return false;
+      st.c = i; ST[key] = st; save(); draw();
+      if (i < 0) { say('', 'The cloth is off: all three rows show again, ' + N.join(' : ') + '.'); return true; }
+      var k = pair(), msg = 'The ' + ROWS[i] + ' row is covered. ' + ROWS[k[0]] + ' to ' + ROWS[k[1]].toLowerCase() + ' is ' + N[k[0]] + ' : ' + N[k[1]] + ', in that order. The covered row did not change the other two.';
+      if (TGT >= 0 && i === TGT) { st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-cover'); draw(); say('ok', msg + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : '')); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
+      if (TGT >= 0) { say('bad', msg + ' But the job is about ' + pairName(TGT) + ': cover the ' + ROWS[TGT] + ' row instead.'); return false; }
+      say('ok', msg); host.classList.add('g-cover'); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true;
+    }
+    function pairName(t) { var k = []; for (var i = 0; i < R; i++) if (i !== t) k.push(ROWS[i].toLowerCase()); return k.join(' and '); }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    function rowAt(p) { for (var i = 0; i < R; i++) if (p[1] > ry(i) - (CMP ? 26 : 10) && p[1] < ry(i) + BH + 10 && p[0] > 2 && p[0] < AX + AW + 20) return i; return null; }
+    var drag = null, fly = NS('g', { 'pointer-events': 'none' }, svg);
+    if (!STAT) {
+      svg.addEventListener('pointerdown', function (e) {
+        if (st.done) return; var c = e.target.closest('.cvcloth'), r = e.target.closest('.cvrow'), p = pt(e);
+        if (c && st.c < 0) drag = { from: -1 }; else if (r && +r.getAttribute('data-i') === st.c && st.c >= 0 && e.target.closest('.cvcloth-r, text')) drag = { from: st.c };
+        else if (r && st.c >= 0 && +r.getAttribute('data-i') === st.c) drag = { from: st.c }; else return;
+        e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); drag.p = p;
+      });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; drag.p = pt(e); fly.innerHTML = ''; cloth(fly, drag.p[0] - CW / 2, drag.p[1] - CH / 2, CW, CH, false); });
+      var end = function () { if (!drag) return; var d = drag; drag = null; fly.innerHTML = ''; host.classList.remove('held'); var t = rowAt(d.p);
+        if (t === null) { if (d.from >= 0) cover(-1); else draw(); } else if (t !== d.from) cover(t); else draw(); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) { if (st.done) return; var r = e.target.closest && e.target.closest('.cvrow'); if (!r) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var i = +r.getAttribute('data-i'); cover(st.c === i ? -1 : i); var f = $('.cvrow[data-i="' + i + '"]', svg); if (f && !st.done) f.focus(); } });
+    }
+    host._cv = { st: st, N: N, cover: cover, ry: ry, W: W, H: H, AX: AX, bw: bw, BH: BH, home: [CX, CY] };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done', 'g-cover'); say('ok', host.getAttribute('data-done') || 'Covered.'); }
+    else say('', TGT >= 0 ? 'Drag the cloth onto the ' + ROWS[TGT] + ' row to cover it. Then read the two rows that are left, in order.' : 'Drag the cloth onto any row to cover it, and read the two rows that are left.');
   }
 
   /* ── the family of four-sided shapes (5.11.05, standing rule 4): drag each shape card into the smallest box it belongs in.

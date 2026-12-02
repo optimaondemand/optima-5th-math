@@ -806,3 +806,12 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-tbl{border-collapse:collapse;margin:8px 0 12px;font-weight:800;font-size:1rem}.bd-tbl th,.bd-tbl td{border:2px solid #d9c9a3;padding:6px 14px;text-align:center}.bd-tbl th{background:#f6ecd6;text-align:left;color:#14213D}.bd-tbl td{background:#fffdf7;min-width:2.2em}
 @media (max-width:480px){.bd-tbl th,.bd-tbl td{padding:5px 7px;font-size:.92rem}}
 .bd-finale .bd-say2,.bd-finale .bd-say2 p{text-align:left}
+/* the ratio rows (5.13.01): marble blocks in labeled rows, a pile, a rope loop */
+.bd-ratio{max-width:680px;margin:6px auto 0}
+.bd-rasvg{touch-action:none;user-select:none;outline:none}.bd-rasvg:focus-visible{outline:3px solid #F2B705;outline-offset:3px;border-radius:8px}
+.bd-rasvg .rapb,.bd-rasvg .rablk,.bd-rasvg .raknob{cursor:grab}.bd-ratio.held .bd-rasvg{cursor:grabbing}
+.bd-rasvg .rarow{outline:none}.bd-rasvg .rarow:focus-visible .raband{stroke:#1f3f8f;stroke-width:3;stroke-dasharray:6 4;fill:rgba(31,63,143,.04)}
+.bd-rasvg .rapb.cue rect{stroke:#F2B705;stroke-width:3.5}
+.bd-rasvg .raknob{outline:none}.bd-rasvg .raknob.cue circle:nth-child(2),.bd-rasvg .raknob:focus-visible circle:nth-child(2){stroke:#F2B705;stroke-width:4}
+.bd-ratio.done .rablk,.bd-ratio.done .raknob{cursor:default}
+.bd-rread{text-align:center;font-weight:800;font-size:1.05rem;margin:4px 0 0;color:#14213D}.bd-rread b{color:#7a4b1b}

@@ -120,6 +120,20 @@ window.OAOFrame = window.OAOFrame || (function () {
     '<path d="M74 92l12-26" stroke="#7a4b1b" stroke-width="4" stroke-linecap="round"/><path d="M84 70l4-8 2 1-3 9z" fill="#2f55b4"/>' +
     '</svg>';
 
+  var ICT = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Ictinus">' +
+    '<rect width="100" height="100" fill="#cfdbe6"/><circle cx="50" cy="50" r="46" fill="#eef2f4"/>' +
+    '<path d="M16 100c3-21 15-31 34-32s31 11 34 32z" fill="#f1ece0"/><path d="M30 74c8 10 20 26 26 26l14-28" fill="none" stroke="#2f55b4" stroke-width="5"/>' +
+    '<path d="M43 60h14v13H43z" fill="#c99a70"/>' +
+    '<ellipse cx="50" cy="44" rx="15" ry="18" fill="#d8a77c"/>' +
+    '<path d="M34 40c-1-14 7-21 16-21s17 7 16 21c-3-6-9-9-16-9s-13 3-16 9z" fill="#4a3424"/>' +
+    '<circle cx="37" cy="27" r="4" fill="#4a3424"/><circle cx="46" cy="22" r="4" fill="#4a3424"/><circle cx="55" cy="22" r="4" fill="#4a3424"/><circle cx="63" cy="27" r="4" fill="#4a3424"/>' +
+    '<path d="M36 50c2 11 7 18 14 18s12-7 14-18c-3 5-8 7-14 7s-11-2-14-7z" fill="#5a4030"/>' +
+    '<path d="M48 44l-2 6h5" fill="none" stroke="#8a5a3a" stroke-width="1.6"/>' +
+    '<path d="M40 39h7M53 39h7" stroke="#4a3424" stroke-width="2.2"/>' +
+    '<circle cx="44" cy="43" r="1.8" fill="#2a1a10"/><circle cx="56" cy="43" r="1.8" fill="#2a1a10"/>' +
+    '<path d="M76 96V58" stroke="#7a4b1b" stroke-width="4" stroke-linecap="round"/><path d="M72 62h8M72 70h8M72 78h8M72 86h8" stroke="#f2e6c8" stroke-width="1.6"/>' +
+    '</svg>';
+
   /* ── the guide, by unit ─────────────────────────── */
   var GUIDES = {
     9: { name: 'Hemiunu', role: 'Master builder', fallback: HEMI,
@@ -133,7 +147,10 @@ window.OAOFrame = window.OAOFrame || (function () {
          askAria: 'Ask Galileo for help', cardAria: 'Galileo’s help' },
     12: { name: 'Michelangelo', role: 'Painter of the ceiling', fallback: MICH,
          guideAlt: 'Michelangelo, the painter of the Sistine Chapel ceiling, in a plaster-flecked work tunic',
-         askAria: 'Ask Michelangelo for help', cardAria: 'Michelangelo’s help' }
+         askAria: 'Ask Michelangelo for help', cardAria: 'Michelangelo’s help' },
+    13: { name: 'Ictinus', role: 'Architect of the Parthenon', fallback: ICT,
+         guideAlt: 'Ictinus, the architect of the Parthenon, in a white tunic with a measuring rod (an illustration: no picture of him survives)',
+         askAria: 'Ask Ictinus for help', cardAria: 'Ictinus’s help' }
   };
   function G() { return GUIDES[CFG.unit || 9] || GUIDES[9]; }
 
@@ -473,6 +490,82 @@ window.OAOFrame = window.OAOFrame || (function () {
     return svg;
   }
 
+  /* ═══ Unit 13: the Parthenon (Ictinus, with Callicrates; Phidias over the sculpture; 447–432 BC) ═════════
+     The east front, as an illustration: 8 columns across. Each day adds one layer:
+     0 the bare rock of the Acropolis · 1 the stepped platform laid out, column spots marked · 2 the first drums of every column ·
+     3 the columns stacked and fluted · 4 the beam and the painted frieze · 5 the roof and the gable (pediment) ·
+     6 finale: the temple finished and dedicated (438 BC). Drawn as an illustration, not a measured drawing. */
+  var PA_STAGES = [
+    ['Day 0', 'The bare rock'], ['5.13.01', 'Platform laid out'], ['5.13.02', 'First drums set'], ['5.13.03', 'Columns stacked'],
+    ['5.13.04', 'Frieze painted'], ['5.13.05', 'Roof and gable'], ['Finale', 'The temple dedicated']];
+  var PAX = function (i) { return 290 + i * 60; }, PAB = 300, PAT = 150;    // column centres; top of the platform; top of the columns
+  function drawParthenon(svg, stage, o) {
+    o = o || {}; svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 1000 440');
+    var fin = stage >= 6, defs = NS('defs', {}, svg);
+    var sky = NS('linearGradient', { id: o.id + 'psky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [[0, fin ? '#f3b56b' : '#7fb0dc'], [.7, fin ? '#ffe2a8' : '#d7e8f4'], [1, '#f1ead8']].forEach(function (c) { NS('stop', { offset: c[0], 'stop-color': c[1] }, sky); });
+    NS('rect', { width: 1000, height: 440, fill: 'url(#' + o.id + 'psky)' }, svg);
+    NS('circle', { cx: fin ? 840 : 140, cy: fin ? 92 : 64, r: fin ? 40 : 24, fill: fin ? '#fff1c4' : '#fff8e2', opacity: .95 }, svg);
+    NS('path', { d: 'M0 300 C120 250 260 262 380 240 C520 214 640 250 780 230 C880 216 950 238 1000 232 L1000 340 L0 340Z', fill: '#a9b7a0', opacity: .75 }, svg);   // Mount Hymettus, far off
+    // the rock of the Acropolis
+    NS('path', { d: 'M0 352 C60 336 140 332 200 334 L800 334 C870 332 940 338 1000 350 L1000 440 L0 440Z', fill: '#c8b48c' }, svg);
+    NS('path', { d: 'M40 440 L70 360 M150 440 L170 350 M860 440 L840 352 M950 440 L925 360', stroke: '#a8946a', 'stroke-width': 3 }, svg);
+    var M = '#f4efe2', MS = '#a89a78';                                    // marble and its outline
+    var g = NS('g', {}, svg);
+    // 0: the old temple's broken stones on the rock
+    if (stage === 0) [[330, 322, 70], [430, 318, 90], [560, 324, 60], [640, 320, 80]].forEach(function (s) { NS('rect', { x: s[0], y: s[1], width: s[2], height: 14, rx: 2, fill: '#cfc7b4', stroke: MS, 'stroke-width': 1.6 }, g); });
+    // 1+: the three steps of the platform
+    if (stage >= 1) { [[230, 322, 540, 12], [242, 311, 516, 11], [254, 300, 492, 11]].forEach(function (s) { NS('rect', { x: s[0], y: s[1], width: s[2], height: s[3], fill: M, stroke: MS, 'stroke-width': 1.8 }, g); });
+      if (stage === 1) for (var c = 0; c < 8; c++) NS('circle', { cx: PAX(c), cy: PAB + 5, r: 6, fill: 'none', stroke: '#1f5fbf', 'stroke-width': 2.4 }, g); }
+    // 2: the first two drums of every column; 3+: the whole column, fluted, with its capital
+    if (stage >= 2) for (var k = 0; k < 8; k++) {
+      var x = PAX(k), top = stage >= 3 ? PAT + 14 : PAB - 40, w0 = 18, w1 = stage >= 3 ? 14.5 : 17.2;
+      NS('path', { d: 'M' + (x - w0) + ' ' + PAB + ' L' + (x - w1) + ' ' + top + ' H' + (x + w1) + ' L' + (x + w0) + ' ' + PAB + 'Z', fill: M, stroke: MS, 'stroke-width': 1.6 }, g);
+      if (stage >= 3) { for (var f = -2; f <= 2; f++) NS('path', { d: 'M' + (x + f * 5.6) + ' ' + (PAB - 2) + ' L' + (x + f * 4.6) + ' ' + (top + 2), stroke: '#cfc4a8', 'stroke-width': 1.2 }, g);
+        NS('path', { d: 'M' + (x - 17) + ' ' + top + ' Q' + x + ' ' + (top + 7) + ' ' + (x + 17) + ' ' + top + ' L' + (x + 20) + ' ' + (top - 8) + ' H' + (x - 20) + 'Z', fill: M, stroke: MS, 'stroke-width': 1.4 }, g);
+        NS('rect', { x: x - 22, y: top - 14, width: 44, height: 6, fill: M, stroke: MS, 'stroke-width': 1.4 }, g); }
+      else NS('path', { d: 'M' + (x - 17.6) + ' ' + (PAB - 20) + ' H' + (x + 17.6), stroke: MS, 'stroke-width': 1.2 }, g);
+    }
+    // 4+: the beam (architrave) and the frieze of triglyphs and painted panels (metopes)
+    if (stage >= 4) {
+      NS('rect', { x: 256, y: PAT - 22, width: 488, height: 22, fill: M, stroke: MS, 'stroke-width': 1.8 }, g);
+      NS('rect', { x: 256, y: PAT - 50, width: 488, height: 28, fill: M, stroke: MS, 'stroke-width': 1.8 }, g);
+      for (var t = 0; t < 16; t++) { var tx = 260 + t * 30.2;
+        NS('rect', { x: tx, y: PAT - 49, width: 11, height: 26, fill: '#3f5f9a', opacity: .85 }, g);
+        NS('rect', { x: tx + 13, y: PAT - 47, width: 15, height: 22, fill: '#c8664a', opacity: fin ? .75 : .55 }, g); }
+    }
+    // 5+: the cornice, the gable (pediment) and the roof line
+    if (stage >= 5) {
+      NS('rect', { x: 248, y: PAT - 60, width: 504, height: 10, fill: M, stroke: MS, 'stroke-width': 1.8 }, g);
+      NS('path', { d: 'M248 ' + (PAT - 60) + ' L500 ' + (PAT - 120) + ' L752 ' + (PAT - 60) + 'Z', fill: '#efe7d4', stroke: MS, 'stroke-width': 2 }, g);
+      NS('path', { d: 'M268 ' + (PAT - 63) + ' L500 ' + (PAT - 114) + ' L732 ' + (PAT - 63) + 'Z', fill: fin ? '#7f9fcf' : '#e6dcc4', stroke: MS, 'stroke-width': 1.2 }, g);
+      if (fin) [[350, 6], [400, 9], [450, 12], [500, 13], [550, 12], [600, 9], [650, 6]].forEach(function (s) { NS('path', { d: 'M' + s[0] + ' ' + (PAT - 63) + ' v' + (-s[1] * 2.6) + ' a5 5 0 0 1 0 -10', stroke: '#f4efe2', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, g); });
+    }
+    // 1–5: a wooden crane (a lifting frame with a rope and pulley) beside the temple
+    if (stage >= 1 && stage < 6 && !o.thumb) {
+      var cr = NS('g', { stroke: '#7a4b1b', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, svg);
+      NS('path', { d: 'M810 334 L850 110 L880 334 M826 240 H866' }, cr);
+      NS('path', { d: 'M850 110 L800 150', 'stroke-width': 4 }, cr);
+      NS('path', { d: 'M800 150 V' + (stage >= 3 ? 200 : 290), stroke: '#3a2a1a', 'stroke-width': 1.8 }, cr);
+      NS('rect', { x: 786, y: stage >= 3 ? 200 : 290, width: 28, height: 16, fill: M, stroke: MS, 'stroke-width': 1.6 }, svg);
+      [[200, 334], [930, 336], [160, 336]].forEach(function (q) { NS('g', { transform: 'translate(' + q[0] + ',' + q[1] + ')' }, svg).innerHTML = '<circle r="4" cy="-26" fill="#2a2a33"/><path d="M0 -22 v12 m0 0 l-4 10 m4 -10 l4 10 m-9 -18 l5 -6 l5 6" stroke="#2a2a33" stroke-width="2.4" fill="none"/>'; });
+    }
+    if (stage === 1 || o.stakes) {                                        // day 1: four markers along the top step, joined by a cord
+      var cord = NS('path', { d: 'M254 ' + (PAB - 2) + ' H746', fill: 'none', stroke: '#6b3d12', 'stroke-width': 2.6, class: 'cord' }, g);
+      if (!o.static) { cord.setAttribute('stroke-dasharray', 1500); cord.setAttribute('stroke-dashoffset', o.drawCords ? 0 : 1500); }
+      [254, 418, 582, 746].forEach(function (sx, i) {
+        var stk = NS('g', { class: 'stake', 'data-i': i, transform: 'translate(' + sx + ',' + (PAB - 2) + ')' }, svg);
+        NS('circle', { cx: 6, cy: -14, r: 24, fill: 'transparent' }, stk);
+        NS('rect', { x: -3, y: -30, width: 6, height: 32, fill: '#7a4b1b' }, stk);
+        NS('path', { d: 'M3 -30 l16 6 -16 6z', fill: '#1f5fbf' }, stk);
+      });
+    }
+    if (fin) { NS('rect', { width: 1000, height: 440, fill: '#ffd79a', opacity: .12 }, svg);
+      if (!o.thumb) [[330, 336], [380, 338], [620, 336], [680, 338], [720, 336]].forEach(function (q) { NS('g', { transform: 'translate(' + q[0] + ',' + q[1] + ')' }, svg).innerHTML = '<circle r="4" cy="-28" fill="#2a2a33"/><path d="M0 -24 v14 m0 0 l-4 10 m4 -10 l4 10 m-8 -20 l4 -8 m4 8 l-4 -8" stroke="#2a2a33" stroke-width="2.4" fill="none"/>'; }); }
+    return svg;
+  }
+
   /* ── the build site, by unit ─────────────────────── */
   var SITES = {
     9: { draw: drawPyramid, stages: PY_STAGES, days: 8, last: 9, name: 'the Great Pyramid',
@@ -499,7 +592,13 @@ window.OAOFrame = window.OAOFrame || (function () {
          stakeAria: 'Set scaffold beam ', stakeTodo: 'Tap each beam to set it into its hole in the wall',
          stakeDone: 'All four beams are set. The planks lie flat across them.',
          stakeLab: 'Day 1 done: the scaffold is up.',
-         ghost: function (i, n) { return [205 + i * (590 / Math.max(1, n - 1)), 118]; } }
+         ghost: function (i, n) { return [205 + i * (590 / Math.max(1, n - 1)), 118]; } },
+    13: { draw: drawParthenon, stages: PA_STAGES, days: 5, last: 6, name: 'the Parthenon',
+         peek: 'Peek at the finished temple', lastLab: 'The last day of Unit 13',
+         stakeAria: 'Set platform marker ', stakeTodo: 'Tap each marker to set it along the top step of the platform',
+         stakeDone: 'All four markers are set. The cord runs straight along the top step: the platform is laid out.',
+         stakeLab: 'Day 1 done: the platform is laid out.',
+         ghost: function (i, n) { return [PAX(0) + i * ((PAX(7) - PAX(0)) / Math.max(1, n - 1)), 262]; } }
   };
   function S() { return SITES[CFG.unit || 9] || SITES[9]; }
   function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
@@ -2758,6 +2857,196 @@ window.OAOFrame = window.OAOFrame || (function () {
     if (st.done) host.classList.add('done'); draw(); if (st.done) say('ok', host.getAttribute('data-done') || 'The triangle is drawn from its plan.'); else status();
   }
 
+  /* ── the ratio rows (5.13.01, standing rule 4): marble blocks in labeled rows, one block for each thing counted.
+       <div class="bd-ratio" id="R1" data-rows="Front|Side" data-n="8,17" [data-pre] [data-loop] [data-static] [data-show="6"]
+            [data-unit="blocks"] [data-name] [data-done]></div>
+         build (no data-pre): a pile of 10 marble blocks waits below the rows. Grab a block in the pile and drag it onto a row:
+           it carries that block and every block above it (grab the bottom one to carry 10). Blocks snap onto the end of the row.
+           Grab a block in a row to carry it and the blocks after it; drop it off the rows to put it back on the pile.
+           A row may not go past its count (data-n); the readout shows the ratio in row order. Goal g-build.
+         data-pre: the rows start full. data-loop: then a rope loop sits around the first block of the top row. Drag its knob
+           along the row: it snaps to a whole number of blocks. Let go: if that group size leaves blocks over in either row, the
+           loop springs back and says which row; if it fits both rows, every row is looped into equal groups and the groups are
+           counted. The goal (g-loop, done) is the greatest group size that fits both rows: the simplest form. A smaller common
+           size stays drawn, with a message that the group counts can still be grouped.
+         data-static (+ data-show="k"): a picture only, with loops of k.
+       Keyboard: Tab to a row; + or Enter adds a block from the pile, - or Backspace puts one back. Tab to the loop knob:
+       Left and Right change the group size, Enter lets go. State ST['ra-'+id] = { c: [counts], k: loop size, done }. ── */
+  function Ratio(host) {
+    var id = host.id, key = 'ra-' + id, st = ST[key] || {};
+    var ROWS = (host.getAttribute('data-rows') || 'A|B').split('|'), N = (host.getAttribute('data-n') || '3,5').split(',').map(Number), R = ROWS.length;
+    var PRE = host.hasAttribute('data-pre'), LOOP = host.hasAttribute('data-loop'), STAT = host.hasAttribute('data-static'), SHOW = +(host.getAttribute('data-show') || 0);
+    var unit = host.getAttribute('data-unit') || 'blocks', nm = host.getAttribute('data-name') || 'Rows of marble blocks';
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    var G = N.reduce(function (a, b) { return gcd(a, b); }), KMAX = Math.min.apply(null, N);
+    if (!st.c) st.c = PRE || STAT ? N.slice() : N.map(function () { return 0; });
+    if (!st.k) st.k = 1;
+    var BUILD = !PRE && !STAT, PILE = 10;
+    var W = 680, LX = 150, AX = 160, AW = 500, RH = 72, TOP = 26, BH = 40;
+    var bw = Math.min(30, AW / Math.max.apply(null, N)), gap = bw > 12 ? 2 : bw > 6 ? 1 : .6;
+    var PY = TOP + R * RH + 30, H = BUILD ? PY + 260 : TOP + R * RH + 10;
+    var PX = 40, PBW = 54, PBH = 20;                                          // the pile: a stack of blocks at the bottom left
+    function ry(i) { return TOP + i * RH; }
+    function bx(j) { return AX + j * bw; }
+    var COL = [['#efeae0', '#8a8170'], ['#e3c597', '#8a6a3a'], ['#c9d6e3', '#4f6a86']];
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rasvg', role: STAT ? 'img' : 'application', tabindex: STAT ? -1 : 0,
+      'aria-label': nm + '. ' + ROWS.map(function (r, i) { return r + ': ' + (STAT || PRE ? N[i] + ' ' + unit : 'empty'); }).join('; ') + '.' +
+        (BUILD ? ' A pile of marble blocks waits below the rows. Drag blocks from the pile onto each row; grab low in the pile to carry more at once. Keyboard: Tab to a row, press + to add a block, - to take one back.' : '') +
+        (LOOP ? ' A rope loop sits around the first block of the top row. Drag its knob along the row to loop equal groups, and let go. Keyboard: Tab to the knob, Left and Right arrows change the group size, Enter lets go.' : '') }, host);
+    if (STAT) svg.removeAttribute('tabindex');
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var gB = NS('g', {}, svg), gL = NS('g', {}, svg), gP = NS('g', {}, svg), gF = NS('g', { 'pointer-events': 'none' }, svg);
+    function block(g, x, y, w, i, extra) {
+      var c = COL[i % COL.length], r = NS('g', extra || {}, g);
+      NS('rect', { x: x + gap / 2, y: y, width: Math.max(1, w - gap), height: BH, rx: Math.min(4, w / 4), fill: c[0], stroke: c[1], 'stroke-width': w > 10 ? 1.6 : .8 }, r);
+      if (w > 14) NS('path', { d: 'M' + (x + w * .25) + ' ' + (y + BH * .35) + ' q' + (w * .25) + ' -3 ' + (w * .5) + ' 0', fill: 'none', stroke: c[1], 'stroke-width': .8, opacity: .45 }, r);
+      return r;
+    }
+    function built() { return st.c.every(function (x, i) { return x === N[i]; }); }
+    function phase() { if (st.done) return 'done'; if (BUILD && !built()) return 'build'; if (LOOP) return 'loop'; return 'done'; }
+    function k() { return st.k; }
+    function fits(kk) { return N.every(function (n) { return n % kk === 0; }); }
+    var live = null;                                                             // loop size while dragging
+    function draw() {
+      gB.innerHTML = ''; gL.innerHTML = ''; gP.innerHTML = '';
+      H = BUILD && phase() === 'build' ? PY + 260 : TOP + R * RH + 10; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); if (host._ra) host._ra.H = H;
+      for (var i = 0; i < R; i++) {
+        var y = ry(i), full = st.c[i] === N[i] && BUILD;
+        var rg = NS('g', { class: 'rarow', 'data-i': i, tabindex: BUILD && !st.done ? 0 : -1, role: BUILD ? 'button' : 'presentation', 'aria-label': ROWS[i] + ': ' + st.c[i] + ' ' + unit + '.' + (BUILD && !st.done ? ' Press + to add a block from the pile, - to put one back.' : '') }, gB);
+        NS('rect', { x: 8, y: y - 8, width: W - 16, height: BH + 16, rx: 10, fill: 'transparent', class: 'raband' }, rg);
+        NS('text', { x: LX - 6, y: y + 18, 'text-anchor': 'end', 'font-size': 17, 'font-weight': 900, fill: '#14213D', text: ROWS[i] }, rg);
+        NS('text', { x: LX - 6, y: y + 38, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 900, fill: full ? '#1e7a4c' : '#6b4700', text: st.c[i] + (full ? ' ✓' : '') }, rg);
+        NS('path', { d: 'M' + (AX - 4) + ' ' + (y + BH + 3) + ' H' + (AX + AW + 4), stroke: '#c9b48a', 'stroke-width': 3, 'stroke-linecap': 'round' }, rg);
+        if (BUILD && st.c[i] < N[i] && !st.done) NS('rect', { x: bx(st.c[i]) + gap / 2, y: y, width: Math.max(1, bw - gap), height: BH, rx: 3, fill: 'none', stroke: '#b9a77f', 'stroke-width': 1.4, 'stroke-dasharray': '4 3', class: 'raslot' }, rg);
+        for (var j = 0; j < st.c[i]; j++) block(rg, bx(j), y, bw, i, { class: 'rablk', 'data-i': i, 'data-j': j });
+      }
+      // loops
+      if (STAT && SHOW || LOOP && phase() !== 'build') {
+        var kk = STAT ? SHOW : st.done ? st.k : (live || st.k), all = STAT || st.done || (!live && st.k > 1 && fits(st.k));
+        if (all && kk > 1) { for (var r = 0; r < R; r++) for (var q = 0; q * kk < N[r]; q++) if (STAT || st.done || r || q) rope(gL, r, q * kk, kk, false);
+          for (var r2 = 0; r2 < R; r2++) NS('text', { x: AX + AW + 8, y: ry(r2) - 12, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 900, fill: '#7a4b1b', text: N[r2] / kk + ' group' + (N[r2] / kk === 1 ? '' : 's') + ' of ' + kk }, gL); }
+        if (!STAT && !st.done) rope(gL, 0, 0, kk || 1, true);
+      }
+      if (BUILD && !st.done) pile();
+      read(); cue();
+    }
+    function rope(g, r, j0, kk, knob) {
+      var x0 = bx(j0) - 3, x1 = bx(j0 + kk) + 3, y = ry(r) - 6;
+      NS('rect', { x: x0, y: y, width: x1 - x0, height: BH + 12, rx: 12, fill: 'none', stroke: '#7a4b1b', 'stroke-width': 3.2, 'stroke-dasharray': knob ? '' : '7 3', class: 'rarope' }, g);
+      if (knob) {
+        var kg = NS('g', { class: 'raknob', tabindex: st.done ? -1 : 0, role: 'slider', 'aria-label': 'Rope loop around ' + kk + ' block' + (kk === 1 ? '' : 's') + '. Drag the knob along the row, or use the Left and Right arrows, then let go or press Enter.',
+          'aria-valuemin': 1, 'aria-valuemax': KMAX, 'aria-valuenow': kk }, g);
+        NS('circle', { cx: x1, cy: y + (BH + 12) / 2, r: 22, fill: 'transparent' }, kg);
+        NS('circle', { cx: x1, cy: y + (BH + 12) / 2, r: 10, fill: '#c9954a', stroke: '#5a3a12', 'stroke-width': 2.4 }, kg);
+        NS('text', { x: (x0 + x1) / 2, y: y - 6, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#7a4b1b', text: 'loop of ' + kk }, g);
+      }
+    }
+    function pile() {
+      var g = NS('g', { class: 'rapile' }, gP);
+      NS('text', { x: PX + PBW / 2, y: PY + 232, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: '#6b4700', text: 'the pile' }, g);
+      NS('ellipse', { cx: PX + PBW / 2, cy: PY + 214, rx: 46, ry: 7, fill: '#e9dcc0', stroke: '#b9a77f', 'stroke-width': 2 }, g);
+      for (var p = 0; p < PILE; p++) { var y = PY + 212 - (p + 1) * PBH, b = NS('g', { class: 'rapb', 'data-p': p }, g);
+        NS('rect', { x: PX, y: y + 1, width: PBW, height: PBH - 2, rx: 3, fill: '#efeae0', stroke: '#8a8170', 'stroke-width': 1.4 }, b); }
+      NS('text', { x: PX + PBW + 22, y: PY + 110, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Grab low to carry more.' }, g);
+    }
+    function ratio(a) { return a.join(' : '); }
+    function read() {
+      var ph = phase(), t = '<b>' + ROWS.join(' : ') + '</b> = ' + ratio(st.c);
+      if (STAT && SHOW) t += ' &#8594; groups of ' + SHOW + ': <b>' + ratio(N.map(function (n) { return n / SHOW; })) + '</b>';
+      else if ((ph === 'done' || ph === 'loop') && LOOP && st.k > 1 && fits(st.k)) t += ' &#8594; groups of ' + st.k + ': <b>' + ratio(N.map(function (n) { return n / st.k; })) + '</b>';
+      rd.innerHTML = t;
+    }
+    function cueOn(e) { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); if (e) e.classList.add('cue'); }
+    function cue() {
+      var ph = phase();
+      if (ph === 'build') { cueOn($('.rapb[data-p="0"]', svg)); return; }
+      if (ph === 'loop') { cueOn($('.raknob', svg)); return; }
+      cueOn(null);
+    }
+    var TODO = { build: 'Drag marble blocks from the pile onto each row, one block for each thing you count. Grab low in the pile to carry more blocks at once.',
+      loop: 'Drag the knob of the rope loop along the top row to loop a group of blocks. Let go when you think that size makes equal groups in every row.' };
+    function status() { var ph = phase(); if (TODO[ph]) say('', TODO[ph]); }
+    function goal(g) { host.classList.add('g-' + g); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); }
+    function finish(msg) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', msg + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : '')); goal('loop'); }
+    function afterBuild() {
+      if (!built()) return false;
+      host.classList.add('g-build');
+      var m = 'Every row is built: ' + ROWS.join(' : ') + ' = ' + ratio(st.c) + '.';
+      if (!LOOP) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); draw(); say('ok', m + (host.getAttribute('data-done') ? ' ' + host.getAttribute('data-done') : '')); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
+      draw(); say('ok', m + ' ' + TODO.loop); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true;
+    }
+    function add(i, n) {                                                       // n blocks from the pile onto row i
+      if (st.done || phase() !== 'build') return false;
+      if (st.c[i] + n > N[i]) { say('bad', 'That would put ' + (st.c[i] + n) + ' blocks in the ' + ROWS[i] + ' row, more than it needs. Carry fewer, or drag some back to the pile. Count again.'); draw(); return false; }
+      st.c[i] += n; ST[key] = st; save(); draw();
+      if (!afterBuild()) say('', st.c[i] === N[i] ? 'The ' + ROWS[i] + ' row is full: ' + N[i] + ' ' + unit + '. ' + (R > 1 ? 'Now the other row.' : '') : 'The ' + ROWS[i] + ' row has ' + st.c[i] + '. Keep going.');
+      return true;
+    }
+    function rem(i, n) { if (st.done || phase() !== 'build') return false; n = Math.min(n, st.c[i]); if (n <= 0) return false; st.c[i] -= n; ST[key] = st; save(); draw(); say('', n + ' back on the pile. The ' + ROWS[i] + ' row has ' + st.c[i] + '.'); return true; }
+    function move(i, t, n) { if (st.done || phase() !== 'build') return false; if (st.c[t] + n > N[t]) { say('bad', 'That would put ' + (st.c[t] + n) + ' blocks in the ' + ROWS[t] + ' row, more than it needs.'); draw(); return false; }
+      st.c[i] -= n; st.c[t] += n; ST[key] = st; save(); draw(); if (!afterBuild()) status(); return true; }
+    function loop(kk) {                                                        // let go of the loop at size kk
+      if (st.done || phase() !== 'loop') return false; live = null;
+      kk = Math.max(1, Math.min(KMAX, Math.round(kk)));
+      if (kk === 1) { st.k = 1; ST[key] = st; save(); draw(); say('bad', 'A loop around 1 block does not group anything: every number can be cut into groups of 1. Stretch the loop over more blocks.'); return false; }
+      var bad = []; N.forEach(function (n, i) { if (n % kk) bad.push(i); });
+      if (bad.length) { var b = bad[0], q = Math.floor(N[b] / kk), r = N[b] % kk;
+        st.k = 1; ST[key] = st; save(); draw();
+        say('bad', 'Groups of ' + kk + ' do not come out even: the ' + ROWS[b] + ' row has ' + N[b] + ' = ' + q + ' group' + (q === 1 ? '' : 's') + ' of ' + kk + ' with ' + r + ' left over. The loops must fit every row exactly, so try another size.'); return false; }
+      st.k = kk; ST[key] = st; save();
+      var gs = N.map(function (n) { return n / kk; });
+      if (kk === G) { finish('Groups of ' + kk + ' fit every row exactly: ' + ratio(gs) + '. No bigger loop fits both rows, so ' + ratio(N) + ' = ' + ratio(gs) + ' in simplest form.'); return true; }
+      draw(); say('bad', 'Groups of ' + kk + ' fit every row: ' + ratio(gs) + '. But ' + gs.join(' and ') + ' can still both be cut into equal groups, so this is not the simplest form yet. Stretch the loop over more blocks.');
+      host.classList.add('g-even'); return false;
+    }
+    /* ── pointer ── */
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    function rowAt(p) { for (var i = 0; i < R; i++) if (p[1] > ry(i) - 14 && p[1] < ry(i) + BH + 14 && p[0] > 8) return i; return null; }
+    var drag = null;
+    function fly(p) { gF.innerHTML = ''; if (!drag || drag.kind === 'knob') return;
+      var w = Math.max(bw, 16); for (var q = 0; q < Math.min(drag.n, 10); q++) block(gF, p[0] - w / 2 + q * 3, p[1] - BH / 2 - q * 3, w, drag.from === 'P' ? 0 : drag.from);
+      NS('text', { x: p[0] + w / 2 + 34, y: p[1] - 18, 'font-size': 16, 'font-weight': 900, fill: '#6b4700', text: '× ' + drag.n }, gF); }
+    svg.addEventListener('pointerdown', function (e) {
+      if (STAT || st.done) return; var p = pt(e), ph = phase();
+      var kn = e.target.closest('.raknob'), pb = e.target.closest('.rapb'), rb = e.target.closest('.rablk');
+      if (ph === 'loop' && kn) { drag = { kind: 'knob' }; }
+      else if (ph === 'build' && pb) { var pp = +pb.getAttribute('data-p'); drag = { kind: 'blk', from: 'P', n: PILE - pp }; }
+      else if (ph === 'build' && rb) { var i = +rb.getAttribute('data-i'), j = +rb.getAttribute('data-j'); drag = { kind: 'blk', from: i, n: st.c[i] - j }; }
+      else return;
+      e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); drag.p = p; fly(p);
+    });
+    svg.addEventListener('pointermove', function (e) { if (!drag) return; var p = pt(e); drag.p = p;
+      if (drag.kind === 'knob') { var kk = Math.max(1, Math.min(KMAX, Math.round((p[0] - AX) / bw))); if (kk !== live) { live = kk; draw(); } }
+      else fly(p); });
+    function end() { if (!drag) return; var d = drag; drag = null; gF.innerHTML = ''; host.classList.remove('held');
+      if (d.kind === 'knob') { loop(live || st.k); return; }
+      var t = rowAt(d.p);
+      if (d.from === 'P') { if (t !== null) add(t, d.n); else draw(); }
+      else if (t === null) rem(d.from, d.n);
+      else if (t !== d.from) move(d.from, t, d.n); else draw(); }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    /* ── keyboard ── */
+    svg.addEventListener('keydown', function (e) {
+      if (STAT || st.done) return; var ph = phase(), rg = e.target.closest && e.target.closest('.rarow'), kn = e.target.closest && e.target.closest('.raknob');
+      if (ph === 'build' && rg) { var i = +rg.getAttribute('data-i');
+        if (e.key === '+' || e.key === '=' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); add(i, 1); }
+        else if (e.key === '-' || e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); rem(i, 1); }
+        else return; var f = $('.rarow[data-i="' + i + '"]', svg); if (f) f.focus(); return; }
+      if (ph === 'loop' && (kn || e.target === svg)) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); live = Math.min(KMAX, (live || st.k) + 1); draw(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); live = Math.max(1, (live || st.k) - 1); draw(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loop(live || st.k); }
+        else return; var f2 = $('.raknob', svg); if (f2 && !st.done) f2.focus(); }
+    });
+    host._ra = { st: st, N: N, G: G, add: add, rem: rem, move: move, loop: loop, phase: phase, bx: bx, ry: ry, bw: bw, W: W, H: H, AX: AX, PX: PX, PY: PY, PBH: PBH, PBW: PBW, BH: BH };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done', 'g-build', 'g-loop'); say('ok', host.getAttribute('data-done') || 'Done.'); }
+    else { if (built() && BUILD) host.classList.add('g-build'); status(); }
+  }
+
   /* ── the family of four-sided shapes (5.11.05, standing rule 4): drag each shape card into the smallest box it belongs in.
        <div class="bd-sort" id="o1" data-cards="sq/45:the lozenge|tr:the gable piece" [data-name]></div>
        Types: q (no parallel sides), tr (1 pair), pg (2 pairs), re (2 pairs + 4 square corners), rh (2 pairs + 4 equal sides), sq (all).
@@ -3574,7 +3863,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Level: Level, LPlot: LPlot, Coord: Coord, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -3649,7 +3938,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
-    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -3679,7 +3968,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -3687,7 +3976,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -3696,7 +3985,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

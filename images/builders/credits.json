@@ -371,5 +371,95 @@
   "credit": "Rijksmuseum, Amsterdam, RP-F-00-7212",
   "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-7212",
   "note": "Crop of a triangle panel between two seated figures, 1000 x 455, for a window scene and the museum drawer (5.12.04)"
+ },
+ "g5d-rijks-parthenon-east.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Salted paper print; cropped to the photograph (mount removed), 1120 x 718 (5.13.01)"
+ },
+ "g5d-rijks-parthenon-east-wide.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Crop of the columns and frieze, 1120 x 493, for window scenes (5.13.01)"
+ },
+ "leaf-p-temple.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Book leaf cut from the same photograph, 260 x 260 (5.13.01)"
+ },
+ "leaf-p-frieze.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Book leaf cut from the same photograph, 260 x 260 (5.13.01)"
+ },
+ "leaf-p-column.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Book leaf cut from the same photograph, 260 x 260 (5.13.01)"
+ },
+ "leaf-p-steps.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Book leaf cut from the same photograph, 260 x 260 (5.13.01)"
+ },
+ "leaf-p-inside.jpg": {
+  "title": "Fa\u00e7ade van het Parthenon op de Akropolis, Athene (Le Parth\u00e9non, fa\u00e7ade orientale)",
+  "license": "Public domain (Rijksmuseum)",
+  "artist": "Eug\u00e8ne Piot",
+  "date": "1852",
+  "credit": "Rijksmuseum, Amsterdam, RP-F-2002-24",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2002-24",
+  "note": "Book leaf cut from the same photograph, 260 x 260 (5.13.01)"
+ },
+ "ictinus-face.webp": {
+  "title": "Ictinus (stand-in illustration)",
+  "license": "Made for this lesson",
+  "artist": "Flat vector stand-in",
+  "date": "2026",
+  "credit": "OAO",
+  "page": "",
+  "note": "Stand-in until Porter makes the ChatGPT pictures; no portrait of Ictinus survives (5.13.01)"
+ },
+ "ictinus-full.webp": {
+  "title": "Ictinus (stand-in illustration)",
+  "license": "Made for this lesson",
+  "artist": "Flat vector stand-in",
+  "date": "2026",
+  "credit": "OAO",
+  "page": "",
+  "note": "Stand-in until Porter makes the ChatGPT pictures; no portrait of Ictinus survives (5.13.01)"
+ },
+ "ictinus-block.webp": {
+  "title": "Ictinus (stand-in illustration)",
+  "license": "Made for this lesson",
+  "artist": "Flat vector stand-in",
+  "date": "2026",
+  "credit": "OAO",
+  "page": "",
+  "note": "Stand-in until Porter makes the ChatGPT pictures; no portrait of Ictinus survives (5.13.01)"
  }
 }

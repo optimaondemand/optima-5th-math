@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.13.05 Learn video: SILENT captioned cut (Unit 13 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-13-05-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Word Problems<small>LESSON 5.13.05 &middot; UNIT 13 &middot; THE PARTHENON</small></div>
+<div id="gal"><img src="../../../images/builders/ictinus-full.webp" alt=""></div>
+<div id="stage"><div class="card"><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Demos hauled 119 loads for the roof: roof beams and roof tiles in the ratio 1 : 6. How many loads of each? Watch Claire.'],
+ ['C','119 is the total, so the bracket goes over both rows: 1 box for beams and 6 for tiles, 7 boxes in all.'],
+ ['C','Deal 119 into the 7 boxes. 119 ÷ 7 = 17 in each box. 1 unit = 17.'],
+ ['C','Beams: 1 unit, 17 loads. Tiles: 6 units, 6 × 17 = 102 loads.'],
+ ['C','Check: 17 + 102 = 119. The parts add back to the total.'],
+ ['M','Bracket the total, divide by all the parts, then add back to check.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.4,w*0.42+1.6);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[3]-0.3};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var COL=[['#f4e7c9','#8a6a3a'],['#dfe8f1','#4f6a86']],N=[1,6],LAB=['Beams','Tiles'],BW=62,BH=96,X0=170,Y=[90,220];
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Ictinus:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';
+  E('text',{x:40,y:46,'font-size':26,'font-weight':900,fill:'#14213D',text:'Beams : tiles = 1 : 6 · 119 loads in all'});
+  var dealt=tt>=T0[2]?Math.round(seg(tt,T0[2]+0.4,T0[3]-0.6)*119):0, v=Math.floor(dealt/7);
+  for(var r=0;r<2;r++){var y=Y[r];
+    E('text',{x:X0-14,y:y+44,'text-anchor':'end','font-size':22,'font-weight':900,fill:'#14213D',text:LAB[r]});
+    E('text',{x:X0-14,y:y+70,'text-anchor':'end','font-size':16,'font-weight':800,fill:'#6b4700',text:N[r]+' box'+(N[r]>1?'es':'')});
+    for(var j=0;j<N[r];j++){var g=r?1+j:0,n=Math.floor(dealt/7)+(g<dealt%7?1:0),x=X0+j*BW;
+      E('rect',{x:x+2,y:y,width:BW-6,height:BH,rx:7,fill:n?COL[r][0]:'#fffdf7',stroke:COL[r][1],'stroke-width':2});
+      for(var q=0;q<n;q++)E('circle',{cx:x+12+(q%3)*14,cy:y+12+Math.floor(q/3)*11,r:4.6,fill:COL[r][1]});
+      if(n)E('text',{x:x+BW/2-1,y:y+BH-8,'text-anchor':'middle','font-size':18,'font-weight':900,fill:'#14213D',text:n});}
+    if(tt>=T0[3])E('text',{x:X0+N[r]*BW+16,y:y+56,'font-size':24,'font-weight':900,fill:'#1e7a4c',text:(r?'6 × 17 = 102':'17')+' loads'});
+  }
+  if(tt>=T0[1]){var a=seg(tt,T0[1]+0.3,T0[1]+1.6),y0=Y[0],y1=Y[0]+BH+(Y[1]-Y[0])*a,bx=X0+6*BW+190;
+    E('path',{d:'M'+bx+' '+y0+' h12 V'+y1+' h-12 M'+(bx+12)+' '+(y0+y1)/2+' h10',fill:'none',stroke:'#7a4b1b','stroke-width':4});
+    E('text',{x:bx-6,y:y0-12,'font-size':20,'font-weight':900,fill:'#7a4b1b',text:'total = 119'});}
+  if(tt>=T0[2]&&tt<T0[4])E('text',{x:430,y:380,'text-anchor':'middle','font-size':26,'font-weight':900,fill:dealt===119?'#1e7a4c':'#7a4b1b',text:dealt===119?'119 ÷ 7 = 17 in each box · 1 unit = 17':'dealt '+dealt+' of 119'});
+  if(tt>=T0[4])E('text',{x:430,y:380,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#1e7a4c',text:'check: 17 + 102 = 119 ✓'});
+}
+render(0);
+</script></body></html>

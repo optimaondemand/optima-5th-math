@@ -515,5 +515,23 @@
   "credit": "The Metropolitan Museum of Art, Bequest of Maria DeWitt Jesup, from the collection of her husband, Morris K. Jesup, 1914 (15.30.67)",
   "page": "https://www.metmuseum.org/art/collection/search/10482",
   "note": "Oil on canvas. Left part of the painting (temple, ruins, hills); image through the in-app browser, stitched from screenshots (5.13.04); isPublicDomain true in the Met API, 2 Dec 2026; wide crop"
+ },
+ "g5d-rijks-constantin-columns.jpg": {
+  "title": "The Columns of the Parthenon on the Acropolis, Athens",
+  "license": "Public domain (object: Public Domain Mark; image CC0)",
+  "artist": "Dimitrios Constantin (mentioned on object)",
+  "date": "1858 - 1860",
+  "credit": "Rijksmuseum, RP-F-00-639",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-639",
+  "note": "Albumen print; IIIF region of the print inside its mount (iiif.micr.io/gVZhU), stitched from screenshots (5.13.05); rights checked in the Rijksmuseum linked data 2 Dec 2026"
+ },
+ "g5d-rijks-constantin-columns-wide.jpg": {
+  "title": "The Columns of the Parthenon on the Acropolis, Athens",
+  "license": "Public domain (object: Public Domain Mark; image CC0)",
+  "artist": "Dimitrios Constantin (mentioned on object)",
+  "date": "1858 - 1860",
+  "credit": "Rijksmuseum, RP-F-00-639",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-639",
+  "note": "Albumen print; IIIF region of the print inside its mount (iiif.micr.io/gVZhU), stitched from screenshots (5.13.05); rights checked in the Rijksmuseum linked data 2 Dec 2026; wide crop (the top of the columns and the beam)"
  }
 }

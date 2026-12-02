@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.12.05 Learn video: SILENT captioned cut (Unit 12 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-12-05-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Straight-Line Graphs<small>LESSON 5.12.05 &middot; UNIT 12 &middot; THE SISTINE CHAPEL CEILING</small></div>
+<div id="gal"><img src="../../../images/builders/michelangelo-full.webp" alt=""></div>
+<div id="stage"><div class="card"><div id="lead"></div><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Matteo needs rope to tie each new bay of the scaffold. Watch how Claire graphs it.'],
+ ['C','Each bay needs 17 meters of rope. The table pairs bays with meters: 0 and 0, 1 and 17, 2 and 34, 3 and 51.'],
+ ['C','Each row is an ordered pair. Plot (0, 0), (1, 17), (2, 34) and (3, 51).'],
+ ['C','The y-axis counts by 17s, so each square up is 17 meters, not 1.'],
+ ['C','The points line up. Stretch a line through them. It is straight because every bay adds the same 17 meters.'],
+ ['C','Follow the line to 4 bays: across 4, up to the line, then across to the y-axis. 68 meters.'],
+ ['C','For every 1 step across, the line goes up 17. That is the rate: 17 meters per bay.'],
+ ['M','One rate, one straight line. Now Matteo knows how much rope to buy.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.2,w*0.42+1.4);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[5]+3};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var CS=54,OX=90,OY=410,MX=6,YS=17;function X(x){return OX+x*CS}function Y(y){return OY-y*CS}
+var TB=[[0,0],[1,17],[2,34],[3,51]];
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Michelangelo:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';$('#lead').innerHTML='';
+  // the table on the right
+  E('text',{x:560,y:60,'font-size':22,'font-weight':900,fill:'#14213D',text:'Rope for the scaffold'});
+  E('text',{x:560,y:100,'font-size':20,'font-weight':900,fill:'#14213D',text:'Bays'});E('text',{x:660,y:100,'font-size':20,'font-weight':900,fill:'#14213D',text:'Meters'});
+  E('path',{d:'M550 110 H780 M645 75 V300',stroke:'#8a7a55','stroke-width':2});
+  var rows=tt>=T0[1]?Math.min(4,Math.floor(seg(tt,T0[1]+0.6,T0[1]+4)*4+1e-6)+(tt>=T0[1]+4?0:0)):0;if(tt>=T0[1]+4)rows=4;
+  for(var r=0;r<rows;r++){var hl=tt>=T0[2]&&tt<T0[3]&&Math.floor(seg(tt,T0[2]+0.4,T0[2]+4)*4)===r;E('text',{x:590,y:145+r*40,'text-anchor':'middle','font-size':22,'font-weight':900,fill:hl?'#b03a2e':'#14213D',text:TB[r][0]});E('text',{x:700,y:145+r*40,'text-anchor':'middle','font-size':22,'font-weight':900,fill:hl?'#b03a2e':'#14213D',text:TB[r][1]});}
+  if(tt>=T0[5])E('text',{x:590,y:305,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#1e7a4c',text:'4'}),E('text',{x:700,y:305,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#1e7a4c',text:'68'});
+  // the grid
+  E('rect',{x:X(0)-8,y:Y(MX)-8,width:MX*CS+16,height:MX*CS+16,rx:6,fill:'#f6ecd6',stroke:'#c9b48a','stroke-width':2});
+  var hy=tt>=T0[3]&&tt<T0[4];
+  for(var g=0;g<=MX;g++){E('path',{d:'M'+X(g)+' '+Y(0)+' V'+Y(MX),stroke:'#c7a978','stroke-width':1.2});E('path',{d:'M'+X(0)+' '+Y(g)+' H'+X(MX),stroke:'#c7a978','stroke-width':1.2});
+    E('text',{x:X(g),y:OY+22,'text-anchor':'middle','font-size':16,'font-weight':900,fill:'#14213D',text:g});if(g)E('text',{x:OX-12,y:Y(g)+6,'text-anchor':'end','font-size':hy?20:16,'font-weight':900,fill:hy?'#b03a2e':'#14213D',text:g*YS});}
+  E('path',{d:'M'+X(0)+' '+Y(0)+' H'+(X(MX)+20)+' M'+X(0)+' '+Y(0)+' V'+(Y(MX)-18),stroke:'#14213D','stroke-width':3});
+  E('text',{x:X(MX)+24,y:OY+5,'font-size':16,'font-weight':900,fill:'#1e5aa8',text:'bays'});E('text',{x:OX-8,y:Y(MX)-24,'text-anchor':'middle','font-size':16,'font-weight':900,fill:'#1e5aa8',text:'meters'});
+  if(hy){E('path',{d:'M'+(X(0)-30)+' '+Y(0)+' V'+Y(1),stroke:'#b03a2e','stroke-width':4});E('text',{x:X(0)+8,y:Y(0.5)+6,'font-size':18,'font-weight':900,fill:'#b03a2e',text:'1 square = 17'});}
+  // the line
+  if(tt>=T0[4]){var k=seg(tt,T0[4]+0.4,T0[4]+2.6);E('path',{d:'M'+X(0)+' '+Y(0)+' L'+X(MX*k)+' '+Y(MX*k),stroke:'#fff','stroke-width':6,'stroke-linecap':'round'});E('path',{d:'M'+X(0)+' '+Y(0)+' L'+X(MX*k)+' '+Y(MX*k),stroke:'#b9b2a2','stroke-width':1,'stroke-dasharray':'2 6'});}
+  // the points
+  if(tt>=T0[2]){var n=Math.min(4,Math.floor(seg(tt,T0[2]+0.4,T0[2]+4)*4+1));for(var p=0;p<n;p++)E('circle',{cx:X(p),cy:Y(p),r:7,fill:'#1d1d24'});}
+  if(tt>=T0[5]&&tt<T0[6]){var r1=seg(tt,T0[5]+0.3,T0[5]+1.6),r2=seg(tt,T0[5]+1.6,T0[5]+3);E('path',{d:'M'+X(0)+' '+Y(0)+' H'+X(4*Math.min(1,r1*1))+(r1>=1?' V'+Y(4*r2):''),stroke:'#F2B705','stroke-width':5,fill:'none'});if(r2>=1){E('path',{d:'M'+X(4)+' '+Y(4)+' H'+X(0),stroke:'#1e7a4c','stroke-width':3,'stroke-dasharray':'8 6'});E('circle',{cx:X(0),cy:Y(4),r:8,fill:'#1e7a4c'});E('circle',{cx:X(4),cy:Y(4),r:8,fill:'#F2B705'});}}
+  if(tt>=T0[6]){for(var q=0;q<3;q++){E('path',{d:'M'+X(q)+' '+Y(q)+' H'+X(q+1)+' V'+Y(q+1),stroke:'#1e7a4c','stroke-width':4,fill:'none'});E('text',{x:X(q+1)+8,y:Y(q+0.5)+6,'font-size':16,'font-weight':900,fill:'#1e7a4c',text:'+17'});}E('text',{x:560,y:360,'font-size':24,'font-weight':900,fill:'#1e7a4c',text:'rate: 17 meters per bay'});}
+}
+render(0);
+</script></body></html>

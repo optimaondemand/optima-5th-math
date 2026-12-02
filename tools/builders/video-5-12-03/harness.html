@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.12.01 Learn video: SILENT captioned cut (Unit 12 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-12-01-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  #lead{position:absolute;left:26px;top:16px;font-size:30px;font-weight:900;z-index:2}
+  #lead .x{color:#C7922C;font-size:20px;margin-left:12px}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Line Plots<small>LESSON 5.12.03 &middot; UNIT 12 &middot; THE SISTINE CHAPEL CEILING</small></div>
+<div id="gal"><img src="../../../images/builders/michelangelo-full.webp" alt=""></div>
+<div id="stage"><div class="card"><div id="lead"></div><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','Bianca&#8217;s eight pots are filled to different levels. Watch how Claire sorts them.'],
+ ['C','Here are Bianca&#8217;s eight pots, measured in fourths: 1/4, 1/2, 3/4, 1/2, 1/4, 1/2, 3/4 and 1/2.'],
+ ['C','Draw a number line from 0 to 1, in fourths. For every pot, put one X above its amount.'],
+ ['C','The same amounts stack up. Four pots are 1/2 full, so the tallest stack is at 1/2. That is the mode.'],
+ ['C','To find the total, add every X: two quarters, four halves and two three-quarters.'],
+ ['C','2 times 1/4 is 1/2. 4 times 1/2 is 2. 2 times 3/4 is 1 and 1/2. In all, 4 pots of blue.'],
+ ['C','Now pour the eight pots level. 4 pots of blue shared among 8 pots is 1/2 in each.'],
+ ['C','That level is the mean: the total divided by the number of Xs.'],
+ ['M','One X for every pot, then share the total. Now I know how much blue each painter gets.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].replace(/&#8217;/g,"'").split(/\s+/).length;T0.push(t);t+=Math.max(3.2,w*0.42+1.4);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[3]+2};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var V=[1,2,3,2,1,2,3,2],LBL=['0','1/4','1/2','3/4','1'];
+function jar(x,y,v,w,h){E('path',{d:'M'+(x-w/2)+' '+(y-h)+' V'+(y-4)+' q0 4 4 4 H'+(x+w/2-4)+' q4 0 4 -4 V'+(y-h),fill:'rgba(255,255,255,.85)',stroke:'#5d6b7a','stroke-width':3});E('rect',{x:x-w/2+3,y:y-v*h,width:w-6,height:Math.max(1,v*h-2),fill:'#2f55b4'});}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Michelangelo:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';$('#lead').innerHTML='Bianca&#8217;s eight pots';
+  var pour=tt>=T0[6];
+  // the pots row on top
+  for(var p=0;p<8;p++){var lv=pour?V[p]/4+(0.5-V[p]/4)*seg(tt,T0[6]+0.6,T0[6]+3):V[p]/4;jar(110+p*90,170,lv,50,90);}
+  if(pour&&tt>=T0[6]+3){E('path',{d:'M70 '+(170-45)+' H790',stroke:'#b03a2e','stroke-width':4,'stroke-dasharray':'10 7'});E('text',{x:800,y:130,'text-anchor':'end','font-size':22,'font-weight':900,fill:'#b03a2e',text:''});}
+  // the line plot below
+  if(tt>=T0[2]){var LY=400,X0=140,X1=720;E('path',{d:'M'+(X0-20)+' '+LY+' H'+(X1+20),stroke:'#14213D','stroke-width':4});
+    for(var q=0;q<=4;q++){var x=X0+(X1-X0)*q/4;E('path',{d:'M'+x+' '+(LY-10)+' V'+(LY+10),stroke:'#14213D','stroke-width':3});E('text',{x:x,y:LY+34,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#14213D',text:LBL[q]});}
+    var shown=Math.min(8,Math.floor(seg(tt,T0[2]+0.4,T0[2]+4.4)*8+1e-6)),c=[0,0,0,0,0];
+    for(var j=0;j<shown;j++){var v=V[j],x2=X0+(X1-X0)*v/4,y=LY-22-c[v]*26;c[v]++;E('path',{d:'M'+(x2-9)+' '+(y-9)+' l18 18 m0 -18 l-18 18',stroke:tt>=T0[3]&&v===2?'#1e7a4c':'#2f55b4','stroke-width':5,'stroke-linecap':'round'});}
+    if(tt>=T0[3]&&tt<T0[5])E('text',{x:X0+(X1-X0)/2,y:LY-140,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#1e7a4c',text:'mode: 1/2'});
+    if(tt>=T0[5]&&tt<T0[6])E('text',{x:430,y:250,'text-anchor':'middle','font-size':24,'font-weight':900,fill:'#1e7a4c',text:'1/2 + 2 + 1 1/2 = 4 pots'});
+    if(tt>=T0[7])E('text',{x:430,y:250,'text-anchor':'middle','font-size':24,'font-weight':900,fill:'#b03a2e',text:'mean = 4 ÷ 8 = 1/2'});
+  }
+}
+render(0);
+</script></body></html>

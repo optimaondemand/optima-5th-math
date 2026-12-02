@@ -2015,6 +2015,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     var W = 640, H = 380, BASE = 318, slotW = Math.min(96, (HEAP || BOWL ? 470 : 600) / N), x0 = 24 + slotW / 2;
     var MAXH = Math.max.apply(null, V0.concat([Math.ceil(TOT / N) + 1, TGT])), CAP = JAR ? Math.max(Math.ceil(Math.max.apply(null, V0)) + 1, Math.ceil(TOT / N) + 1) : MAXH + 1;
     if (MISS >= 0) MAXH = Math.max(MAXH, TGT * N - (TOT - V0[MISS])), CAP = MAXH + 1;
+    if (host.hasAttribute('data-cap')) CAP = +host.getAttribute('data-cap');
     var uh = JAR ? Math.min(22, 230 / CAP) : Math.min(24, 236 / CAP), iw = Math.min(64, slotW - 18);
     var HX = 560, BCAP = Math.ceil((TOT + 2) / 5) * 5, bh = 236 / BCAP;
     function sx(i) { return i === 'H' ? HX : x0 + i * slotW; }
@@ -2245,6 +2246,82 @@ window.OAOFrame = window.OAOFrame || (function () {
     host._level = { st: st, N: N, TGT: TGT, heapPos: heapPos, move: move, pour: function (a, b, x) { var r = pour(a, b, x); draw(); check(); return r; }, sx: sx, HX: HX, BASE: BASE, uh: uh, W: W, H: H, goal: goal };
     draw(); if (st.done) { host.classList.add('done'); GO.forEach(function (g) { host.classList.add('g-' + g); }); say('ok', host.getAttribute('data-done') || 'Done.'); }
     else { for (var gi = 0; gi < st.g; gi++) host.classList.add('g-' + GO[gi]); status(); }
+  }
+
+  /* ── the line plot (5.12.03, standing rule 4): drag each data card onto the number line; it becomes an X above its value.
+       <div class="bd-lplot" id="P1" data-den="8" data-max="1" data-cards="3/8,5/8,1/2,…" [data-name] [data-unit] [data-done]></div>
+       Ticks every 1/den from 0 to max; labels in simplest form. A card dropped on the wrong tick slides back with a message
+       that counts the parts for the student. Keyboard: Tab to a card, Enter picks it up, arrow keys walk it along the ticks,
+       Enter drops it. State ST['lp-'+id] = { at: [card index → tick or null], done }. ── */
+  function LPlot(host) {
+    var id = host.id, key = 'lp-' + id, st = ST[key] || {};
+    var DEN = +(host.getAttribute('data-den') || 8), MAX = +(host.getAttribute('data-max') || 1), NT = DEN * MAX;
+    function parse(t) { var m = String(t).trim().match(/^(\d+)\/(\d+)$/); return m ? Math.round(+m[1] * DEN / +m[2]) : Math.round(+t * DEN); }
+    var CARDS = (host.getAttribute('data-cards') || '').split(',').map(function (t) { return { t: t.trim(), k: parse(t) }; });
+    var nm = host.getAttribute('data-name') || 'the line plot', unit = host.getAttribute('data-unit') || 'of a pot';
+    if (!st.at) st.at = CARDS.map(function () { return null; });
+    function g(a, b) { return b ? g(b, a % b) : a; }
+    function lab(k) { if (k === 0) return '0'; if (k % DEN === 0) return String(k / DEN); var w = Math.floor(k / DEN), r = k % DEN, d = g(r, DEN); return (w ? w + ' ' : '') + (r / d) + '/' + (DEN / d); }
+    var W = 640, H = 310, L0 = 50, L1 = 600, LY = 150, XS = 20;
+    function tx(k) { return L0 + (L1 - L0) * k / NT; }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-lpsvg', role: 'application',
+      'aria-label': nm + '. A number line from 0 to ' + MAX + ' in ' + DEN + 'ths, and a tray of cards below it. Drag each card to the mark for its value; it becomes an X. Keyboard: Tab to a card, Enter to pick it up, the arrow keys to move along the line, Enter to drop it.' }, host);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var gL = NS('g', {}, svg), gX = NS('g', {}, svg), gC = NS('g', {}, svg), gF = NS('g', { 'pointer-events': 'none' }, svg);
+    function cardPos(i) { var per = Math.min(CARDS.length, 10), row = Math.floor(i / per), col = i % per, cw = Math.min(56, (W - 40) / per); return [20 + cw * (col + .5), 236 + row * 40, cw - 6]; }
+    function drawLine() {
+      gL.innerHTML = '';
+      NS('path', { d: 'M' + (L0 - 14) + ' ' + LY + ' H' + (L1 + 14), stroke: '#14213D', 'stroke-width': 3 }, gL);
+      NS('path', { d: 'M' + (L1 + 14) + ' ' + LY + ' l-9 -6 v12z', fill: '#14213D' }, gL);
+      for (var k = 0; k <= NT; k++) { var x = tx(k), big = k % (DEN / (DEN % 2 ? 1 : 2)) === 0;
+        NS('path', { d: 'M' + x + ' ' + (LY - (big ? 10 : 7)) + ' V' + (LY + (big ? 10 : 7)), stroke: '#14213D', 'stroke-width': big ? 2.4 : 1.6 }, gL);
+        NS('text', { x: x, y: LY + 30, 'text-anchor': 'middle', 'font-size': DEN > 4 ? 13 : 15, 'font-weight': 900, fill: '#14213D', text: lab(k) }, gL); }
+    }
+    function counts() { var c = []; for (var k = 0; k <= NT; k++) c.push(0); st.at.forEach(function (a) { if (a != null) c[a]++; }); return c; }
+    function drawXs() { gX.innerHTML = ''; var c = counts(); c.forEach(function (n, k) { for (var j = 0; j < n; j++) { var x = tx(k), y = LY - 18 - j * XS;
+        NS('path', { d: 'M' + (x - 7) + ' ' + (y - 7) + ' L' + (x + 7) + ' ' + (y + 7) + ' M' + (x + 7) + ' ' + (y - 7) + ' L' + (x - 7) + ' ' + (y + 7), stroke: '#2f55b4', 'stroke-width': 4, 'stroke-linecap': 'round' }, gX); } }); }
+    function drawCards() { gC.innerHTML = ''; CARDS.forEach(function (c, i) { if (st.at[i] != null) return; var p = cardPos(i);
+        var cg = NS('g', { class: 'lpcard', 'data-i': i, tabindex: 0, role: 'button', 'aria-label': 'Card: ' + c.t + ' ' + unit + '. Press Enter to pick it up.' }, gC);
+        NS('rect', { x: p[0] - p[2] / 2, y: p[1] - 15, width: p[2], height: 32, rx: 7, fill: '#fffaf0', stroke: '#b08a3c', 'stroke-width': 2 }, cg);
+        NS('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: c.t }, cg); }); cue(); }
+    function cue() { $$('.cue', host).forEach(function (n) { n.classList.remove('cue'); }); var c = $('.lpcard', gC); if (c && !st.done) c.classList.add('cue'); }
+    function draw() { drawXs(); drawCards(); }
+    function left() { return st.at.filter(function (a) { return a == null; }).length; }
+    function status() { if (st.done) return; say('', left() + ' card' + (left() === 1 ? '' : 's') + ' left. Drag each card to the mark for its value; it becomes an X.'); }
+    function drop(i, k) {
+      var c = CARDS[i];
+      if (k == null || k < 0 || k > NT) { draw(); status(); return false; }
+      if (k !== c.k) { var r = c.k; say('bad', 'Not that mark. ' + c.t + ' means ' + r + ' of the ' + DEN + ' equal parts between 0 and 1' + (MAX > 1 ? '' : '') + ': count ' + r + ' small marks from 0. You dropped it at ' + lab(k) + '.'); draw(); return false; }
+      st.at[i] = k; ST[key] = st; save(); draw();
+      if (!left()) { st.done = 1; ST[key] = st; save(); host.classList.add('done'); cue(); say('ok', 'Every card is an X. ' + (host.getAttribute('data-done') || 'Read the plot: each X is one ' + (host.getAttribute('data-one') || 'pot') + '.')); host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); }
+      else say('ok', c.t + ': placed. ' + left() + ' left.');
+      return true;
+    }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    function tickAt(p) { if (p[1] > LY + 34) return null; return Math.round((p[0] - L0) / (L1 - L0) * NT); }
+    var drag = null;
+    function fly(p, i) { gF.innerHTML = ''; if (i == null) return; var k = tickAt(p);
+      if (k != null && k >= 0 && k <= NT) NS('path', { d: 'M' + tx(k) + ' ' + (LY - 12) + ' V' + (LY + 12), stroke: '#F2B705', 'stroke-width': 6, opacity: .8 }, gF);
+      NS('rect', { x: p[0] - 26, y: p[1] - 16, width: 52, height: 32, rx: 7, fill: '#fff3c4', stroke: '#b08a3c', 'stroke-width': 2 }, gF);
+      NS('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: CARDS[i].t }, gF); }
+    svg.addEventListener('pointerdown', function (e) { if (st.done) return; var c = e.target.closest('.lpcard'); if (!c) return; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      drag = { i: +c.getAttribute('data-i') }; c.style.opacity = .25; fly(pt(e), drag.i); });
+    svg.addEventListener('pointermove', function (e) { if (drag) fly(pt(e), drag.i); });
+    function end(e) { if (!drag) return; var i = drag.i; drag = null; gF.innerHTML = ''; drop(i, tickAt(pt(e))); }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', function () { drag = null; gF.innerHTML = ''; draw(); });
+    var held = null, hk = 0;
+    svg.addEventListener('keydown', function (e) {
+      if (st.done) return; var c = e.target.closest && e.target.closest('.lpcard');
+      if (held == null) { if (!c || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); held = +c.getAttribute('data-i'); hk = Math.round(NT / 2);
+        say('', 'Picked up ' + CARDS[held].t + '. Use the arrow keys to move along the line, then Enter to drop it. Now at ' + lab(hk) + '.'); fly([tx(hk), LY - 40], held); svg.focus(); return; }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); hk = Math.max(0, Math.min(NT, hk + (e.key === 'ArrowLeft' ? -1 : 1))); fly([tx(hk), LY - 40], held); say('', 'At ' + lab(hk) + '.'); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var i = held; held = null; gF.innerHTML = ''; drop(i, hk); var n = $('.lpcard', gC); if (n) n.focus(); }
+      else if (e.key === 'Escape') { held = null; gF.innerHTML = ''; status(); }
+    });
+    svg.setAttribute('tabindex', -1);
+    host._lp = { st: st, CARDS: CARDS, NT: NT, tx: tx, LY: LY, W: W, H: H, cardPos: cardPos, drop: drop, counts: counts };
+    drawLine(); draw(); if (st.done) { host.classList.add('done'); say('ok', 'Every card is an X.'); } else status();
   }
 
   /* ── the drawing board (5.11.08, standing rule 4): draw a triangle from a plan with a ruler, a pencil and a protractor,
@@ -3297,9 +3374,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     draw(st.s ? undefined : '');
   }
 
-  window.BD = { Level: Level, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
+  window.BD = { Level: Level, LPlot: LPlot, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -3374,7 +3451,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
-    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -3404,7 +3481,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -3412,7 +3489,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
       if (st._bdTouched) return;
@@ -3421,7 +3498,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

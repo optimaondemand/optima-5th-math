@@ -776,3 +776,9 @@ details.bd-look{padding:0}details.bd-look>summary{cursor:pointer;list-style:none
 .bd-lsvg .lstack.cue>rect:first-child{stroke:#F2B705;stroke-width:3;stroke-dasharray:6 4}
 .bd-lsvg .litem.lifting,.bd-lsvg .lstack.lift>path,.bd-lsvg .lstack.lift>rect:not(:first-child){opacity:.25}
 .bd-level.done .lstack{cursor:default}
+
+/* the line plot (5.12.03) */
+.bd-lplot{max-width:640px;margin:6px auto 0}
+.bd-lpsvg{touch-action:none;user-select:none}.bd-lpsvg .lpcard{cursor:grab;outline:none}.bd-lpsvg .lpcard:active{cursor:grabbing}
+.bd-lpsvg .lpcard:focus-visible rect,.bd-lpsvg .lpcard.cue rect{stroke:#F2B705;stroke-width:3.5}
+.bd-lplot.done .lpcard{cursor:default}

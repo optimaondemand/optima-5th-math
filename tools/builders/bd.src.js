@@ -3719,64 +3719,127 @@ window.OAOFrame = window.OAOFrame || (function () {
        data-to → done ("39 of 100 tiles = 39% · not laid: 61 tiles = 61%"). Let go elsewhere → the tiles stay, with a hint
        that names the count as a percent and the rows + tiles still needed. Keyboard: Tab to the floor, ← / → one tile,
        ↑ / ↓ one row of 10, Enter lets go. data-static + data-show="k": a picture with k tiles laid (data-read = the readout).
-       State ST['pc-'+id] = { k, done }. ── */
+       5.15.02, block frames: data-frames="2,4,5,10,20,25,50" — once the tiles are laid, a tray of wooden block frames
+       appears; drag one onto the floor and the whole floor splits into equal blocks (runs of b tiles in laying order,
+       alternate tints, block borders); tags "56 laid tiles = 14 blocks of 4 · the floor = 25 blocks of 4". Done only at the
+       largest frame that fits both (simplest form); a frame that leaves tiles over, or a smaller one that fits, is answered
+       with a message and stays on the floor. Keyboard: Tab to a frame, Enter. data-frame="b" (static or start) = a frame
+       already on the floor; data-done1 = the message when the tiles are laid.
+       State ST['pc-'+id] = { k, done [, lay, f] }. ── */
   function Pct(host) {
     var id = host.id, key = 'pc-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? { k: +(host.getAttribute('data-show') || 0), done: 1 } : (ST[key] || { k: 0 });
-    var TO = +(host.getAttribute('data-to') || 0), U = host.getAttribute('data-unit') || 'tiles', nm = host.getAttribute('data-name') || 'A trial floor of 100 tiles, 10 rows of 10';
+    var TO = +(host.getAttribute('data-to') || 0), U = host.getAttribute('data-unit') || 'tiles', U1 = U.replace(/s$/, ''), PL = host.getAttribute('data-place') || 'floor', nm = host.getAttribute('data-name') || 'A trial floor of 100 tiles, 10 rows of 10';
+    var FR = host.getAttribute('data-frames'); FR = FR ? FR.split(',').map(Number) : null;
+    if (host.getAttribute('data-frame') && st.f == null) st.f = +host.getAttribute('data-frame');
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
     var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
-    var W = CMP ? 420 : 680, S = CMP ? 30 : 32, GX = CMP ? 36 : 40, GY = 14, GW = S * 10, H = GY + GW + (CMP ? 96 : 22);
-    var TX = CMP ? GX : GX + GW + 56, TY = CMP ? GY + GW + 30 : GY + 60;
+    var TRH = FR && !STAT ? (CMP ? 118 : 0) : 0;
+    var W = CMP ? 420 : 680, S = CMP ? 30 : 32, GX = CMP ? 36 : 40, GY = 14, GW = S * 10, H = GY + GW + (CMP ? 96 : 22) + TRH;
+    var TX = CMP ? GX : GX + GW + (FR ? 44 : 56), TY = CMP ? GY + GW + 30 : GY + 60;
+    var FY = CMP ? GY + GW + 116 : TY + 128, FW = 54;                           // the tray of block frames
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-pcsvg', role: STAT ? 'img' : 'slider', tabindex: STAT ? -1 : 0,
-      'aria-label': nm + '. ' + (STAT ? st.k + ' of 100 tiles are laid.' : 'Drag from the first tile along the floor to lay tiles row by row, ' + (TO ? 'until ' + TO + ' tiles are laid' : 'and let go') + '. Keyboard: left and right arrows lay or lift one tile, up and down one row of 10, Enter lets go.'),
+      'aria-label': nm + '. ' + (STAT ? st.k + ' of 100 ' + U + ' are laid.' + (st.f ? ' The ' + PL + ' is split into blocks of ' + st.f + '.' : '') : 'Drag from the first ' + U1 + ' along the ' + PL + ' to lay ' + U + ' row by row, ' + (TO ? 'until ' + TO + ' ' + U + ' are laid' : 'and let go') + '. Keyboard: left and right arrows lay or lift one tile, up and down one row of 10, Enter lets go.' + (FR ? ' Then drag a block frame onto the ' + PL + '; keyboard: Tab to a frame and press Enter.' : '')),
       'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': st.k }, host);
     var rd = el('p', 'bd-rread'); host.appendChild(rd);
     var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
     function say(cl, t) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = t; }
-    var hold = null;
+    var hold = null, fh = null;
+    function laid() { return FR ? st.lay || STAT || host.hasAttribute('data-frame') : st.done; }
     function rows(k) { var r = Math.floor(k / 10), t = k % 10; return (r ? r + ' full row' + (r === 1 ? '' : 's') + ' of 10' : '') + (r && t ? ' and ' : '') + (t ? t + ' more' : ''); }
+    function frac(k, b) { return (k / b) + '/' + (100 / b); }
     function draw() {
-      svg.innerHTML = ''; var k = hold !== null ? hold : st.k;
+      svg.innerHTML = ''; var k = hold !== null ? hold : st.k, f = hold === null ? st.f : null;
       NS('rect', { x: GX - 6, y: GY - 6, width: GW + 12, height: GW + 12, rx: 6, fill: '#bda57a', stroke: '#7a6040', 'stroke-width': 2 }, svg);
-      for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10, x = GX + c * S, y = GY + r * S, on = i < k;
-        var t = NS('rect', { x: x + 1.5, y: y + 1.5, width: S - 3, height: S - 3, rx: 2, class: 'pctile' + (!STAT && !st.done && i === k ? ' cue' : ''), 'data-i': i,
-          fill: on ? '#f4f1ea' : '#d9c7a3', stroke: on ? '#a39b8a' : '#c4ad82', 'stroke-width': on ? 1.4 : 1, 'stroke-dasharray': on ? '' : '3 3' }, svg);
+      for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10, x = GX + c * S, y = GY + r * S, on = i < k, odd = f && Math.floor(i / f) % 2;
+        var ov = f && on && i >= k - k % f;                                   // laid stones a frame leaves over
+        var t = NS('rect', { x: x + 1.5, y: y + 1.5, width: S - 3, height: S - 3, rx: 2, class: 'pctile' + (!STAT && !laid() && i === k ? ' cue' : ''), 'data-i': i,
+          fill: ov ? '#f6d5cf' : on ? (odd ? '#e4e8ee' : '#fbf9f4') : (odd ? '#c6ad80' : '#d9c7a3'), stroke: ov ? '#b03a2e' : on ? '#a39b8a' : '#c4ad82', 'stroke-width': ov ? 2.4 : on ? 1.4 : 1, 'stroke-dasharray': on || f ? '' : '3 3' }, svg);
         if (on && (i * 7) % 5 === 0) NS('path', { d: 'M' + (x + 6) + ' ' + (y + S * .7) + ' Q' + (x + S / 2) + ' ' + (y + S * .45) + ' ' + (x + S - 6) + ' ' + (y + S * .55), stroke: '#c8c1b3', 'stroke-width': 1.2, fill: 'none', 'pointer-events': 'none' }, svg); }
-      for (var rr = 1; rr <= 10; rr++) if (k >= rr * 10) NS('text', { x: GX + GW + 10, y: GY + rr * S - S / 2 + 5, 'font-size': 13, 'font-weight': 900, fill: '#6b4700', text: rr * 10 }, svg);   // running count at each full row
-      var done = st.done && hold === null, pc = done ? k + '%' : '';
-      function tg(y, t, q) { var w = Math.max(80, t.length * 8.4 + 18); NS('rect', { x: TX, y: y - 16, width: w, height: 28, rx: 7, fill: q ? '#fff6dc' : '#fffaf0', stroke: q ? '#c9952e' : '#7a4b1b', 'stroke-width': 2 }, svg);
-        NS('text', { x: TX + 10, y: y + 4, 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: t }, svg); }
-      tg(TY, 'Laid: ' + k + ' of 100 ' + U + (done ? ' = ' + pc : ''), true);
-      tg(TY + (CMP ? 36 : 44), 'Not laid: ' + (100 - k) + ' ' + U + (done ? ' = ' + (100 - k) + '%' : ''));
-      if (!CMP && TO && !STAT) NS('text', { x: TX, y: TY + 96, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Each tile is 1 of 100: 1%.' }, svg);
-      rd.innerHTML = host.getAttribute('data-read') && STAT ? host.getAttribute('data-read') : (done ? '<b>' + k + '</b> of 100 ' + U + ' = <b>' + k + '%</b> &#183; not laid: ' + (100 - k) + ' ' + U + ' = ' + (100 - k) + '% &#183; ' + k + '% + ' + (100 - k) + '% = 100%' : k + ' of 100 ' + U + ' laid' + (k ? ' (' + rows(k) + ')' : '') + '.');
+      if (f) { var d = '';                                                     // block borders: between neighbors in different blocks
+        for (var j = 0; j < 100; j++) { var rr2 = Math.floor(j / 10), cc = j % 10, xx = GX + cc * S, yy = GY + rr2 * S;
+          if (cc < 9 && Math.floor(j / f) !== Math.floor((j + 1) / f)) d += 'M' + (xx + S) + ' ' + yy + ' V' + (yy + S) + ' ';
+          if (rr2 < 9 && Math.floor(j / f) !== Math.floor((j + 10) / f)) d += 'M' + xx + ' ' + (yy + S) + ' H' + (xx + S) + ' '; }
+        NS('path', { d: d, stroke: '#6b3d12', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none', 'pointer-events': 'none' }, svg); }
+      else for (var rr = 1; rr <= 10; rr++) if (k >= rr * 10) NS('text', { x: GX + GW + 10, y: GY + rr * S - S / 2 + 5, 'font-size': 13, 'font-weight': 900, fill: '#6b4700', text: rr * 10 }, svg);   // running count at each full row
+      var done = st.done && hold === null, pc = done || (FR && laid() && hold === null) ? k + '%' : '';
+      function tg(y, t, q) { var fs = Math.max(13, Math.min(15, (W - TX - 24) / (t.length * .56))), w = Math.max(80, t.length * fs * .56 + 18); NS('rect', { x: TX, y: y - 16, width: w, height: 28, rx: 7, fill: q ? '#fff6dc' : '#fffaf0', stroke: q ? '#c9952e' : '#7a4b1b', 'stroke-width': 2 }, svg);
+        NS('text', { x: TX + 10, y: y + 4, 'font-size': fs, 'font-weight': 900, fill: '#14213D', text: t }, svg); }
+      if (f) { var fits = k % f === 0;
+        tg(TY, k + ' laid = ' + (fits ? (k / f) + ' blocks of ' + f : Math.floor(k / f) + ' blocks of ' + f + ' + ' + (k % f) + ' over'), true);
+        tg(TY + (CMP ? 36 : 44), 'The ' + PL + ' = ' + (100 / f) + ' blocks of ' + f); }
+      else { tg(TY, 'Laid: ' + k + ' of 100 ' + U + (pc ? ' = ' + pc : ''), true);
+        tg(TY + (CMP ? 36 : 44), 'Not laid: ' + (100 - k) + ' ' + U + (done && !FR ? ' = ' + (100 - k) + '%' : '')); }
+      if (!CMP && TO && !STAT && !FR) NS('text', { x: TX, y: TY + 96, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Each ' + U1 + ' is 1 of 100: 1%.' }, svg);
+      if (FR && !STAT && laid() && !st.done) {                                   // the tray of block frames
+        NS('text', { x: TX, y: FY - 14, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'Block frames: drag one onto the ' + PL }, svg);
+        FR.forEach(function (b, n) { var p = fpos(n), on = st.f === b;
+          var fg = NS('g', { class: 'pcframe' + (n === 0 ? ' cue' : ''), 'data-b': b, tabindex: 0, role: 'button', 'aria-label': 'Block frame of ' + b + ' ' + U + (on ? ', on the ' + PL : '') + '. Press Enter to put it on the ' + PL + '.' }, svg);
+          NS('rect', { x: p[0], y: p[1], width: FW - 8, height: 40, rx: 6, fill: on ? '#f3e3b8' : '#c58b4a', stroke: '#6b3d12', 'stroke-width': 2 }, fg);
+          NS('rect', { x: p[0] + 6, y: p[1] + 6, width: FW - 20, height: 28, rx: 3, fill: on ? '#fffaf0' : '#e8d3a8', stroke: '#6b3d12', 'stroke-width': 1.2 }, fg);
+          NS('text', { x: p[0] + (FW - 8) / 2, y: p[1] + 26, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: b }, fg); });
+        if (fh) { NS('rect', { x: fh[1] - 23, y: fh[2] - 20, width: FW - 8, height: 40, rx: 6, fill: '#c58b4a', stroke: '#6b3d12', 'stroke-width': 2, opacity: .85, 'pointer-events': 'none' }, svg);
+          NS('text', { x: fh[1], y: fh[2] + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#fffaf0', text: fh[0], 'pointer-events': 'none' }, svg); }
+      }
+      var R = host.getAttribute('data-read');
+      if (R && STAT) rd.innerHTML = R;
+      else if (FR && f && k % f === 0) rd.innerHTML = k + '% = ' + k + '/100 &#183; blocks of ' + f + ': <b>' + frac(k, f) + '</b>' + (st.done ? ' &#183; simplest form' : '');
+      else if (FR && laid()) rd.innerHTML = k + ' of 100 ' + U + ' laid = <b>' + k + '%</b> = ' + k + '/100.' + (f ? ' Blocks of ' + f + ' leave ' + (k % f) + ' over.' : ' Now group them into equal blocks.');
+      else rd.innerHTML = done ? '<b>' + k + '</b> of 100 ' + U + ' = <b>' + k + '%</b> &#183; not laid: ' + (100 - k) + ' ' + U + ' = ' + (100 - k) + '% &#183; ' + k + '% + ' + (100 - k) + '% = 100%' : k + ' of 100 ' + U + ' laid' + (k ? ' (' + rows(k) + ')' : '') + '.';
       svg.setAttribute('aria-valuenow', k);
     }
+    function fpos(n) { var per = 4; return [TX + (n % per) * FW, FY + Math.floor(n / per) * 48]; }
     function idx(e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
       var c = Math.floor((x - GX) / S), rw = Math.floor((y - GY) / S); if (rw < 0) return 0; if (rw > 9) return 100; c = Math.max(-1, Math.min(9, c)); return Math.max(0, Math.min(100, rw * 10 + c + 1)); }
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
     function drop(k) {
-      if (STAT || st.done) return false; hold = null; st.k = k; ST[key] = st; save();
+      if (STAT || st.done || (FR && st.lay)) return false; hold = null; st.k = k; ST[key] = st; save();
+      if (k === TO && FR) { st.lay = 1; ST[key] = st; save(); host.classList.add('g-laid'); draw();
+        say('ok', host.getAttribute('data-done1') || (k + ' ' + U + ' are laid: ' + k + '% = ' + k + '/100. Now drag a block frame onto the ' + PL + ': find the biggest equal block that fills both the laid part and the whole ' + PL + '.'));
+        document.dispatchEvent(new CustomEvent('bd-check')); return false; }
       if (k === TO) { st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-pct'); draw();
-        say('ok', host.getAttribute('data-done') || (k + ' tiles out of 100 are laid: ' + k + '%. The ' + (100 - k) + ' tiles not laid are ' + (100 - k) + '%, and ' + k + '% + ' + (100 - k) + '% = 100%, the whole floor.'));
+        say('ok', host.getAttribute('data-done') || (k + ' ' + U + ' out of 100 are laid: ' + k + '%. The ' + (100 - k) + ' ' + U + ' not laid are ' + (100 - k) + '%, and ' + k + '% + ' + (100 - k) + '% = 100%, the whole ' + PL + '.'));
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
       draw();
-      say('bad', 'That is ' + k + ' ' + (k === 1 ? 'tile' : U) + ': ' + k + ' out of 100 is ' + k + '%. ' + (TO ? 'You need ' + TO + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some tiles: drag back.') : ''));
+      say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + k + ' out of 100 is ' + k + '%. ' + (TO ? 'You need ' + TO + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
       document.dispatchEvent(new CustomEvent('bd-check')); return false;
     }
-    if (!STAT) {
-      var drag = false;
-      svg.addEventListener('pointerdown', function (e) { if (st.done) return; drag = true; hold = idx(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
-      svg.addEventListener('pointermove', function (e) { if (!drag) return; var k = idx(e); if (k !== hold) { hold = k; draw(); } });
-      var end = function () { if (!drag) return; drag = false; host.classList.remove('held'); drop(hold); };
-      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
-      svg.addEventListener('keydown', function (e) { if (st.done) return; var k = hold === null ? st.k : hold, m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10 }[e.key];
-        if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, k + m)); draw(); }
-        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); } });
+    function frame(b) {                                                       // put a block frame on the floor
+      if (STAT || st.done || !laid()) return false; fh = null; st.f = b; ST[key] = st; save();
+      var k = st.k, g = gcd(k, 100);
+      if (k % b) { draw(); say('bad', k + ' laid ' + U + ' make ' + Math.floor(k / b) + ' blocks of ' + b + ' and ' + (k % b) + ' ' + (k % b === 1 ? U1 : U) + ' left over. A frame must fill the laid part exactly: try another.'); document.dispatchEvent(new CustomEvent('bd-check')); return false; }
+      if (b !== g) { draw(); say('bad', k + '% = ' + frac(k, b) + ' with blocks of ' + b + '. Both numbers can still be split into bigger equal blocks: try a bigger frame.'); document.dispatchEvent(new CustomEvent('bd-check')); return false; }
+      st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-pct'); draw();
+      say('ok', host.getAttribute('data-done') || (k + '% = ' + k + '/100 = ' + frac(k, b) + ': ' + (k / b) + ' blocks of ' + b + ' out of ' + (100 / b) + '. No bigger frame fits both, so ' + frac(k, b) + ' is in simplest form.'));
+      host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true;
     }
-    host._pc = { st: st, drop: drop, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; } };
+    if (!STAT) {
+      var drag = false, fdrag = null;
+      svg.addEventListener('pointerdown', function (e) { if (st.done) return;
+        var fg = e.target.closest && e.target.closest('.pcframe');
+        if (fg && laid()) { var q = pt(e); fdrag = +fg.getAttribute('data-b'); fh = [fdrag, q[0], q[1]]; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); return; }
+        if (laid()) return;
+        drag = true; hold = idx(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
+      svg.addEventListener('pointermove', function (e) { if (fdrag) { var q = pt(e); fh = [fdrag, q[0], q[1]]; draw(); return; } if (!drag) return; var k = idx(e); if (k !== hold) { hold = k; draw(); } });
+      var end = function () {
+        if (fdrag) { var b = fdrag, q = fh; fdrag = null; fh = null; host.classList.remove('held');
+          if (q[1] > GX - 10 && q[1] < GX + GW + 10 && q[2] > GY - 10 && q[2] < GY + GW + 10) frame(b); else { draw(); say('', 'Drag the frame onto the ' + PL + '.'); } return; }
+        if (!drag) return; drag = false; host.classList.remove('held'); drop(hold); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) { if (st.done) return;
+        var fg = e.target.closest && e.target.closest('.pcframe');
+        if (fg && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var b = +fg.getAttribute('data-b'); frame(b); var nf = $('.pcframe[data-b="' + b + '"]', svg); if (nf) nf.focus(); return; }
+        if (laid()) return;
+        var k = hold === null ? st.k : hold, m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10 }[e.key];
+        if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, k + m)); draw(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); if (FR && st.lay) { var f0 = $('.pcframe', svg); if (f0) f0.focus(); } } });
+    }
+    host._pc = { st: st, drop: drop, frame: frame, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; },
+      fr: function (b) { var n = FR ? FR.indexOf(b) : -1, p = fpos(n); return [p[0] + (FW - 8) / 2, p[1] + 20]; } };
     draw();
     if (STAT) return;
-    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (st.k + ' of 100 tiles = ' + st.k + '%.')); }
-    else say('', 'Drag from the first tile along the floor to lay tiles row by row' + (TO ? ' until ' + TO + ' tiles are laid' : '') + '. Each full row is 10 tiles.');
+    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (FR && st.f ? st.k + '% = ' + frac(st.k, st.f) + '.' : st.k + ' of 100 ' + U + ' = ' + st.k + '%.')); }
+    else if (FR && laid()) { host.classList.add('g-laid'); say('ok', host.getAttribute('data-done1') || (st.k + ' ' + U + ' are laid: ' + st.k + '% = ' + st.k + '/100. Now drag a block frame onto the ' + PL + '.')); }
+    else say('', 'Drag from the first ' + U1 + ' along the ' + PL + ' to lay ' + U + ' row by row' + (TO ? ' until ' + TO + ' ' + U + ' are laid' : '') + '. Each full row is 10 ' + U + '.');
   }
 
   /* ── the cover cloth (5.13.04, standing rule 4): compare any two quantities of a three-part ratio.

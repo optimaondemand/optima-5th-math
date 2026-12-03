@@ -659,5 +659,23 @@
   "credit": "Cornell University Library, A. D. White Architectural Photographs, 15/5/3090.00050",
   "page": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Suleymaniye_Mosque,_Nave_(3672472413).jpg",
   "note": "Wide crop of the lower half (the great lamp, the prayer niche, the pulpit, the floor), two screenshots at 1.23 scale stitched (5.15.01)"
+ },
+ "g5d-rijks-suleymaniye-portico.jpg": {
+  "title": "Portaal van de S\u00fcleymaniye-moskee in Istanboel",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Robertson & Beato (mentioned on object)",
+  "date": "1854 - 1867",
+  "credit": "Rijksmuseum, RP-F-2011-89, gift of R.J.W. Winter, Hoofddorp",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2011-89",
+  "note": "Albumen print; IIIF region of the print inside its mount (iiif.micr.io/GLoVQ, pct:10.8,15.2,78.9,64.8), two scale-1 screenshots stitched (5.15.02); licence checked on the object page 3 Dec 2026"
+ },
+ "g5d-rijks-suleymaniye-portico-wide.jpg": {
+  "title": "Portaal van de S\u00fcleymaniye-moskee in Istanboel",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Robertson & Beato (mentioned on object)",
+  "date": "1854 - 1867",
+  "credit": "Rijksmuseum, RP-F-2011-89",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2011-89",
+  "note": "Wide crop: the striped arches on their columns (5.15.02)"
  }
 }

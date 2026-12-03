@@ -31,6 +31,9 @@ exports.open=async(id)=>{
   // .bd-pct (5.15.01): drag along the floor from the first tile to tile k (k tiles laid); k = 0 drags back off the floor's top-left
   t.floor=async(id,k,from)=>{const q=await p.evaluate(([id,k,f])=>{const r=document.getElementById(id)._pc;return {a:r.tile(f||0),b:k>0?r.tile(k-1):[r.GX-8,r.GY+4]};},[id,k,from]);
     await t.mv(await t.S(id,q.a[0],q.a[1]),await t.S(id,q.b[0],q.b[1]));return t.fb(id);};
+  // .bd-pct data-frames (5.15.02): drag block frame b from the tray onto the middle of the floor; returns the message
+  t.frame=async(id,b)=>{const q=await p.evaluate(([id,b])=>{const r=document.getElementById(id)._pc;return {a:r.fr(b),c:r.tile(44)};},[id,b]);
+    await t.mv(await t.S(id,q.a[0],q.a[1]),await t.S(id,q.c[0],q.c[1]));return t.fb(id);};
   // keyboard path: focus a selector, press keys
   t.keys=async(sel,keys)=>{await p.focus(sel);for(const k of keys)await p.keyboard.press(k);await p.waitForTimeout(200);};
   // windows: play to the end (tap hot spots, close close-ups, pick the 2nd hook option)

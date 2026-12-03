@@ -623,5 +623,23 @@
   "credit": "OAO",
   "page": "",
   "note": "Porter's ChatGPT pictures (2 Dec 2026, Unit 14); illustrations, not portraits of Qi Jiguang"
+ },
+ "g5d-rijks-nankou-wall.jpg": {
+  "title": "Peking: Great Wall near Nankou (Chinese Muur vlakbij Nankou, Peking)",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Anonymous, photographer, Peking",
+  "date": "c. 1895 - c. 1915",
+  "credit": "Rijksmuseum, RP-F-00-5343-14",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5343-14",
+  "note": "Collotype; IIIF region of the print inside its mount, caption cut off (iiif.micr.io/XQphX), stitched from scale-1 screenshots (5.14.02); licence checked on the object page 2 Dec 2026"
+ },
+ "g5d-rijks-nankou-wall-wide.jpg": {
+  "title": "Peking: Great Wall near Nankou (Chinese Muur vlakbij Nankou, Peking)",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Anonymous, photographer, Peking",
+  "date": "c. 1895 - c. 1915",
+  "credit": "Rijksmuseum, RP-F-00-5343-14",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5343-14",
+  "note": "Collotype; IIIF region of the print inside its mount, caption cut off (iiif.micr.io/XQphX), stitched from scale-1 screenshots (5.14.02); licence checked on the object page 2 Dec 2026; wide crop (the tower and the wall climbing to it)"
  }
 }

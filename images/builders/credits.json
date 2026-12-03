@@ -533,5 +533,95 @@
   "credit": "Rijksmuseum, RP-F-00-639",
   "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-639",
   "note": "Albumen print; IIIF region of the print inside its mount (iiif.micr.io/gVZhU), stitched from screenshots (5.13.05); rights checked in the Rijksmuseum linked data 2 Dec 2026; wide crop (the top of the columns and the beam)"
+ },
+ "g5d-cma-thomson-greatwall.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "Open Access print image through the page's /_next/image proxy (1920 px), stitched from screenshots (5.14.01); licence checked on the object page 2 Dec 2026"
+ },
+ "g5d-cma-thomson-greatwall-wide.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "Open Access print image through the page's /_next/image proxy (1920 px), stitched from screenshots (5.14.01); licence checked on the object page 2 Dec 2026; wide crop (the wall along the ridge)"
+ },
+ "leaf-w-crest.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "260 px detail of the print for the title-page leaves (5.14.01)"
+ },
+ "leaf-w-ridge.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "260 px detail of the print for the title-page leaves (5.14.01)"
+ },
+ "leaf-w-path.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "260 px detail of the print for the title-page leaves (5.14.01)"
+ },
+ "leaf-w-stones.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "260 px detail of the print for the title-page leaves (5.14.01)"
+ },
+ "leaf-w-tree.jpg": {
+  "title": "View of the Great Wall, China",
+  "license": "CC0 (Cleveland Museum of Art Open Access)",
+  "artist": "John Thomson (Scottish, 1837-1921)",
+  "date": "c. 1871",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund 1996.248",
+  "page": "https://www.clevelandart.org/art/1996.248",
+  "note": "260 px detail of the print for the title-page leaves (5.14.01)"
+ },
+ "qijiguang-face.webp": {
+  "title": "Qi Jiguang (illustration)",
+  "license": "Made for this lesson (ChatGPT image, by Porter Birchum)",
+  "artist": "Porter Birchum with ChatGPT",
+  "date": "2026",
+  "credit": "OAO",
+  "page": "",
+  "note": "Porter's ChatGPT pictures (2 Dec 2026, Unit 14); illustrations, not portraits of Qi Jiguang"
+ },
+ "qijiguang-full.webp": {
+  "title": "Qi Jiguang (illustration)",
+  "license": "Made for this lesson (ChatGPT image, by Porter Birchum)",
+  "artist": "Porter Birchum with ChatGPT",
+  "date": "2026",
+  "credit": "OAO",
+  "page": "",
+  "note": "Porter's ChatGPT pictures (2 Dec 2026, Unit 14); illustrations, not portraits of Qi Jiguang"
+ },
+ "qijiguang-block.webp": {
+  "title": "Qi Jiguang (illustration)",
+  "license": "Made for this lesson (ChatGPT image, by Porter Birchum)",
+  "artist": "Porter Birchum with ChatGPT",
+  "date": "2026",
+  "credit": "OAO",
+  "page": "",
+  "note": "Porter's ChatGPT pictures (2 Dec 2026, Unit 14); illustrations, not portraits of Qi Jiguang"
  }
 }

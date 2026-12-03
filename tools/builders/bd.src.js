@@ -134,6 +134,10 @@ window.OAOFrame = window.OAOFrame || (function () {
     '<path d="M76 96V58" stroke="#7a4b1b" stroke-width="4" stroke-linecap="round"/><path d="M72 62h8M72 70h8M72 78h8M72 86h8" stroke="#f2e6c8" stroke-width="1.6"/>' +
     '</svg>';
 
+  var QJG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A wall brick">' +      // no picture of a person: Porter's pictures load first
+    '<rect width="100" height="100" fill="#e9e1cf"/><path d="M18 58 L58 46 L84 54 L44 68Z" fill="#b8b8b0" stroke="#5f5f58" stroke-width="2"/><path d="M18 58 V72 L44 82 V68Z" fill="#9a9a92" stroke="#5f5f58" stroke-width="2"/><path d="M44 68 V82 L84 68 V54Z" fill="#85857e" stroke="#5f5f58" stroke-width="2"/>' +
+    '</svg>';
+
   /* ── the guide, by unit ─────────────────────────── */
   var GUIDES = {
     9: { name: 'Hemiunu', role: 'Master builder', fallback: HEMI,
@@ -150,7 +154,10 @@ window.OAOFrame = window.OAOFrame || (function () {
          askAria: 'Ask Michelangelo for help', cardAria: 'Michelangelo’s help' },
     13: { name: 'Ictinus', role: 'Architect of the Parthenon', fallback: ICT,
          guideAlt: 'Ictinus, the architect of the Parthenon, in a white tunic with a measuring rod (an illustration: no picture of him survives)',
-         askAria: 'Ask Ictinus for help', cardAria: 'Ictinus’s help' }
+         askAria: 'Ask Ictinus for help', cardAria: 'Ictinus’s help' },
+    14: { name: 'Qi Jiguang', role: 'General of the Great Wall', fallback: QJG,
+         guideAlt: 'Qi Jiguang, the Ming general who rebuilt the Great Wall near Beijing, in a red robe and shoulder armor (an illustration)',
+         askAria: 'Ask Qi Jiguang for help', cardAria: 'Qi Jiguang’s help' }
   };
   function G() { return GUIDES[CFG.unit || 9] || GUIDES[9]; }
 
@@ -566,6 +573,61 @@ window.OAOFrame = window.OAOFrame || (function () {
     return svg;
   }
 
+  /* ═══ Unit 14: the Great Wall near Beijing (Qi Jiguang, with his officers, soldiers and builders; from 1568) ═════════
+     A stretch of wall climbing a ridge, as an illustration. Each day adds one layer:
+     0 the old packed-earth wall on the ridge · 1 the new wall line staked out · 2 brick facing on the lower courses ·
+     3 the full wall with its battlements · 4 a hollow watchtower on the high point · 5 finale: dusk, the smoke signal
+     running tower to tower. Drawn as an illustration, not a measured drawing. */
+  var WL_STAGES = [
+    ['Day 0', 'The old earth wall'], ['5.14.01', 'Wall line staked'], ['5.14.02', 'Brick facing'], ['5.14.03', 'Battlements'],
+    ['5.14.04', 'The watchtower'], ['Finale', 'The smoke signal']];
+  var WLP = [[30, 352], [170, 326], [300, 280], [430, 262], [560, 228], [680, 196], [800, 184], [920, 164], [1000, 156]];
+  function wly(x) { for (var i = 1; i < WLP.length; i++) if (x <= WLP[i][0]) { var a = WLP[i - 1], b = WLP[i], t = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * t; } return WLP[WLP.length - 1][1]; }
+  function wpath(h, x0, x1) { var d = '', x; for (x = x0; x <= x1; x += 10) d += (d ? ' L' : 'M') + x + ' ' + (wly(x) - h); return d; }
+  function drawWall(svg, stage, o) {
+    o = o || {}; svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 1000 440');
+    var fin = stage >= 5, defs = NS('defs', {}, svg);
+    var sky = NS('linearGradient', { id: o.id + 'wsky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [[0, fin ? '#3b3f6e' : '#8fb9de'], [.6, fin ? '#e9906a' : '#dbe9f3'], [1, fin ? '#f7c58f' : '#eef0e6']].forEach(function (c) { NS('stop', { offset: c[0], 'stop-color': c[1] }, sky); });
+    NS('rect', { width: 1000, height: 440, fill: 'url(#' + o.id + 'wsky)' }, svg);
+    NS('circle', { cx: fin ? 150 : 860, cy: fin ? 250 : 70, r: fin ? 34 : 24, fill: fin ? '#ffd49a' : '#fff8e2', opacity: .95 }, svg);
+    NS('path', { d: 'M0 250 L120 190 L230 230 L360 150 L480 205 L620 130 L760 190 L880 120 L1000 170 V440 H0Z', fill: fin ? '#6d6a86' : '#a9bccb', opacity: .8 }, svg);   // far mountains
+    NS('path', { d: wpath(0, 0, 1000) + ' L1000 440 L0 440Z', fill: fin ? '#4f6248' : '#7f9a6c' }, svg);                                   // the ridge
+    NS('path', { d: 'M0 410 C200 380 420 400 620 372 C780 350 900 362 1000 340 V440 H0Z', fill: fin ? '#3f513a' : '#6c8a5a' }, svg);
+    var g = NS('g', {}, svg), X0 = 60, X1 = 960;
+    // 0–2: the old wall of packed earth, low and worn (fading behind the new brick on day 2)
+    if (stage <= 2) { var e = wpath(2, X0, X1), u = []; for (var x = X1; x >= X0; x -= 10) u.push(x + ' ' + (wly(x) - 18 - 5 * Math.sin(x / 37))); NS('path', { d: e + ' L' + u.join(' L') + 'Z', fill: '#b08a5a', stroke: '#7a5a32', 'stroke-width': 1.6, opacity: stage === 2 ? .5 : 1 }, g); }
+    // 2: brick facing on the lower courses; 3+: the full wall with battlements
+    if (stage >= 2) { var hh = stage >= 3 ? 46 : 24, top = [];
+      for (var x2 = X1; x2 >= X0; x2 -= 10) top.push(x2 + ' ' + (wly(x2) - hh));
+      NS('path', { d: wpath(0, X0, X1) + ' L' + top.join(' L') + 'Z', fill: '#9a9a92', stroke: '#5f5f58', 'stroke-width': 2 }, g);
+      for (var c = 1; c < hh / 8; c++) NS('path', { d: wpath(c * 8, X0, X1), fill: 'none', stroke: '#7d7d76', 'stroke-width': 1 }, g);
+      if (stage >= 3) for (var m = X0 + 6; m < X1; m += 20) { var my = wly(m) - hh; NS('rect', { x: m - 5, y: my - 11, width: 10, height: 12, fill: '#9a9a92', stroke: '#5f5f58', 'stroke-width': 1.4 }, g); } }
+    // 4+: the hollow watchtower on the high point (two floors, arched windows)
+    function tower(tx, s, smoke) { var ty = wly(tx), tg = NS('g', { transform: 'translate(' + tx + ',' + ty + ') scale(' + s + ')' }, g);
+      NS('path', { d: 'M-40 4 V-96 H40 V4Z', fill: '#a3a39b', stroke: '#5f5f58', 'stroke-width': 2.4 }, tg);
+      NS('path', { d: 'M-40 -60 H40', stroke: '#6f6f68', 'stroke-width': 2 }, tg);
+      [-22, 0, 22].forEach(function (wx) { NS('path', { d: 'M' + (wx - 6) + ' -68 V-82 Q' + wx + ' -90 ' + (wx + 6) + ' -82 V-68Z', fill: '#2e2e30' }, tg); NS('path', { d: 'M' + (wx - 6) + ' -24 V-38 Q' + wx + ' -46 ' + (wx + 6) + ' -38 V-24Z', fill: '#2e2e30' }, tg); });
+      for (var b = -40; b < 40; b += 16) NS('rect', { x: b, y: -108, width: 10, height: 12, fill: '#a3a39b', stroke: '#5f5f58', 'stroke-width': 1.6 }, tg);
+      if (smoke) [0, 1, 2].forEach(function (q) { NS('circle', { cx: 6 + q * 9, cy: -126 - q * 24, r: 12 + q * 6, fill: '#e8e4df', opacity: .85 - q * .2 }, tg); }); }
+    if (stage >= 4) tower(700, 1, fin);
+    if (fin) { tower(300, .7, true); tower(910, .6, true); NS('rect', { width: 1000, height: 440, fill: '#ffb070', opacity: .08 }, svg); }
+    // 1–4: a few builders on the slope (figures, no faces)
+    if (stage >= 1 && stage < 5 && !o.thumb) [[200, 0], [380, 0], [560, 0]].forEach(function (q) { var y = wly(q[0]) + 22; NS('g', { transform: 'translate(' + q[0] + ',' + y + ')' }, svg).innerHTML = '<circle r="4" cy="-26" fill="#2a2a33"/><path d="M0 -22 v12 m0 0 l-4 10 m4 -10 l4 10 m-9 -18 l5 -6 l5 6" stroke="#2a2a33" stroke-width="2.4" fill="none"/>'; });
+    if (stage === 1 || o.stakes) {                                        // day 1: four stakes along the new wall line, joined by a cord
+      var cord = NS('path', { d: wpath(30, 120, 860), fill: 'none', stroke: '#6b3d12', 'stroke-width': 2.6, class: 'cord' }, g);
+      if (!o.static) { cord.setAttribute('stroke-dasharray', 1500); cord.setAttribute('stroke-dashoffset', o.drawCords ? 0 : 1500); }
+      [120, 366, 613, 860].forEach(function (sx, i) {
+        var stk = NS('g', { class: 'stake', 'data-i': i, transform: 'translate(' + sx + ',' + (wly(sx) - 30) + ')' }, svg);
+        NS('circle', { cx: 6, cy: -14, r: 24, fill: 'transparent' }, stk);
+        NS('rect', { x: -3, y: -30, width: 6, height: 62, fill: '#7a4b1b' }, stk);
+        NS('path', { d: 'M3 -30 l16 6 -16 6z', fill: '#b03a2e' }, stk);
+      });
+    }
+    return svg;
+  }
+
   /* ── the build site, by unit ─────────────────────── */
   var SITES = {
     9: { draw: drawPyramid, stages: PY_STAGES, days: 8, last: 9, name: 'the Great Pyramid',
@@ -598,7 +660,13 @@ window.OAOFrame = window.OAOFrame || (function () {
          stakeAria: 'Set platform marker ', stakeTodo: 'Tap each marker to set it along the top step of the platform',
          stakeDone: 'All four markers are set. The cord runs straight along the top step: the platform is laid out.',
          stakeLab: 'Day 1 done: the platform is laid out.',
-         ghost: function (i, n, d) { var a = d >= 5 ? 1 : 0; return [PAX(a) + i * ((PAX(7 - a) - PAX(a)) / Math.max(1, n - 1)), d >= 5 ? PAT - 55 : d >= 4 ? PAT - 18 : d >= 3 ? PAT + 22 : 262]; } }
+         ghost: function (i, n, d) { var a = d >= 5 ? 1 : 0; return [PAX(a) + i * ((PAX(7 - a) - PAX(a)) / Math.max(1, n - 1)), d >= 5 ? PAT - 55 : d >= 4 ? PAT - 18 : d >= 3 ? PAT + 22 : 262]; } },
+    14: { draw: drawWall, stages: WL_STAGES, days: 4, last: 5, name: 'the Great Wall',
+         peek: 'Peek at the finished wall', lastLab: 'The last day of Unit 14',
+         stakeAria: 'Drive wall-line stake ', stakeTodo: 'Tap each stake to drive it in along the ridge',
+         stakeDone: 'All four stakes are in. The cord marks where the new wall will run along the ridge.',
+         stakeLab: 'Day 1 done: the wall line is staked.',
+         ghost: function (i, n, d) { var x = 160 + i * (620 / Math.max(1, n - 1)); return [d >= 4 ? 640 + i * (120 / Math.max(1, n - 1)) : x, d >= 4 ? wly(700) - 60 : wly(x) - (d >= 3 ? 52 : 30)]; } }
   };
   function S() { return SITES[CFG.unit || 9] || SITES[9]; }
   function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
@@ -3337,6 +3405,124 @@ window.OAOFrame = window.OAOFrame || (function () {
     else say('', TODO);
   }
 
+  /* ── the double rope line (5.14.01, standing rule 4): the TG's line model as two measuring ropes.
+       <div class="bd-rate" id="R1" data-top="Bricks" data-bot="Days" data-a="966" data-b="7" data-to="1"
+            [data-tu="bricks"] [data-bu="days"] [data-name] [data-done]></div>
+       Two ropes lie one above the other (top: data-top, bottom: data-bot), knotted at every whole step of the bottom
+       quantity (0 … b). A wooden end-peg stands at the known pair: a on the top rope lined up with b on the bottom rope.
+       Drag the peg left along the ropes: the knot it is over is named ("3 days"), and when the step divides b an arrow
+       shows "÷ n" on both ropes. Let go over the data-to knot → the peg stays there, the ÷ arrows stay, and the top tag
+       reads "? tu" (the student works out the unit rate in the boxes below). Let go over another knot → it springs back
+       with a message naming that knot. Keyboard: Tab to the peg, ← / → move it knot by knot, Enter lets go.
+       data-static + data-show="k": the picture with the peg at knot k (data-val="v" writes v on the top tag);
+       data-knots="0,2,4,6" + data-tlab="0,114,228,342" draws a slip picture with only those knots (unequal or too-big jumps).
+       State ST['rt-'+id] = { at, done }. ── */
+  function Rate(host) {
+    var id = host.id, key = 'rt-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? {} : (ST[key] || {});
+    var TOPN = host.getAttribute('data-top') || 'Top', BOTN = host.getAttribute('data-bot') || 'Bottom';
+    var A = +(host.getAttribute('data-a') || 0), B = +(host.getAttribute('data-b') || 1), TO = +(host.getAttribute('data-to') || 1);
+    var TU = host.getAttribute('data-tu') || TOPN.toLowerCase(), BU = host.getAttribute('data-bu') || BOTN.toLowerCase();
+    var BU1 = host.getAttribute('data-bu1') || BU.replace(/s$/, '');
+    var nm = host.getAttribute('data-name') || 'A double rope line';
+    var KN = host.getAttribute('data-knots'), TL = host.getAttribute('data-tlab');
+    KN = KN ? KN.split(',').map(Number) : null; TL = TL ? TL.split(',') : null;
+    if (STAT) { st = { at: +(host.getAttribute('data-show') || B), done: 1 }; }
+    if (st.at == null) st.at = B;
+    var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
+    var W = CMP ? 420 : 680, X0 = CMP ? 34 : 70, X1 = W - (CMP ? 40 : 70), YT = CMP ? 92 : 84, YB = YT + 74, H = YB + (CMP ? 92 : 84);
+    function kx(k) { return X0 + (X1 - X0) * k / B; }
+    function un(n, u, u1) { return n + ' ' + (n === 1 ? u1 : u); }
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rtsvg', role: STAT ? 'img' : 'application',
+      'aria-label': nm + '. Two ropes lined up: ' + TOPN + ' on the top rope, ' + BOTN + ' on the bottom rope. ' + A + ' ' + TU + ' lines up with ' + un(B, BU, BU1) + '. ' +
+        (STAT ? (KN ? 'Knots at ' + KN.join(', ') + ' ' + BU + '.' : 'The peg stands at ' + un(st.at, BU, BU1) + '.') : 'Drag the wooden peg left along the ropes to the knot for ' + un(TO, BU, BU1) + '. Keyboard: Tab to the peg, use the arrow keys to move it knot by knot, and press Enter to let go.') }, host);
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, s) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = s; }
+    var gR = NS('g', {}, svg), gP = NS('g', {}, svg);
+    var hold = null;                                                           // the peg's x while it is dragged
+    function near(x) { var k = Math.round((x - X0) / (X1 - X0) * B); return Math.max(0, Math.min(B, k)); }
+    function arrow(k, y, up) {                                                 // ÷ arrow from the end-peg back to knot k
+      if (k >= B || k <= 0 || B % k) return;
+      var x1 = kx(B) - 8, x2 = kx(k) + 8, yy = up ? y - 34 : y + 34, mid = (x1 + x2) / 2, bend = up ? -16 : 16;
+      NS('path', { d: 'M' + x1 + ' ' + yy + ' Q' + mid + ' ' + (yy + bend) + ' ' + x2 + ' ' + yy, fill: 'none', stroke: '#b03a2e', 'stroke-width': 2.4, 'marker-end': 'url(#' + id + 'ah)' }, gP);
+      NS('text', { x: mid, y: yy + bend + (up ? -6 : 16), 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#b03a2e', text: '÷ ' + (B / k) }, gP);
+    }
+    function tag(x, y, t, cl) { var w = Math.max(54, t.length * 8.6 + 16); x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x));
+      NS('rect', { x: x - w / 2, y: y - 14, width: w, height: 26, rx: 7, fill: cl === 'q' ? '#fff6dc' : '#fffaf0', stroke: cl === 'q' ? '#c9952e' : '#7a4b1b', 'stroke-width': 2 }, gP);
+      NS('text', { x: x, y: y + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: t }, gP); }
+    function rope(y) { NS('path', { d: 'M' + (X0 - 14) + ' ' + y + ' H' + (X1 + 14), stroke: '#a8874f', 'stroke-width': 7, 'stroke-linecap': 'round' }, gR);
+      NS('path', { d: 'M' + (X0 - 14) + ' ' + y + ' H' + (X1 + 14), stroke: '#d9bf8a', 'stroke-width': 3, 'stroke-dasharray': '7 5' }, gR); }
+    function draw() {
+      gR.innerHTML = ''; gP.innerHTML = '';
+      var defs = NS('defs', {}, gR), mk = NS('marker', { id: id + 'ah', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, defs);
+      NS('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#b03a2e' }, mk);
+      NS('text', { x: 6, y: YT - (CMP ? 52 : 46), 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: TOPN }, gR);
+      NS('text', { x: 6, y: YB + (CMP ? 64 : 58), 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: BOTN }, gR);
+      rope(YT); rope(YB);
+      var ks = KN || Array.apply(null, Array(B + 1)).map(function (_, i) { return i; });
+      ks.forEach(function (k, i) { var x = kx(k);
+        NS('path', { d: 'M' + x + ' ' + (YT - 9) + ' V' + (YT + 9) + ' M' + x + ' ' + (YB - 9) + ' V' + (YB + 9), stroke: '#5a3a12', 'stroke-width': 3, 'stroke-linecap': 'round' }, gR);
+        NS('circle', { cx: x, cy: YT, r: 4.5, fill: '#7a4b1b' }, gR); NS('circle', { cx: x, cy: YB, r: 4.5, fill: '#7a4b1b' }, gR);
+        NS('text', { x: x, y: YB + 28, 'text-anchor': 'middle', 'font-size': CMP ? 13 : 14, 'font-weight': 800, fill: '#14213D', text: k }, gR);
+        if (TL && TL[i] != null && TL[i] !== '') NS('text', { x: x, y: YT - 18, 'text-anchor': 'middle', 'font-size': CMP ? 13 : 14, 'font-weight': 800, fill: '#14213D', text: TL[i] }, gR);
+        if (KN && i) { var x0 = kx(ks[i - 1]); NS('path', { d: 'M' + (x0 + 6) + ' ' + (YB + 44) + ' Q' + (x0 + x) / 2 + ' ' + (YB + 60) + ' ' + (x - 6) + ' ' + (YB + 44), fill: 'none', stroke: '#1f5fbf', 'stroke-width': 2 }, gR); }
+      });
+      if (!TL) NS('text', { x: kx(0), y: YT - 18, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#14213D', text: '0' }, gR);
+      if (KN) return read();
+      // the known pair: the end-peg's place (a ghost once the peg has moved)
+      var moved = st.done || hold !== null;
+      tag(kx(B), YT - 30, A + ' ' + TU); tag(kx(B), YB + 52, un(B, BU, BU1));
+      if (moved) NS('path', { d: 'M' + kx(B) + ' ' + (YT - 16) + ' V' + (YB + 16), stroke: '#7a4b1b', 'stroke-width': 3, 'stroke-dasharray': '4 4', opacity: .6 }, gP);
+      var px = hold !== null ? hold : kx(st.at), k = near(px);
+      if (hold !== null) { arrow(k, YT, true); arrow(k, YB, false); }
+      if (st.done) { arrow(st.at, YT, true); arrow(st.at, YB, false); tag(kx(st.at), YT - 30, (host.getAttribute('data-val') || '?') + ' ' + TU); tag(kx(st.at), YB + 52, un(st.at, BU, BU1)); }
+      var pg = NS('g', { class: 'rtpeg' + (STAT || st.done ? '' : ' cue'), tabindex: STAT || st.done ? -1 : 0, role: STAT ? 'presentation' : 'slider',
+        'aria-label': 'The wooden peg, at ' + un(k, BU, BU1) + '.', 'aria-valuemin': 0, 'aria-valuemax': B, 'aria-valuenow': k }, gP);
+      NS('rect', { x: px - 22, y: YT - 22, width: 44, height: YB - YT + 44, fill: 'transparent' }, pg);
+      NS('rect', { x: px - 6, y: YT - 18, width: 12, height: YB - YT + 36, rx: 4, fill: '#a0662a', stroke: '#5a3a12', 'stroke-width': 2 }, pg);
+      NS('circle', { cx: px, cy: YT - 20, r: 9, fill: '#c9952e', stroke: '#5a3a12', 'stroke-width': 2 }, pg);
+      if (hold !== null) NS('text', { x: px, y: YB + 52, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#1f5fbf', text: un(k, BU, BU1) }, gP);
+      read();
+    }
+    function read() {
+      if (KN) { rd.innerHTML = host.getAttribute('data-read') || ''; return; }
+      if (st.done) rd.innerHTML = A + ' ' + TU + ' ↔ ' + un(B, BU, BU1) + ' &#183; &#247; ' + (B / st.at) + ' on both ropes &#183; ' + un(st.at, BU, BU1) + ' ↔ <b>' + (host.getAttribute('data-val') || '?') + ' ' + TU + '</b>' + (host.getAttribute('data-val') ? '' : ' (' + A + ' &#247; ' + (B / st.at) + ')');
+      else rd.innerHTML = '<b>' + A + ' ' + TU + '</b> lines up with <b>' + un(B, BU, BU1) + '</b>.';
+    }
+    function drop(k) {
+      if (STAT || st.done) return false;
+      hold = null;
+      if (k === TO) { st.at = k; st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-rate'); draw();
+        say('ok', (host.getAttribute('data-done') || ('The peg is on ' + un(k, BU, BU1) + '. You divided ' + un(B, BU, BU1) + ' by ' + (B / k) + ', so divide the ' + A + ' ' + TU + ' by ' + (B / k) + ' too: that is the number of ' + TU + ' for ' + un(k, BU, BU1) + '.')));
+        host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
+      st.at = B; draw();
+      if (k === B) say('', 'The peg is back at ' + un(B, BU, BU1) + '. Drag it left along the ropes to the knot for ' + un(TO, BU, BU1) + '.');
+      else say('bad', 'That knot is ' + un(k, BU, BU1) + ', not ' + TO + '. ' + (k > 0 && B % k === 0 ? 'Dividing by ' + (B / k) + ' gives the ' + TU + ' for ' + un(k, BU, BU1) + '. ' : '') + 'Slide the peg to the knot for ' + un(TO, BU, BU1) + '.');
+      document.dispatchEvent(new CustomEvent('bd-check'));
+      return false;
+    }
+    if (!STAT) {
+      var drag = false;
+      function pt(e) { var r = svg.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; }
+      svg.addEventListener('pointerdown', function (e) { if (st.done || !e.target.closest('.rtpeg')) return; drag = true; hold = pt(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; hold = Math.max(X0, Math.min(X1, pt(e))); draw(); });
+      var end = function () { if (!drag) return; drag = false; host.classList.remove('held'); drop(near(hold)); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) {
+        if (st.done || !(e.target.closest && e.target.closest('.rtpeg'))) return;
+        var k = hold === null ? st.at : near(hold);
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); hold = kx(Math.max(0, k - 1)); draw(); var p = $('.rtpeg', svg); if (p) p.focus(); }
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); hold = kx(Math.min(B, k + 1)); draw(); var q = $('.rtpeg', svg); if (q) q.focus(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); }
+      });
+    }
+    host._rt = { st: st, drop: drop, kx: kx, YT: YT, YB: YB, W: W, H: H, A: A, B: B, TO: TO };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done', 'g-rate'); say('ok', host.getAttribute('data-done') || 'The peg is on ' + un(st.at, BU, BU1) + '.'); }
+    else say('', 'Drag the wooden peg left along the ropes to the knot for ' + un(TO, BU, BU1) + '. Watch the arrow: what do you divide by?');
+  }
+
   /* ── the cover cloth (5.13.04, standing rule 4): compare any two quantities of a three-part ratio.
        <div class="bd-ratio" id="C1" data-rows="Blue|Red|Ochre" data-n="4,9,11" data-cover="1" [data-unit="jars"] [data-name] [data-done]></div>
        The rows stand full of jars. A folded cloth waits beside them: drag it onto a row and it covers that row; the readout
@@ -4252,7 +4438,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Level: Level, LPlot: LPlot, Coord: Coord, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-rate').forEach(Rate); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -4327,7 +4513,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
-    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio') || host.classList.contains('bd-rate'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -4357,7 +4543,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -4365,7 +4551,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._t && !old._t.isConnected) { old.remove(); old = null; }     // the piece redrew its .cue (5.13.05's bracket knob, a deal tray): point at the new one
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
@@ -4375,7 +4561,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (!t.isConnected || t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (!t.isConnected || t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

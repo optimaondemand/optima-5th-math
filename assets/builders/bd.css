@@ -834,3 +834,8 @@ html.bd-gutter .wrap{margin-left:max(8px,calc(100vw - 980px - 150px));margin-rig
 .bd-eqs>li>b:first-child{display:block;font-size:.78em;letter-spacing:.04em;text-transform:uppercase;color:#7a4b1b}
 .bd-eqs>li.chk{border-color:#3f8a4f;background:#eef7ee}.bd-eqs>li.chk>b:first-child{color:#2f6f3c}
 @media (max-width:520px){.bd-eqs>li{flex-basis:100%}}
+/* 5.14.01: the double rope line (.bd-rate) */
+.bd-rate{max-width:680px;margin:6px auto 0}
+.bd-rate .bd-rtsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.bd-rate .rtpeg{cursor:grab}.bd-rate.held .bd-rtsvg,.bd-rate.held .rtpeg{cursor:grabbing}.bd-rate.done .rtpeg{cursor:default}
+.bd-rate .rtpeg.cue rect+rect{stroke:#F2B705;stroke-width:3.5}.bd-rate .rtpeg:focus{outline:none}.bd-rate .rtpeg:focus-visible rect+rect{stroke:#1f5fbf;stroke-width:3.5}

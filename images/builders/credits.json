@@ -677,5 +677,23 @@
   "credit": "Rijksmuseum, RP-F-2011-89",
   "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2011-89",
   "note": "Wide crop: the striped arches on their columns (5.15.02)"
+ },
+ "g5d-rijks-suleymaniye-view.jpg": {
+  "title": "S\u00fcleymaniye-moskee in Istanboel",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Charles Gaudin (mentioned on object)",
+  "date": "1861 - 1870",
+  "credit": "Rijksmuseum, RP-F-F13185",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F13185",
+  "note": "Albumen stereograph; the left half (IIIF iiif.micr.io/JaRyL, pct:10.8,12,37.2,76), two scale-1 screenshots stitched (5.15.03); licence checked on the object page 3 Dec 2026"
+ },
+ "g5d-rijks-suleymaniye-view-wide.jpg": {
+  "title": "S\u00fcleymaniye-moskee in Istanboel",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Charles Gaudin (mentioned on object)",
+  "date": "1861 - 1870",
+  "credit": "Rijksmuseum, RP-F-F13185",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F13185",
+  "note": "Wide crop: the domes, half domes and minarets above the Golden Horn (5.15.03)"
  }
 }

@@ -1,0 +1,37 @@
+// 5.15.03 playthrough on tlib.js: windows, the decimal point with real drags (lay 83, the point in each wrong gap, a reload between, the right gap),
+// lay to a decimal + the keyboard path on J2 (lay, gaps), strips, selects, writing, payback, hands, 7 of 7, site day 3 (half domes), reload, statics
+const T=require('./tlib.js');
+(async()=>{const t=await T.open('5-15-03'),{p}=t;
+await t.window('win1');
+await t.hand('j1');
+t.log('F1 start',await t.fb('F1'));
+t.log('F1 short 80',await t.floor('F1',80));
+t.log('F1 right 83',await t.floor('F1',83),'|',await t.read('F1'),'|',await t.cls('F1'));
+await t.hand('j1 point');
+t.log('F1 gap 2',await t.point('F1',2),'|',await t.read('F1'));
+t.log('F1 gap 0',await t.point('F1',0));
+await t.reload();
+t.log('F1 after reload',await p.evaluate(()=>JSON.stringify(document.getElementById('F1')._pc.st)),'|',await t.fb('F1'));
+t.log('F1 gap 3',await t.point('F1',3));
+t.log('F1 drag off',await (async()=>{const q=await p.evaluate(()=>document.getElementById('F1')._pc.chip());await t.mv(await t.S('F1',q[0],q[1]),await t.S('F1',q[0]-150,q[1]-200));return t.fb('F1');})());
+t.log('F1 gap 1',await t.point('F1',1),'|',await t.read('F1'),'|',await t.cls('F1'));
+await t.hand('j1 step2');await t.fill('[data-id="s1"]',[8,3,83]);
+t.log('payback',await p.evaluate(()=>document.getElementById('bd-predict-back').textContent.slice(0,240)),await t.prog());
+await t.tab('learn');
+await t.hand('j2');t.log('F2 start',await t.fb('F2'));
+await t.keys('#F2 .bd-pcsvg',[...Array(9).fill('ArrowDown'),'ArrowRight','ArrowRight','ArrowRight','Enter']);t.log('F2 keys 93',await t.fb('F2'));
+await t.keys('#F2 .bd-pcsvg',['ArrowRight','Enter']);t.log('F2 keys laid 94',await t.fb('F2'),'| focus',await p.evaluate(()=>document.activeElement.getAttribute('data-g')));
+await p.keyboard.press('Enter');t.log('F2 key gap 0',await t.fb('F2'));
+await p.keyboard.press('Tab');await p.keyboard.press('Enter');t.log('F2 key gap 1',await t.fb('F2'),'|',await t.read('F2'),'|',await t.cls('F2'));
+await t.hand('j2 step2');await t.fill('[data-id="s2"]',[94,94]);t.log('J2',await t.prog());
+await t.station(2);
+await t.hand('j3');await t.sel('[data-id="s3"]',['full rows (tenths)']);await t.hand('j3 step2');await t.fill('[data-id="s3"]',[80,80]);t.log('J3',await t.prog());
+await t.hand('j4');await t.sel('[data-id="s4"]',['0']);await t.hand('j4 step2');await t.fill('[data-id="s4"]',[3,3]);t.log('J4',await t.prog());
+await t.station(3);
+await t.hand('j5');await t.fill('[data-id="s5"]',[51,93,2]);t.log('J5',await t.prog());
+await t.hand('j6');await t.fill('[data-id="s7"]',[91]);await t.sel('[data-id="s7"]',['0.91']);await t.hand('j6 b');await t.write('why03','9.1 is more than 9 whole domes, but 91% is less than one whole dome: 91 hundredths is 0.91.');t.log('J6',await t.prog());
+await t.swyk([53,99],'0.01','No. 0.8 is 8 tenths: 8 full rows of 10 sheets, 80 sheets out of 100, so 0.8 = 80%.');
+await t.window('win3',5);
+await t.site();
+await t.end(['F1','F2'],['EQ','RU','KM','EL','OP']);
+})();

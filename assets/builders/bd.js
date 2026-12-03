@@ -3725,26 +3725,37 @@ window.OAOFrame = window.OAOFrame || (function () {
        largest frame that fits both (simplest form); a frame that leaves tiles over, or a smaller one that fits, is answered
        with a message and stays on the floor. Keyboard: Tab to a frame, Enter. data-frame="b" (static or start) = a frame
        already on the floor; data-done1 = the message when the tiles are laid.
-       State ST['pc-'+id] = { k, done [, lay, f] }. ── */
+       5.15.03, the decimal point: data-dec — once the tiles are laid, a place board shows 0 | tens digit | ones digit of the count
+       (ones, tenths, hundredths: a full row is 1 tenth, a tile 1 hundredth) with four gaps; drag the brass point chip into a gap
+       (or Tab to a gap, Enter). Done only between the ones and the tenths (0.83); every other gap is answered with what it reads.
+       data-pt="g" (static or start) = the point already placed; data-start = the first message (e.g. "Lay 0.94 of the floor").
+       State ST['pc-'+id] = { k, done [, lay, f, pt] }. ── */
   function Pct(host) {
     var id = host.id, key = 'pc-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? { k: +(host.getAttribute('data-show') || 0), done: 1 } : (ST[key] || { k: 0 });
     var TO = +(host.getAttribute('data-to') || 0), U = host.getAttribute('data-unit') || 'tiles', U1 = U.replace(/s$/, ''), PL = host.getAttribute('data-place') || 'floor', nm = host.getAttribute('data-name') || 'A trial floor of 100 tiles, 10 rows of 10';
     var FR = host.getAttribute('data-frames'); FR = FR ? FR.split(',').map(Number) : null;
     if (host.getAttribute('data-frame') && st.f == null) st.f = +host.getAttribute('data-frame');
+    var DEC = host.hasAttribute('data-dec'), TWO = FR || DEC;                 // 5.15.03: the decimal point
+    if (host.getAttribute('data-pt') && st.pt == null) st.pt = +host.getAttribute('data-pt');
     function gcd(a, b) { return b ? gcd(b, a % b) : a; }
     var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
-    var TRH = FR && !STAT ? (CMP ? 118 : 0) : 0;
+    var TRH = TWO && !STAT ? (CMP ? (DEC ? 150 : 118) : 0) : DEC && STAT && CMP ? 76 : 0;
     var W = CMP ? 420 : 680, S = CMP ? 30 : 32, GX = CMP ? 36 : 40, GY = 14, GW = S * 10, H = GY + GW + (CMP ? 96 : 22) + TRH;
-    var TX = CMP ? GX : GX + GW + (FR ? 44 : 56), TY = CMP ? GY + GW + 30 : GY + 60;
+    var TX = CMP ? GX : GX + GW + (TWO ? 44 : 56), TY = CMP ? GY + GW + 30 : GY + 60;
     var FY = CMP ? GY + GW + 116 : TY + 128, FW = 54;                           // the tray of block frames
+    var BY = CMP ? GY + GW + 104 : TY + 110, DW = 44, GP = 26, CHY = BY + 84;    // the place board (digit boxes, gaps) and the point chip
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-pcsvg', role: STAT ? 'img' : 'slider', tabindex: STAT ? -1 : 0,
-      'aria-label': nm + '. ' + (STAT ? st.k + ' of 100 ' + U + ' are laid.' + (st.f ? ' The ' + PL + ' is split into blocks of ' + st.f + '.' : '') : 'Drag from the first ' + U1 + ' along the ' + PL + ' to lay ' + U + ' row by row, ' + (TO ? 'until ' + TO + ' ' + U + ' are laid' : 'and let go') + '. Keyboard: left and right arrows lay or lift one tile, up and down one row of 10, Enter lets go.' + (FR ? ' Then drag a block frame onto the ' + PL + '; keyboard: Tab to a frame and press Enter.' : '')),
+      'aria-label': nm + '. ' + (STAT ? st.k + ' of 100 ' + U + ' are laid.' + (st.f ? ' The ' + PL + ' is split into blocks of ' + st.f + '.' : '') : 'Drag from the first ' + U1 + ' along the ' + PL + ' to lay ' + U + ' row by row, ' + (TO ? 'until ' + TO + ' ' + U + ' are laid' : 'and let go') + '. Keyboard: left and right arrows lay or lift one tile, up and down one row of 10, Enter lets go.' + (FR ? ' Then drag a block frame onto the ' + PL + '; keyboard: Tab to a frame and press Enter.' : '') + (DEC ? ' Then drag the decimal point into the right place on the board; keyboard: Tab to a place and press Enter.' : '')),
       'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': st.k }, host);
     var rd = el('p', 'bd-rread'); host.appendChild(rd);
     var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
     function say(cl, t) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = t; }
-    var hold = null, fh = null;
-    function laid() { return FR ? st.lay || STAT || host.hasAttribute('data-frame') : st.done; }
+    var hold = null, fh = null, ph = null;
+    function laid() { return TWO ? st.lay || STAT || host.hasAttribute('data-frame') : st.done; }
+    function dg(k) { return ['0', String(Math.floor(k / 10)), String(k % 10)]; }
+    function dec(k) { return '0.' + Math.floor(k / 10) + (k % 10); }
+    function rd2(k, g) { var d = dg(k); return g === 0 ? '0.0' + d[1] + d[2] : g === 1 ? '0.' + d[1] + d[2] : g === 2 ? (d[1] === '0' ? '0.' + d[2] : d[1] + '.' + d[2]) : String(k); }
+    function gx(g) { return TX + g * (GP + DW) + GP / 2; }
     function rows(k) { var r = Math.floor(k / 10), t = k % 10; return (r ? r + ' full row' + (r === 1 ? '' : 's') + ' of 10' : '') + (r && t ? ' and ' : '') + (t ? t + ' more' : ''); }
     function frac(k, b) { return (k / b) + '/' + (100 / b); }
     function draw() {
@@ -3767,9 +3778,11 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (f) { var fits = k % f === 0;
         tg(TY, k + ' laid = ' + (fits ? (k / f) + ' blocks of ' + f : Math.floor(k / f) + ' blocks of ' + f + ' + ' + (k % f) + ' over'), true);
         tg(TY + (CMP ? 36 : 44), 'The ' + PL + ' = ' + (100 / f) + ' blocks of ' + f); }
+      else if (DEC) { tg(TY, 'Laid: ' + k + ' of 100 ' + U + (laid() && hold === null ? ' = ' + k + '%' : ''), true);
+        tg(TY + (CMP ? 36 : 44), laid() && hold === null || hold !== null || k ? Math.floor(k / 10) + ' tenths + ' + (k % 10) + ' hundredths' : 'A row is 1 tenth, a ' + U1 + ' 1 hundredth'); }
       else { tg(TY, 'Laid: ' + k + ' of 100 ' + U + (pc ? ' = ' + pc : ''), true);
         tg(TY + (CMP ? 36 : 44), 'Not laid: ' + (100 - k) + ' ' + U + (done && !FR ? ' = ' + (100 - k) + '%' : '')); }
-      if (!CMP && TO && !STAT && !FR) NS('text', { x: TX, y: TY + 96, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Each ' + U1 + ' is 1 of 100: 1%.' }, svg);
+      if (!CMP && TO && !STAT && !TWO) NS('text', { x: TX, y: TY + 96, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Each ' + U1 + ' is 1 of 100: 1%.' }, svg);
       if (FR && !STAT && laid() && !st.done) {                                   // the tray of block frames
         NS('text', { x: TX, y: FY - 14, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'Block frames: drag one onto the ' + PL }, svg);
         FR.forEach(function (b, n) { var p = fpos(n), on = st.f === b;
@@ -3780,9 +3793,28 @@ window.OAOFrame = window.OAOFrame || (function () {
         if (fh) { NS('rect', { x: fh[1] - 23, y: fh[2] - 20, width: FW - 8, height: 40, rx: 6, fill: '#c58b4a', stroke: '#6b3d12', 'stroke-width': 2, opacity: .85, 'pointer-events': 'none' }, svg);
           NS('text', { x: fh[1], y: fh[2] + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#fffaf0', text: fh[0], 'pointer-events': 'none' }, svg); }
       }
+      if (DEC && (laid() || STAT) && hold === null) {                          // the place board: ones . tenths hundredths
+        var d3 = dg(k), lab = ['ones', 'tenths', 'hundredths'], ok = st.pt === 1;
+        for (var q = 0; q < 3; q++) { var bx = TX + GP + q * (GP + DW);
+          NS('text', { x: bx + DW / 2, y: BY - 6, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#6b4700', text: lab[q] }, svg);
+          NS('rect', { x: bx, y: BY, width: DW, height: 44, rx: 6, fill: ok && q ? '#eaf6ee' : '#fffaf0', stroke: '#7a4b1b', 'stroke-width': 2 }, svg);
+          NS('text', { x: bx + DW / 2, y: BY + 31, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 900, fill: '#14213D', text: d3[q] }, svg); }
+        for (var g = 0; g < 4; g++) { var on2 = st.pt === g;
+          var gg = NS('g', { class: 'pcgap', 'data-g': g, tabindex: STAT || st.done ? -1 : 0, role: STAT ? 'presentation' : 'button', 'aria-label': 'Put the decimal point ' + ['before the ones digit', 'between the ones and the tenths', 'between the tenths and the hundredths', 'after the hundredths'][g] + '. It reads ' + rd2(k, g) + '.' }, svg);
+          NS('rect', { x: gx(g) - GP / 2 + 2, y: BY, width: GP - 4, height: 44, rx: 4, fill: on2 ? (g === 1 ? '#d8f0df' : '#f6d5cf') : 'rgba(255,255,255,0)', stroke: STAT || st.done ? 'none' : '#c9a86a', 'stroke-dasharray': '3 3' }, gg);
+          if (on2) NS('circle', { cx: gx(g), cy: BY + 36, r: 6, fill: g === 1 ? '#1e7a4c' : '#b03a2e', stroke: '#6b4700', 'stroke-width': 1.5 }, gg); }
+        if (!STAT && !st.done) {
+          NS('text', { x: TX, y: CHY - 10, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'Drag the decimal point onto the board' }, svg);
+          var cg = NS('g', { class: 'pcpt cue', tabindex: -1 }, svg);
+          NS('rect', { x: TX, y: CHY, width: 46, height: 40, rx: 8, fill: '#c58b4a', stroke: '#6b3d12', 'stroke-width': 2 }, cg);
+          NS('circle', { cx: TX + 23, cy: CHY + 20, r: 8, fill: '#f2c14e', stroke: '#6b3d12', 'stroke-width': 2 }, cg);
+          if (ph) NS('circle', { cx: ph[0], cy: ph[1], r: 9, fill: '#f2c14e', stroke: '#6b3d12', 'stroke-width': 2, opacity: .9, 'pointer-events': 'none' }, svg); }
+      }
       var R = host.getAttribute('data-read');
       if (R && STAT) rd.innerHTML = R;
       else if (FR && f && k % f === 0) rd.innerHTML = k + '% = ' + k + '/100 &#183; blocks of ' + f + ': <b>' + frac(k, f) + '</b>' + (st.done ? ' &#183; simplest form' : '');
+      else if (DEC && st.done && hold === null) rd.innerHTML = '<b>' + k + '%</b> = ' + Math.floor(k / 10) + ' tenths ' + (k % 10) + ' hundredths = <b>' + dec(k) + '</b>' + (k % 10 ? '' : ' = 0.' + (k / 10));
+      else if (DEC && laid() && hold === null) rd.innerHTML = k + ' of 100 ' + U + ' = <b>' + k + '%</b> = ' + k + ' hundredths.' + (st.pt != null ? ' The board reads ' + rd2(k, st.pt) + '.' : ' Where does the decimal point go?');
       else if (FR && laid()) rd.innerHTML = k + ' of 100 ' + U + ' laid = <b>' + k + '%</b> = ' + k + '/100.' + (f ? ' Blocks of ' + f + ' leave ' + (k % f) + ' over.' : ' Now group them into equal blocks.');
       else rd.innerHTML = done ? '<b>' + k + '</b> of 100 ' + U + ' = <b>' + k + '%</b> &#183; not laid: ' + (100 - k) + ' ' + U + ' = ' + (100 - k) + '% &#183; ' + k + '% + ' + (100 - k) + '% = 100%' : k + ' of 100 ' + U + ' laid' + (k ? ' (' + rows(k) + ')' : '') + '.';
       svg.setAttribute('aria-valuenow', k);
@@ -3792,16 +3824,32 @@ window.OAOFrame = window.OAOFrame || (function () {
       var c = Math.floor((x - GX) / S), rw = Math.floor((y - GY) / S); if (rw < 0) return 0; if (rw > 9) return 100; c = Math.max(-1, Math.min(9, c)); return Math.max(0, Math.min(100, rw * 10 + c + 1)); }
     function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
     function drop(k) {
-      if (STAT || st.done || (FR && st.lay)) return false; hold = null; st.k = k; ST[key] = st; save();
+      if (STAT || st.done || (TWO && st.lay)) return false; hold = null; st.k = k; ST[key] = st; save();
       if (k === TO && FR) { st.lay = 1; ST[key] = st; save(); host.classList.add('g-laid'); draw();
         say('ok', host.getAttribute('data-done1') || (k + ' ' + U + ' are laid: ' + k + '% = ' + k + '/100. Now drag a block frame onto the ' + PL + ': find the biggest equal block that fills both the laid part and the whole ' + PL + '.'));
+        document.dispatchEvent(new CustomEvent('bd-check')); return false; }
+      if (k === TO && DEC) { st.lay = 1; ST[key] = st; save(); host.classList.add('g-laid'); draw();
+        say('ok', host.getAttribute('data-done1') || (k + ' ' + U + ' are laid: ' + Math.floor(k / 10) + ' full rows (' + Math.floor(k / 10) + ' tenths) and ' + (k % 10) + ' more (' + (k % 10) + ' hundredths). Now drag the decimal point into the right place on the board.'));
         document.dispatchEvent(new CustomEvent('bd-check')); return false; }
       if (k === TO) { st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-pct'); draw();
         say('ok', host.getAttribute('data-done') || (k + ' ' + U + ' out of 100 are laid: ' + k + '%. The ' + (100 - k) + ' ' + U + ' not laid are ' + (100 - k) + '%, and ' + k + '% + ' + (100 - k) + '% = 100%, the whole ' + PL + '.'));
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
       draw();
-      say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + k + ' out of 100 is ' + k + '%. ' + (TO ? 'You need ' + TO + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
+      if (DEC) say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + Math.floor(k / 10) + ' tenths and ' + (k % 10) + ' hundredths, ' + dec(k) + '. ' + (TO ? 'You need ' + dec(TO) + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
+      else say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + k + ' out of 100 is ' + k + '%. ' + (TO ? 'You need ' + TO + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
       document.dispatchEvent(new CustomEvent('bd-check')); return false;
+    }
+    function place(g) {                                                       // put the decimal point in gap g of the board
+      if (STAT || st.done || !laid()) return false; ph = null; st.pt = g; ST[key] = st; save();
+      var k = st.k, a = Math.floor(k / 10), b = k % 10, W1 = 'whole ' + PL;
+      if (g !== 1) { draw();
+        say('bad', 'That reads ' + rd2(k, g) + ': ' + (g === 3 ? k + ' ' + W1 + 's. The laid part is less than one ' + W1 + ', so the ones place is 0.' :
+          g === 2 ? (a ? a + ' ' + W1 + (a === 1 ? '' : 's') + ' and ' + b + ' tenths. The laid part is less than one ' + W1 + ', so the ones place is 0.' : b + ' tenths, as if ' + b + ' full rows were laid. Only ' + b + ' ' + (b === 1 ? U1 : U) + ' are laid, and each one is 1 hundredth.') :
+          (a ? 'the ' + a + ' would be hundredths, only ' + a + ' ' + (a === 1 ? U1 : U) + '. But ' + a + ' full rows are laid, and each row is 1 tenth.' : 'the ' + b + ' would be thousandths, less than one ' + U1 + '. Each ' + U1 + ' is 1 hundredth.')) + ' Try another place.');
+        document.dispatchEvent(new CustomEvent('bd-check')); return false; }
+      st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-pct'); draw();
+      say('ok', host.getAttribute('data-done') || (a + ' rows = ' + a + ' tenths and ' + b + ' ' + (b === 1 ? U1 : U) + ' = ' + b + ' hundredths, so ' + k + '% = ' + dec(k) + '.'));
+      host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true;
     }
     function frame(b) {                                                       // put a block frame on the floor
       if (STAT || st.done || !laid()) return false; fh = null; st.f = b; ST[key] = st; save();
@@ -3813,32 +3861,40 @@ window.OAOFrame = window.OAOFrame || (function () {
       host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true;
     }
     if (!STAT) {
-      var drag = false, fdrag = null;
+      var drag = false, fdrag = null, pdrag = false;
       svg.addEventListener('pointerdown', function (e) { if (st.done) return;
+        if (DEC && laid() && e.target.closest && e.target.closest('.pcpt')) { pdrag = true; ph = pt(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); return; }
         var fg = e.target.closest && e.target.closest('.pcframe');
         if (fg && laid()) { var q = pt(e); fdrag = +fg.getAttribute('data-b'); fh = [fdrag, q[0], q[1]]; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); return; }
         if (laid()) return;
         drag = true; hold = idx(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
-      svg.addEventListener('pointermove', function (e) { if (fdrag) { var q = pt(e); fh = [fdrag, q[0], q[1]]; draw(); return; } if (!drag) return; var k = idx(e); if (k !== hold) { hold = k; draw(); } });
+      svg.addEventListener('pointermove', function (e) { if (pdrag) { ph = pt(e); draw(); return; } if (fdrag) { var q = pt(e); fh = [fdrag, q[0], q[1]]; draw(); return; } if (!drag) return; var k = idx(e); if (k !== hold) { hold = k; draw(); } });
       var end = function () {
+        if (pdrag) { pdrag = false; var q2 = ph; ph = null; host.classList.remove('held'); var best = -1, bd = 1e9;
+          for (var g = 0; g < 4; g++) { var dd = Math.abs(q2[0] - gx(g)); if (dd < bd) { bd = dd; best = g; } }
+          if (bd < GP / 2 + DW / 2 && q2[1] > BY - 30 && q2[1] < BY + 74) place(best); else { draw(); say('', 'Drag the decimal point onto the board, between two digits.'); } return; }
         if (fdrag) { var b = fdrag, q = fh; fdrag = null; fh = null; host.classList.remove('held');
           if (q[1] > GX - 10 && q[1] < GX + GW + 10 && q[2] > GY - 10 && q[2] < GY + GW + 10) frame(b); else { draw(); say('', 'Drag the frame onto the ' + PL + '.'); } return; }
         if (!drag) return; drag = false; host.classList.remove('held'); drop(hold); };
       svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
       svg.addEventListener('keydown', function (e) { if (st.done) return;
+        var gp = e.target.closest && e.target.closest('.pcgap');
+        if (gp && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var g = +gp.getAttribute('data-g'); place(g); var ng = $('.pcgap[data-g="' + g + '"]', svg); if (ng && !st.done) ng.focus(); else svg.focus(); return; }
         var fg = e.target.closest && e.target.closest('.pcframe');
         if (fg && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var b = +fg.getAttribute('data-b'); frame(b); var nf = $('.pcframe[data-b="' + b + '"]', svg); if (nf) nf.focus(); return; }
         if (laid()) return;
         var k = hold === null ? st.k : hold, m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10 }[e.key];
         if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, k + m)); draw(); }
-        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); if (FR && st.lay) { var f0 = $('.pcframe', svg); if (f0) f0.focus(); } } });
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); if (FR && st.lay) { var f0 = $('.pcframe', svg); if (f0) f0.focus(); } if (DEC && st.lay) { var g0 = $('.pcgap', svg); if (g0) g0.focus(); } } });
     }
-    host._pc = { st: st, drop: drop, frame: frame, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; },
+    host._pc = { st: st, drop: drop, frame: frame, place: place, gap: function (g) { return [gx(g), BY + 22]; }, chip: function () { return [TX + 23, CHY + 20]; }, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; },
       fr: function (b) { var n = FR ? FR.indexOf(b) : -1, p = fpos(n); return [p[0] + (FW - 8) / 2, p[1] + 20]; } };
     draw();
     if (STAT) return;
-    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (FR && st.f ? st.k + '% = ' + frac(st.k, st.f) + '.' : st.k + ' of 100 ' + U + ' = ' + st.k + '%.')); }
+    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (DEC ? st.k + '% = ' + dec(st.k) + '.' : FR && st.f ? st.k + '% = ' + frac(st.k, st.f) + '.' : st.k + ' of 100 ' + U + ' = ' + st.k + '%.')); }
+    else if (DEC && laid()) { host.classList.add('g-laid'); say('ok', host.getAttribute('data-done1') || (st.k + ' ' + U + ' are laid. Now drag the decimal point into the right place on the board.')); }
     else if (FR && laid()) { host.classList.add('g-laid'); say('ok', host.getAttribute('data-done1') || (st.k + ' ' + U + ' are laid: ' + st.k + '% = ' + st.k + '/100. Now drag a block frame onto the ' + PL + '.')); }
+    else if (host.getAttribute('data-start')) say('', host.getAttribute('data-start'));
     else say('', 'Drag from the first ' + U1 + ' along the ' + PL + ' to lay ' + U + ' row by row' + (TO ? ' until ' + TO + ' ' + U + ' are laid' : '') + '. Each full row is 10 ' + U + '.');
   }
 

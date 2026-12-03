@@ -138,6 +138,10 @@ window.OAOFrame = window.OAOFrame || (function () {
     '<rect width="100" height="100" fill="#e9e1cf"/><path d="M18 58 L58 46 L84 54 L44 68Z" fill="#b8b8b0" stroke="#5f5f58" stroke-width="2"/><path d="M18 58 V72 L44 82 V68Z" fill="#9a9a92" stroke="#5f5f58" stroke-width="2"/><path d="M44 68 V82 L84 68 V54Z" fill="#85857e" stroke="#5f5f58" stroke-width="2"/>' +
     '</svg>';
 
+  var SIN = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A marble tile">' +      // no picture of a person: Porter's pictures load first
+    '<rect width="100" height="100" fill="#e9e1cf"/><path d="M22 60 L52 46 L82 58 L52 74Z" fill="#f4f1ea" stroke="#8f887a" stroke-width="2"/><path d="M22 60 V68 L52 82 V74Z" fill="#d8d2c4" stroke="#8f887a" stroke-width="2"/><path d="M52 74 V82 L82 66 V58Z" fill="#c9c2b2" stroke="#8f887a" stroke-width="2"/><path d="M36 58 Q50 56 60 62 M44 52 Q56 54 70 56" stroke="#b9b2a3" stroke-width="1.4" fill="none"/>' +
+    '</svg>';
+
   /* ── the guide, by unit ─────────────────────────── */
   var GUIDES = {
     9: { name: 'Hemiunu', role: 'Master builder', fallback: HEMI,
@@ -157,7 +161,10 @@ window.OAOFrame = window.OAOFrame || (function () {
          askAria: 'Ask Ictinus for help', cardAria: 'Ictinus’s help' },
     14: { name: 'Qi Jiguang', role: 'General of the Great Wall', fallback: QJG,
          guideAlt: 'Qi Jiguang, the Ming general who rebuilt the Great Wall near Beijing, in a red robe and shoulder armor (an illustration)',
-         askAria: 'Ask Qi Jiguang for help', cardAria: 'Qi Jiguang’s help' }
+         askAria: 'Ask Qi Jiguang for help', cardAria: 'Qi Jiguang’s help' },
+    15: { name: 'Sinan', role: 'Chief architect', fallback: SIN,
+         guideAlt: 'Mimar Sinan, the chief architect of the Süleymaniye Mosque, in a white turban and a blue fur-trimmed robe (an illustration: no portrait of him from life survives)',
+         askAria: 'Ask Sinan for help', cardAria: 'Sinan’s help' }
   };
   function G() { return GUIDES[CFG.unit || 9] || GUIDES[9]; }
 
@@ -628,6 +635,55 @@ window.OAOFrame = window.OAOFrame || (function () {
     return svg;
   }
 
+  /* ═══ Unit 15: the Süleymaniye Mosque, Istanbul (Mimar Sinan, with his builders, stonecutters and craftsmen; 1550–1557) ═══
+     The mosque on its terrace above the Golden Horn, side view, as an illustration. Each day adds one layer:
+     0 the bare hill · 1 the terrace staked out · 2 the terrace, walls and piers · 3 the half domes · 4 the great dome ·
+     5 the minarets · 6 the windows and the lead roofs (finished) · 7 finale: dusk, the opening in 1557, lamps lit in every window.
+     Drawn as an illustration, not a measured drawing. */
+  var MQ_STAGES = [
+    ['Day 0', 'The bare hill'], ['5.15.01', 'Terrace staked'], ['5.15.02', 'Walls and piers'], ['5.15.03', 'The half domes'],
+    ['5.15.04', 'The great dome'], ['5.15.05', 'The minarets'], ['5.15.06', 'Windows and roofs'], ['Finale', 'The opening, 1557']];
+  var MQY = 330;                                                               // the terrace top
+  function drawMosque(svg, stage, o) {
+    o = o || {}; svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 1000 440');
+    var fin = stage >= 7, defs = NS('defs', {}, svg);
+    var sky = NS('linearGradient', { id: o.id + 'msky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [[0, fin ? '#2f3566' : '#8fc0e6'], [.65, fin ? '#d9876a' : '#dcecf6'], [1, fin ? '#f3be8a' : '#eef2ea']].forEach(function (c) { NS('stop', { offset: c[0], 'stop-color': c[1] }, sky); });
+    NS('rect', { width: 1000, height: 440, fill: 'url(#' + o.id + 'msky)' }, svg);
+    NS('circle', { cx: fin ? 860 : 140, cy: fin ? 300 : 70, r: fin ? 30 : 24, fill: fin ? '#ffd49a' : '#fff8e2', opacity: .95 }, svg);
+    NS('path', { d: 'M0 360 C200 330 380 345 520 336 C700 324 860 338 1000 330 V440 H0Z', fill: fin ? '#5a5f52' : '#9bb08a' }, svg);   // the third hill
+    NS('path', { d: 'M0 400 C240 384 520 396 760 382 C880 376 960 380 1000 378 V440 H0Z', fill: fin ? '#3f4a5e' : '#6f93b0', opacity: .9 }, svg);   // the Golden Horn below
+    var g = NS('g', {}, svg), ST2 = '#7a6f5f', SF = fin ? '#cfc3ad' : '#e7dfcf', LD = fin ? '#7c8a92' : '#9aa7ae';
+    if (stage >= 2) NS('rect', { x: 190, y: MQY, width: 620, height: 26, fill: '#c9bba0', stroke: ST2, 'stroke-width': 2 }, g);   // the terrace wall
+    if (stage >= 2) { NS('rect', { x: 270, y: 230, width: 460, height: 100, fill: SF, stroke: ST2, 'stroke-width': 2.4 }, g);   // the walls
+      [270, 382, 618, 706].forEach(function (x) { NS('rect', { x: x, y: 214, width: 24, height: 116, fill: '#ddd3bf', stroke: ST2, 'stroke-width': 2 }, g); });   // buttresses / piers
+      NS('path', { d: 'M470 330 V284 Q500 258 530 284 V330', fill: '#5e5446' }, g); }                                         // the door
+    if (stage >= 3) { [[350, 230], [650, 230]].forEach(function (c) { NS('path', { d: 'M' + (c[0] - 82) + ' ' + c[1] + ' A82 56 0 0 1 ' + (c[0] + 82) + ' ' + c[1] + 'Z', fill: LD, stroke: '#5d6a72', 'stroke-width': 2 }, g); }); }   // half domes
+    if (stage >= 4) { NS('rect', { x: 386, y: 186, width: 228, height: 44, fill: SF, stroke: ST2, 'stroke-width': 2.2 }, g);                    // the drum
+      NS('path', { d: 'M376 188 A124 108 0 0 1 624 188Z', fill: LD, stroke: '#5d6a72', 'stroke-width': 2.4 }, g);                           // the great dome
+      NS('path', { d: 'M500 80 V58', stroke: '#b08a2e', 'stroke-width': 3 }, g); NS('circle', { cx: 500, cy: 54, r: 5, fill: '#c9a13b' }, g); }
+    if (stage >= 5) [[212, 1], [788, 1]].forEach(function (m) { var x = m[0];                                                             // the minarets
+      NS('rect', { x: x - 9, y: 96, width: 18, height: MQY - 96, fill: SF, stroke: ST2, 'stroke-width': 2 }, g);
+      [150, 214].forEach(function (y) { NS('rect', { x: x - 15, y: y, width: 30, height: 7, fill: '#d6ccb6', stroke: ST2, 'stroke-width': 1.6 }, g); });
+      NS('path', { d: 'M' + (x - 10) + ' 96 L' + x + ' 52 L' + (x + 10) + ' 96Z', fill: LD, stroke: '#5d6a72', 'stroke-width': 1.6 }, g); });
+    if (stage >= 6) { for (var w = 0; w < 8; w++) { var wx = 400 + w * 26; NS('path', { d: 'M' + wx + ' 224 V206 Q' + (wx + 6) + ' 198 ' + (wx + 12) + ' 206 V224Z', fill: fin ? '#ffd27a' : '#41505a' }, g); }   // drum windows
+      [300, 330, 420, 556, 646, 676].forEach(function (wx) { NS('path', { d: 'M' + wx + ' 300 V262 Q' + (wx + 9) + ' 250 ' + (wx + 18) + ' 262 V300Z', fill: fin ? '#ffcf73' : '#41505a' }, g); }); }   // wall windows
+    if (fin) NS('rect', { width: 1000, height: 440, fill: '#ffb070', opacity: .07 }, svg);
+    if (stage >= 1 && stage < 7 && !o.thumb) [[240, 0], [470, 0], [760, 0]].forEach(function (q) { NS('g', { transform: 'translate(' + q[0] + ',' + (MQY + 22) + ')' }, svg).innerHTML = '<circle r="4" cy="-26" fill="#2a2a33"/><path d="M0 -22 v12 m0 0 l-4 10 m4 -10 l4 10 m-9 -18 l5 -6 l5 6" stroke="#2a2a33" stroke-width="2.4" fill="none"/>'; });
+    if (stage === 1 || o.stakes) {                                                                                                   // day 1: four stakes at the terrace corners, joined by a cord
+      var cord = NS('path', { d: 'M200 ' + (MQY + 8) + ' H800', fill: 'none', stroke: '#6b3d12', 'stroke-width': 2.6, class: 'cord' }, g);
+      if (!o.static) { cord.setAttribute('stroke-dasharray', 1500); cord.setAttribute('stroke-dashoffset', o.drawCords ? 0 : 1500); }
+      [200, 400, 600, 800].forEach(function (sx, i) {
+        var stk = NS('g', { class: 'stake', 'data-i': i, transform: 'translate(' + sx + ',' + (MQY + 8) + ')' }, svg);
+        NS('circle', { cx: 6, cy: -14, r: 24, fill: 'transparent' }, stk);
+        NS('rect', { x: -3, y: -30, width: 6, height: 62, fill: '#7a4b1b' }, stk);
+        NS('path', { d: 'M3 -30 l16 6 -16 6z', fill: '#b03a2e' }, stk);
+      });
+    }
+    return svg;
+  }
+
   /* ── the build site, by unit ─────────────────────── */
   var SITES = {
     9: { draw: drawPyramid, stages: PY_STAGES, days: 8, last: 9, name: 'the Great Pyramid',
@@ -667,7 +723,19 @@ window.OAOFrame = window.OAOFrame || (function () {
          stakeAria: 'Drive wall-line stake ', stakeTodo: 'Tap each stake to drive it in along the ridge',
          stakeDone: 'All four stakes are in. The cord marks where the new wall will run along the ridge.',
          stakeLab: 'Day 1 done: the wall line is staked.',
-         ghost: function (i, n, d) { var x = d === 2 ? 180 + i * (759 / Math.max(1, n - 1)) : 160 + i * (620 / Math.max(1, n - 1)); return [d >= 4 ? 640 + i * (120 / Math.max(1, n - 1)) : x, d >= 4 ? wly(700) - 60 : wly(x) - (d >= 3 ? 52 : 30)]; } }
+         ghost: function (i, n, d) { var x = d === 2 ? 180 + i * (759 / Math.max(1, n - 1)) : 160 + i * (620 / Math.max(1, n - 1)); return [d >= 4 ? 640 + i * (120 / Math.max(1, n - 1)) : x, d >= 4 ? wly(700) - 60 : wly(x) - (d >= 3 ? 52 : 30)]; } },
+    // Unit 15 ghosts: walls (day 2) along the wall, half domes (3) over both sides, the great dome (4), two on each minaret (5), windows (6)
+    15: { draw: drawMosque, stages: MQ_STAGES, days: 6, last: 7, name: 'the Süleymaniye Mosque',
+         peek: 'Peek at the finished mosque', lastLab: 'The last day of Unit 15',
+         stakeAria: 'Drive terrace stake ', stakeTodo: 'Tap each stake to drive it in along the terrace',
+         stakeDone: 'All four stakes are in. The cord marks the edge of the terrace where the mosque will stand.',
+         stakeLab: 'Day 1 done: the terrace is staked.',
+         ghost: function (i, n, d) { var t = i / Math.max(1, n - 1);
+           if (d === 3) return [[300, 400, 600, 700][i % 4], 214];
+           if (d === 4) return [420 + t * 160, 150];
+           if (d === 5) return [i < 2 ? 212 : 788, i % 2 ? 260 : 150];
+           if (d === 6) return [330 + t * 340, 286];
+           return [300 + t * 400, 296]; } }
   };
   function S() { return SITES[CFG.unit || 9] || SITES[9]; }
   function drawSite(svg, stage, o) { return S().draw(svg, stage, o); }
@@ -3644,6 +3712,73 @@ window.OAOFrame = window.OAOFrame || (function () {
     else say('', 'Drag the wooden peg left along the ropes to the knot for ' + un(TO, BU, BU1) + '. Watch the arrow: what do you divide by?');
   }
 
+  /* ── the 100-tile marble floor (5.15.01, standing rule 4): percent = out of 100, as a trial floor of 10 rows of 10 tiles.
+       <div class="bd-pct" id="F1" data-to="39" [data-unit="tiles"] [data-name] [data-done] [data-read]></div>
+       Drag from the first tile along the floor: the tiles are laid row by row (as a mason lays them) up to the tile under
+       the finger; a full row shows its running count (10, 20, …) at its end; the tag counts "34 of 100 tiles". Let go on
+       data-to → done ("39 of 100 tiles = 39% · not laid: 61 tiles = 61%"). Let go elsewhere → the tiles stay, with a hint
+       that names the count as a percent and the rows + tiles still needed. Keyboard: Tab to the floor, ← / → one tile,
+       ↑ / ↓ one row of 10, Enter lets go. data-static + data-show="k": a picture with k tiles laid (data-read = the readout).
+       State ST['pc-'+id] = { k, done }. ── */
+  function Pct(host) {
+    var id = host.id, key = 'pc-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? { k: +(host.getAttribute('data-show') || 0), done: 1 } : (ST[key] || { k: 0 });
+    var TO = +(host.getAttribute('data-to') || 0), U = host.getAttribute('data-unit') || 'tiles', nm = host.getAttribute('data-name') || 'A trial floor of 100 tiles, 10 rows of 10';
+    var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
+    var W = CMP ? 420 : 680, S = CMP ? 30 : 32, GX = CMP ? 36 : 40, GY = 14, GW = S * 10, H = GY + GW + (CMP ? 96 : 22);
+    var TX = CMP ? GX : GX + GW + 56, TY = CMP ? GY + GW + 30 : GY + 60;
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-pcsvg', role: STAT ? 'img' : 'slider', tabindex: STAT ? -1 : 0,
+      'aria-label': nm + '. ' + (STAT ? st.k + ' of 100 tiles are laid.' : 'Drag from the first tile along the floor to lay tiles row by row, ' + (TO ? 'until ' + TO + ' tiles are laid' : 'and let go') + '. Keyboard: left and right arrows lay or lift one tile, up and down one row of 10, Enter lets go.'),
+      'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': st.k }, host);
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, t) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = t; }
+    var hold = null;
+    function rows(k) { var r = Math.floor(k / 10), t = k % 10; return (r ? r + ' full row' + (r === 1 ? '' : 's') + ' of 10' : '') + (r && t ? ' and ' : '') + (t ? t + ' more' : ''); }
+    function draw() {
+      svg.innerHTML = ''; var k = hold !== null ? hold : st.k;
+      NS('rect', { x: GX - 6, y: GY - 6, width: GW + 12, height: GW + 12, rx: 6, fill: '#bda57a', stroke: '#7a6040', 'stroke-width': 2 }, svg);
+      for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10, x = GX + c * S, y = GY + r * S, on = i < k;
+        var t = NS('rect', { x: x + 1.5, y: y + 1.5, width: S - 3, height: S - 3, rx: 2, class: 'pctile' + (!STAT && !st.done && i === k ? ' cue' : ''), 'data-i': i,
+          fill: on ? '#f4f1ea' : '#d9c7a3', stroke: on ? '#a39b8a' : '#c4ad82', 'stroke-width': on ? 1.4 : 1, 'stroke-dasharray': on ? '' : '3 3' }, svg);
+        if (on && (i * 7) % 5 === 0) NS('path', { d: 'M' + (x + 6) + ' ' + (y + S * .7) + ' Q' + (x + S / 2) + ' ' + (y + S * .45) + ' ' + (x + S - 6) + ' ' + (y + S * .55), stroke: '#c8c1b3', 'stroke-width': 1.2, fill: 'none', 'pointer-events': 'none' }, svg); }
+      for (var rr = 1; rr <= 10; rr++) if (k >= rr * 10) NS('text', { x: GX + GW + 10, y: GY + rr * S - S / 2 + 5, 'font-size': 13, 'font-weight': 900, fill: '#6b4700', text: rr * 10 }, svg);   // running count at each full row
+      var done = st.done && hold === null, pc = done ? k + '%' : '';
+      function tg(y, t, q) { var w = Math.max(80, t.length * 8.4 + 18); NS('rect', { x: TX, y: y - 16, width: w, height: 28, rx: 7, fill: q ? '#fff6dc' : '#fffaf0', stroke: q ? '#c9952e' : '#7a4b1b', 'stroke-width': 2 }, svg);
+        NS('text', { x: TX + 10, y: y + 4, 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: t }, svg); }
+      tg(TY, 'Laid: ' + k + ' of 100 ' + U + (done ? ' = ' + pc : ''), true);
+      tg(TY + (CMP ? 36 : 44), 'Not laid: ' + (100 - k) + ' ' + U + (done ? ' = ' + (100 - k) + '%' : ''));
+      if (!CMP && TO && !STAT) NS('text', { x: TX, y: TY + 96, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Each tile is 1 of 100: 1%.' }, svg);
+      rd.innerHTML = host.getAttribute('data-read') && STAT ? host.getAttribute('data-read') : (done ? '<b>' + k + '</b> of 100 ' + U + ' = <b>' + k + '%</b> &#183; not laid: ' + (100 - k) + ' ' + U + ' = ' + (100 - k) + '% &#183; ' + k + '% + ' + (100 - k) + '% = 100%' : k + ' of 100 ' + U + ' laid' + (k ? ' (' + rows(k) + ')' : '') + '.');
+      svg.setAttribute('aria-valuenow', k);
+    }
+    function idx(e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+      var c = Math.floor((x - GX) / S), rw = Math.floor((y - GY) / S); if (rw < 0) return 0; if (rw > 9) return 100; c = Math.max(-1, Math.min(9, c)); return Math.max(0, Math.min(100, rw * 10 + c + 1)); }
+    function drop(k) {
+      if (STAT || st.done) return false; hold = null; st.k = k; ST[key] = st; save();
+      if (k === TO) { st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-pct'); draw();
+        say('ok', host.getAttribute('data-done') || (k + ' tiles out of 100 are laid: ' + k + '%. The ' + (100 - k) + ' tiles not laid are ' + (100 - k) + '%, and ' + k + '% + ' + (100 - k) + '% = 100%, the whole floor.'));
+        host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
+      draw();
+      say('bad', 'That is ' + k + ' ' + (k === 1 ? 'tile' : U) + ': ' + k + ' out of 100 is ' + k + '%. ' + (TO ? 'You need ' + TO + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some tiles: drag back.') : ''));
+      document.dispatchEvent(new CustomEvent('bd-check')); return false;
+    }
+    if (!STAT) {
+      var drag = false;
+      svg.addEventListener('pointerdown', function (e) { if (st.done) return; drag = true; hold = idx(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; var k = idx(e); if (k !== hold) { hold = k; draw(); } });
+      var end = function () { if (!drag) return; drag = false; host.classList.remove('held'); drop(hold); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) { if (st.done) return; var k = hold === null ? st.k : hold, m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10 }[e.key];
+        if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, k + m)); draw(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); } });
+    }
+    host._pc = { st: st, drop: drop, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; } };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (st.k + ' of 100 tiles = ' + st.k + '%.')); }
+    else say('', 'Drag from the first tile along the floor to lay tiles row by row' + (TO ? ' until ' + TO + ' tiles are laid' : '') + '. Each full row is 10 tiles.');
+  }
+
   /* ── the cover cloth (5.13.04, standing rule 4): compare any two quantities of a three-part ratio.
        <div class="bd-ratio" id="C1" data-rows="Blue|Red|Ochre" data-n="4,9,11" data-cover="1" [data-unit="jars"] [data-name] [data-done]></div>
        The rows stand full of jars. A folded cloth waits beside them: drag it onto a row and it covers that row; the readout
@@ -4559,7 +4694,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Level: Level, LPlot: LPlot, Coord: Coord, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-rate').forEach(Rate); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-rate').forEach(Rate); $$('.bd-pct').forEach(Pct); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -4634,7 +4769,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
-    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio') || host.classList.contains('bd-rate'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio') || host.classList.contains('bd-rate') || host.classList.contains('bd-pct'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -4664,7 +4799,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -4672,7 +4807,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._t && !old._t.isConnected) { old.remove(); old = null; }     // the piece redrew its .cue (5.13.05's bracket knob, a deal tray): point at the new one
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
@@ -4682,7 +4817,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (!t.isConnected || t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (!t.isConnected || t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

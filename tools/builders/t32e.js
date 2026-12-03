@@ -1,0 +1,32 @@
+// 5.15.01 playthrough on tlib.js: windows, the 100-tile floor with real drags (wrong counts short and long, reload between, right count),
+// the keyboard path on J2, strips, selects, writing, payback, hands, 7 of 7, site day 1 (stakes), reload, static floors
+const T=require('./tlib.js');
+(async()=>{const t=await T.open('5-15-01'),{p}=t;
+await t.window('win1');
+await t.hand('j1');
+t.log('F1 start',await t.fb('F1'));
+t.log('F1 short 34',await t.floor('F1',34),'|',await t.read('F1'));
+t.log('F1 long 46',await t.floor('F1',46));
+await t.reload();
+t.log('F1 after reload',await p.evaluate(()=>JSON.stringify(document.getElementById('F1')._pc.st)),'|',await t.read('F1'));
+t.log('F1 right 39',await t.floor('F1',39),'|',await t.read('F1'),'|',await t.cls('F1'));
+await t.hand('j1 step2');await t.fill('[data-id="s1"]',[39,61]);
+t.log('payback',await p.evaluate(()=>document.getElementById('bd-predict-back').textContent.slice(0,220)),await t.prog());
+await t.tab('learn');
+await t.hand('j2');t.log('F2 start',await t.fb('F2'));
+await t.keys('#F2 .bd-pcsvg',['ArrowDown','ArrowDown','ArrowDown','ArrowDown','ArrowDown','ArrowRight','ArrowRight','ArrowRight','ArrowRight','ArrowRight','ArrowRight','Enter']);t.log('F2 keys wrong 56',await t.fb('F2'));
+await t.keys('#F2 .bd-pcsvg',['ArrowRight','Enter']);t.log('F2 keys right',await t.fb('F2'),'|',await t.read('F2'));
+await t.hand('j2 step2');await t.fill('[data-id="s2"]',[57,43]);t.log('J2',await t.prog());
+await t.station(2);
+await t.hand('j3');await t.sel('[data-id="s3"]',['spaces not laid']);await t.hand('j3 step2');await t.fill('[data-id="s3"]',[33,67]);t.log('J3',await t.prog());
+await t.hand('j4');await t.fill('[data-id="s4"]',[90,90]);t.log('J4',await t.prog());
+await t.station(3);
+await t.hand('j5');await t.fill('[data-id="s5"]',[41,59,13,87]);t.log('J5',await t.prog());
+await t.hand('j6');await t.fill('[data-id="s7"]',[29,31]);await t.sel('[data-id="s7"]',['floor A']);await t.hand('j6 b');await t.write('why01','The floor has exactly 100 tiles, and percent means out of 100, so the number of tiles laid is the percent.');t.log('J6',await t.prog());
+await t.swyk([21,79,37,63],'the whole floor','No. 67 counts the spaces still sand. 33 tiles out of 100 are laid, so 33% is laid and 67% is not laid.');
+await t.window('win3',5);
+t.log('site before',await p.evaluate(()=>document.getElementById('bd-site-msg').textContent),'stakes',await p.evaluate(()=>document.querySelectorAll('#bd-site .stake').length));
+for(let k=0;k<4;k++)await p.evaluate(k=>{const g=document.querySelector('#bd-site .stake[data-i="'+k+'"]');g&&g.dispatchEvent(new MouseEvent('click',{bubbles:true}))},k);
+await p.waitForTimeout(2000);t.log('site',await p.evaluate(()=>document.getElementById('bd-site-msg').textContent+' | '+document.getElementById('bd-day').textContent));
+await t.end(['F1','F2'],['EQ','RU','KM','EL','OP']);
+})();

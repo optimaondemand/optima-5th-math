@@ -47,7 +47,15 @@ reg() {
   grep -v '^#' regressions.txt | grep . | xargs -P "$n" -L 1 bash -c 'one "$0-$1" node "$0.js" "$1"' | sort
 }
 
+servers() {   # the test servers stop during long pauses or container restarts: start them if they don't answer
+  mkdir -p /tmp/par
+  curl -s -o /dev/null "http://127.0.0.1:8765/" || (cd "$R" && nohup python3 -m http.server 8765 >/dev/null 2>&1 &)
+  curl -s -o /dev/null "http://127.0.0.1:8770/" || (cd /tmp/par && nohup python3 -m http.server 8770 >/dev/null 2>&1 &)
+  sleep 1
+}
+
 lesson() {
+  servers
   local id="$1" k="$2" page; page=$(basename "$(ls "$R"/math-lesson-"$id"-*.html)")
   {
     one "t${k}e-1200" node "t${k}e.js" 1200 &

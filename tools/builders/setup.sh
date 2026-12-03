@@ -24,4 +24,4 @@ up 8770 || (cd /tmp/par && nohup python3 -m http.server 8770 >/dev/null 2>&1 &)
 sleep 1; up 8765 && up 8770 && echo "OK  test servers on 8765 and 8770"
 NP=/opt/npm-tools/node_modules; [ -d "$NP/playwright" ] || NP="$(npm root -g)"
 echo "OK  export NODE_PATH=$NP"
-echo "Next: python3 tools/builders/numbers.py status   (keep-out and used numbers)"
+echo "Next: python3 tools/builders/bdnums.py status   (keep-out and used numbers)"

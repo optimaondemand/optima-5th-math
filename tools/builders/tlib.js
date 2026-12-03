@@ -28,6 +28,9 @@ exports.open=async(id)=>{
   // .bd-rate data-fix: drag the fee block from its tray so its hook lands on knot k of the top rope, or 'b' = onto the bottom rope
   t.blk=async(id,k)=>{const q=await p.evaluate(id=>{const r=document.getElementById(id)._rt;return {t:r.tray(),BW:r.BW,YT:r.YT,YB:r.YB,kx:Array.from({length:r.MX+1},(_,i)=>r.kx(i))};},id);
     const to=typeof k==='number'?[q.kx[k]-10+q.BW/2+(k===0?12:0),q.YT+24]:[q.kx[3]-10+q.BW/2,q.YB+4];await t.mv(await t.S(id,q.t[0],q.t[1]),await t.S(id,to[0],to[1]));return t.fb(id);};
+  // .bd-pct (5.15.01): drag along the floor from the first tile to tile k (k tiles laid); k = 0 drags back off the floor's top-left
+  t.floor=async(id,k,from)=>{const q=await p.evaluate(([id,k,f])=>{const r=document.getElementById(id)._pc;return {a:r.tile(f||0),b:k>0?r.tile(k-1):[r.GX-8,r.GY+4]};},[id,k,from]);
+    await t.mv(await t.S(id,q.a[0],q.a[1]),await t.S(id,q.b[0],q.b[1]));return t.fb(id);};
   // keyboard path: focus a selector, press keys
   t.keys=async(sel,keys)=>{await p.focus(sel);for(const k of keys)await p.keyboard.press(k);await p.waitForTimeout(200);};
   // windows: play to the end (tap hot spots, close close-ups, pick the 2nd hook option)

@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """Keep-out and used numbers for the Master Builders layer (Dec 2026). Lists live in tools/builders/numbers/.
 
-  python3 numbers.py keepout 15 [--tg ZIP --photos 1000018473-1000018500] [--base-rev REV] [--extra FILE]
+  python3 bdnums.py keepout 15 [--tg ZIP --photos 1000018473-1000018500] [--base-rev REV] [--extra FILE]
       Builds numbers/keepout-15.json from the unit's IPs, CC and SA (PDFs), the unit's old base pages
       (at --base-rev, or the current files while they are still non-builders pages), an OCR of the TG photos
       (tesseract) and an optional hand list (the bible's keep-out section pasted into a text file).
-  python3 numbers.py used 15
+  python3 bdnums.py used 15
       Rebuilds numbers/used-15.json from every built lesson of the unit: page text, every attribute
       (titles of the 4th-grade nudges, data-*, aria-labels), the window/helper scripts, and the lesson's
       tags in ../optima-4th-math/manipulatives/data.js. (5.14.04 lost four approved numbers because the
       old scan read page text only.)
-  python3 numbers.py check 15 FILE          FILE lines: "J1: 62 31 8 31*8 62+31*8" (expressions allowed)
+  python3 bdnums.py check 15 FILE          FILE lines: "J1: 62 31 8 31*8 62+31*8" (expressions allowed)
       Reports every number (> 10, or any decimal) that is on the keep-out list, used earlier in the unit,
       or repeated across two different jobs of the new lesson.
-  python3 numbers.py free 15 [--to 700]     Free whole numbers 11..to.
-  python3 numbers.py suggest 15 "F+r*n" --F 11-99 --r 11-99 --n 6-9 [--show "F,r,r*n,F+r*n"] [--avoid FILE] [--max 12]
+  python3 bdnums.py free 15 [--to 700]     Free whole numbers 11..to.
+  python3 bdnums.py suggest 15 "F+r*n" --F 11-99 --r 11-99 --n 6-9 [--show "F,r,r*n,F+r*n"] [--avoid FILE] [--max 12]
       Searches clean number sets: every shown value must be free and they must all differ.
       --avoid FILE: a check-file of numbers already planned for this lesson (kept out of the search).
-  python3 numbers.py scan 15 5-15-02       Final keep-out scan of a built lesson source (every number on the page,
+  python3 bdnums.py scan 15 5-15-02       Final keep-out scan of a built lesson source (every number on the page,
       in attributes and in scripts) against the keep-out list and the other lessons of the unit.
-  python3 numbers.py status 15             Counts and the free 2-digit numbers.
+  python3 bdnums.py status 15             Counts and the free 2-digit numbers.
 """
 import re, sys, os, glob, json, html, subprocess, collections, itertools, zipfile, tempfile, argparse
 

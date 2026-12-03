@@ -1,0 +1,54 @@
+// 5.14.03 playthrough (rope read the other way: data-goal): windows, the stretched rope line with real drags (unit-rate route on J1 with wrong knots, back to the end, reload between legs; direct route on J2; keyboard on J4), strips, selects, writing, payback, hands, 7 of 7, site day 2, reload, static pictures
+const {chromium}=require('playwright');
+const VW=+(process.argv[2]||1200);
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:30000}});await p.route(/fonts|githubusercontent|github\.io/,r=>r.abort());
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|ERR_FILE_NOT_FOUND/.test(m.text()))errs.push('console: '+m.text())});
+await p.goto('file://'+process.cwd()+'/preview-5-14-03.html');await p.waitForTimeout(1200);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1200);
+await p.evaluate(()=>{Element.prototype.scrollIntoView=function(){};window.scrollTo=function(){};});
+const hand=async(lab)=>{await p.waitForTimeout(300);const r=await p.evaluate(()=>[...document.querySelectorAll('.bd-steps')].filter(g=>g.querySelector('.bd-step.now')&&g.offsetParent).map(g=>{const h=g.querySelector('.bd-hand');const st=g.querySelector('.bd-step.now');if(!h)return g.dataset.id+':'+st.dataset.t.slice(0,30)+' -> (no hand)';const t=h._t;return g.dataset.id+':'+st.dataset.t.slice(0,30)+' -> '+(t?(t.tagName+'.'+[...(t.classList||[])].join('.')):'?')}));console.log('HAND',lab,JSON.stringify(r));};
+const fill=async(sel,vals)=>{const ins=p.locator(sel+' .bd-step.now .bd-ans');const n=await ins.count();if(n!==vals.length)console.log('!! count',sel,n,vals);for(let i=0;i<n;i++){await ins.nth(i).fill(String(vals[i]));await ins.nth(i).press('Enter');}await p.waitForTimeout(300);};
+const sel=async(sc,vals)=>{const s=p.locator(sc+' .bd-step.now .bd-sel');const n=await s.count();if(n!==vals.length)console.log('!! sel',sc,n);for(let i=0;i<n;i++)await s.nth(i).selectOption({label:vals[i]});await p.waitForTimeout(300);};
+const prog=()=>p.evaluate(()=>document.querySelector('.bd-prog .n').textContent);
+const fb=id=>p.$eval('#'+id+' .bd-fb',e=>e.textContent);
+const mv=async(a,c)=>{await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.mouse.move((a[0]+c[0])/2,(a[1]+c[1])/2,{steps:6});await p.mouse.move(c[0],c[1],{steps:6});await p.mouse.up();await p.waitForTimeout(80);};
+const S=(id,hook,x,y)=>p.evaluate(([id,hook,x,y])=>{const h=document.getElementById(id),q=h[hook],s=h.querySelector('svg'),r=s.getBoundingClientRect(),vb=s.getAttribute('viewBox').split(' ').map(Number);return [r.left+x/vb[2]*r.width,r.top+y/vb[3]*r.height];},[id,hook,x,y]);
+const peg=async(id,k)=>{const q=await p.evaluate(id=>{const r=document.getElementById(id)._rt;return {B:r.B,x:r.kx(r.st.at),to:0,YT:r.YT,YB:r.YB,kx:[0,1,2,3,4,5,6,7,8,9,10].map(r.kx)};},id);
+ await mv(await S(id,'_rt',q.x,(q.YT+q.YB)/2),await S(id,'_rt',q.kx[k],(q.YT+q.YB)/2));return fb(id);};
+await p.evaluate(()=>document.querySelector('#win1 .bd-play button').click());
+for(let k=0;k<10;k++){await p.waitForTimeout(300);await p.evaluate(()=>{const w=document.getElementById('win1');w.querySelectorAll('.bd-hot').forEach(h=>h.click());const x=w.querySelector('.bd-close .x');if(x)x.click();if(w.querySelector('.bd-choice')&&!w.querySelector('.bd-choice.picked'))[...w.querySelectorAll('.bd-choice')][1].click();const n=w.querySelector('.next');if(!n.disabled)n.click();});}
+await hand('j1');
+console.log('R1 start',await fb('R1'));
+console.log('R1 wrong 5',await peg('R1',5));
+console.log('R1 back 3',await peg('R1',3));
+console.log('R1 leg1',await peg('R1',1),'|',await p.$eval('#R1 .bd-rread',e=>e.textContent));
+await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>{Element.prototype.scrollIntoView=function(){};window.scrollTo=function(){};});
+console.log('R1 after reload',await fb('R1'),'| st',await p.evaluate(()=>JSON.stringify(document.getElementById('R1')._rt.st)));
+console.log('R1 wrong 6',await peg('R1',6));
+console.log('R1 wrong 8',await peg('R1',8));
+console.log('R1 right 7',await peg('R1',7),'|',await p.$eval('#R1 .bd-rread',e=>e.textContent),'|',await p.$eval('#R1',e=>e.className));
+await hand('j1 step2');await fill('[data-id="s1"]',[39,7]);
+console.log('payback',await p.evaluate(()=>document.getElementById('bd-predict-back').textContent.slice(0,200)),await prog());
+await p.evaluate(()=>document.querySelector('.bd-tab[data-tab=learn]').click());await p.waitForTimeout(500);
+await hand('j2');console.log('R2 start',await fb('R2'));console.log('R2 wrong 5',await peg('R2',5));console.log('R2',await peg('R2',6),'|',await p.$eval('#R2 .bd-rread',e=>e.textContent));await hand('j2 step2');await fill('[data-id="s2"]',[6]);console.log('J2',await prog());
+await p.evaluate(()=>document.querySelector('.bd-nextst[data-go="2"]').click());await p.waitForTimeout(400);
+await hand('j3');await sel('[data-id="s3"]',['divide 368 by 46']);await hand('j3 step2');await fill('[data-id="s3"]',[8,368]);console.log('J3',await prog());
+await hand('j4');await sel('[data-id="s4"]',['days']);await hand('j4 step2');
+await p.focus('#R4 .rtpeg');for(let k=0;k<5;k++)await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');await p.waitForTimeout(200);console.log('R4 keys wrong',await fb('R4'));
+await p.focus('#R4 .rtpeg');for(let k=0;k<6;k++)await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');await p.waitForTimeout(200);console.log('R4 keys right',await fb('R4'));
+await fill('[data-id="s4"]',[4,8]);console.log('J4',await prog());
+await p.evaluate(()=>document.querySelector('.bd-nextst[data-go="3"]').click());await p.waitForTimeout(400);
+await hand('j5');await fill('[data-id="s5"]',[34,27]);await hand('j5 b');await fill('[data-id="s5"]',[9,27]);await sel('[data-id="s5"]',['9 groups of 3 minutes']);console.log('J5',await prog());
+await hand('j6');await fill('[data-id="s7"]',['7','7']);await p.fill('#why03','Each day adds 4.2 meters, so I ask how many 4.2s make 29.4. That is division: 29.4 / 4.2 = 7 days. Multiplying would give a huge number.');await p.locator('#why03').dispatchEvent('input');await p.waitForTimeout(300);console.log('J6',await prog());
+await p.evaluate(()=>document.querySelector('.bd-tab[data-tab=swyk]').click());await p.waitForTimeout(500);
+for(const [i,v] of [[0,7],[1,6]]){const x=p.locator('#j8 .bd-ans').nth(i);await x.fill(String(v));await x.press('Enter');}
+await p.locator('#j8 .bd-sel').selectOption({label:'divide the total by the amount for 1 day'});
+await p.fill('#prove','No. 46 meters is one day of work, so the days are 368 / 46 = 8. Multiplying gave a number far too big.');await p.locator('#prove').dispatchEvent('input');await p.waitForTimeout(400);
+console.log('SWYK',await prog());
+await p.evaluate(()=>document.querySelector('#win3 .bd-play button').click());for(let k=0;k<5;k++){await p.waitForTimeout(250);await p.evaluate(()=>{const n=document.querySelector('#win3 .next');if(!n.disabled)n.click();});}
+console.log('site before',await p.evaluate(()=>document.getElementById('bd-site-msg').textContent));
+for(let k=0;k<4;k++)await p.evaluate(k=>{const g=document.querySelector('#bd-site .gblk[data-i="'+k+'"]');g&&g.dispatchEvent(new MouseEvent('click',{bubbles:true}))},k);
+await p.waitForTimeout(800);console.log('site',await p.evaluate(()=>document.getElementById('bd-site-msg').textContent+' | '+document.getElementById('bd-day').textContent));
+await p.reload();await p.waitForTimeout(1500);console.log('reload',await prog(),await p.evaluate(()=>['R1','R2','R4'].map(i=>document.getElementById(i).className).join(' / ')));
+console.log('static',await p.evaluate(()=>['EQ','RU','WE','LN','OP'].map(i=>document.querySelector('#'+i+' .bd-rread').textContent).join(' | ')));
+console.log('sw',await p.evaluate(()=>document.documentElement.scrollWidth));
+console.log('ERR',errs);await b.close();})();

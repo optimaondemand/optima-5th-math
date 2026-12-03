@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.14.03 Learn video: SILENT captioned cut (Unit 13 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-14-03-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Rate Problems, Part 2<small>LESSON 5.14.03 &middot; UNIT 14 &middot; THE GREAT WALL</small></div>
+<div id="gal"><img src="../../../images/builders/qijiguang-full.webp" alt=""></div>
+<div id="stage"><div class="card"><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','A mule carries 23 kilograms of lime on each trip. How many trips to carry 161 kilograms? Watch Claire.'],
+ ['C','Kilograms go on the top rope and trips on the bottom rope. 1 trip lines up with 23 kilograms.'],
+ ['C','Stretch out one trip at a time. Each jump adds 23 kilograms on the top rope. Stop when the top rope reads 161.'],
+ ['C','The peg stops at 7 trips. That is grouping: how many 23s make 161? 161 ÷ 23 = 7.'],
+ ['C','You can also divide straight away: kilograms ÷ kilograms per trip = trips.'],
+ ['M','To find how many, divide the total by the amount for 1, or count the jumps that make the total.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.4,w*0.42+1.6);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[3]+2.8};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var X0=130,X1=780,YT=200,YB=270,MX=8;function kx(k){return X0+(X1-X0)*k/MX}
+function rope(y){E('path',{d:'M'+(X0-20)+' '+y+' H'+(X1+20),stroke:'#a8874f','stroke-width':9,'stroke-linecap':'round'});E('path',{d:'M'+(X0-20)+' '+y+' H'+(X1+20),stroke:'#d9bf8a','stroke-width':4,'stroke-dasharray':'9 6'});}
+function tag(x,y,t,q){var w=t.length*12+24;E('rect',{x:x-w/2,y:y-20,width:w,height:36,rx:9,fill:q?'#fff6dc':'#fffaf0',stroke:q?'#c9952e':'#7a4b1b','stroke-width':2.5});E('text',{x:x,y:y+7,'text-anchor':'middle','font-size':21,'font-weight':900,fill:'#14213D',text:t});}
+function arc(o,k,col,txt){[[YT,-1],[YB,1]].forEach(function(r){var y=r[0]+(r[1]<0?-84:92),mid=(kx(o)+kx(k))/2,d=k>o?-10:10;E('path',{d:'M'+(kx(o)-d)+' '+y+' Q'+mid+' '+(y+r[1]*22)+' '+(kx(k)+d)+' '+y,fill:'none',stroke:col,'stroke-width':3});E('text',{x:mid,y:y+r[1]*22+(r[1]<0?-8:24),'text-anchor':'middle','font-size':22,'font-weight':900,fill:col,text:txt});});}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Qi Jiguang:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';
+  E('text',{x:40,y:44,'font-size':26,'font-weight':900,fill:'#14213D',text:'23 kg a trip · how many trips for 161 kg?'});
+  var show=tt>=T0[1];
+  if(show){E('text',{x:14,y:YT-26,'font-size':19,'font-weight':900,fill:'#6b4700',text:'Kilograms'});E('text',{x:14,y:YB+52,'font-size':19,'font-weight':900,fill:'#6b4700',text:'Trips'});
+    rope(YT);rope(YB);for(var k=0;k<=MX;k++){var x=kx(k);E('path',{d:'M'+x+' '+(YT-12)+' V'+(YT+12)+' M'+x+' '+(YB-12)+' V'+(YB+12),stroke:'#5a3a12','stroke-width':4});E('text',{x:x,y:YB+36,'text-anchor':'middle','font-size':19,'font-weight':800,fill:'#14213D',text:k});}
+    tag(kx(MX)-40,YT-140,'Goal: 161 kg',true);tag(kx(1),YT-58,'23 kg');tag(kx(1),YB+64,'1 trip');}
+  var p=tt>=T0[2]?seg(tt,T0[2]+0.8,T0[2]+6.5):0, kk=1+6*p, px=kx(kk), ki=Math.round(kk);
+  if(tt>=T0[2]&&ki>1&&p<1)tag(kx(ki),YT-58,(23*ki)+' kg',true);
+  if(p>=1){arc(1,7,'#1e7a4c','× 7');tag(kx(7),YT-58,'161 kg',true);tag(kx(7),YB+64,'7 trips');}
+  if(show){E('rect',{x:px-8,y:YT-24,width:16,height:YB-YT+48,rx:5,fill:'#a0662a',stroke:'#5a3a12','stroke-width':2.5});E('circle',{cx:px,cy:YT-26,r:11,fill:'#c9952e',stroke:'#5a3a12','stroke-width':2.5});}
+  if(tt>=T0[3]+1)E('text',{x:830,y:440,'text-anchor':'end','font-size':24,'font-weight':900,fill:'#1e7a4c',text:tt>=T0[4]?'161 kg ÷ 23 kg per trip = 7 trips':'161 ÷ 23 = 7 trips'});
+}
+render(0);
+</script></body></html>

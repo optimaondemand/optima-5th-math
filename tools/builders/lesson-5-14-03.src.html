@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.14.03 Rate Problems, Part 2 · Master Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+{{CSS}}
+</head>
+<body>
+<div class="bd-prog" aria-label="Progress"><span class="k">🏛️ ICTINUS'S TEMPLE</span><span class="bar"><i></i></span><span class="n">0 of 7 jobs</span></div>
+<div class="wrap">
+
+<header class="bd-head">
+  <svg class="bd-skyline" viewBox="0 0 1300 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><linearGradient id="bdsheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="bdskm"><rect width="1300" height="200" fill="#fff"/></mask></defs><path class="ground" d="M0 190 H1300"/><g class="bld" data-unit="9"><path d="M30 190 L120 52 L210 190"/><path d="M120 52 L150 190" class="t"/><path class="t" d="M40 175 L200 175"/><path class="t" d="M50 160 L190 160"/><path class="t" d="M59 145 L181 145"/><path class="t" d="M69 130 L171 130"/><path class="t" d="M79 115 L161 115"/><path class="t" d="M89 100 L151 100"/><path class="t" d="M98 85 L142 85"/><path class="t" d="M108 70 L132 70"/><path d="M200 190 L240 130 L280 190" class="t"/></g><g class="bld" data-unit="10"><path d="M300 190 V96 Q395 80 490 96 V190"/><path class="t" d="M300 162 Q395 148 490 162"/><path class="t" d="M300 132 Q395 118 490 132"/><path class="t" d="M300 104 Q395 90 490 104"/><path class="t" d="M306 190 V176 Q314 166 322 176 V190"/><path class="t" d="M330 190 V176 Q338 166 346 176 V190"/><path class="t" d="M353 190 V176 Q361 166 369 176 V190"/><path class="t" d="M376 190 V176 Q384 166 392 176 V190"/><path class="t" d="M400 190 V176 Q408 166 416 176 V190"/><path class="t" d="M424 190 V176 Q432 166 440 176 V190"/><path class="t" d="M447 190 V176 Q455 166 463 176 V190"/><path class="t" d="M470 190 V176 Q478 166 486 176 V190"/><path class="t" d="M306 162 V146 Q314 136 322 146 V162"/><path class="t" d="M330 162 V146 Q338 136 346 146 V162"/><path class="t" d="M353 162 V146 Q361 136 369 146 V162"/><path class="t" d="M376 162 V146 Q384 136 392 146 V162"/><path class="t" d="M400 162 V146 Q408 136 416 146 V162"/><path class="t" d="M424 162 V146 Q432 136 440 146 V162"/><path class="t" d="M447 162 V146 Q455 136 463 146 V162"/><path class="t" d="M470 162 V146 Q478 136 486 146 V162"/><path class="t" d="M306 132 V118 Q314 108 322 118 V132"/><path class="t" d="M330 132 V118 Q338 108 346 118 V132"/><path class="t" d="M353 132 V118 Q361 108 369 118 V132"/><path class="t" d="M376 132 V118 Q384 108 392 118 V132"/><path class="t" d="M400 132 V118 Q408 108 416 118 V132"/><path class="t" d="M424 132 V118 Q432 108 440 118 V132"/><path class="t" d="M447 132 V118 Q455 108 463 118 V132"/><path class="t" d="M470 132 V118 Q478 108 486 118 V132"/><path class="t" d="M460 96 V84 L470 86 L478 78 L490 82 V96"/></g><g class="bld" data-unit="11"><g transform="rotate(5 545 190)"><path d="M520 190 V58 H570 V190"/><path d="M526 58 V38 H564 V58"/><path class="t" d="M530 38 Q545 26 560 38"/><path class="t" d="M520 172 H570"/><path class="t" d="M524 188 V178 Q528 174 532 178 V188"/><path class="t" d="M536 188 V178 Q540 174 544 178 V188"/><path class="t" d="M548 188 V178 Q552 174 556 178 V188"/><path class="t" d="M560 188 V178 Q564 174 568 178 V188"/><path class="t" d="M520 153 H570"/><path class="t" d="M524 169 V159 Q528 155 532 159 V169"/><path class="t" d="M536 169 V159 Q540 155 544 159 V169"/><path class="t" d="M548 169 V159 Q552 155 556 159 V169"/><path class="t" d="M560 169 V159 Q564 155 568 159 V169"/><path class="t" d="M520 134 H570"/><path class="t" d="M524 150 V140 Q528 136 532 140 V150"/><path class="t" d="M536 150 V140 Q540 136 544 140 V150"/><path class="t" d="M548 150 V140 Q552 136 556 140 V150"/><path class="t" d="M560 150 V140 Q564 136 568 140 V150"/><path class="t" d="M520 115 H570"/><path class="t" d="M524 131 V121 Q528 117 532 121 V131"/><path class="t" d="M536 131 V121 Q540 117 544 121 V131"/><path class="t" d="M548 131 V121 Q552 117 556 121 V131"/><path class="t" d="M560 131 V121 Q564 117 568 121 V131"/><path class="t" d="M520 96 H570"/><path class="t" d="M524 112 V102 Q528 98 532 102 V112"/><path class="t" d="M536 112 V102 Q540 98 544 102 V112"/><path class="t" d="M548 112 V102 Q552 98 556 102 V112"/><path class="t" d="M560 112 V102 Q564 98 568 102 V112"/><path class="t" d="M520 77 H570"/><path class="t" d="M524 93 V83 Q528 79 532 83 V93"/><path class="t" d="M536 93 V83 Q540 79 544 83 V93"/><path class="t" d="M548 93 V83 Q552 79 556 83 V93"/><path class="t" d="M560 93 V83 Q564 79 568 83 V93"/><path class="t" d="M520 58 H570"/><path class="t" d="M524 74 V64 Q528 60 532 64 V74"/><path class="t" d="M536 74 V64 Q540 60 544 64 V74"/><path class="t" d="M548 74 V64 Q552 60 556 64 V74"/><path class="t" d="M560 74 V64 Q564 60 568 64 V74"/></g></g><g class="bld" data-unit="12"><path d="M600 190 V74 H740 V190"/><path class="t" d="M600 74 V66 H740 V74"/><path class="t" d="M602 66 V58 H607 V66"/><path class="t" d="M612 66 V58 H617 V66"/><path class="t" d="M622 66 V58 H627 V66"/><path class="t" d="M632 66 V58 H637 V66"/><path class="t" d="M642 66 V58 H647 V66"/><path class="t" d="M652 66 V58 H657 V66"/><path class="t" d="M662 66 V58 H667 V66"/><path class="t" d="M672 66 V58 H677 V66"/><path class="t" d="M682 66 V58 H687 V66"/><path class="t" d="M692 66 V58 H697 V66"/><path class="t" d="M702 66 V58 H707 V66"/><path class="t" d="M712 66 V58 H717 V66"/><path class="t" d="M722 66 V58 H727 V66"/><path class="t" d="M732 66 V58 H737 V66"/><path class="t" d="M612 128 V96 Q618 86 624 96 V128"/><path class="t" d="M633 128 V96 Q639 86 645 96 V128"/><path class="t" d="M654 128 V96 Q660 86 666 96 V128"/><path class="t" d="M675 128 V96 Q681 86 687 96 V128"/><path class="t" d="M696 128 V96 Q702 86 708 96 V128"/><path class="t" d="M717 128 V96 Q723 86 729 96 V128"/><path class="t" d="M600 140 H740"/><path class="t" d="M664 190 V160 Q670 152 676 160 V190"/></g><g class="bld" data-unit="13"><path d="M760 190 H960 M766 184 H954 M772 178 H948"/><path d="M776 92 H944 V104 H776 Z"/><path d="M772 92 L860 62 L948 92 Z"/><path class="t" d="M784 104 V178 M793 104 V178"/><path class="t" d="M806 104 V178 M816 104 V178"/><path class="t" d="M829 104 V178 M838 104 V178"/><path class="t" d="M852 104 V178 M860 104 V178"/><path class="t" d="M874 104 V178 M883 104 V178"/><path class="t" d="M896 104 V178 M906 104 V178"/><path class="t" d="M919 104 V178 M928 104 V178"/><path class="t" d="M942 104 V178 M950 104 V178"/></g><g class="bld" data-unit="14"><path d="M975 190 Q1010 150 1040 158 T1110 132"/><path d="M975 178 Q1010 138 1040 146 T1110 120"/><path class="t" d="M1040 146 V112 H1072 V140"/><path class="t" d="M1040 112 V104 H1046 V112 M1052 112 V104 H1060 V112 M1066 112 V104 H1072 V112"/><path class="t" d="M1050 140 V128 Q1056 120 1062 128 V140"/><path class="t" d="M980 174 V168 H986 V174"/><path class="t" d="M994 164 V158 H1000 V164"/><path class="t" d="M1008 154 V148 H1014 V154"/><path class="t" d="M1022 148 V142 H1028 V148"/><path class="t" d="M1036 144 V138 H1042 V144"/><path class="t" d="M1050 140 V134 H1056 V140"/><path class="t" d="M1064 132 V126 H1070 V132"/><path class="t" d="M1078 124 V118 H1084 V124"/><path class="t" d="M1092 118 V112 H1098 V118"/></g><g class="bld" data-unit="15"><path d="M1150 190 V120 H1250 V190"/><path d="M1168 120 Q1168 90 1200 74 Q1232 90 1232 120"/><path d="M1200 74 V58"/><circle cx="1200" cy="56" r="2.5"/><path class="t" d="M1186 190 V146 Q1200 128 1214 146 V190"/><path class="t" d="M1150 132 H1250"/><path d="M1123 190 V92 H1133 V190"/><path class="t" d="M1121 92 Q1128 80 1135 92 M1128 82 V76 M1121 120 H1135 M1121 150 H1135"/><path d="M1267 190 V92 H1277 V190"/><path class="t" d="M1265 92 Q1272 80 1279 92 M1272 82 V76 M1265 120 H1279 M1265 150 H1279"/><path class="t" d="M1150 120 Q1158 104 1166 120"/><path class="t" d="M1234 120 Q1242 104 1250 120"/></g></svg>
+  <svg class="bd-herob" viewBox="963 60 160 134" aria-hidden="true"><g class="bld now"><path d="M975 190 Q1010 150 1040 158 T1110 132"/><path d="M975 178 Q1010 138 1040 146 T1110 120"/><path class="t" d="M1040 146 V112 H1072 V140"/><path class="t" d="M1040 112 V104 H1046 V112 M1052 112 V104 H1060 V112 M1066 112 V104 H1072 V112"/><path class="t" d="M1050 140 V128 Q1056 120 1062 128 V140"/><path class="t" d="M980 174 V168 H986 V174"/><path class="t" d="M994 164 V158 H1000 V164"/><path class="t" d="M1008 154 V148 H1014 V154"/><path class="t" d="M1022 148 V142 H1028 V148"/><path class="t" d="M1036 144 V138 H1042 V144"/><path class="t" d="M1050 140 V134 H1056 V140"/><path class="t" d="M1064 132 V126 H1070 V132"/><path class="t" d="M1078 124 V118 H1084 V124"/><path class="t" d="M1092 118 V112 H1098 V118"/></g><path class="ground" d="M963 190 H1123"/></svg>
+  <div class="bd-brand"><img alt="" src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png"><div><b>Optima Academy Online</b><small>An Education Experience Company</small></div></div>
+  <h1 class="bd-title">Rate Problems, Part 2</h1>
+  <div class="bd-chips">
+    <span class="bd-chip lead">Lesson 5.14.03 · Unit 14 · Lesson 3</span>
+    <button type="button" class="bd-chip" id="bd-read">🔊 Read aloud</button>
+    <button type="button" class="bd-chip" data-pop="#bd-std" aria-expanded="false">Standards ▾</button>
+    <button type="button" class="bd-chip" id="bd-wins" aria-pressed="true">🏯 Builder's windows <b>ON</b></button>
+    <button type="button" class="bd-chip" id="bd-motion" aria-pressed="true">✨ Motion: <b>on</b></button>
+  </div>
+  <div class="bd-pop" id="bd-std"><b>MA.6.AR.3.5</b> (Grade 6 preview) Solve mathematical and real-world problems involving ratios, rates, and unit rates, including comparisons, mixtures, ratios of lengths, and conversions within the same measurement system. &#183; <b>MA.5.AR.1.1</b> Solve multi-step real-world problems involving any combination of the four operations with whole numbers. (Today: finding how many days, trips or minutes from a rate and a total; stretching out on a double rope line until the top rope reads the total; dividing the total by the unit rate, or grouping it into jumps of the rate.)<br><small>Dimensions Math 5B, Chapter 14, Lesson 3 &#183; Rate Problems, Part 2 &#183; MTR.2.1 &#183; MTR.5.1 &#183; TEKS 5.4.B.</small></div>
+</header>
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud" hidden>
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+
+
+
+
+
+<!-- the site board: the unit's title page -->
+<div class="bd-board" aria-label="Unit 14 title page: The Great Wall">
+ <div class="bd-stage">
+  <div class="bd-board-in">
+    <div class="bd-pg">
+      <figure class="bd-plate"><div class="ph" role="img" aria-label="An old photograph of a steep mountain ridge with a wall and notched battlements running along its top, climbing to the high point" style="background-image:url({{IMG:g5d-cma-thomson-greatwall.jpg}});background-size:cover;background-position:50% 30%"></div><figcaption>The Great Wall north of Beijing, photographed about 1871 by John Thomson (Cleveland Museum of Art)</figcaption></figure>
+    </div>
+    <div class="bd-pg r">
+      <div class="bd-band" aria-hidden="true"></div>
+      <div class="bd-chap">Unit 14 &#183; Master Builders</div>
+      <div class="bd-chap-t">The Great Wall</div>
+      <p class="bd-chap-s">North of Beijing, China &#183; from AD 1568</p>
+      <svg class="bd-blue" viewBox="0 0 360 150" role="img" aria-label="A blueprint sketch: two lined-up ropes, bricks on the top rope and days on the bottom rope, with knots for days 0 to 7, labeled bricks per day">
+        <g class="grid"><path d="M0 30H360M0 60H360M0 90H360M0 120H360M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150"/></g>
+        <path class="ink draw" pathLength="1" d="M30 52 H330 M30 104 H330" fill="none"/>
+        <path class="ink draw d2" pathLength="1" d="M40 44 V60 M80 44 V60 M120 44 V60 M160 44 V60 M200 44 V60 M240 44 V60 M280 44 V60 M320 44 V60 M40 96 V112 M80 96 V112 M120 96 V112 M160 96 V112 M200 96 V112 M240 96 V112 M280 96 V112 M320 96 V112" fill="none"/>
+        <g class="dim"><rect x="110" y="66" width="140" height="22" rx="3" fill="#fbf4e3"/><text x="180" y="82" text-anchor="middle">bricks per day</text></g>
+      </svg>
+      <div class="bd-today"><span class="seal"><b>Day 3</b></span><div><small>Today&#8217;s job with Qi Jiguang</small><b>The battlements &#183; Rate Problems, Part 2</b></div></div>
+      <div class="bd-band b" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-w-crest.jpg}}" alt=""></span><span class="cap">The battlements</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-w-ridge.jpg}}" alt=""></span><span class="cap">The steep climb</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-w-path.jpg}}" alt=""></span><span class="cap">The valley path</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-w-stones.jpg}}" alt=""></span><span class="cap">Rough stones</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div><div class="bd-leaf" aria-hidden="true"><span class="f"><span class="pl"><img src="{{IMG:leaf-w-tree.jpg}}" alt=""></span><span class="cap">The old tree</span><span class="ln"></span></span><span class="b"><span class="ln"></span></span></div>
+  <button type="button" class="bd-cover" aria-label="Open the book: Master Builders, Unit 14, The Great Wall">
+    <span class="front">
+      <svg class="frame" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="14" y="14" width="372" height="492" rx="6" fill="none" stroke="url(#bdg)" stroke-width="3"/>
+        <rect x="26" y="26" width="348" height="468" rx="4" fill="none" stroke="url(#bdg)" stroke-width="1.2"/>
+        <defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".45" stop-color="#c9952e"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs>
+        <g fill="url(#bdg)"><path id="bdcorner" d="M26 26h46l-6 6H32v34l-6 6z M40 40c14 0 22 8 22 22-8-4-14-10-22-22z M40 40c0 14 8 22 22 22-4-8-10-14-22-22z"/>
+          <use href="#bdcorner" transform="translate(400 0) scale(-1 1)"/><use href="#bdcorner" transform="translate(0 520) scale(1 -1)"/><use href="#bdcorner" transform="translate(400 520) scale(-1 -1)"/></g>
+      </svg>
+      <span class="kick">Master Builders</span>
+      <span class="medal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#bdg)" stroke-width="3"/><circle cx="60" cy="60" r="48" fill="none" stroke="url(#bdg)" stroke-width="1"/><path d="M24 86 L46 74 L70 72 L96 58" fill="none" stroke="url(#bdg)" stroke-width="4"/><path d="M24 74 L46 62 L70 60 L96 46" fill="none" stroke="url(#bdg)" stroke-width="3"/><path d="M62 60 V40 H80 V56 M62 40 V35 H66 V40 M70 40 V35 H74 V40 M78 40 V35 H80" fill="none" stroke="url(#bdg)" stroke-width="3"/></svg></span>
+      <span class="ttl">The Great<br>Wall</span>
+      <span class="sub">Unit 14 &#183; Beijing, China</span>
+      <span class="tap">Tap to open &#10022;</span>
+    </span>
+    <span class="back" aria-hidden="true"></span>
+  </button>
+ </div>
+  <div class="bd-guide ph" id="bd-guide" title="Qi Jiguang, general of the Great Wall"></div>
+</div>
+
+
+
+
+<div class="bd-intro">
+  <div class="bd-card bd-eq">
+    <span class="bd-k">Essential Question</span>
+    <h3>How can a rate tell you how many?</h3>
+    <div class="bd-rate" id="EQ" data-top="Kilograms" data-bot="Trips" data-a="23" data-b="1" data-max="8" data-goal="161" data-tu="kg" data-bu="trips" data-bu1="trip" data-static data-show="7" data-name="A double rope line: 23 kilograms line up with 1 trip; stretched out 7 times, 7 trips line up with the goal of 161 kilograms"></div>
+    <p style="margin:4px 0 0">When you know the rate and the total, the rate tells you <b>how many</b>. A mule carries 23 kg on each trip. To carry 161 kg, stretch out one trip at a time until the top rope reads 161: that takes 7 jumps, so <b>7 trips</b>. It is the same as asking how many 23s make 161: 161 &#247; 23 = 7.</p>
+  </div>
+  <div class="bd-card bd-obj">
+    <span class="bd-k">Today's Objectives</span>
+    <h3>You will&#8230;</h3>
+    <ul>
+      <li><b>Find</b> how many days, trips or minutes it takes when you know the rate and the total.</li>
+      <li><b>Divide</b> the total by the amount for 1, or <b>group</b> the total into jumps of the rate.</li>
+      <li><b>Explain</b> why you divide, and which number counts days and which counts meters.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="bd-tabs" role="tablist" aria-label="Lesson sections">
+  <button class="bd-tab" role="tab" data-tab="warmup" aria-selected="true">&#128269; Warm-Up <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="learn" aria-selected="false">&#128208; Lesson <span class="ck">&#10003;</span></button>
+  <button class="bd-tab" role="tab" data-tab="swyk" aria-selected="false">&#127775; Show What You Know <span class="ck">&#10003;</span></button>
+</div>
+
+<main>
+<div class="bd-panel tab-panel" data-panel="warmup">
+  <div class="video-placeholder-wrap" style="display:none">
+<!-- slot: g5math-14-03 -->
+  </div>
+  <section class="bd-sec" id="w1">
+    <h2><span class="n">WARM-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win1"></div>
+  </section>
+
+  <section class="bd-sec" id="j1">
+    <h2><span class="n">JOB 1</span> Think: the battlements <span class="bd-kind">&#128296; Do</span></h2>
+    <div class="bd-card bd-job">
+      <p class="bd-story">In <b>3 days</b> Wei&#8217;s crew built <b>117 meters</b> of battlements, the same length each day. This stretch of wall needs <b>273 meters</b>. How many days will it take?</p>
+      <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>The top rope counts meters of battlements and the bottom rope counts days, with a knot for every day. The wooden peg stands where 117 meters lines up with 3 days. The gold tag shows the goal: 273 meters. Drag the peg left to the 1-day knot first (the red arrows show what you divide by), let go, then drag it right. As it moves, the tag under the peg counts the meters. Let go where the top rope reads 273 meters: the knot under the peg is the number of days.</p></details>
+      <div class="bd-steps" data-id="s1">
+        <div class="bd-step" data-t="Drag the peg back to 1 day, then out until the top rope reads 273 m." data-need="#R1" data-keep>
+          <div class="bd-rate" id="R1" data-top="Meters" data-bot="Days" data-a="117" data-b="3" data-max="8" data-goal="273" data-via="1" data-tu="m" data-bu="days" data-bu1="day" data-name="A double rope line: 117 meters line up with 3 days, with knots up to 8 days; the goal is 273 meters" data-done1="3 days &#247; 3 = 1 day, so the meters are divided by 3 too. Now drag the peg right, one day at a time, until the top rope reads 273 m." data-done="The top rope reads 273 m at 7 days. Find the numbers below."></div>
+        </div>
+        <div class="bd-step" data-t="Find the meters for 1 day, then the days for 273 m.">
+          <button type="button" class="bd-tipbtn" data-who="felix" data-tip="First 117 &#247; 3. Then ask how many of those make 273."></button>
+          <p class="bd-eq">3 days &#8594; 117 m &#183; 1 day &#8594; 117 &#247; 3 = [[n:39~Divide the meters by the same 3 you divided the days by.]] m</p>
+          <p class="bd-eq">273 m &#8594; 273 &#247; 39 = [[n:7~How many jumps of 39 meters make 273 meters?]] days</p>
+        </div>
+      </div>
+      <div id="bd-predict-back" style="display:none;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:#fff7dc;border:2px solid #e8b923"></div>
+      <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=numberline&amp;st=1" target="_blank" rel="noopener" title="Open the Number Line with two lines: bricks on the top line, trips on the bottom line. 13 bricks line up with 1 trip. Jump along until the top line reads 52 bricks. How many trips is that?"><span aria-hidden="true">&#129518;</span> Try the <b>Number Line</b> <span aria-hidden="true">&#8599;</span></a></div>
+    </div>
+  </section>
+
+  <section class="bd-sec">
+    <details class="bd-mdet"><summary><span class="ic">&#127983;</span><span class="tx"><b>From the museum</b><small>The Great Wall near Nankou, photograph about 1900 &#183; optional</small></span><span class="op">Open</span></summary>
+      <div class="bd-gallery" id="museum"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bd-panel" data-panel="learn" hidden>
+  <nav class="bd-path" aria-label="Lesson stations"><button type="button" data-st="1">1 &#183; Learn it</button><button type="button" data-st="2">2 &#183; Fix the mix-ups</button><button type="button" data-st="3">3 &#183; On your own</button></nav>
+
+  <div class="bd-station" data-st="1">
+    <div class="bd-say2"><span class="f" data-face></span><p>Three stops today. First, learn to find how many trips or days a job takes, with a mule carrying lime. Next, fix two mistakes: Wei multiplied when he should have divided, and Lan mixed up days and meters. Then work out how long the jobs on my wall will take.</p></div>
+    <section class="bd-sec" id="learn">
+      <h2><span class="n">LEARN IT</span> How many jumps make the total?</h2>
+      <div class="bd-video"><video controls preload="metadata" playsinline poster="{{VID:g5math-14-03-learn-poster.jpg}}" src="{{VID:g5math-14-03-learn.mp4}}" aria-label="Video with captions: A mule carries 23 kilograms of lime on each trip. How many trips to carry 161 kilograms? Claire puts kilograms on the top rope and trips on the bottom rope. 1 trip lines up with 23 kilograms. She stretches out one trip at a time; each jump adds 23 kilograms on the top rope, and she stops when the top rope reads 161. The peg stops at 7 trips. That is grouping: how many 23s make 161? 161 divided by 23 is 7. You can also divide straight away: kilograms divided by kilograms per trip gives trips."></video></div>
+      <div class="bd-card bd-crewcard">
+        <h3>&#128101; Math Crew: four ways to find the trips for 161 kg at 23 kg a trip</h3>
+        <div class="bd-crew">
+          <div class="bd-mate" data-who="atlas">I stretch the peg out trip by trip until the top rope reads 161, then read the trips.</div>
+          <div class="bd-mate" data-who="felix">I divide: 161 &#247; 23 = 7, because kilograms &#247; kilograms per trip = trips.</div>
+          <div class="bd-mate" data-who="hazel">I draw a bar for 161 kg and cut it into pieces of 23 kg. I count 7 pieces.</div>
+          <div class="bd-mate" data-who="cora">I check: 7 trips &#215; 23 kg = 161 kg. It matches the total.</div>
+        </div>
+        <p class="q">&#9999;&#65039; Which Crew way is most like yours? Why?</p>
+        <textarea class="bd-w" id="crew-w" aria-label="Which Crew way is most like yours? Why?"></textarea>
+      </div>
+    </section>
+    <section class="bd-sec" id="j2">
+      <h2><span class="n">JOB 2</span> Your Turn: carts of brick <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-say2"><span class="f" data-face></span><p>Each cart carries 64 bricks up to the battlements. The masons need 384 bricks. Every trip adds another 64 bricks, so count how many jumps of 64 reach 384: that is the number of trips I must order.</p></div>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Bricks on the top rope, trips on the bottom rope. 64 bricks lines up with 1 trip, and the gold tag shows the goal: 384 bricks. Drag the peg right; the tag under it counts the bricks. Let go where it reads 384.</p></details>
+        <div class="bd-steps" data-id="s2">
+          <div class="bd-step" data-t="Drag the peg out until the top rope reads 384 bricks." data-need="#R2" data-keep>
+            <div class="bd-rate" id="R2" data-top="Bricks" data-bot="Trips" data-a="64" data-b="1" data-max="8" data-goal="384" data-tu="bricks" data-bu="trips" data-bu1="trip" data-name="A double rope line: 64 bricks line up with 1 trip, with knots up to 8 trips; the goal is 384 bricks" data-done="The top rope reads 384 bricks at 6 trips."></div>
+            <button type="button" class="bd-tipbtn" data-who="atlas" data-tip="Watch the tag under the peg as you drag. Stop when it says 384."></button>
+          </div>
+          <div class="bd-step" data-t="Find the trips.">
+            <p class="bd-eq">384 bricks &#8594; 384 &#247; 64 = [[n:6~How many 64s make 384?]] trips</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-rules">
+      <h3>&#128208; Qi Jiguang&#8217;s Rules for finding how many</h3>
+      <ul>
+        <li><b>Line up</b> the rate you know, and mark the goal: meters on the top rope, days on the bottom rope.</li>
+        <li>If the rate isn&#8217;t for 1, <b>reach 1 first</b>: 117 m in 3 days is 39 m in 1 day.</li>
+        <li>Then <b>count the jumps</b> that make the total, or <b>divide</b>: 273 &#247; 39 = 7 days.</li>
+        <li>Divide the total by the amount for <b>1</b>. Multiplying makes the answer far too big.</li>
+        <li>Check which number counts days and which counts meters before you divide.</li>
+      </ul>
+      <div class="bd-rate" id="RU" data-top="Meters" data-bot="Days" data-a="117" data-b="3" data-max="8" data-goal="273" data-via="1" data-tu="m" data-bu="days" data-bu1="day" data-static data-show="7" data-val1="39" data-name="The battlements: 117 meters line up with 3 days; divided by 3, 1 day lines up with 39 meters; stretched out 7 times, 7 days line up with the goal of 273 meters"></div>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="2">Next station: Fix the mix-ups &#8594;</button>
+  </div>
+  <div class="bd-station" data-st="2" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Wei multiplied 368 by 46 and got thousands of days, longer than my whole life, for a wall his crew builds 46 meters at a time. Lan read &#8220;2 days for every 68 meters&#8221; as 2 meters a day. Study the solved one first, then fix each.</p></div>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: divide, don&#8217;t multiply</h3>
+      <p class="bd-mini">Already solved. Read it, then fix the mix-ups.</p>
+      <p>The battlements: <b>39 meters each day</b>. How many days for 273 meters?</p>
+      <div class="bd-two">
+        <div><b>Right: 273 &#247; 39</b><p>How many 39s make 273? 273 &#247; 39 = <b>7 days</b>. Check: 7 &#215; 39 = 273.</p></div>
+        <div><b>Wrong: 273 &#215; 39</b><p>That makes 10,647, a number far bigger than the wall. Multiplying gives meters times meters, not days.</p></div>
+      </div>
+      <p style="margin:8px 0 0">The number of days must make sense: a crew that builds 39 meters a day finishes 273 meters in a week, not in years.</p>
+    </div>
+    <section class="bd-sec" id="j3">
+      <h2><span class="n">JOB 3</span> Divide the total <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">Wei&#8217;s crew builds <b>46 meters</b> of wall top <b>each day</b>. A stretch needs <b>368 meters</b>. Wei says: <span class="bd-wrong">368 &#215; 46 = 16,928 days.</span> Is he right? Let&#8217;s check.</p>
+        <details class="bd-look"><summary>&#128064; <b>What am I looking at?</b></summary><p>Each day adds 46 meters. To find the days, ask how many jumps of 46 meters make 368 meters. The rope below shows the jumps once you have fixed Wei&#8217;s mistake.</p></details>
+        <div class="bd-steps" data-id="s3">
+          <div class="bd-step" data-t="Multiply or divide?">
+            <p class="bd-eq">To find the days, <select class="bd-sel" data-a="divide 368 by 46" data-hint="Each day builds 46 meters. How many 46s fit in 368?" aria-label="To find the days, what do you do?"><option value="">?</option><option>multiply 368 by 46</option><option>divide 368 by 46</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Find the days, check, and fix Wei&#8217;s mistake.">
+            <p class="bd-eq">368 &#247; 46 = [[n:8~How many 46s make 368?]] days &#183; check: 8 &#215; 46 = [[n:368~Multiply back: it should give the total.]] m</p>
+            <div class="bd-rate" id="WE" data-top="Meters" data-bot="Days" data-a="46" data-b="1" data-max="9" data-goal="368" data-tu="m" data-bu="days" data-bu1="day" data-static data-show="8" data-name="46 meters line up with 1 day; stretched out 8 times, 8 days line up with the goal of 368 meters"></div>
+            <p class="bd-eq"><b>Wei&#8217;s mistake:</b> multiplying made a number far bigger than either one: 16,928 days is longer than Qi Jiguang&#8217;s whole life. 46 meters is what one day builds, so ask how many 46s fit in 368: 368 &#247; 46 = 8 days. Check: 8 &#215; 46 = 368.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=bar&amp;st=1" target="_blank" rel="noopener" title="Open the Bar Model: a bar shows 91 bricks, cut into equal pieces of 13 bricks, one piece for each trip. How many pieces, so how many trips?"><span aria-hidden="true">&#129518;</span> Try the <b>Bar Model</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <section class="bd-sec" id="j4">
+      <h2><span class="n">JOB 4</span> Days or meters? <span class="bd-kind">&#128296; Do</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">A crew needs <b>2 days for every 68 meters</b> of wall. How long for <b>272 meters</b>? Lan says: <span class="bd-wrong">That&#8217;s 2 meters a day, so 272 &#247; 2 = 136 days.</span> Is she right? Let&#8217;s check.</p>
+        <div class="bd-rate" id="LN" data-top="Meters" data-bot="Days" data-a="68" data-b="2" data-tu="m" data-bu="days" data-bu1="day" data-static data-knots="0,1,2" data-tlab="0,2,4" data-name="Lan&#8217;s rope: she put 2 meters on the top rope for 1 day, and 4 meters for 2 days" data-read="Lan&#8217;s rope: 2 meters for each day &#183; but the 2 counts days, not meters: 68 meters line up with 2 days."></div>
+        <p class="bd-mini" style="margin:0 0 8px">&#9650; Lan&#8217;s rope: she put the 2 on the meters rope.</p>
+        <div class="bd-steps" data-id="s4">
+          <div class="bd-step" data-t="What does the 2 count?">
+            <p class="bd-eq">In &#8220;2 days for every 68 meters&#8221;, the 2 counts <select class="bd-sel" data-a="days" data-hint="Read it again: 2 what for every 68 meters?" aria-label="What does the 2 count?"><option value="">?</option><option>meters</option><option>days</option></select>.</p>
+          </div>
+          <div class="bd-step" data-t="Stretch out to 272 m, and fix it." data-need="#R4" data-keep>
+            <div class="bd-rate" id="R4" data-top="Meters" data-bot="Days" data-a="68" data-b="2" data-max="10" data-goal="272" data-tu="m" data-bu="days" data-bu1="day" data-name="A double rope line: 68 meters line up with 2 days, with knots up to 10 days; the goal is 272 meters" data-done="The top rope reads 272 m at 8 days: 4 jumps of 2 days."></div>
+            <p class="bd-eq">272 &#247; 68 = [[n:4~How many groups of 68 meters make 272 meters?]] groups &#183; 4 &#215; 2 days = [[n:8~Each group of 68 meters takes 2 days.]] days</p>
+            <p class="bd-eq"><b>Lan&#8217;s mistake:</b> the 2 counts days, not meters: every 68 meters takes 2 days. 272 meters is 4 groups of 68 meters (272 &#247; 68 = 4), so it takes 4 groups of 2 days: 8 days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="3">Next station: On your own &#8594;</button>
+  </div>
+  <div class="bd-station" data-st="3" hidden>
+    <div class="bd-say2"><span class="f" data-face></span><p>Now the timings I need to run the work: how long the brick carriers take, how many days the wall walk needs, and how many buckets of mortar to mix. For each one, find the amount for 1, then ask how many of those make the total.</p></div>
+    <section class="bd-sec" id="j5">
+      <h2><span class="n">JOB 5</span> Two ways to the minutes <span class="bd-kind">&#9999;&#65039; Write</span></h2>
+      <div class="bd-card bd-job">
+        <p class="bd-story">The carriers pass <b>102 bricks</b> up the ladder every <b>3 minutes</b>. How long to pass <b>918 bricks</b>?</p>
+        <div class="bd-steps" data-id="s5">
+          <div class="bd-step" data-t="Way 1: the unit rate.">
+            <p class="bd-eq">1 minute &#8594; 102 &#247; 3 = [[n:34~Divide the bricks by 3 to reach 1 minute.]] bricks &#183; 918 &#247; 34 = [[n:27~How many 34s make 918?]] minutes</p>
+          </div>
+          <div class="bd-step" data-t="Way 2: group the total.">
+            <p class="bd-eq">918 &#247; 102 = [[n:9~How many groups of 102 bricks make 918?]] groups &#183; 9 &#215; 3 minutes = [[n:27~Each group of 102 bricks takes 3 minutes.]] minutes</p>
+          </div>
+          <div class="bd-step" data-t="Read it.">
+            <p class="bd-eq">In Way 2, 918 &#247; 102 = 9 counts <select class="bd-sel" data-a="9 groups of 3 minutes" data-hint="Each group of 102 bricks takes 3 minutes." aria-label="What does the 9 count?"><option value="">?</option><option>9 minutes</option><option>9 groups of 3 minutes</option></select>.</p>
+          </div>
+        </div>
+        <div class="olt-nudge"><a href="https://optimaondemand.github.io/optima-4th-math/manipulatives/tool.html?t=counters&amp;st=1" target="_blank" rel="noopener" title="Open the Counters: 7 trips carried 91 bricks, the same on each trip. Share 91 counters equally into 7 groups. How many bricks on each trip?"><span aria-hidden="true">&#129518;</span> Try the <b>Counters</b> <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+    </section>
+    <div class="bd-card bd-study">
+      <h3>&#128269; Study It: two roads, one answer</h3>
+      <p>Both ways gave 27 minutes. The unit rate asks how many 34s make 918. Grouping asks how many 102s make 918, then turns each group back into 3 minutes. Either way, you divide the total by a rate.</p>
+    </div>
+    <section class="bd-sec" id="j7">
+      <h2><span class="n">JOB 6</span> Wall walk and mortar <span class="bd-kind">&#9999;&#65039; Write</span></h2>
+      <div class="bd-card bd-job">
+        <div class="bd-steps" data-id="s7">
+          <div class="bd-step" data-t="Find each answer.">
+            <p class="bd-eq">The crew paves <b>4.2 meters</b> of wall walk <b>each day</b>. For <b>29.4 meters</b>: 29.4 &#247; 4.2 = [[n:7~How many 4.2s make 29.4?]] days</p>
+            <p class="bd-eq">Each bucket of mortar takes <b>0.9 kg</b> of lime. Lan has <b>6.3 kg</b>: 6.3 &#247; 0.9 = [[n:7~How many 0.9s make 6.3?]] buckets</p>
+          </div>
+          <div class="bd-step" data-t="Explain." data-keep>
+            <p class="q">&#9999;&#65039; Explain to Wei how you know to divide, not multiply, to find the days for the wall walk.</p>
+            <textarea class="bd-w" id="why03" aria-label="How do you know to divide?"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bd-card bd-onepic">
+      <h3>&#128444;&#65039; The whole lesson in one picture</h3>
+      <div class="bd-rate" id="OP" data-top="Meters" data-bot="Days" data-a="117" data-b="3" data-max="8" data-goal="273" data-via="1" data-tu="m" data-bu="days" data-bu1="day" data-static data-show="7" data-val1="39" data-name="117 meters in 3 days, divided by 3 on both ropes: 39 meters in 1 day; stretched out until the top rope reads 273 meters: 7 days"></div>
+      <p class="big">Line up the rate and mark the goal. Reach 1 if you need to, then count the jumps that make the total, or divide the total by the amount for 1.</p>
+      <p class="q">&#9999;&#65039; Put the big idea in your own words. Then write your own problem: a rate, a total, and the question &#8220;how many?&#8221;</p>
+      <textarea class="bd-w" id="onepic" aria-label="The big idea in your own words"></textarea>
+    </div>
+    <button type="button" class="bd-btn gold bd-nextst" data-go="swyk">Go to Show What You Know &#8594;</button>
+  </div>
+</div>
+<div class="bd-panel" data-panel="swyk" hidden>
+  <section class="bd-sec" id="j8">
+    <h2><span class="n">JOB 7</span> Show what you know</h2>
+    <div class="bd-card bd-job">
+      <p class="bd-mini">Remember: find the amount for 1, then divide the total by it, or count the jumps that make the total.</p>
+      <p class="bd-eq"><b>1.</b> A crew builds <b>44 meters</b> of wall <b>each day</b>. For <b>308 meters</b> it needs [[n:7~308 &#247; 44.]] days.</p>
+      <p class="bd-eq"><b>2.</b> Carriers bring up <b>98 baskets</b> of lime in <b>2 hours</b>. To bring up <b>294 baskets</b> takes [[n:6~294 &#247; 98 = 3 groups of 2 hours.]] hours.</p>
+      <p class="bd-eq"><b>3.</b> To find how many days a total takes, <select class="bd-sel" data-a="divide the total by the amount for 1 day" data-hint="Each day builds the same amount. How many of those make the total?" aria-label="How do you find how many days a total takes?"><option value="">?</option><option>multiply the total by the amount for 1 day</option><option>divide the total by the amount for 1 day</option></select>.</p>
+      <p class="q" style="margin-top:14px"><b>Prove it.</b> Wei says that a crew building 46 meters a day needs 368 &#215; 46 = 16,928 days for 368 meters. Is he right? Explain, and find the right number of days.</p>
+      <textarea class="bd-w" id="prove" aria-label="Prove it: does the wall take 16,928 days?"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="w3">
+    <h2><span class="n">WRAP-UP</span> The builder's window</h2>
+    <div class="bd-win" id="win3"></div>
+  </section>
+  <section class="bd-sec" id="bd-site">
+    <h2><span class="n">END OF DAY 3</span> The build site</h2>
+    <div class="bd-site"><div class="lab"><b>Day 3 of 4</b><span id="bd-day">Raise the wall and its battlements.</span></div><div class="svgbox"></div></div>
+    <p id="bd-site-msg" class="bd-fb" role="status"></p>
+    <button class="bd-btn ghost" id="bd-reveal" type="button" aria-pressed="false">Peek at the finished wall</button>
+    <div class="bd-reel" aria-label="The four days of Unit 14"></div>
+  </section>
+  <section class="bd-sec" id="journal">
+    <h2><span class="n">TURN IN</span> Your work</h2>
+    <div class="bd-card">
+      <ol class="bd-turnin"><li>Finish Jobs 1&#8211;7.</li><li>Press <b>Gather my work</b>, then <b>Copy</b>.</li><li>Open this lesson's assignment in Canvas, paste, and Submit.</li></ol>
+      <button type="button" class="bd-btn" id="gather">Gather my work</button> <button type="button" class="bd-btn ghost" id="copy">Copy</button> <button type="button" class="bd-btn ghost" id="print">Print or save as PDF</button>
+      <textarea class="bd-w" id="gathered" readonly aria-label="Your gathered work" style="margin-top:10px;min-height:140px"></textarea>
+    </div>
+  </section>
+  <section class="bd-sec" id="bd-next">
+    <h2><span class="n">COMING UP NEXT</span> Lesson 5.14.04 &#183; Word Problems</h2>
+    <div class="bd-card"><p style="margin:0">Day 4: the watchtower and the beacon. You will solve problems with more than one rate, like a fixed cart fee plus a cost for every load, and light the first smoke signal along the wall.</p></div>
+  </section>
+</div>
+</main>
+  <footer class="bd-foot"><details><summary>Picture credits and sources</summary>
+    <b>Pictures</b> (public domain / CC0):
+    <ul>
+      <li><i>Peking: Great Wall near Nankou</i> (<i>Chinese Muur vlakbij Nankou, Peking</i>), anonymous photographer, about 1895&#8211;1915, collotype &#183; Rijksmuseum, Amsterdam, RP-F-00-5343-14 (public domain)</li>
+      <li><i>View of the Great Wall, China</i>, John Thomson, about 1871, photograph &#183; The Cleveland Museum of Art, 1996.248, John L. Severance Fund (Open Access, CC0)</li>
+      <li>The guide pictures of Qi Jiguang are illustrations, not portraits.</li>
+      <li>Qi Jiguang (1528&#8211;1588) was a Ming general. From 1568 he commanded the defenses north of Beijing, where his officers, soldiers and builders repaired the Great Wall between Shanhai Pass and Juyong Pass, faced earth walls with brick, and built hollow watchtowers. Bao, Lan and Wei are made up, and the meters, days, trips and loads in this lesson are made up for practice. The build-site drawing is an illustration, not a measured drawing.</li>
+    </ul>
+    Aligned to Dimensions Math 5B, Chapter 14, Lesson 3.
+  </details></footer>
+</div>
+
+<script>
+window.BD_IMG = { face: '{{IMG:qijiguang-face.webp}}', full: '{{IMG:qijiguang-full.webp}}', walk: '{{IMG:qijiguang-block.webp}}' };
+window.BD_CFG = {
+  key: 'g5bd-5-14-03', unit: 14, day: 3,
+  jobs: ['s1', 's2', 's3', 's4', 's5', 's7', 'j8'],
+  site: { todo: 'Tap each ghost stretch of battlements to raise the wall', doneMsg: 'The wall stands to its full height, with battlements along the top. Tomorrow the crew finishes the watchtower.', doneLab: 'Day 3 done: the battlements are up.' },
+  predict: { on: 's1', onSteps: 's1', html: function (p) {
+    var map = { a: 'you said 7 days', b: 'you said 156 days', c: 'you said 819 days', ns: '' };
+    return (p && p !== 'ns' ? 'Before you used the ropes, ' + map[p] + '. ' : '') + '273 meters take <b>7 days</b>: 117 &#247; 3 = 39 meters in 1 day, and 273 &#247; 39 = 7. ' + (p === 'a' ? 'You had it.' : p === 'b' ? '156 is 273 &#8722; 117: that is the meters still to build after the first 3 days, not a number of days.' : p === 'c' ? '819 is 273 &#215; 3. Multiplying makes the number grow, but the days must be a small number: the crew builds 39 meters every day.' : 'Use the ropes to check.'); } }
+};
+window.BD_INIT = [function () {
+  var IMG = { nk: '{{IMG:g5d-rijks-nankou-wall.jpg}}', nkw: '{{IMG:g5d-rijks-nankou-wall-wide.jpg}}' };
+  var siteSvg = '<svg class="sitesvg" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"></svg>';
+  /* Wei's crew on the wall top setting battlements, and the tally board top left (the guide stands on the right): an illustration */
+  function crewSvg(q) {
+    var g = '<rect width="1000" height="440" fill="#dfe9ef"/><path d="M0 330 L1000 250 V440 H0Z" fill="#9db08a"/>';
+    g += '<path d="M0 330 L1000 250 L1000 290 L0 370Z" fill="#8f8d86" stroke="#5f5f58" stroke-width="2"/>';
+    for (var i = 0; i < 9; i++) { var x = 20 + i * 66, y = 330 - x * 0.08; g += '<rect x="' + x + '" y="' + (y - 26) + '" width="34" height="26" fill="#9a9a92" stroke="#5f5f58" stroke-width="2"/>'; }
+    [[640, 279], [740, 271]].forEach(function (c) { var x = c[0], y = c[1];
+      g += '<g transform="translate(' + x + ',' + y + ')"><circle cx="0" cy="-66" r="11" fill="#c69c72"/><path d="M-12 -54 h24 l6 34 h-36z" fill="#4a6b8a"/><path d="M-8 -20 v20 M8 -20 v20" stroke="#3a3a3a" stroke-width="6"/><path d="M12 -48 l22 10" stroke="#c69c72" stroke-width="6"/><rect x="30" y="-42" width="22" height="12" fill="#9a9a92" stroke="#5f5f58" stroke-width="1.5"/></g>'; });
+    g += '<rect x="40" y="40" width="380" height="140" rx="10" fill="#fffaf0" stroke="#7a4b1b" stroke-width="4"/>';
+    g += '<text x="230" y="94" text-anchor="middle" font-size="26" font-weight="900" fill="#14213D">3 days &#8594; 117 m</text>';
+    g += '<text x="230" y="146" text-anchor="middle" font-size="26" font-weight="900" fill="' + (q ? '#b03a2e' : '#1e7a4c') + '">' + (q ? '? days' : '7 days') + ' &#8594; 273 m</text>';
+    return '<svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g font-family="Nunito,Arial,sans-serif">' + g + '</g></svg>';
+  }
+  BD.Win(document.getElementById('win1'), {
+    id: 'w1', title: 'North of Beijing, Day 3', tag: 'Window 1 of 2',
+    teaser: 'Step into the window. The battlements go up.',
+    scenes: [
+      { id: 'nk', img: IMG.nkw, ar: 1120 / 493, cap: 'The Great Wall near Nankou, photograph about 1900 &#183; Rijksmuseum (public domain)' },
+      { id: 'crew', img: '', ar: 1000 / 440, svg: crewSvg(true), cap: 'Wei&#8217;s crew and the tally board (illustration)' },
+      { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The brick facing on the ridge (illustration)' }
+    ],
+    lines: [
+      { scene: 'nk', cam: [0, 0, 1], say: 'Day 3 on the ridge. The brick facing is on. Now Wei&#8217;s crew builds the battlements: the notched top edge that soldiers shelter behind.',
+        hot: [{ x: 0.45, y: 0.67, label: 'The battlements', close: { img: IMG.nk, fit: '230%', pos: '40% 85%', title: 'The notched top edge', text: 'Soldiers stood behind the high parts and looked out through the gaps. Every notch was built brick by brick.', credit: 'The Great Wall near Nankou, about 1900 (Rijksmuseum, public domain)' } }] },
+      { scene: 'crew', cam: [0, 0, 1], say: 'In 3 days, Wei&#8217;s crew built 117 meters of battlements, the same length each day.' },
+      { scene: 'crew', cam: [0, 0, 1], say: 'This stretch of wall needs 273 meters of battlements. I must tell the garrison how many days until the wall top is safe.' },
+      { scene: 'crew', cam: [0, 0, 1], say: 'So how many days will 273 meters take?',
+        choice: { prompt: 'Days for 273 meters:', opts: [{ id: 'a', text: '7' }, { id: 'b', text: '156' }, { id: 'c', text: '819' }, { id: 'ns', text: 'I&#8217;m not sure yet' }] } },
+      { scene: 'site', cam: [0, 0, 1], say: 'On the rope line, meters go on the top rope and days on the bottom rope. 117 meters lines up with 3 days. First go back to 1 day: divide both ropes by 3. Then stretch out a day at a time until the top rope reads 273 meters. The knot you stop on is the number of days.' },
+      { scene: 'crew', cam: [0, 0, 1], say: 'Drag the peg back to 1 day, then out until the top rope reads 273 meters. Begin.',
+        task: { text: 'Drag the peg back to 1 day, then out until the top rope reads 273 meters, and find the days.' } }
+    ]
+  });
+  BD.Win(document.getElementById('win3'), {
+    id: 'w3', title: 'North of Beijing, Day 3', tag: 'Window 2 of 2',
+    teaser: 'Step into the window. The wall at full height.',
+    scenes: [
+      { id: 'crew2', img: '', ar: 1000 / 440, svg: crewSvg(false), cap: 'Wei&#8217;s crew and the tally board (illustration)' },
+      { id: 'nk', img: IMG.nkw, ar: 1120 / 493, cap: 'The Great Wall near Nankou, photograph about 1900 &#183; Rijksmuseum (public domain)' },
+      { id: 'site', img: '', ar: 1000 / 440, svg: siteSvg, cap: 'The wall and its battlements on the ridge (illustration)' } ],
+    lines: [
+      { scene: 'crew2', cam: [0, 0, 1], say: '117 meters in 3 days is 39 meters each day. 273 &#247; 39 = 7, so the battlements take 7 days. When you know the total, divide it by the amount for 1 day to find the number of days.' },
+      { scene: 'nk', cam: [0, 0, 1], say: 'Along this part of the wall my builders topped the brick with battlements and hollow watchtowers, where a squad of soldiers could live and keep watch.' },
+      { scene: 'site', cam: [0, 0, 1], say: 'The battlements are going up. Go to the build site.',
+        task: { text: 'Raise the wall and its battlements to finish Day 3.', go: '#bd-site', label: 'Go to the build site' } }
+    ]
+  });
+  var s = document.querySelector('#win1 .sitesvg'); BD.drawSite(s, 2, { id: 'win', static: true, drawCords: true });
+  s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  var s3 = document.querySelector('#win3 .sitesvg'); BD.drawSite(s3, 3, { id: 'win3s', static: true, drawCords: true });
+  s3.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  BD.Museum(document.getElementById('museum'), {
+    id: 'mus143', img: IMG.nk, alt: 'An old brown-toned photograph of the Great Wall climbing a steep, rocky mountainside. In front, the wall curves up from the bottom of the picture with notched battlements on its edge and a paved walkway along its top. It climbs to a square watchtower on the high point. Far off on the left, another stretch of wall with a small tower runs along a lower ridge.',
+    title: 'Battlements near Nankou', meta: 'Anonymous photographer, about 1900 &#183; Rijksmuseum (public domain)',
+    intro: 'Look closely at how the wall was finished at the top. Move the magnifier over the photograph. Can you find all four?',
+    finds: [
+      { x: 0.40, y: 0.88, name: 'A gap in the battlements', say: 'The low gaps let soldiers look and shoot out, while the high parts beside them gave cover.' },
+      { x: 0.92, y: 0.21, name: 'The steps', say: 'Where the wall climbs steeply, its top turns into a stairway for the soldiers.' },
+      { x: 0.78, y: 0.08, name: 'The tower&#8217;s battlements', say: 'The watchtower has its own notched top edge, high above the wall.' },
+      { x: 0.74, y: 0.40, name: 'The inner wall', say: 'A lower wall runs along the inside edge of the wall walk, so no one falls off on the inner side.' }],
+    done: 'You found them all! The battlements near Nankou, more than a century ago.'
+  });
+  BD.helper([
+    { sel: '.bd-head', say: 'Welcome back, builder. Day 3 on the Great Wall: the battlements. Start with the window.', ask: [{ q: 'What is today&#8217;s job?', a: 'Use a rate and a total to find how many: divide the total by the amount for 1, or count the jumps that make the total.' }] },
+    { sel: '#w1', say: 'Step into the window. Tap the glowing ring.', ask: [{ q: 'What are battlements?', a: 'The notched top edge of the wall. Soldiers stood behind the high parts and looked out through the gaps.' }] },
+    { sel: '#j1', say: 'Drag the peg left to 1 day, let go, then right until the top rope reads 273 m.', ask: [{ q: 'How do I know where to stop?', a: 'Watch the tag under the peg. It counts the meters. Stop when it says 273.' }] },
+    { sel: '#museum', say: 'Move the magnifier slowly. Find a gap in the battlements first.', ask: [] },
+    { sel: '#learn', say: 'Watch Claire count the trips for 161 kg.', ask: [{ q: 'Why divide?', a: 'Each trip carries 23 kg. Dividing 161 by 23 counts how many 23s make 161.' }] },
+    { sel: '#j2', say: 'Drag the peg right until the top rope reads 384.', ask: [{ q: 'What does the knot tell me?', a: 'The number of trips it takes to carry 384 bricks.' }] },
+    { sel: '#j3', say: 'Multiply or divide? Think about how big the answer should be.', ask: [{ q: 'What went wrong?', a: 'Wei multiplied. The days must be a small number: divide 368 by 46.' }] },
+    { sel: '#j4', say: 'Read Lan&#8217;s rate again: what does the 2 count?', ask: [{ q: 'Why not 136 days?', a: 'The 2 counts days. Every 68 meters takes 2 days, so count groups of 68 meters.' }] },
+    { sel: '#j5', say: 'Try both ways. Do they agree?', ask: [] },
+    { sel: '#j7', say: 'Divide the total by the amount for 1.', ask: [] },
+    { sel: '#j8', say: 'You have done all of this today. Take your time.', ask: [] },
+    { sel: '#w3', say: 'Step into the window. The wall at full height.', ask: [] },
+    { sel: '#bd-site', say: 'Raise the battlements to finish Day 3.', ask: [{ q: 'What happens next?', a: 'Lesson 5.14.04: the watchtower and the beacon.' }] }
+  ]);
+}];
+</script>
+
+
+
+
+
+{{JS}}
+<script>
+/* Read aloud chip opens the Optima read-aloud player and starts it */
+(function(){var c=document.getElementById('bd-read'),box=document.getElementById('optima-read-aloud');if(!c||!box)return;
+c.addEventListener('click',function(){if(box.hidden){box.hidden=false;var p=document.getElementById('ora-play');if(p&&!p.disabled)p.click();}else{var s=document.getElementById('ora-stop');if(s&&!s.disabled)s.click();box.hidden=true;}c.setAttribute('aria-pressed',String(!box.hidden));});})();
+</script>
+<!-- Video Manifest Loader (welcome video slot g5math-14-03) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  fetch('https://raw.githubusercontent.com/bbirchum1/optima-5th-math/main/video-manifest.json?v=' + Date.now())
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var manifest = data.videos || data;
+      document.querySelectorAll('.video-placeholder-wrap').forEach(function(wrap) {
+        var m = wrap.innerHTML.match(/<!--\s*slot:\s*([\w-]+)\s*-->/);
+        if (!m) return;
+        var entry = manifest[m[1]];
+        if (!entry || entry.status !== 'ready' || !entry.embed) return;
+        var temp = document.createElement('div');
+        temp.innerHTML = entry.embed;
+        var iframe = temp.querySelector('iframe');
+        if (!iframe) return;
+        iframe.removeAttribute('width');
+        iframe.removeAttribute('height');
+        iframe.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:none;';
+        wrap.innerHTML = '';
+        wrap.style.cssText = 'display:block;border:none;background:#000;border-radius:14px;overflow:hidden;margin:0 0 18px;';
+        wrap.appendChild(iframe);
+      });
+    })
+    .catch(function(err) { console.warn('Video manifest load failed:', err); });
+});
+</script>
+<!-- OAO math tools for this lesson (manipulatives library) -->
+<script src="https://optimaondemand.github.io/optima-4th-math/manipulatives/lesson-tools.js" defer></script>
+
+</body>
+</html>

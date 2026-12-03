@@ -3421,6 +3421,8 @@ window.OAOFrame = window.OAOFrame || (function () {
          · direct route (data-to a multiple of b): drag the peg right; the arrow reads "× n" on both ropes.
          · unit-rate route (data-via="1"): drag the peg back to 1 (÷ b), let go, then drag it out to data-to (× to).
            The ÷ arrows stay under the × arrows; data-done1 = the message at 1; static data-val1 = the top tag at 1.
+       5.14.03, read the other way: data-goal="g" (a total on the top rope) replaces data-to (the knot is g × b ÷ a). A gold goal
+         tag names the total; while the peg moves out, the top tag under it counts the running amount; let go where it reads g.
        State ST['rt-'+id] = { at, done [, leg] }. ── */
   function Rate(host) {
     var id = host.id, key = 'rt-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? {} : (ST[key] || {});
@@ -3432,6 +3434,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     var KN = host.getAttribute('data-knots'), TL = host.getAttribute('data-tlab');
     KN = KN ? KN.split(',').map(Number) : null; TL = TL ? TL.split(',') : null;
     var MXA = +(host.getAttribute('data-max') || 0), STR = MXA > B, MX = Math.max(B, MXA), VIA = STR && host.getAttribute('data-via') === '1';
+    var GL = host.getAttribute('data-goal'); GL = GL ? +GL : null; if (GL) TO = Math.round(GL * B / A);   // read the other way (5.14.03)
+    function amt(k) { var v = A * k / B; return Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : +v.toFixed(2); }
     if (TO > MX) TO = MX;
     if (STAT) { st = { at: +(host.getAttribute('data-show') || B), done: 1, leg: 1 }; }
     if (!VIA) delete st.leg;
@@ -3443,7 +3447,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     var W = CMP ? 420 : 680, X0 = CMP ? 34 : 70, X1 = W - (CMP ? 40 : 70), YT = (CMP ? 92 : 84) + EX, YB = YT + 74, H = YB + (CMP ? 92 : 84) + (STR ? EX + 8 : 0);
     function kx(k) { return X0 + (X1 - X0) * k / MX; }
     function un(n, u, u1) { return n + ' ' + (n === 1 ? u1 : u); }
-    var how = STR ? (VIA ? 'Drag the wooden peg left along the ropes to the knot for 1 ' + BU1 + ', let go, then drag it right to the knot for ' + un(TO, BU, BU1) + '.'
+    var how = GL ? (VIA ? 'Drag the wooden peg left along the ropes to the knot for 1 ' + BU1 + ', let go, then drag it right until the top rope reads ' + GL + ' ' + TU + '.'
+                       : 'Drag the wooden peg right along the ropes until the top rope reads ' + GL + ' ' + TU + '.')
+            : STR ? (VIA ? 'Drag the wooden peg left along the ropes to the knot for 1 ' + BU1 + ', let go, then drag it right to the knot for ' + un(TO, BU, BU1) + '.'
                          : 'Drag the wooden peg ' + (TO > B ? 'right' : 'left') + ' along the ropes to the knot for ' + un(TO, BU, BU1) + '.')
                   : 'Drag the wooden peg left along the ropes to the knot for ' + un(TO, BU, BU1) + '.';
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-rtsvg', role: STAT ? 'img' : 'application',
@@ -3477,6 +3483,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       NS('text', { x: 6, y: YT - (CMP ? 52 : 46) - EX, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: TOPN }, gR);
       NS('text', { x: 6, y: YB + (CMP ? 64 : 58) + EX, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: BOTN }, gR);
       rope(YT); rope(YB);
+      if (GL && !KN) tag(X1, YT - (CMP ? 52 : 46) - EX - 4, 'Goal: ' + GL + ' ' + TU, 'q');
       var ks = KN || Array.apply(null, Array(MX + 1)).map(function (_, i) { return i; });
       ks.forEach(function (k, i) { var x = kx(k);
         NS('path', { d: 'M' + x + ' ' + (YT - 9) + ' V' + (YT + 9) + ' M' + x + ' ' + (YB - 9) + ' V' + (YB + 9), stroke: '#5a3a12', 'stroke-width': 3, 'stroke-linecap': 'round' }, gR);
@@ -3497,7 +3504,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       }
       var lv = VIA && st.leg ? 1 : 0, px = hold !== null ? hold : kx(st.at), k = near(px);
       if (hold !== null) arrows(org(), k, lv);
-      if (st.done) { arrows(org(), st.at, lv); tag(kx(st.at), YT - 30, (host.getAttribute('data-val') || '?') + ' ' + TU); tag(kx(st.at), YB + 52, un(st.at, BU, BU1)); }
+      if (hold !== null && GL && k > org() && k !== B) tag(kx(k), YT - 30, amt(k) + ' ' + TU, 'q');   // the running amount on the top rope
+      if (st.done) { arrows(org(), st.at, lv); tag(kx(st.at), YT - 30, (host.getAttribute('data-val') || (GL ? GL : '?')) + ' ' + TU); tag(kx(st.at), YB + 52, un(st.at, BU, BU1)); }
       var pg = NS('g', { class: 'rtpeg' + (STAT || st.done ? '' : ' cue'), tabindex: STAT || st.done ? -1 : 0, role: STAT ? 'presentation' : 'slider',
         'aria-label': 'The wooden peg, at ' + un(k, BU, BU1) + '.', 'aria-valuemin': 0, 'aria-valuemax': MX, 'aria-valuenow': k }, gP);
       NS('rect', { x: px - 22, y: YT - 22, width: 44, height: YB - YT + 44, fill: 'transparent' }, pg);
@@ -3508,14 +3516,14 @@ window.OAOFrame = window.OAOFrame || (function () {
     }
     function read() {
       if (KN) { rd.innerHTML = host.getAttribute('data-read') || ''; return; }
-      var V = host.getAttribute('data-val'), pair = A + ' ' + TU + ' ↔ ' + un(B, BU, BU1);
+      var V = host.getAttribute('data-val') || (GL ? String(GL) : null), pair = A + ' ' + TU + ' ↔ ' + un(B, BU, BU1);
       if (VIA && st.leg) {
         var one = ' &#183; &#247; ' + B + ' on both ropes &#183; 1 ' + BU1 + ' ↔ <b>' + v1() + ' ' + TU + '</b>' + (host.getAttribute('data-val1') ? '' : ' (' + A + ' &#247; ' + B + ')');
-        rd.innerHTML = pair + one + (st.done ? ' &#183; &#215; ' + TO + ' on both ropes &#183; ' + un(TO, BU, BU1) + ' ↔ <b>' + (V || '?') + ' ' + TU + '</b>' : ' &#183; now stretch out to ' + un(TO, BU, BU1) + '.');
+        rd.innerHTML = pair + one + (st.done ? ' &#183; &#215; ' + TO + ' on both ropes &#183; ' + un(TO, BU, BU1) + ' ↔ <b>' + (V || '?') + ' ' + TU + '</b>' : (GL ? ' &#183; now stretch out until the top rope reads ' + GL + ' ' + TU + '.' : ' &#183; now stretch out to ' + un(TO, BU, BU1) + '.'));
       }
       else if (st.done && st.at > B) rd.innerHTML = pair + ' &#183; &#215; ' + (st.at / B) + ' on both ropes &#183; ' + un(st.at, BU, BU1) + ' ↔ <b>' + (V || '?') + ' ' + TU + '</b>' + (V ? '' : ' (' + A + ' &#215; ' + (st.at / B) + ')');
       else if (st.done) rd.innerHTML = A + ' ' + TU + ' ↔ ' + un(B, BU, BU1) + ' &#183; &#247; ' + (B / st.at) + ' on both ropes &#183; ' + un(st.at, BU, BU1) + ' ↔ <b>' + (V || '?') + ' ' + TU + '</b>' + (V ? '' : ' (' + A + ' &#247; ' + (B / st.at) + ')');
-      else rd.innerHTML = '<b>' + A + ' ' + TU + '</b> lines up with <b>' + un(B, BU, BU1) + '</b>.';
+      else rd.innerHTML = '<b>' + A + ' ' + TU + '</b> lines up with <b>' + un(B, BU, BU1) + '</b>.' + (GL ? ' Goal: <b>' + GL + ' ' + TU + '</b> on the top rope.' : '');
     }
     function times(o, k) {                                                    // what a wrong knot would have given
       if (k <= 0 || k === o) return '';
@@ -3528,15 +3536,17 @@ window.OAOFrame = window.OAOFrame || (function () {
       hold = null;
       var o = org(), g = goal();
       if (k === g && VIA && !st.leg) { st.leg = 1; st.at = 1; ST[key] = st; save(); host.classList.add('g-rate1'); draw();
-        say('ok', host.getAttribute('data-done1') || ('The peg is on 1 ' + BU1 + ': you divided by ' + B + ' on both ropes. Now drag the peg right, out to the knot for ' + un(TO, BU, BU1) + '.'));
+        say('ok', host.getAttribute('data-done1') || ('The peg is on 1 ' + BU1 + ': you divided by ' + B + ' on both ropes. Now drag the peg right, ' + (GL ? 'until the top rope reads ' + GL + ' ' + TU : 'out to the knot for ' + un(TO, BU, BU1)) + '.'));
         document.dispatchEvent(new CustomEvent('bd-check')); return false; }
       if (k === g) { st.at = k; st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-rate'); draw();
         var n = k > o ? k / o : o / k, verb = k > o ? 'multiplied' : 'divided', v2 = k > o ? 'multiply' : 'divide';
-        say('ok', (host.getAttribute('data-done') || ('The peg is on ' + un(k, BU, BU1) + '. You ' + verb + ' ' + un(o, BU, BU1) + ' by ' + n + ', so ' + v2 + ' the ' + (VIA && st.leg ? TU + ' for 1 ' + BU1 : A + ' ' + TU) + ' by ' + n + ' too: that is the number of ' + TU + ' for ' + un(k, BU, BU1) + '.')));
+        say('ok', (host.getAttribute('data-done') || (GL ? 'The peg is on ' + un(k, BU, BU1) + ': the top rope reads ' + GL + ' ' + TU + '. So ' + GL + ' ' + TU + ' take ' + un(k, BU, BU1) + '.' : 'The peg is on ' + un(k, BU, BU1) + '. You ' + verb + ' ' + un(o, BU, BU1) + ' by ' + n + ', so ' + v2 + ' the ' + (VIA && st.leg ? TU + ' for 1 ' + BU1 : A + ' ' + TU) + ' by ' + n + ' too: that is the number of ' + TU + ' for ' + un(k, BU, BU1) + '.')));
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
       st.at = o; draw();
       var dir = g < o ? 'left' : 'right';
-      if (k === o) say('', 'The peg is back at ' + un(o, BU, BU1) + '. Drag it ' + dir + ' along the ropes to the knot for ' + un(g, BU, BU1) + '.');
+      if (k === o) say('', 'The peg is back at ' + un(o, BU, BU1) + '. Drag it ' + dir + ' along the ropes ' + (GL && g === TO ? 'until the top rope reads ' + GL + ' ' + TU : 'to the knot for ' + un(g, BU, BU1)) + '.');
+      else if (GL && !(VIA && !st.leg)) say('bad', 'That knot is ' + un(k, BU, BU1) + ': the top rope reads ' + amt(k) + ' ' + TU + ', not ' + GL + ' ' + TU + '. ' + (amt(k) < GL ? 'Stretch further out.' : 'That is past the goal: come back.') + ' Slide the peg until the top rope reads ' + GL + ' ' + TU + '.');
+      else if (GL) say('bad', 'That knot is ' + un(k, BU, BU1) + ', not 1 ' + BU1 + '. ' + times(o, k) + 'Find the amount for 1 ' + BU1 + ' first: slide the peg left to the knot for 1 ' + BU1 + '.');
       else if (!STR) say('bad', 'That knot is ' + un(k, BU, BU1) + ', not ' + TO + '. ' + (k > 0 && B % k === 0 ? 'Dividing by ' + (B / k) + ' gives the ' + TU + ' for ' + un(k, BU, BU1) + '. ' : '') + 'Slide the peg to the knot for ' + un(TO, BU, BU1) + '.');
       else if (VIA && !st.leg) say('bad', 'That knot is ' + un(k, BU, BU1) + ', not 1 ' + BU1 + '. ' + times(o, k) + (TO % B ? un(B, BU, BU1) + (B === 1 ? ' doesn’t' : ' don’t') + ' stretch to ' + un(TO, BU, BU1) + ' in equal jumps of ' + B + ', so go back to 1 ' + BU1 + ' first. ' : '') + 'Slide the peg left to the knot for 1 ' + BU1 + '.');
       else say('bad', 'That knot is ' + un(k, BU, BU1) + ', not ' + TO + '. ' + times(o, k) + 'Slide the peg ' + dir + ' to the knot for ' + un(TO, BU, BU1) + '.');
@@ -3562,7 +3572,8 @@ window.OAOFrame = window.OAOFrame || (function () {
     draw();
     if (STAT) return;
     if (st.done) { host.classList.add('done', 'g-rate'); say('ok', host.getAttribute('data-done') || 'The peg is on ' + un(st.at, BU, BU1) + '.'); }
-    else if (VIA && st.leg) { host.classList.add('g-rate1'); say('ok', host.getAttribute('data-done1') || 'The peg is on 1 ' + BU1 + '. Now drag it right, out to the knot for ' + un(TO, BU, BU1) + '.'); }
+    else if (VIA && st.leg) { host.classList.add('g-rate1'); say('ok', host.getAttribute('data-done1') || 'The peg is on 1 ' + BU1 + '. Now drag it right, ' + (GL ? 'until the top rope reads ' + GL + ' ' + TU : 'out to the knot for ' + un(TO, BU, BU1)) + '.'); }
+    else if (GL) say('', how + ' Each knot you pass adds the same amount on the top rope.');
     else if (STR) say('', how + (VIA ? ' Watch the arrows: what do you divide by, and what do you multiply by?' : ' Watch the arrow: what do you multiply by?'));
     else say('', 'Drag the wooden peg left along the ropes to the knot for ' + un(TO, BU, BU1) + '. Watch the arrow: what do you divide by?');
   }

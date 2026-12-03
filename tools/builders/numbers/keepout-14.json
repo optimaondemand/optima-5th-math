@@ -1,0 +1,737 @@
+{
+"0": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-03-independen"
+],
+"0.08": [
+"hand"
+],
+"0.167": [
+"math-lesson-5-14-01-independen"
+],
+"0.19": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"0.2": [
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen"
+],
+"0.25": [
+"hand",
+"math-lesson-5-14-01-independen"
+],
+"0.3": [
+"TG",
+"hand"
+],
+"0.45": [
+"hand",
+"math-lesson-5-14-01-independen"
+],
+"0.5": [
+"CC-5-14-concept-check.pdf",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen"
+],
+"0.75": [
+"CC-5-14-concept-check.pdf",
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"0.8": [
+"CC-5-14-concept-check.pdf",
+"hand"
+],
+"0.82": [
+"TG",
+"hand"
+],
+"1": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"1.25": [
+"TG",
+"hand"
+],
+"1.2666": [
+"TG"
+],
+"1.3": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"1.5": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-04-independen"
+],
+"1.88": [
+"hand"
+],
+"2": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"2.5": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-lesson-5-14-01-independen"
+],
+"2.75": [
+"hand"
+],
+"2.95": [
+"TG",
+"hand"
+],
+"3": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"3.2": [
+"CC-5-14-concept-check.pdf",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"3.28": [
+"TG",
+"hand"
+],
+"3.6": [
+"hand",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-03-independen"
+],
+"4": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"4.5": [
+"CC-5-14-concept-check.pdf",
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"4.56": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"4.8": [
+"CC-5-14-concept-check.pdf",
+"hand"
+],
+"5": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"5.1": [
+"TG"
+],
+"5.14": [
+"CC-5-14-concept-check.pdf",
+"base",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"5.15": [
+"base"
+],
+"5.2": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"5.4": [
+"base"
+],
+"6": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-04-independen"
+],
+"6.23": [
+"TG",
+"hand"
+],
+"6.4": [
+"TG",
+"hand"
+],
+"6.5": [
+"TG",
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"7": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-03-independen"
+],
+"7.5": [
+"CC-5-14-concept-check.pdf",
+"hand"
+],
+"8": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-03-independen"
+],
+"9": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-04-independen"
+],
+"9.5": [
+"CC-5-14-concept-check.pdf",
+"hand"
+],
+"10": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"12": [
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-03-independen"
+],
+"12.5": [
+"hand"
+],
+"13.5": [
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"14": [
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"14.01": [
+"hand"
+],
+"14.02": [
+"hand"
+],
+"14.03": [
+"hand"
+],
+"14.04": [
+"hand"
+],
+"15": [
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-02-independen"
+],
+"16": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"17.4": [
+"TG",
+"hand"
+],
+"18": [
+"CC-5-14-concept-check.pdf",
+"base",
+"hand",
+"math-lesson-5-14-01-independen"
+],
+"18.75": [
+"hand"
+],
+"19": [
+"TG",
+"hand"
+],
+"19.5": [
+"TG",
+"hand"
+],
+"20": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"22.4": [
+"TG",
+"hand"
+],
+"22.5": [
+"hand"
+],
+"24": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-03-independen"
+],
+"25": [
+"TG",
+"base",
+"hand",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"26": [
+"hand"
+],
+"30": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"31.25": [
+"hand"
+],
+"32": [
+"TG",
+"hand"
+],
+"34": [
+"TG"
+],
+"35": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"39": [
+"TG"
+],
+"40": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"41": [
+"TG",
+"hand"
+],
+"44": [
+"TG"
+],
+"45": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"48": [
+"CC-5-14-concept-check.pdf",
+"base",
+"hand"
+],
+"50": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"55": [
+"TG"
+],
+"58": [
+"TG",
+"hand"
+],
+"60": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen"
+],
+"62.5": [
+"hand"
+],
+"63": [
+"hand",
+"math-lesson-5-14-02-independen"
+],
+"65": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"69": [
+"TG"
+],
+"70": [
+"CC-5-14-concept-check.pdf",
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"72": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand"
+],
+"74": [
+"TG"
+],
+"75": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"76": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand"
+],
+"78": [
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"80": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen"
+],
+"83": [
+"hand"
+],
+"90": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"base",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"98": [
+"TG"
+],
+"100": [
+"base",
+"hand",
+"math-lesson-5-14-02-independen"
+],
+"120": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-04-independen"
+],
+"125": [
+"TG",
+"hand"
+],
+"130": [
+"CC-5-14-concept-check.pdf"
+],
+"135": [
+"base"
+],
+"140": [
+"math-5-14-SA-summative-assessm"
+],
+"150": [
+"TG",
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"155": [
+"TG"
+],
+"158": [
+"TG"
+],
+"161": [
+"TG"
+],
+"164": [
+"TG"
+],
+"167": [
+"TG"
+],
+"174": [
+"TG"
+],
+"180": [
+"base",
+"hand",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen"
+],
+"187": [
+"TG"
+],
+"188": [
+"TG"
+],
+"190": [
+"TG"
+],
+"196": [
+"TG"
+],
+"200": [
+"TG",
+"base",
+"hand"
+],
+"205": [
+"TG",
+"hand"
+],
+"207": [
+"TG"
+],
+"210": [
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"211": [
+"TG"
+],
+"215": [
+"TG"
+],
+"220": [
+"TG"
+],
+"222": [
+"TG"
+],
+"224": [
+"TG"
+],
+"225": [
+"CC-5-14-concept-check.pdf"
+],
+"240": [
+"hand",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen"
+],
+"260": [
+"hand",
+"math-5-14-SA-summative-assessm"
+],
+"270": [
+"hand",
+"math-lesson-5-14-02-independen"
+],
+"280": [
+"hand"
+],
+"288": [
+"TG"
+],
+"315": [
+"hand",
+"math-lesson-5-14-02-independen"
+],
+"336": [
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"343": [
+"hand"
+],
+"350": [
+"CC-5-14-concept-check.pdf",
+"hand"
+],
+"360": [
+"hand",
+"math-lesson-5-14-02-independen"
+],
+"375": [
+"hand"
+],
+"400": [
+"base",
+"hand"
+],
+"420": [
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"450": [
+"math-5-14-SA-summative-assessm"
+],
+"500": [
+"TG",
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"560": [
+"TG",
+"hand"
+],
+"600": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand"
+],
+"630": [
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"656.25": [
+"hand"
+],
+"713.4": [
+"hand"
+],
+"750": [
+"TG",
+"hand"
+],
+"800": [
+"base",
+"hand"
+],
+"896": [
+"TG",
+"hand"
+],
+"900": [
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"960": [
+"hand"
+],
+"1000": [
+"TG",
+"hand"
+],
+"1050": [
+"TG",
+"hand"
+],
+"1200": [
+"base",
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"1500": [
+"CC-5-14-concept-check.pdf",
+"TG",
+"hand"
+],
+"1600": [
+"base"
+],
+"1920": [
+"hand",
+"math-lesson-5-14-03-independen"
+],
+"2000": [
+"base"
+],
+"2020": [
+"TG"
+],
+"2025": [
+"CC-5-14-concept-check.pdf",
+"base",
+"math-5-14-SA-summative-assessm",
+"math-lesson-5-14-01-independen",
+"math-lesson-5-14-02-independen",
+"math-lesson-5-14-03-independen",
+"math-lesson-5-14-04-independen"
+],
+"2400": [
+"base",
+"hand"
+],
+"3000": [
+"hand",
+"math-lesson-5-14-04-independen"
+],
+"5984": [
+"TG"
+],
+"11840": [
+"hand"
+]
+}

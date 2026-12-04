@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 14 Family Guide · 5th Grade Math · Optima Academy Online</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#0E1C42;--ink:#3A4A6B;--muted:#5E6C8C;--brown:#3B2417;--terra:#B07A12;--terra-bg:#FFF4DA;--cream:#FFF8EC;--line:#E8DCC8;
+ --sky-bg:#EAF8FD;--gold-bg:#FFF3DC;--green-bg:#E3F8ED;--plum-bg:#F1ECFA;--k:#6B3FA0;--h:#3A6B9A;--t:#2DB87A;--o:#E07B39;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Nunito",sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--navy);margin:0}
+p{margin:0 0 10px} strong{color:var(--navy)}
+.px{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.08em}
+.hero{background:var(--navy);color:#fff;border:3px solid var(--brown);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero .brand{font-size:15px;color:#BFD0EE;margin-bottom:10px;text-transform:uppercase}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:19px;color:#DCE6F7;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.hero .town{position:absolute;right:18px;bottom:14px;opacity:.9}
+.print-btn{display:inline-block;margin-top:16px;background:var(--terra);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.card{background:#fff;border:3px solid var(--brown);border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 0 rgba(59,36,23,.12)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-head .ico{font-size:26px;line-height:1}
+.card-head h2{font-size:24px}
+.card-head .tag{margin-left:auto;font-size:14px;color:var(--terra)}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.how li:last-child{border-bottom:none}
+ul.how .i{font-size:22px;width:30px;flex-shrink:0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:12px;padding:14px 16px}
+.box-label{font-size:14px;text-transform:uppercase;margin-bottom:4px}
+.b-sky{background:var(--sky-bg)}.b-sky .box-label{color:#1F8CB0}
+.b-gold{background:var(--gold-bg)}.b-gold .box-label{color:#9A6C14}
+.b-green{background:var(--green-bg)}.b-green .box-label{color:#1F8452}
+.b-plum{background:var(--plum-bg)}.b-plum .box-label{color:#6A4FA3}
+.b-terra{background:var(--terra-bg)}.b-terra .box-label{color:#A6512A}
+table.days{width:100%;border-collapse:collapse}
+.days th{font-size:14px;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.06em}
+.days td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days tr:last-child td{border-bottom:none}
+.ln{font-family:"Lora",Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);white-space:nowrap}
+.ln span{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:700;color:var(--muted)}
+.ttl{font-weight:800;color:var(--navy)}
+.small{font-size:16px;color:var(--muted)}
+.eg{display:inline-block;background:var(--cream);border:1.5px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800;color:var(--navy);margin-top:4px}
+.chk-row td{background:#F6F2EA}
+.pill{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin:4px 4px 0 0;background:var(--plum-bg);color:#6A4FA3}
+.stairs{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.stairs svg{width:100%;height:auto;display:block}
+.rule{display:flex;flex-direction:column;gap:8px}
+.rule div{background:var(--cream);border:2px solid var(--brown);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{border:2px solid var(--brown);border-radius:12px;padding:10px 12px;background:#fff}
+.fact h3{font-size:16px;font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.06em;color:var(--terra);margin-bottom:4px;text-transform:uppercase}
+.fact p{font-size:15px;margin:0;line-height:1.5}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{background:var(--cream);border-radius:10px;padding:10px 14px}
+.word b{display:block;color:var(--navy);font-size:19px}
+.word span{font-size:16px}
+ol.home{margin:0;padding-left:22px} ol.home li{margin-bottom:10px}
+.mist li{margin-bottom:8px}
+.links a{color:#1F6FA0;font-weight:800}
+.tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop{border:2px dashed var(--brown);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.stop .bx{width:30px;height:30px;border:2.5px solid var(--brown);border-radius:6px;margin:6px auto 0;background:#fff}
+.stop.boss{background:var(--terra-bg);border-style:solid}
+.stop.test{background:#F6F2EA}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.9em}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .2em .05em}
+.frac .den{padding:.05em .2em 0}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:640px){.two,.stairs,.words{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tracker{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}.hero .town{display:none}.days .hide-sm{display:none}}
+@media print{body{background:#fff;font-size:15px}.print-btn{display:none}.card{box-shadow:none;break-inside:avoid;border-width:2px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+.pv{display:flex;gap:6px;align-items:flex-end;justify-content:center;margin:6px 0 4px}.pv span{text-align:center;font:900 13px "Nunito",sans-serif;padding:6px 10px;border-radius:8px}.pv span b{display:block;font-size:26px}.pv em{font-style:normal;font-size:30px;font-weight:900;padding-bottom:6px}.pv .o{background:#eef0f4;color:#3a4256}.pv .t{background:#f7ebc9;color:#6b4700}.pv .h{background:#d7efe2;color:#155c39}.pv .th{background:#fbe3ec;color:#8a2453}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+<p class="practice-note">Interactive practice tools on this page won't save if you leave — your written answers below are saved automatically.</p>
+
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<header class="hero">
+  <div class="brand px">Family Guide · 5th Grade Math</div>
+  <h1>Unit 14: Rate</h1>
+  <p class="sub">Finding the rate, finding a total from a rate, finding how long it takes, and rate word problems</p>
+  <div class="chips"><span class="chip">4 lessons</span><span class="chip">1 concept check</span><span class="chip">Unit test at the end</span><span class="chip">Dimensions Math 5B, Chapter 14</span></div>
+  <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  <svg class="town" width="132" height="70" viewBox="0 0 132 70" aria-hidden="true">
+    <path d="M0 70 L0 50 L30 34 L60 44 L90 24 L132 36 L132 70 Z" fill="#C9D9B0"/>
+    <path d="M0 48 L30 32 L60 42 L90 22 L132 34" stroke="#B8913F" stroke-width="6" fill="none"/>
+    <rect x="82" y="8" width="18" height="18" fill="#E8C877" stroke="#B8913F" stroke-width="1.5"/>
+  </svg>
+</header>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <ul class="how">
+    <li><span class="i">🗂️</span><span><strong>Three tabs, in order:</strong> Warm-Up → Lesson → Show What You Know. The Lesson tab has three stops: <strong>Learn it</strong> (a short video and a guided build), <strong>Fix the mix-ups</strong>, and <strong>On your own</strong>.</span></li>
+    <li><span class="i">🏛️</span><span><strong>A master builder guides the unit.</strong> Short <strong>builder's windows</strong> with Qi Jiguang open and close each lesson, with real paintings, prints and photos. The <strong>Builder's windows</strong> button at the top hides them if they're distracting, and the math stays.</span></li>
+    <li><span class="i">🔨</span><span><strong>Every task is a "job," one step at a time.</strong> Your student builds the math on a tool first, then writes it. Answer boxes check when your student presses the arrow, and a wrong answer shows a hint. <strong>💬 Crew tips</strong> give an extra nudge.</span></li>
+    <li><span class="i">🙋</span><span><strong>Ask me.</strong> A small picture of the builder sits beside the work. Tapping it opens a tip for that part of the page and a few quick questions.</span></li>
+    <li><span class="i">💾</span><span><strong>Answers save as you type,</strong> but only in that browser on that computer. Switching computers or clearing the browser loses them.</span></li>
+    <li><span class="i">📋</span><span><strong>Turning it in:</strong> at the bottom of Show What You Know, press <strong>Gather my work</strong>, then <strong>Copy</strong>, and paste it into the lesson's assignment in Canvas. <strong>Print or save as PDF</strong> is there too. A lesson isn't turned in until it's submitted in Canvas.</span></li>
+    <li><span class="i">✏️</span><span><strong>Practice, the Concept Check and the Unit Test</strong> are linked in the Canvas module after the lessons they go with.</span></li>
+    <li><span class="i">🔊</span><span><strong>Read aloud</strong> at the top reads the page aloud. The <strong>math tools</strong> drawer opens extra virtual manipulatives.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🗺️</span><h2>This Unit at a Glance</h2></div>
+  <p>Your student lines up two different quantities on a double number line, finds the <strong>unit rate</strong>, multiplies to find a total, divides to find how long something takes, and solves stories with a rate and a fixed amount.</p>
+  <div class="two">
+    <div class="box b-terra"><div class="box-label px">The big idea</div><p style="margin:0"><strong>A rate compares two different quantities,</strong> like bricks per day. Find the amount for 1, then multiply or divide.</p></div>
+    <div class="box b-sky"><div class="box-label px">The story</div><p style="margin:0">This unit is <strong>The Great Wall.</strong> Your student works beside <strong>Qi Jiguang</strong>, the general who rebuilt part of the wall north of Beijing from 1568. Each lesson is a day of hauling bricks, building towers and paying the carters. The history is real; the numbers are practice numbers.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📅</span><h2>Lesson by Lesson</h2></div>
+  <table class="days">
+    <thead><tr><th>Lesson</th><th>What we learn</th><th class="hide-sm">An example</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">14.01<span>Finding the rate</span></td><td><span class="ttl">Find the unit rate.</span><br><span class="small">Line up two quantities on a double rope line, divide both by the same number to reach 1, and say the rate with both units in the right order.</span></td><td class="hide-sm"><span class="eg">120 bricks in 4 days → 30 bricks per day</span><div class="small">÷ 4 on both ropes.</div></td></tr>
+      <tr><td class="ln">14.02<span>Rate problems, Part 1</span></td><td><span class="ttl">Find a total from a rate.</span><br><span class="small">Find the rate for 1, then multiply. Or jump straight there by multiplying both ropes by the same number.</span></td><td class="hide-sm"><span class="eg">2 carts carry 6 bricks → 5 carts carry 15</span><div class="small">3 bricks per cart.</div></td></tr>
+      <tr class="chk-row"><td class="ln">Check<span>Concept check</span></td><td colspan="2"><span class="ttl">Concept Check.</span> <span class="small">A short check on lessons 14.01–14.02 that helps the teacher catch mix-ups before the unit test.</span></td></tr>
+      <tr><td class="ln">14.03<span>Rate problems, Part 2</span></td><td><span class="ttl">Find how long it takes.</span><br><span class="small">Divide the total by the amount for 1, or group the total into jumps of the rate.</span></td><td class="hide-sm"><span class="eg">72 m at 8 m per day → 9 days</span><div class="small">72 ÷ 8 = 9</div></td></tr>
+      <tr><td class="ln">14.04<span>Word problems</span></td><td><span class="ttl">Rates plus a fixed amount.</span><br><span class="small">Multiply for the part that grows with the rate, then add the fixed amount once. Stories with two rates, and working back from a total.</span></td><td class="hide-sm"><span class="eg">$5 fee + $3 per hour × 4 h = $17</span><div class="small">The fee is added once.</div></td></tr>
+      <tr class="chk-row"><td class="ln">Test<span>End of unit</span></td><td colspan="2"><span class="ttl">Unit 14 Test.</span> <span class="small">Unit rates and rate problems, plus questions where your student explains how they know.</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🥽</span><h2>The VR Days</h2></div>
+  <p>Once a week, the last lesson of the week has a VR activity with Qi Jiguang. Your student picks a path: <strong>On Site in VR</strong> (build it in the headset, about 12 to 15 minutes) or, with no headset, the <strong>Drafting Table</strong> on the computer.</p>
+  <ul class="mist"><li><strong>Week 28 · Bricks by the Cart</strong> (with Lesson 14.02). Two carts carry 6 bricks. How many bricks do 5 carts carry?</li></ul>
+  <div class="two">
+    <div class="box b-sky"><div class="box-label px">🥽 On Site in VR</div><p style="margin:0">In the headset, open the map named on the page (Great Wall of China), build the model, and send <strong>one photo or one short video</strong> to Canvas. Look for the green <strong>Submitted</strong> tag. If the headset send doesn't work, the photo is in My Files at xr.optimaed.com.</p></div>
+    <div class="box b-terra"><div class="box-label px">📐 Drafting Table</div><p style="margin:0">Build the same model on the page, finish the checklist and the short write-up, then press <strong>Copy my drafting sheet</strong> and paste it into the Canvas assignment as a <strong>Text Entry</strong>.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📐</span><h2>How We Teach It</h2></div>
+  <p>Your student uses a double rope line: one rope for each quantity, with matching marks. Whatever happens to one rope happens to the other.</p><div class="rule"><div>Unit rate: divide both quantities to reach 1.</div><div>Total: rate × how many.</div><div>How long: total ÷ rate.</div><div>A fixed amount is added once.</div></div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧾</span><h2>The Numbers to Know</h2><span class="tag px">Fridge copy</span></div>
+  <div class="facts">
+    <div class="fact"><h3>Unit rate</h3><p>amount ÷ number of units<br>say "per"</p></div>
+    <div class="fact"><h3>Total</h3><p>rate × number of units</p></div>
+    <div class="fact"><h3>How long</h3><p>total ÷ rate</p></div>
+    <div class="fact"><h3>Fixed + rate</h3><p>fixed + rate × units</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>Words to Know</h2></div>
+  <div class="words">
+    <div class="word"><b>rate</b><span>a comparison of two different quantities, like 30 bricks per day</span></div>
+    <div class="word"><b>unit rate</b><span>the amount for 1, like 3 bricks per cart</span></div>
+    <div class="word"><b>per</b><span>"for each"</span></div>
+    <div class="word"><b>double number line</b><span>two lined-up number lines, one for each quantity</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">⚠️</span><h2>Mix-Ups to Watch For</h2></div>
+  <ul class="mist">
+    <li><strong>The wrong way round.</strong> 30 bricks per day is not 30 days per brick. Say both units in order.</li>
+    <li><strong>Adding instead of multiplying.</strong> If 2 carts carry 6 bricks, 4 carts carry 12, not 8.</li>
+    <li><strong>Days or meters?</strong> Check which number counts days and which counts meters.</li>
+    <li><strong>Forgetting the fee.</strong> A fixed fee is added once, not for every hour.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🏠</span><h2>Try It at Home</h2></div>
+  <ol class="home">
+    <li><strong>Speed.</strong> If a car goes 120 miles in 2 hours, how far in 1 hour?</li>
+    <li><strong>Best buy.</strong> Compare two package sizes by price per ounce.</li>
+    <li><strong>Reading rate.</strong> Pages per minute: how long will a 60-page book take?</li>
+  </ol>
+  <p class="note">The best question to ask at home: <strong>"How much for one?"</strong></p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📎</span><h2>Free Printables</h2></div>
+  <p class="links">From Singapore Math, the publisher of our Dimensions Math curriculum:</p>
+  <ul class="links">
+    <li><a href="https://singapore-math.s3.us-west-2.amazonaws.com/BLMs/DM_5_LETTERHOME_14.pdf" target="_blank" rel="noopener">Dimensions Math letter home for Chapter 14</a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">✅</span><h2>Unit 14 Tracker</h2><span class="tag px">The Great Wall</span></div>
+  <p class="small">Check off each day as your student finishes it.</p>
+  <div class="tracker">
+    <div class="stop">14.01 Finding the rate · kilns<div class="bx"></div></div>
+    <div class="stop">14.02 Rate problems, Part 1 · carts<div class="bx"></div></div>
+    <div class="stop test">Concept Check<div class="bx"></div></div>
+    <div class="stop">14.03 Rate problems, Part 2 · battlements<div class="bx"></div></div>
+    <div class="stop">14.04 Word problems · the carter<div class="bx"></div></div>
+    <div class="stop boss">Unit 14 Test · the finished tower<div class="bx"></div></div>
+  </div>
+</section>
+
+<p class="foot">Optima Academy Online · 5th Grade Math · Unit 14 Family Guide</p>
+</div>
+</body>
+</html>

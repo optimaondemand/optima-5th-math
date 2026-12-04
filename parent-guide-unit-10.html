@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 10 Family Guide · 5th Grade Math · Optima Academy Online</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#0E1C42;--ink:#3A4A6B;--muted:#5E6C8C;--brown:#3B2417;--terra:#B07A12;--terra-bg:#FFF4DA;--cream:#FFF8EC;--line:#E8DCC8;
+ --sky-bg:#EAF8FD;--gold-bg:#FFF3DC;--green-bg:#E3F8ED;--plum-bg:#F1ECFA;--k:#6B3FA0;--h:#3A6B9A;--t:#2DB87A;--o:#E07B39;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Nunito",sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--navy);margin:0}
+p{margin:0 0 10px} strong{color:var(--navy)}
+.px{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.08em}
+.hero{background:var(--navy);color:#fff;border:3px solid var(--brown);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero .brand{font-size:15px;color:#BFD0EE;margin-bottom:10px;text-transform:uppercase}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:19px;color:#DCE6F7;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.hero .town{position:absolute;right:18px;bottom:14px;opacity:.9}
+.print-btn{display:inline-block;margin-top:16px;background:var(--terra);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.card{background:#fff;border:3px solid var(--brown);border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 0 rgba(59,36,23,.12)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-head .ico{font-size:26px;line-height:1}
+.card-head h2{font-size:24px}
+.card-head .tag{margin-left:auto;font-size:14px;color:var(--terra)}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.how li:last-child{border-bottom:none}
+ul.how .i{font-size:22px;width:30px;flex-shrink:0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:12px;padding:14px 16px}
+.box-label{font-size:14px;text-transform:uppercase;margin-bottom:4px}
+.b-sky{background:var(--sky-bg)}.b-sky .box-label{color:#1F8CB0}
+.b-gold{background:var(--gold-bg)}.b-gold .box-label{color:#9A6C14}
+.b-green{background:var(--green-bg)}.b-green .box-label{color:#1F8452}
+.b-plum{background:var(--plum-bg)}.b-plum .box-label{color:#6A4FA3}
+.b-terra{background:var(--terra-bg)}.b-terra .box-label{color:#A6512A}
+table.days{width:100%;border-collapse:collapse}
+.days th{font-size:14px;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.06em}
+.days td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days tr:last-child td{border-bottom:none}
+.ln{font-family:"Lora",Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);white-space:nowrap}
+.ln span{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:700;color:var(--muted)}
+.ttl{font-weight:800;color:var(--navy)}
+.small{font-size:16px;color:var(--muted)}
+.eg{display:inline-block;background:var(--cream);border:1.5px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800;color:var(--navy);margin-top:4px}
+.chk-row td{background:#F6F2EA}
+.pill{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin:4px 4px 0 0;background:var(--plum-bg);color:#6A4FA3}
+.stairs{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.stairs svg{width:100%;height:auto;display:block}
+.rule{display:flex;flex-direction:column;gap:8px}
+.rule div{background:var(--cream);border:2px solid var(--brown);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{border:2px solid var(--brown);border-radius:12px;padding:10px 12px;background:#fff}
+.fact h3{font-size:16px;font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.06em;color:var(--terra);margin-bottom:4px;text-transform:uppercase}
+.fact p{font-size:15px;margin:0;line-height:1.5}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{background:var(--cream);border-radius:10px;padding:10px 14px}
+.word b{display:block;color:var(--navy);font-size:19px}
+.word span{font-size:16px}
+ol.home{margin:0;padding-left:22px} ol.home li{margin-bottom:10px}
+.mist li{margin-bottom:8px}
+.links a{color:#1F6FA0;font-weight:800}
+.tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop{border:2px dashed var(--brown);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.stop .bx{width:30px;height:30px;border:2.5px solid var(--brown);border-radius:6px;margin:6px auto 0;background:#fff}
+.stop.boss{background:var(--terra-bg);border-style:solid}
+.stop.test{background:#F6F2EA}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.9em}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .2em .05em}
+.frac .den{padding:.05em .2em 0}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:640px){.two,.stairs,.words{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tracker{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}.hero .town{display:none}.days .hide-sm{display:none}}
+@media print{body{background:#fff;font-size:15px}.print-btn{display:none}.card{box-shadow:none;break-inside:avoid;border-width:2px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+.pv{display:flex;gap:6px;align-items:flex-end;justify-content:center;margin:6px 0 4px}.pv span{text-align:center;font:900 13px "Nunito",sans-serif;padding:6px 10px;border-radius:8px}.pv span b{display:block;font-size:26px}.pv em{font-style:normal;font-size:30px;font-weight:900;padding-bottom:6px}.pv .o{background:#eef0f4;color:#3a4256}.pv .t{background:#f7ebc9;color:#6b4700}.pv .h{background:#d7efe2;color:#155c39}.pv .th{background:#fbe3ec;color:#8a2453}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+<p class="practice-note">Interactive practice tools on this page won't save if you leave — your written answers below are saved automatically.</p>
+
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<header class="hero">
+  <div class="brand px">Family Guide · 5th Grade Math</div>
+  <h1>Unit 10: The Four Operations of Decimals</h1>
+  <p class="sub">Adding, subtracting, multiplying and dividing decimals</p>
+  <div class="chips"><span class="chip">8 lessons</span><span class="chip">1 concept check</span><span class="chip">Unit test at the end</span><span class="chip">Dimensions Math 5B, Chapter 10</span></div>
+  <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  <svg class="town" width="132" height="70" viewBox="0 0 132 70" aria-hidden="true">
+    <rect x="0" y="62" width="132" height="8" fill="#E2C48A"/>
+    <path d="M10 62 V22 Q66 6 122 22 V62 Z" fill="#E8C877"/>
+    <g fill="#B8913F"><path d="M20 62 V48 a6 6 0 0 1 12 0 V62 Z"/><path d="M40 62 V48 a6 6 0 0 1 12 0 V62 Z"/><path d="M60 62 V48 a6 6 0 0 1 12 0 V62 Z"/><path d="M80 62 V48 a6 6 0 0 1 12 0 V62 Z"/><path d="M100 62 V48 a6 6 0 0 1 12 0 V62 Z"/>
+    <path d="M20 40 V30 a6 6 0 0 1 12 0 V40 Z"/><path d="M40 40 V30 a6 6 0 0 1 12 0 V40 Z"/><path d="M60 40 V30 a6 6 0 0 1 12 0 V40 Z"/><path d="M80 40 V30 a6 6 0 0 1 12 0 V40 Z"/><path d="M100 40 V30 a6 6 0 0 1 12 0 V40 Z"/></g>
+  </svg>
+</header>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <ul class="how">
+    <li><span class="i">🗂️</span><span><strong>Three tabs, in order:</strong> Warm-Up → Lesson → Show What You Know. The Lesson tab has three stops: <strong>Learn it</strong> (a short video and a guided build), <strong>Fix the mix-ups</strong>, and <strong>On your own</strong>.</span></li>
+    <li><span class="i">🏛️</span><span><strong>A master builder guides the unit.</strong> Short <strong>builder's windows</strong> with Vespasian open and close each lesson, with real paintings, prints and photos. The <strong>Builder's windows</strong> button at the top hides them if they're distracting, and the math stays.</span></li>
+    <li><span class="i">🔨</span><span><strong>Every task is a "job," one step at a time.</strong> Your student builds the math on a tool first, then writes it. Answer boxes check when your student presses the arrow, and a wrong answer shows a hint. <strong>💬 Crew tips</strong> give an extra nudge.</span></li>
+    <li><span class="i">🙋</span><span><strong>Ask me.</strong> A small picture of the builder sits beside the work. Tapping it opens a tip for that part of the page and a few quick questions.</span></li>
+    <li><span class="i">💾</span><span><strong>Answers save as you type,</strong> but only in that browser on that computer. Switching computers or clearing the browser loses them.</span></li>
+    <li><span class="i">📋</span><span><strong>Turning it in:</strong> at the bottom of Show What You Know, press <strong>Gather my work</strong>, then <strong>Copy</strong>, and paste it into the lesson's assignment in Canvas. <strong>Print or save as PDF</strong> is there too. A lesson isn't turned in until it's submitted in Canvas.</span></li>
+    <li><span class="i">✏️</span><span><strong>Practice, the Concept Check and the Unit Test</strong> are linked in the Canvas module after the lessons they go with.</span></li>
+    <li><span class="i">🔊</span><span><strong>Read aloud</strong> at the top reads the page aloud. The <strong>math tools</strong> drawer opens extra virtual manipulatives.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🗺️</span><h2>This Unit at a Glance</h2></div>
+  <p>Your student already reads, compares and rounds decimals to the thousandths. This unit uses all four operations with them: <strong>adding and subtracting</strong> by lining up the places, <strong>multiplying by 0.1, 0.01 and by a decimal</strong>, and <strong>dividing</strong> a decimal by a whole number and a whole number by a decimal.</p>
+  <div class="two">
+    <div class="box b-terra"><div class="box-label px">The big idea</div><p style="margin:0"><strong>Every place meets its own kind.</strong> Line up the decimal points to add and subtract. To multiply or divide, work with whole numbers, then use place value to put the point where the size says it belongs.</p></div>
+    <div class="box b-sky"><div class="box-label px">The story</div><p style="margin:0">This unit is <strong>The Colosseum.</strong> Your student works beside <strong>Vespasian</strong>, the Roman emperor who began the great arena in Rome about 1,950 years ago. Each lesson is one day on the build, from staking the oval to rigging the giant awning. The history is real; the measurements are practice numbers.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📅</span><h2>Lesson by Lesson</h2></div>
+  <table class="days">
+    <thead><tr><th>Lesson</th><th>What we learn</th><th class="hide-sm">An example</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">10.01<span>Adding</span></td><td><span class="ttl">Add decimals to the thousandths.</span><br><span class="small">Line up the points, give every number the same number of places, and trade 10 of one place for 1 of the next. Story: stake the oval.</span></td><td class="hide-sm"><span class="eg">2.456 + 1.278 = 3.734</span><div class="small">6 + 8 thousandths = 14: trade 10 for 1 hundredth.</div></td></tr>
+      <tr><td class="ln">10.02<span>Subtracting</span></td><td><span class="ttl">Subtract decimals to the thousandths.</span><br><span class="small">When a place runs short, break 1 from the place next door into 10. Write zeros so the top number has the places it needs. Story: square the foundation ring.</span></td><td class="hide-sm"><span class="eg">8.1 − 2.356 = 5.744</span><div class="small">Write 8.1 as 8.100 first.</div></td></tr>
+      <tr><td class="ln">10.03<span>× 0.1 and 0.01</span></td><td><span class="ttl">Multiplying by 0.1 or 0.01.</span><br><span class="small">Multiplying by 0.1 takes one tenth of a number, the same as dividing by 10. The digits slide right; the point stays. Story: cut the piers at the quarry.</span></td><td class="hide-sm"><span class="eg">45 × 0.1 = 4.5</span><div class="small">45 × 0.01 = 0.45</div></td></tr>
+      <tr><td class="ln">10.04<span>× a decimal</span></td><td><span class="ttl">Multiplying by a decimal.</span><br><span class="small">Estimate first. Multiply as whole numbers, count the places after the point in both factors, and check the size against the estimate. Story: raise the first arcade.</span></td><td class="hide-sm"><span class="eg">2.3 × 1.4 = 3.22</span><div class="small">23 × 14 = 322; 2 places in all.</div></td></tr>
+      <tr class="chk-row"><td class="ln">Check<span>Concept check</span></td><td colspan="2"><span class="ttl">Concept Check.</span> <span class="small">A short check on lessons 10.01–10.04 that helps the teacher catch mix-ups before the unit test.</span></td></tr>
+      <tr><td class="ln">10.05<span>÷ a whole number</span></td><td><span class="ttl">Dividing a decimal by a whole number, Part 1.</span><br><span class="small">Share one place at a time and trade each leftover down. The point in the quotient sits right above the point. Story: raise the second arcade.</span></td><td class="hide-sm"><span class="eg">7.65 ÷ 5 = 1.53</span><div class="small">Check: 1.53 × 5 = 7.65</div></td></tr>
+      <tr><td class="ln">10.06<span>Keep dividing</span></td><td><span class="ttl">Dividing by a whole number, Part 2.</span><br><span class="small">When a leftover has no place to go, write a 0 and keep sharing until nothing is left. Story: vault the corridors.</span></td><td class="hide-sm"><span class="eg">6.86 ÷ 4 = 1.715</span><div class="small">Not 1.71 R2: write a 0 and keep going.</div></td></tr>
+      <tr><td class="ln">10.07<span>÷ 0.1 and 0.01</span></td><td><span class="ttl">Dividing a whole number by 0.1 and 0.01.</span><br><span class="small">How many tenths fit? Every digit slides left, so the answer is bigger. Story: set the top story.</span></td><td class="hide-sm"><span class="eg">106 ÷ 0.1 = 1,060</span><div class="small">95 ÷ 0.01 = 9,500</div></td></tr>
+      <tr><td class="ln">10.08<span>÷ a decimal</span></td><td><span class="ttl">Dividing a whole number by a decimal.</span><br><span class="small">Multiply both numbers by the same 10 or 100 so the divisor becomes a whole number, then divide. Story: rig the awning and count the seats.</span></td><td class="hide-sm"><span class="eg">178 ÷ 0.4 = 445</span><div class="small">= 1,780 ÷ 4</div></td></tr>
+      <tr class="chk-row"><td class="ln">Test<span>End of unit</span></td><td colspan="2"><span class="ttl">Unit 10 Test.</span> <span class="small">All four operations with decimals, plus questions where your student explains where the point goes.</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🥽</span><h2>The VR Days</h2></div>
+  <p>Once a week, the last lesson of the week has a VR activity with Vespasian. Your student picks a path: <strong>On Site in VR</strong> (build it in the headset, about 12 to 15 minutes) or, with no headset, the <strong>Drafting Table</strong> on the computer.</p>
+  <ul class="mist"><li><strong>Week 19 · Two Iron Clamps</strong> (with Lesson 10.01). Add the weights of two iron clamps: 1.106 kg and 0.217 kg.</li><li><strong>Week 20 · A Patch of Marble</strong> (with Lesson 10.04). Find the area of a marble patch 0.3 m by 0.5 m.</li><li><strong>Week 21 · Bread for the Crew</strong> (with Lesson 10.08). How many workers can 2 loaves feed at 0.25 of a loaf each?</li></ul>
+  <div class="two">
+    <div class="box b-sky"><div class="box-label px">🥽 On Site in VR</div><p style="margin:0">In the headset, open the map named on the page (A City of Rome), build the model, and send <strong>one photo or one short video</strong> to Canvas. Look for the green <strong>Submitted</strong> tag. If the headset send doesn't work, the photo is in My Files at xr.optimaed.com.</p></div>
+    <div class="box b-terra"><div class="box-label px">📐 Drafting Table</div><p style="margin:0">Build the same model on the page, finish the checklist and the short write-up, then press <strong>Copy my drafting sheet</strong> and paste it into the Canvas assignment as a <strong>Text Entry</strong>.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📐</span><h2>How We Teach It</h2></div>
+  <p>Your student builds every problem with place-value discs or on a decimal grid before writing it. The picture we come back to all unit is the place-value chart: ones, tenths, hundredths, thousandths.</p><div class="rule"><div>Add and subtract: line up the points.</div><div>Multiply: multiply as whole numbers, then count the places in both factors.</div><div>Divide by a whole number: the point goes straight up.</div><div>Divide by a decimal: multiply both numbers by 10 or 100 first.</div></div><p style="margin-top:14px"><strong>Estimate first.</strong> Every lesson asks for a rough size before the exact answer, so a misplaced point is easy to catch.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧾</span><h2>The Numbers to Know</h2><span class="tag px">Fridge copy</span></div>
+  <div class="facts">
+    <div class="fact"><h3>Line up</h3><p>4.6 + 2.87:<br>4.60<br>+ 2.87<br>= 7.47</p></div>
+    <div class="fact"><h3>Times 0.1, 0.01</h3><p>× 0.1 = ÷ 10<br>× 0.01 = ÷ 100<br>digits slide right</p></div>
+    <div class="fact"><h3>Divide by 0.1, 0.01</h3><p>÷ 0.1 = × 10<br>÷ 0.01 = × 100<br>digits slide left</p></div>
+    <div class="fact"><h3>Divide by a decimal</h3><p>2.4 ÷ 0.6<br>= 24 ÷ 6<br>= 4</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>Words to Know</h2></div>
+  <div class="words">
+    <div class="word"><b>decimal point</b><span>the dot between the ones and the tenths</span></div>
+    <div class="word"><b>placeholder zero</b><span>a 0 that holds an empty place, like the 0 in 4.60</span></div>
+    <div class="word"><b>regroup</b><span>trade 10 of one place for 1 of the next, or 1 for 10</span></div>
+    <div class="word"><b>product</b><span>the answer to a multiplication</span></div>
+    <div class="word"><b>quotient</b><span>the answer to a division</span></div>
+    <div class="word"><b>estimate</b><span>a rough answer used to check the size</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">⚠️</span><h2>Mix-Ups to Watch For</h2></div>
+  <ul class="mist">
+    <li><strong>Lining up the right-hand ends.</strong> 4.5 + 0.236 is 4.736, not 0.281. Line up the points.</li>
+    <li><strong>Losing a place.</strong> 12.6 − 3.85 needs 12.60 on top: 8.75.</li>
+    <li><strong>Sliding the wrong way.</strong> 9.7 × 0.1 is 0.97, not 97. Multiplying by 0.1 makes a number smaller.</li>
+    <li><strong>Stopping at a remainder.</strong> With decimals, write a 0 and keep dividing: 6.86 ÷ 4 = 1.715.</li>
+    <li><strong>Multiplying only one number.</strong> In 178 ÷ 0.4, multiply both by 10: 1,780 ÷ 4.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🏠</span><h2>Try It at Home</h2></div>
+  <ol class="home">
+    <li><strong>Receipt math.</strong> Add two prices from a receipt, then find the change from $20.</li>
+    <li><strong>Unit price.</strong> A 4-pack costs $3.96. What does one cost?</li>
+    <li><strong>Recipe scaling.</strong> If a recipe needs 0.75 cup of milk, how much for half a batch?</li>
+    <li><strong>Gas or groceries.</strong> At $0.89 a pound, what do 3.5 pounds of apples cost? Estimate first.</li>
+  </ol>
+  <p class="note">The best question to ask at home: <strong>"Where does the point go, and how do you know?"</strong></p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📎</span><h2>Free Printables</h2></div>
+  <p class="links">From Singapore Math, the publisher of our Dimensions Math curriculum:</p>
+  <ul class="links">
+    <li><a href="https://singapore-math.s3.us-west-2.amazonaws.com/BLMs/DM_5_LETTERHOME_10.pdf" target="_blank" rel="noopener">Dimensions Math letter home for Chapter 10</a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">✅</span><h2>Unit 10 Tracker</h2><span class="tag px">The Colosseum</span></div>
+  <p class="small">Check off each day as your student finishes it.</p>
+  <div class="tracker">
+    <div class="stop">10.01 Adding · oval staked<div class="bx"></div></div>
+    <div class="stop">10.02 Subtracting · ring squared<div class="bx"></div></div>
+    <div class="stop">10.03 × 0.1 and 0.01 · piers cut<div class="bx"></div></div>
+    <div class="stop">10.04 × a decimal · first arcade<div class="bx"></div></div>
+    <div class="stop test">Concept Check · halfway up<div class="bx"></div></div>
+    <div class="stop">10.05 ÷ a whole number · second arcade<div class="bx"></div></div>
+    <div class="stop">10.06 Keep dividing · corridors<div class="bx"></div></div>
+    <div class="stop">10.07 ÷ 0.1 and 0.01 · top story<div class="bx"></div></div>
+    <div class="stop">10.08 ÷ a decimal · the awning<div class="bx"></div></div>
+    <div class="stop boss">Unit 10 Test · the finished Colosseum<div class="bx"></div></div>
+  </div>
+</section>
+
+<p class="foot">Optima Academy Online · 5th Grade Math · Unit 10 Family Guide</p>
+</div>
+</body>
+</html>

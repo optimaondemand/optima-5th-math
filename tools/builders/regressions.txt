@@ -1,4 +1,6 @@
 # regression playthroughs: script width (tall.sh reg runs them in parallel). Add the finished lesson's test here after each lesson.
+t36e 1200
+t36e 390
 t35e 1200
 t35e 390
 t34e 1200

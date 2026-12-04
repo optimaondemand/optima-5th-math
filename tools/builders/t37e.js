@@ -1,0 +1,33 @@
+// 5.15.06 playthrough on tlib.js: windows, the beam with part left (J1: short, long, a reload, right) and find the whole (J2, keyboard),
+// strips, selects, writing, payback, hands, 7 of 7, site day 6, the finale (open the mosque, the hall of builders), reload, statics
+const T=require('./tlib.js');
+(async()=>{const t=await T.open('5-15-06'),{p}=t;
+await t.window('win1');
+await t.hand('j1');
+t.log('F1 start',await t.fb('F1'),'|',await t.read('F1'));
+t.log('F1 short 20',await t.beam('F1',20));
+t.log('F1 long 70',await t.beam('F1',70));
+await t.reload();
+t.log('F1 after reload',await p.evaluate(()=>JSON.stringify(document.getElementById('F1')._bm.st)));
+t.log('F1 right 30',await t.beam('F1',30),'|',await t.read('F1'),'|',await t.cls('F1'));
+await t.hand('j1 step2');await t.fill('[data-id="s1"]',[33,99,231]);
+t.log('payback',await p.evaluate(()=>document.getElementById('bd-predict-back').textContent.slice(0,240)),await t.prog());
+await t.tab('learn');
+await t.hand('j2');t.log('F2 start',await t.fb('F2'),'|',await t.read('F2'));
+await t.keys('#F2 .bd-bmsvg',['ArrowRight','ArrowRight','ArrowRight','Enter']);t.log('F2 keys 30',await t.fb('F2'));
+await t.keys('#F2 .bd-bmsvg',['ArrowRight','Enter']);t.log('F2 keys 40',await t.fb('F2'),'|',await t.read('F2'),'|',await t.cls('F2'));
+await t.hand('j2 step2');await t.fill('[data-id="s2"]',[37,370]);t.log('J2',await t.prog());
+await t.station(2);
+await t.hand('j3');await t.sel('[data-id="s3"]',['the discount']);await t.hand('j3 step2');await t.fill('[data-id="s3"]',[414]);t.log('J3',await t.prog());
+await t.hand('j4');await t.sel('[data-id="s4"]',['taken off the price']);await t.hand('j4 step2');await t.fill('[data-id="s4"]',[106,424]);t.log('J4',await t.prog());
+await t.station(3);
+await t.hand('j5');await t.fill('[data-id="s5"]',[246,261,310]);t.log('J5',await t.prog());
+await t.hand('j6');await t.fill('[data-id="s7"]',[399,387]);await t.sel('[data-id="s7"]',['seller B']);await t.hand('j6 b');await t.write('why06','Seller B starts from a lower price, so even with less taken off, Sinan pays less: 387 is less than 399.');t.log('J6',await t.prog());
+await t.swyk([161,536],'minus the discount','No. 46 akça is the 10% discount. Sinan pays 460 - 46 = 414 akça.');
+await t.window('win3',5);
+await t.site();
+t.log('finale before',await p.evaluate(()=>[document.getElementById('unveil-box').hidden,document.getElementById('hall').hidden].join(',')));
+await p.evaluate(()=>document.getElementById('unveil').click());await p.waitForTimeout(4500);
+t.log('finale after',await p.evaluate(()=>[document.getElementById('unveil').textContent,document.getElementById('unveil-say').hidden,document.getElementById('hall').hidden,document.querySelectorAll('#hall .bd-card, #hall div > div').length].join(' | ')));
+await t.end(['F1','F2'],['EQ','RU','KM','EL','OP']);
+})();

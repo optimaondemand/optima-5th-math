@@ -740,5 +740,23 @@
   "credit": "Rijksmuseum, RP-F-F13211",
   "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F13211",
   "note": "Wide crop: the minarets and domes above the Golden Horn (5.15.05)"
+ },
+ "g5d-rijks-golden-horn-smyth.jpg": {
+  "title": "Gezicht op Istanbul, de oude stad, vanaf de Gouden Hoorn",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Coke Smyth",
+  "date": "1830 - 1900",
+  "credit": "Rijksmuseum, RP-T-1950-597",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-T-1950-597",
+  "note": "Pencil drawing heightened with white; full sheet (IIIF iiif.micr.io/DuZOY at 1000 wide, one scale-1 screenshot) (5.15.06); licence checked on the object page 4 Dec 2026. The museum does not name the mosque on the hill; the lesson says it is most likely the Suleymaniye."
+ },
+ "g5d-rijks-golden-horn-smyth-wide.jpg": {
+  "title": "Gezicht op Istanbul, de oude stad, vanaf de Gouden Hoorn",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "Coke Smyth",
+  "date": "1830 - 1900",
+  "credit": "Rijksmuseum, RP-T-1950-597",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-T-1950-597",
+  "note": "Wide crop: the hill with the great mosque and the ships on the Golden Horn (5.15.06)"
  }
 }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- 5.15.04 Learn video: SILENT captioned cut (Unit 15 is scripts-only until audio is approved). Captions carry the narration.
+     Render: node rend.js  (writes g5math-15-04-learn.mp4 + poster). When audio is approved, voice the same lines and time CAPS to Claire's take. -->
+<style>
+  html,body{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:#0E1C42;color:#fff}
+  #bg{position:absolute;inset:0;background:radial-gradient(1100px 620px at 62% 32%, #1d3570 0%, #0E1C42 62%, #08122c 100%)}
+  #ttl{position:absolute;left:54px;top:36px;font-size:27px;font-weight:900}
+  #ttl small{display:block;font-size:15px;font-weight:700;color:#9fb6e4;margin-top:5px;letter-spacing:.6px}
+  #gal{position:absolute;left:38px;bottom:0;width:250px;opacity:0}
+  #gal img{width:100%;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  #stage{position:absolute;left:366px;top:104px;width:860px;height:470px}
+  .card{position:absolute;inset:0;background:#FAFBFF;border-radius:18px;box-shadow:0 18px 52px rgba(0,0,0,.42);color:#0E1C42;overflow:hidden}
+  svg#P{position:absolute;inset:0;width:860px;height:470px}
+  #cap{position:absolute;left:52px;right:52px;bottom:22px;text-align:center;font-size:25px;font-weight:800;line-height:1.32;text-shadow:0 2px 10px rgba(0,0,0,.7);background:rgba(8,18,44,.55);border-radius:12px;padding:8px 14px}
+  #cap b{color:#F2B705}
+  #prog{position:absolute;left:0;bottom:0;height:5px;background:#C7922C}
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl">Expressing Fractions as Percentages<small>LESSON 5.15.04 &middot; UNIT 15 &middot; THE SÜLEYMANIYE</small></div>
+<div id="gal"><img src="../../../images/builders/sinan-full.webp" alt=""></div>
+<div id="stage"><div class="card"><svg id="P" viewBox="0 0 860 470"></svg></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+var LINES=[
+ ['M','The drum under the great dome has 50 windows, and 23 are glazed: 23/50. My account book needs a percent. Watch Claire.'],
+ ['C','A percent is out of 100. Lay a strip of 50 equal parts over a board of 100 squares.'],
+ ['C','Each part covers 100 ÷ 50 = 2 squares.'],
+ ['C','23 parts cover 23 × 2 = 46 squares. So 23/50 = 46/100.'],
+ ['C','46 out of 100 is 46%. Multiply the top and the bottom by the same number: never add.'],
+ ['M','Make the whole into 100. The new top number is the percent.']];
+var T0=[],t=0.6;LINES.forEach(function(l){var w=l[1].split(/\s+/).length;T0.push(t);t+=Math.max(3.4,w*0.42+1.6);});var TT=t+0.8;
+var TL={T:+TT.toFixed(2),POSTER:T0[4]+1.5};
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',S=$('#P');
+function E(tg,a,p){var e=document.createElementNS(NS,tg);for(var k in a)if(k!=='text')e.setAttribute(k,a[k]);(p||S).appendChild(e);if(a.text!=null)e.textContent=a.text;return e}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
+function seg(c,a,b){return ease((c-a)/(b-a))}
+var GX=70,GY=70,SZ=34;
+function tag(x,y,t,q){var w=t.length*12+24;E('rect',{x:x,y:y-20,width:w,height:36,rx:9,fill:q?'#fff6dc':'#fffaf0',stroke:q?'#c9952e':'#7a4b1b','stroke-width':2.5});E('text',{x:x+12,y:y+7,'font-size':21,'font-weight':900,fill:'#14213D',text:t});}
+function render(tt){
+  $('#prog').style.width=Math.min(100,tt/TL.T*100)+'%';
+  var i=0;for(var k=0;k<T0.length;k++)if(tt>=T0[k])i=k;var L=LINES[i];
+  $('#cap').innerHTML=(L[0]==='M'?'<b>Sinan:</b> ':'<b>Claire:</b> ')+L[1];$('#gal').style.opacity=(L[0]==='M')?1:0;
+  S.innerHTML='';
+  E('text',{x:40,y:44,'font-size':26,'font-weight':900,fill:'#14213D',text:'23 of 50 windows glazed · 23/50 as a percent?'});
+  var P=tt>=T0[1]+0.6?2:0, parts=tt>=T0[3]?Math.round(23*seg(tt,T0[3]+0.2,T0[3]+3.2)):0, n=parts*2;
+  E('rect',{x:GX-6,y:GY-6,width:SZ*10+12,height:SZ*10+12,rx:6,fill:'#bda57a',stroke:'#7a6040','stroke-width':2});
+  for(var q=0;q<100;q++){var x=GX+(q%10)*SZ,y=GY+Math.floor(q/10)*SZ,on=q<n,odd=P&&Math.floor(q/P)%2,hl=tt>=T0[2]&&tt<T0[3]&&q<2;
+    E('rect',{x:x+1.5,y:y+1.5,width:SZ-3,height:SZ-3,rx:2,fill:on?(odd?'#e4e8ee':'#fbf9f4'):(hl?'#ffe9a8':odd?'#c6ad80':'#d9c7a3'),stroke:on?'#a39b8a':'#c4ad82','stroke-width':on?1.4:1});}
+  if(P){var d='';for(var r=0;r<10;r++){for(var c=2;c<10;c+=2)d+='M'+(GX+c*SZ)+' '+(GY+r*SZ)+' V'+(GY+r*SZ+SZ)+' ';if(r)d+='M'+GX+' '+(GY+r*SZ)+' H'+(GX+10*SZ)+' ';}E('path',{d:d,stroke:'#6b3d12','stroke-width':3,fill:'none'});}
+  var TX=GX+SZ*10+70;
+  if(P)tag(TX,130,'Strip: 50 parts',false);
+  if(tt>=T0[2])tag(TX,190,'1 part = 100 ÷ 50 = 2 squares',true);
+  if(tt>=T0[3])tag(TX,250,parts+' parts × 2 = '+n+' squares',false);
+  if(tt>=T0[3]+3.4)E('text',{x:TX,y:320,'font-size':30,'font-weight':900,fill:'#1e7a4c',text:'23/50 = 46/100'});
+  if(tt>=T0[4])E('text',{x:TX,y:362,'font-size':30,'font-weight':900,fill:'#1e7a4c',text:'= 46%'});
+}
+render(0);
+</script></body></html>

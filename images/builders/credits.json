@@ -695,5 +695,32 @@
   "credit": "Rijksmuseum, RP-F-F13185",
   "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F13185",
   "note": "Wide crop: the domes, half domes and minarets above the Golden Horn (5.15.03)"
+ },
+ "g5d-rijks-suleymaniye-mihrab.jpg": {
+  "title": "Interieur van de S\u00fcleymaniye-moskee in Istanboel",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "S\u00e9bah & Joaillier",
+  "date": "1888 - 1900",
+  "credit": "Rijksmuseum, RP-F-F16070",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F16070",
+  "note": "Albumen print; IIIF region of the print inside its mount (iiif.micr.io/owlJx, pct:11.3,5.8,78.6,85.2), two scale-1 screenshots stitched (5.15.04); licence checked on the object page 3 Dec 2026"
+ },
+ "g5d-rijks-suleymaniye-mihrab-wide.jpg": {
+  "title": "Interieur van de S\u00fcleymaniye-moskee in Istanboel",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "S\u00e9bah & Joaillier",
+  "date": "1888 - 1900",
+  "credit": "Rijksmuseum, RP-F-F16070",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F16070",
+  "note": "Wide crop: the stained-glass windows, the mihrab and the pulpit (5.15.04)"
+ },
+ "g5d-cornell-suleymaniye-dome-wide.jpg": {
+  "title": "Interior of the Suleymaniye Mosque, Nave",
+  "license": "Public domain (no known copyright restrictions)",
+  "artist": "J. Pascal S\u00e9bah",
+  "date": "about 1865 - 1888",
+  "credit": "Cornell University Library, A. D. White Architectural Photographs, 15/5/3090.00050",
+  "page": "https://digital.library.cornell.edu/catalog/ss:3875077",
+  "note": "Wide crop of the top of g5d-cornell-suleymaniye-interior.jpg: the great dome's ring of windows and the half domes (5.15.04)"
  }
 }

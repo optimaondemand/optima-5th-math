@@ -3729,13 +3729,21 @@ window.OAOFrame = window.OAOFrame || (function () {
        (ones, tenths, hundredths: a full row is 1 tenth, a tile 1 hundredth) with four gaps; drag the brass point chip into a gap
        (or Tab to a gap, Enter). Done only between the ones and the tenths (0.83); every other gap is answered with what it reads.
        data-pt="g" (static or start) = the point already placed; data-start = the first message (e.g. "Lay 0.94 of the floor").
-       State ST['pc-'+id] = { k, done [, lay, f, pt] }. ── */
+       5.15.04, fraction strips: data-strips="2,4,5,10,20,25,50" data-den="25" data-to="68" — first drag the strip with the
+       denominator's number of parts onto the floor (a wrong strip is answered and left in the tray); then the floor shows the
+       parts (runs of 100/den tiles, block borders) and the drag shades whole parts only; done at data-to tiles. Keyboard:
+       Tab to a strip, Enter; then arrows move one part (← →) or about a row (↑ ↓), Enter lets go. data-strip="d" = static.
+       State ST['pc-'+id] = { k, done [, lay, f, pt, s, ws] }. ── */
   function Pct(host) {
     var id = host.id, key = 'pc-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? { k: +(host.getAttribute('data-show') || 0), done: 1 } : (ST[key] || { k: 0 });
     var TO = +(host.getAttribute('data-to') || 0), U = host.getAttribute('data-unit') || 'tiles', U1 = U.replace(/s$/, ''), PL = host.getAttribute('data-place') || 'floor', nm = host.getAttribute('data-name') || 'A trial floor of 100 tiles, 10 rows of 10';
     var FR = host.getAttribute('data-frames'); FR = FR ? FR.split(',').map(Number) : null;
     if (host.getAttribute('data-frame') && st.f == null) st.f = +host.getAttribute('data-frame');
-    var DEC = host.hasAttribute('data-dec'), TWO = FR || DEC;                 // 5.15.03: the decimal point
+    var STR = host.getAttribute('data-strips'); STR = STR ? STR.split(',').map(Number) : null;      // 5.15.04: fraction strips
+    var DN = +(host.getAttribute('data-den') || 0);
+    if (host.getAttribute('data-strip') && st.s == null) st.s = +host.getAttribute('data-strip');
+    if (!STR && host.getAttribute('data-strip')) STR = [+host.getAttribute('data-strip')];
+    var DEC = host.hasAttribute('data-dec'), TWO = FR || DEC || STR;                 // 5.15.03: the decimal point
     if (host.getAttribute('data-pt') && st.pt == null) st.pt = +host.getAttribute('data-pt');
     function gcd(a, b) { return b ? gcd(b, a % b) : a; }
     var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
@@ -3751,7 +3759,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
     function say(cl, t) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = t; }
     var hold = null, fh = null, ph = null;
-    function laid() { return TWO ? st.lay || STAT || host.hasAttribute('data-frame') : st.done; }
+    function PS() { return st.s ? 100 / st.s : 1; }                            // tiles in one part of the strip on the floor
+    function canLay() { return !STAT && !st.done && (STR ? !!st.s : !laid()); }
+    function laid() { if (STR) return false; return TWO ? st.lay || STAT || host.hasAttribute('data-frame') : st.done; }
     function dg(k) { return ['0', String(Math.floor(k / 10)), String(k % 10)]; }
     function dec(k) { return '0.' + Math.floor(k / 10) + (k % 10); }
     function rd2(k, g) { var d = dg(k); return g === 0 ? '0.0' + d[1] + d[2] : g === 1 ? '0.' + d[1] + d[2] : g === 2 ? (d[1] === '0' ? '0.' + d[2] : d[1] + '.' + d[2]) : String(k); }
@@ -3759,11 +3769,11 @@ window.OAOFrame = window.OAOFrame || (function () {
     function rows(k) { var r = Math.floor(k / 10), t = k % 10; return (r ? r + ' full row' + (r === 1 ? '' : 's') + ' of 10' : '') + (r && t ? ' and ' : '') + (t ? t + ' more' : ''); }
     function frac(k, b) { return (k / b) + '/' + (100 / b); }
     function draw() {
-      svg.innerHTML = ''; var k = hold !== null ? hold : st.k, f = hold === null ? st.f : null;
+      svg.innerHTML = ''; var k = hold !== null ? hold : st.k, f = STR ? (st.s ? PS() : null) : hold === null ? st.f : null;
       NS('rect', { x: GX - 6, y: GY - 6, width: GW + 12, height: GW + 12, rx: 6, fill: '#bda57a', stroke: '#7a6040', 'stroke-width': 2 }, svg);
       for (var i = 0; i < 100; i++) { var r = Math.floor(i / 10), c = i % 10, x = GX + c * S, y = GY + r * S, on = i < k, odd = f && Math.floor(i / f) % 2;
         var ov = f && on && i >= k - k % f;                                   // laid stones a frame leaves over
-        var t = NS('rect', { x: x + 1.5, y: y + 1.5, width: S - 3, height: S - 3, rx: 2, class: 'pctile' + (!STAT && !laid() && i === k ? ' cue' : ''), 'data-i': i,
+        var t = NS('rect', { x: x + 1.5, y: y + 1.5, width: S - 3, height: S - 3, rx: 2, class: 'pctile' + (canLay() && i === k ? ' cue' : ''), 'data-i': i,
           fill: ov ? '#f6d5cf' : on ? (odd ? '#e4e8ee' : '#fbf9f4') : (odd ? '#c6ad80' : '#d9c7a3'), stroke: ov ? '#b03a2e' : on ? '#a39b8a' : '#c4ad82', 'stroke-width': ov ? 2.4 : on ? 1.4 : 1, 'stroke-dasharray': on || f ? '' : '3 3' }, svg);
         if (on && (i * 7) % 5 === 0) NS('path', { d: 'M' + (x + 6) + ' ' + (y + S * .7) + ' Q' + (x + S / 2) + ' ' + (y + S * .45) + ' ' + (x + S - 6) + ' ' + (y + S * .55), stroke: '#c8c1b3', 'stroke-width': 1.2, fill: 'none', 'pointer-events': 'none' }, svg); }
       if (f) { var d = '';                                                     // block borders: between neighbors in different blocks
@@ -3775,7 +3785,10 @@ window.OAOFrame = window.OAOFrame || (function () {
       var done = st.done && hold === null, pc = done || (FR && laid() && hold === null) ? k + '%' : '';
       function tg(y, t, q) { var fs = Math.max(13, Math.min(15, (W - TX - 24) / (t.length * .56))), w = Math.max(80, t.length * fs * .56 + 18); NS('rect', { x: TX, y: y - 16, width: w, height: 28, rx: 7, fill: q ? '#fff6dc' : '#fffaf0', stroke: q ? '#c9952e' : '#7a4b1b', 'stroke-width': 2 }, svg);
         NS('text', { x: TX + 10, y: y + 4, 'font-size': fs, 'font-weight': 900, fill: '#14213D', text: t }, svg); }
-      if (f) { var fits = k % f === 0;
+      if (STR) { var pp = PS();
+        if (st.s) { tg(TY, (k / pp) + ' part' + (k / pp === 1 ? '' : 's') + ' \u00d7 ' + pp + ' = ' + k + ' ' + U + (done ? ' = ' + k + '%' : ''), true); tg(TY + (CMP ? 36 : 44), 'Strip: ' + st.s + ' parts of ' + pp + ' ' + U); }
+        else { tg(TY, (DN ? 'The fraction is in ' + DN + 'ths' : 'Pick a strip'), true); tg(TY + (CMP ? 36 : 44), 'The ' + PL + ': 100 ' + U); } }
+      else if (f) { var fits = k % f === 0;
         tg(TY, k + ' laid = ' + (fits ? (k / f) + ' blocks of ' + f : Math.floor(k / f) + ' blocks of ' + f + ' + ' + (k % f) + ' over'), true);
         tg(TY + (CMP ? 36 : 44), 'The ' + PL + ' = ' + (100 / f) + ' blocks of ' + f); }
       else if (DEC) { tg(TY, 'Laid: ' + k + ' of 100 ' + U + (laid() && hold === null ? ' = ' + k + '%' : ''), true);
@@ -3783,10 +3796,10 @@ window.OAOFrame = window.OAOFrame || (function () {
       else { tg(TY, 'Laid: ' + k + ' of 100 ' + U + (pc ? ' = ' + pc : ''), true);
         tg(TY + (CMP ? 36 : 44), 'Not laid: ' + (100 - k) + ' ' + U + (done && !FR ? ' = ' + (100 - k) + '%' : '')); }
       if (!CMP && TO && !STAT && !TWO) NS('text', { x: TX, y: TY + 96, 'font-size': 14, 'font-weight': 800, fill: '#6b4700', text: 'Each ' + U1 + ' is 1 of 100: 1%.' }, svg);
-      if (FR && !STAT && laid() && !st.done) {                                   // the tray of block frames
-        NS('text', { x: TX, y: FY - 14, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: 'Block frames: drag one onto the ' + PL }, svg);
-        FR.forEach(function (b, n) { var p = fpos(n), on = st.f === b;
-          var fg = NS('g', { class: 'pcframe' + (n === 0 ? ' cue' : ''), 'data-b': b, tabindex: 0, role: 'button', 'aria-label': 'Block frame of ' + b + ' ' + U + (on ? ', on the ' + PL : '') + '. Press Enter to put it on the ' + PL + '.' }, svg);
+      if (!STAT && !st.done && (FR ? laid() : STR && !st.s)) {                    // the tray of block frames / fraction strips
+        NS('text', { x: TX, y: FY - 14, 'font-size': 14, 'font-weight': 900, fill: '#6b4700', text: (STR ? 'Fraction strips' : 'Block frames') + ': drag one onto the ' + PL }, svg);
+        (FR || STR).forEach(function (b, n) { var p = fpos(n), on = (STR ? st.ws : st.f) === b;
+          var fg = NS('g', { class: 'pcframe' + (n === 0 ? ' cue' : ''), 'data-b': b, tabindex: 0, role: 'button', 'aria-label': (STR ? 'Fraction strip of ' + b + ' equal parts' : 'Block frame of ' + b + ' ' + U) + (on ? ', on the ' + PL : '') + '. Press Enter to put it on the ' + PL + '.' }, svg);
           NS('rect', { x: p[0], y: p[1], width: FW - 8, height: 40, rx: 6, fill: on ? '#f3e3b8' : '#c58b4a', stroke: '#6b3d12', 'stroke-width': 2 }, fg);
           NS('rect', { x: p[0] + 6, y: p[1] + 6, width: FW - 20, height: 28, rx: 3, fill: on ? '#fffaf0' : '#e8d3a8', stroke: '#6b3d12', 'stroke-width': 1.2 }, fg);
           NS('text', { x: p[0] + (FW - 8) / 2, y: p[1] + 26, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: b }, fg); });
@@ -3812,6 +3825,9 @@ window.OAOFrame = window.OAOFrame || (function () {
       }
       var R = host.getAttribute('data-read');
       if (R && STAT) rd.innerHTML = R;
+      else if (STR && st.done && hold === null) rd.innerHTML = (k / PS()) + '/' + st.s + ' = ' + (k / PS()) + ' parts of ' + PS() + ' ' + U + ' = <b>' + k + '/100 = ' + k + '%</b>';
+      else if (STR && st.s) rd.innerHTML = (k / PS()) + ' of ' + st.s + ' parts shaded: ' + k + ' of 100 ' + U + '.';
+      else if (STR) rd.innerHTML = 'Pick the strip with the right number of equal parts' + (DN ? ': the fraction is in ' + DN + 'ths.' : '.');
       else if (FR && f && k % f === 0) rd.innerHTML = k + '% = ' + k + '/100 &#183; blocks of ' + f + ': <b>' + frac(k, f) + '</b>' + (st.done ? ' &#183; simplest form' : '');
       else if (DEC && st.done && hold === null) rd.innerHTML = '<b>' + k + '%</b> = ' + Math.floor(k / 10) + ' tenths ' + (k % 10) + ' hundredths = <b>' + dec(k) + '</b>' + (k % 10 ? '' : ' = 0.' + (k / 10));
       else if (DEC && laid() && hold === null) rd.innerHTML = k + ' of 100 ' + U + ' = <b>' + k + '%</b> = ' + k + ' hundredths.' + (st.pt != null ? ' The board reads ' + rd2(k, st.pt) + '.' : ' Where does the decimal point go?');
@@ -3821,10 +3837,11 @@ window.OAOFrame = window.OAOFrame || (function () {
     }
     function fpos(n) { var per = 4; return [TX + (n % per) * FW, FY + Math.floor(n / per) * 48]; }
     function idx(e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
-      var c = Math.floor((x - GX) / S), rw = Math.floor((y - GY) / S); if (rw < 0) return 0; if (rw > 9) return 100; c = Math.max(-1, Math.min(9, c)); return Math.max(0, Math.min(100, rw * 10 + c + 1)); }
+      var c = Math.floor((x - GX) / S), rw = Math.floor((y - GY) / S); if (rw < 0) return 0; if (rw > 9) return 100; c = Math.max(-1, Math.min(9, c)); return snap(Math.max(0, Math.min(100, rw * 10 + c + 1))); }
+    function snap(k) { return STR && st.s ? Math.min(100, Math.ceil(k / PS()) * PS()) : k; }
     function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
     function drop(k) {
-      if (STAT || st.done || (TWO && st.lay)) return false; hold = null; st.k = k; ST[key] = st; save();
+      if (STAT || st.done || (TWO && !STR && st.lay) || (STR && !st.s)) return false; hold = null; st.k = k; ST[key] = st; save();
       if (k === TO && FR) { st.lay = 1; ST[key] = st; save(); host.classList.add('g-laid'); draw();
         say('ok', host.getAttribute('data-done1') || (k + ' ' + U + ' are laid: ' + k + '% = ' + k + '/100. Now drag a block frame onto the ' + PL + ': find the biggest equal block that fills both the laid part and the whole ' + PL + '.'));
         document.dispatchEvent(new CustomEvent('bd-check')); return false; }
@@ -3835,7 +3852,8 @@ window.OAOFrame = window.OAOFrame || (function () {
         say('ok', host.getAttribute('data-done') || (k + ' ' + U + ' out of 100 are laid: ' + k + '%. The ' + (100 - k) + ' ' + U + ' not laid are ' + (100 - k) + '%, and ' + k + '% + ' + (100 - k) + '% = 100%, the whole ' + PL + '.'));
         host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
       draw();
-      if (DEC) say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + Math.floor(k / 10) + ' tenths and ' + (k % 10) + ' hundredths, ' + dec(k) + '. ' + (TO ? 'You need ' + dec(TO) + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
+      if (STR) say('bad', 'That is ' + (k / PS()) + ' part' + (k / PS() === 1 ? '' : 's') + ' of ' + st.s + ': ' + (k / PS()) + ' \u00d7 ' + PS() + ' = ' + k + ' ' + U + ', ' + k + '%. ' + (TO ? 'You need ' + (TO / PS()) + ' parts. ' + (k < TO ? 'Keep shading.' : 'Drag back to lift some.') : ''));
+      else if (DEC) say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + Math.floor(k / 10) + ' tenths and ' + (k % 10) + ' hundredths, ' + dec(k) + '. ' + (TO ? 'You need ' + dec(TO) + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
       else say('bad', 'That is ' + k + ' ' + (k === 1 ? U1 : U) + ': ' + k + ' out of 100 is ' + k + '%. ' + (TO ? 'You need ' + TO + ': ' + rows(TO) + '. ' + (k < TO ? 'Keep laying.' : 'Lift some ' + U + ': drag back.') : ''));
       document.dispatchEvent(new CustomEvent('bd-check')); return false;
     }
@@ -3851,7 +3869,15 @@ window.OAOFrame = window.OAOFrame || (function () {
       say('ok', host.getAttribute('data-done') || (a + ' rows = ' + a + ' tenths and ' + b + ' ' + (b === 1 ? U1 : U) + ' = ' + b + ' hundredths, so ' + k + '% = ' + dec(k) + '.'));
       host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true;
     }
+    function strip(b) {                                                       // put a fraction strip on the floor
+      if (STAT || st.done || st.s) return false; fh = null;
+      if (DN && b !== DN) { st.ws = b; ST[key] = st; save(); draw(); say('bad', 'That strip has ' + b + ' equal parts, but the fraction is in ' + DN + 'ths: the whole is cut into ' + DN + ' equal parts. Try another strip.'); document.dispatchEvent(new CustomEvent('bd-check')); return false; }
+      st.s = b; st.ws = null; st.k = 0; ST[key] = st; save(); host.classList.add('g-laid'); draw();
+      say('ok', host.getAttribute('data-done1') || ('The strip cuts the ' + PL + ' into ' + b + ' equal parts: each part covers 100 \u00f7 ' + b + ' = ' + PS() + ' ' + U + '. Now drag along the ' + PL + ' to shade ' + (TO / PS()) + ' parts.'));
+      document.dispatchEvent(new CustomEvent('bd-check')); return false;
+    }
     function frame(b) {                                                       // put a block frame on the floor
+      if (STR) return strip(b);
       if (STAT || st.done || !laid()) return false; fh = null; st.f = b; ST[key] = st; save();
       var k = st.k, g = gcd(k, 100);
       if (k % b) { draw(); say('bad', k + ' laid ' + U + ' make ' + Math.floor(k / b) + ' blocks of ' + b + ' and ' + (k % b) + ' ' + (k % b === 1 ? U1 : U) + ' left over. A frame must fill the laid part exactly: try another.'); document.dispatchEvent(new CustomEvent('bd-check')); return false; }
@@ -3865,8 +3891,8 @@ window.OAOFrame = window.OAOFrame || (function () {
       svg.addEventListener('pointerdown', function (e) { if (st.done) return;
         if (DEC && laid() && e.target.closest && e.target.closest('.pcpt')) { pdrag = true; ph = pt(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); return; }
         var fg = e.target.closest && e.target.closest('.pcframe');
-        if (fg && laid()) { var q = pt(e); fdrag = +fg.getAttribute('data-b'); fh = [fdrag, q[0], q[1]]; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); return; }
-        if (laid()) return;
+        if (fg && (STR ? !st.s : laid())) { var q = pt(e); fdrag = +fg.getAttribute('data-b'); fh = [fdrag, q[0], q[1]]; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); return; }
+        if (!canLay()) return;
         drag = true; hold = idx(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
       svg.addEventListener('pointermove', function (e) { if (pdrag) { ph = pt(e); draw(); return; } if (fdrag) { var q = pt(e); fh = [fdrag, q[0], q[1]]; draw(); return; } if (!drag) return; var k = idx(e); if (k !== hold) { hold = k; draw(); } });
       var end = function () {
@@ -3881,17 +3907,20 @@ window.OAOFrame = window.OAOFrame || (function () {
         var gp = e.target.closest && e.target.closest('.pcgap');
         if (gp && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var g = +gp.getAttribute('data-g'); place(g); var ng = $('.pcgap[data-g="' + g + '"]', svg); if (ng && !st.done) ng.focus(); else svg.focus(); return; }
         var fg = e.target.closest && e.target.closest('.pcframe');
-        if (fg && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var b = +fg.getAttribute('data-b'); frame(b); var nf = $('.pcframe[data-b="' + b + '"]', svg); if (nf) nf.focus(); return; }
-        if (laid()) return;
+        if (fg && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var b = +fg.getAttribute('data-b'); frame(b); if (STR && st.s) { svg.focus(); return; } var nf = $('.pcframe[data-b="' + b + '"]', svg); if (nf) nf.focus(); return; }
+        if (!canLay()) return;
         var k = hold === null ? st.k : hold, m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10 }[e.key];
-        if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, k + m)); draw(); }
+        if (m && STR) m = m > 0 ? Math.max(PS(), m > 1 ? 10 : 1) : -Math.max(PS(), m < -1 ? 10 : 1);
+        if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, STR ? Math.max(0, Math.ceil((k + m) / PS()) * PS()) : k + m)); if (STR && m < 0) hold = Math.max(0, Math.floor((k + m) / PS()) * PS()); draw(); }
         else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k); if (FR && st.lay) { var f0 = $('.pcframe', svg); if (f0) f0.focus(); } if (DEC && st.lay) { var g0 = $('.pcgap', svg); if (g0) g0.focus(); } } });
     }
-    host._pc = { st: st, drop: drop, frame: frame, place: place, gap: function (g) { return [gx(g), BY + 22]; }, chip: function () { return [TX + 23, CHY + 20]; }, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; },
-      fr: function (b) { var n = FR ? FR.indexOf(b) : -1, p = fpos(n); return [p[0] + (FW - 8) / 2, p[1] + 20]; } };
+    host._pc = { st: st, drop: drop, frame: frame, strip: strip, place: place, gap: function (g) { return [gx(g), BY + 22]; }, chip: function () { return [TX + 23, CHY + 20]; }, W: W, H: H, S: S, GX: GX, GY: GY, tile: function (i) { return [GX + (i % 10) * S + S / 2, GY + Math.floor(i / 10) * S + S / 2]; },
+      fr: function (b) { var n = (FR || STR) ? (FR || STR).indexOf(b) : -1, p = fpos(n); return [p[0] + (FW - 8) / 2, p[1] + 20]; } };
     draw();
     if (STAT) return;
-    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (DEC ? st.k + '% = ' + dec(st.k) + '.' : FR && st.f ? st.k + '% = ' + frac(st.k, st.f) + '.' : st.k + ' of 100 ' + U + ' = ' + st.k + '%.')); }
+    if (st.done) { host.classList.add('done', 'g-pct'); say('ok', host.getAttribute('data-done') || (STR ? (st.k / PS()) + '/' + st.s + ' = ' + st.k + '%.' : DEC ? st.k + '% = ' + dec(st.k) + '.' : FR && st.f ? st.k + '% = ' + frac(st.k, st.f) + '.' : st.k + ' of 100 ' + U + ' = ' + st.k + '%.')); }
+    else if (STR && st.s) { host.classList.add('g-laid'); say('ok', 'Each part of the strip covers ' + PS() + ' ' + U + '. Drag along the ' + PL + ' to shade ' + (TO / PS()) + ' parts.'); }
+    else if (STR) say('', host.getAttribute('data-start') || ('Pick the fraction strip with the right number of equal parts and drag it onto the ' + PL + '.'));
     else if (DEC && laid()) { host.classList.add('g-laid'); say('ok', host.getAttribute('data-done1') || (st.k + ' ' + U + ' are laid. Now drag the decimal point into the right place on the board.')); }
     else if (FR && laid()) { host.classList.add('g-laid'); say('ok', host.getAttribute('data-done1') || (st.k + ' ' + U + ' are laid: ' + st.k + '% = ' + st.k + '/100. Now drag a block frame onto the ' + PL + '.')); }
     else if (host.getAttribute('data-start')) say('', host.getAttribute('data-start'));

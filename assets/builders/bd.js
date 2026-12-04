@@ -3927,6 +3927,90 @@ window.OAOFrame = window.OAOFrame || (function () {
     else say('', 'Drag from the first ' + U1 + ' along the ' + PL + ' to lay ' + U + ' row by row' + (TO ? ' until ' + TO + ' ' + U + ' are laid' : '') + '. Each full row is 10 ' + U + '.');
   }
 
+  /* ── the benchmark beam (5.15.05, standing rule 4): percent of a quantity.
+       <div class="bd-beam" id="B1" data-q="430" data-to="70" [data-half] [data-left] [data-unit="stones"] [data-name] [data-done] [data-read]></div>
+       A wooden beam: the whole (data-q) is written under 100%, and the beam is cut into ten 10% sections (data-half: and half-
+       sections of 5%). Drag from the left end along the beam: a brass bracket covers the beam up to the finger, snapped to 10%
+       (or 5%) steps; let go on data-to → done: each covered section shows its value (q/10) and the tag reads "70% = 7 × 43 =
+       301". Let go elsewhere → the bracket stays, with a message naming the sections it covers and the ones needed. data-left:
+       when done, the rest of the beam is marked "100% − 70% = 30%" with its value (word problems: what is left).
+       Find the whole (5.15.06): data-part="24" — the bracket's value is known and the whole is hidden ("100% = ?"); when the
+       bracket covers data-to, the tags read "30% = 24 · 10% = 24 ÷ 3 = 8 · 100% = 80". Keyboard: Tab to the beam, ← / → one
+       step, Enter lets go. data-static + data-show="p": a picture with the bracket at p% (data-vals: show section values).
+       State ST['bm-'+id] = { p, done }. ── */
+  function Beam(host) {
+    var id = host.id, key = 'bm-' + id, STAT = host.hasAttribute('data-static'), st = STAT ? { p: +(host.getAttribute('data-show') || 0), done: host.hasAttribute('data-vals') ? 1 : 0 } : (ST[key] || { p: 0 });
+    var Q = +(host.getAttribute('data-q') || 0), TO = +(host.getAttribute('data-to') || 0), HALF = host.hasAttribute('data-half'), LEFT = host.hasAttribute('data-left');
+    var PART = host.getAttribute('data-part'), U = host.getAttribute('data-unit') || '', nm = host.getAttribute('data-name') || 'A beam cut into ten 10% sections';
+    var STEP = HALF ? 5 : 10, TEN = Q / 10;
+    var CMP = (host.clientWidth || (host.closest('.bd-card') || {}).clientWidth || document.documentElement.clientWidth || 680) < 520;
+    var W = CMP ? 420 : 680, X0 = CMP ? 22 : 40, BW = W - 2 * X0, BY = 64, BH = CMP ? 44 : 48, TY = BY + BH + 84, H = TY + 58;
+    var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-bmsvg', role: STAT ? 'img' : 'slider', tabindex: STAT ? -1 : 0,
+      'aria-label': nm + '. ' + (PART ? 'The whole is not known. ' : 'The whole, 100%, is ' + Q + (U ? ' ' + U : '') + '. ') + (STAT ? 'The bracket covers ' + st.p + '%.' : 'Drag from the left end along the beam to cover ' + (TO ? TO + '%' : 'a percent') + ' with the bracket. Keyboard: left and right arrows move the bracket ' + STEP + '%, Enter lets go.'),
+      'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': st.p }, host);
+    var rd = el('p', 'bd-rread'); host.appendChild(rd);
+    var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); if (!STAT) host.appendChild(fb);
+    function say(cl, t) { fb.className = 'bd-fb' + (cl ? ' ' + cl : ''); fb.textContent = t; }
+    function fmt(n) { return String(Math.round(n * 100) / 100); }
+    function px(p) { return X0 + BW * p / 100; }
+    function secs(p) { var n = Math.floor(p / 10), h = p % 10; return (n ? n + ' section' + (n === 1 ? '' : 's') + ' of 10%' : '') + (n && h ? ' and ' : '') + (h ? 'half a section (5%)' : ''); }
+    function val(p) { return PART ? +PART / TO * p : Q * p / 100; }
+    var hold = null;
+    function draw() {
+      svg.innerHTML = ''; var p = hold !== null ? hold : st.p, done = st.done && hold === null, W0 = PART ? +PART * 100 / TO : Q;
+      for (var t = 0; t <= 100; t += 10) { NS('text', { x: px(t), y: BY - 12, 'text-anchor': 'middle', 'font-size': CMP ? 11 : 13, 'font-weight': 800, fill: '#6b4700', text: t + '%' }, svg); }
+      NS('rect', { x: X0, y: BY, width: BW, height: BH, rx: 5, fill: '#c9a26b', stroke: '#6b3d12', 'stroke-width': 2.5 }, svg);
+      for (var g = 0; g < 4; g++) NS('path', { d: 'M' + (X0 + 6) + ' ' + (BY + 9 + g * BH / 4.4) + ' Q' + (X0 + BW / 2) + ' ' + (BY + 5 + g * BH / 4.4) + ' ' + (X0 + BW - 6) + ' ' + (BY + 11 + g * BH / 4.4), stroke: '#b48a52', 'stroke-width': 1.2, fill: 'none', 'pointer-events': 'none' }, svg);   // wood grain
+      if (p > 0) NS('rect', { x: X0, y: BY - 4, width: px(p) - X0, height: BH + 8, rx: 4, fill: 'rgba(242,193,78,.55)', stroke: '#8a5a00', 'stroke-width': 3, class: 'bmbr' }, svg);
+      if (done && LEFT && p < 100) NS('rect', { x: px(p), y: BY, width: px(100) - px(p), height: BH, fill: 'url(#bmhatch)', stroke: 'none' }, svg);
+      for (var k = 1; k < 10; k++) NS('path', { d: 'M' + px(k * 10) + ' ' + BY + ' V' + (BY + BH), stroke: '#6b3d12', 'stroke-width': 2 }, svg);
+      if (HALF) for (var h2 = 5; h2 < 100; h2 += 10) if (!done || h2 > p) NS('path', { d: 'M' + px(h2) + ' ' + (BY + BH * .3) + ' V' + (BY + BH * .7), stroke: '#6b3d12', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
+      if (done) for (var s2 = 0; s2 + 10 <= p; s2 += 10) NS('text', { x: px(s2 + 5), y: BY + BH / 2 + 6, 'text-anchor': 'middle', 'font-size': CMP ? 13 : 16, 'font-weight': 900, fill: '#14213D', text: fmt(val(10)) }, svg);
+      if (done && p % 10) NS('text', { x: px(p - 2.5), y: BY + BH / 2 + 5, 'text-anchor': 'middle', 'font-size': CMP ? 10 : 12, 'font-weight': 900, fill: '#14213D', text: fmt(val(5)) }, svg);
+      if (!STAT && !done && hold === null && !st.p) NS('rect', { x: X0 + 2, y: BY + 2, width: BW / 20, height: BH - 4, rx: 3, fill: 'rgba(255,255,255,.35)', class: 'cue' }, svg);
+      if (p > 0) { var lab = p + '%' + (done ? ' = ' + fmt(val(p)) : ''), lx = Math.max(X0 + 30, Math.min(px(p) - 4, W - 30));
+        NS('path', { d: 'M' + X0 + ' ' + (BY + BH + 10) + ' V' + (BY + BH + 16) + ' H' + px(p) + ' V' + (BY + BH + 10), stroke: '#8a5a00', 'stroke-width': 2.5, fill: 'none' }, svg);
+        NS('text', { x: (X0 + px(p)) / 2, y: BY + BH + 34, 'text-anchor': 'middle', 'font-size': CMP ? 14 : 16, 'font-weight': 900, fill: '#8a5a00', text: lab }, svg); }
+      if (done && LEFT && p < 100) NS('text', { x: (px(p) + px(100)) / 2, y: BY + BH + 34, 'text-anchor': 'middle', 'font-size': CMP ? 12 : 14, 'font-weight': 900, fill: '#6b3d12', text: (100 - p) + '% left = ' + fmt(val(100 - p)) }, svg);
+      NS('text', { x: px(100), y: BY + BH + 52, 'text-anchor': 'end', 'font-size': CMP ? 13 : 15, 'font-weight': 900, fill: '#14213D', text: '100% = ' + (PART && !done ? '?' : fmt(W0)) + (U ? ' ' + U : '') }, svg);
+      function tg(x, y, t, q) { var fs = Math.max(10, Math.min(15, (W - x - 26) / (t.length * .56))), w = t.length * fs * .56 + 18; NS('rect', { x: x, y: y - 16, width: w, height: 28, rx: 7, fill: q ? '#fff6dc' : '#fffaf0', stroke: q ? '#c9952e' : '#7a4b1b', 'stroke-width': 2 }, svg);
+        NS('text', { x: x + 9, y: y + 4, 'font-size': fs, 'font-weight': 900, fill: '#14213D', text: t }, svg); return w; }
+      var nS = Math.floor(p / 10), t1 = 'Bracket: ' + (p ? (nS ? nS + ' × 10%' : '') + (p % 10 ? (nS ? ' + ' : '') + '5%' : '') + ' = ' + p + '%' : 'drag from the left end'), t2;
+      if (PART) t2 = done ? p + '% = ' + PART + ' · 10% = ' + PART + ' ÷ ' + (p / 10) + ' = ' + fmt(val(10)) + ' · 100% = ' + fmt(W0) : p + '% is the part you know: ' + PART + (U ? ' ' + U : '');
+      else t2 = done ? '10% = ' + fmt(TEN) + ' · ' + p + '% = ' + (Math.floor(p / 10) ? Math.floor(p / 10) + ' × ' + fmt(TEN) : '') + (p % 10 ? (Math.floor(p / 10) ? ' + ' : '') + fmt(TEN / 2) : '') + ' = ' + fmt(val(p)) : '10% = ' + Q + ' ÷ 10 = ?';
+      tg(X0, TY, t1, true); tg(X0, TY + 36, t2, false);
+      var R = host.getAttribute('data-read');
+      rd.innerHTML = R && STAT ? R : done ? (PART ? '<b>' + p + '%</b> = ' + PART + ' &#183; 10% = ' + fmt(val(10)) + ' &#183; the whole = <b>' + fmt(W0) + '</b>' : '<b>' + p + '% of ' + Q + '</b> = ' + fmt(val(p)) + (LEFT ? ' &#183; left: ' + (100 - p) + '% = ' + fmt(val(100 - p)) : '')) : (p ? 'The bracket covers ' + p + '% of the beam.' : 'The beam is the whole' + (PART ? '' : ': ' + Q + (U ? ' ' + U : '')) + '.');
+      svg.setAttribute('aria-valuenow', p);
+    }
+    var defs = '<pattern id="bmhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(255,255,255,.25)"/><path d="M0 0 V8" stroke="#6b3d12" stroke-width="2" opacity=".35"/></pattern>';
+    var _d = draw; draw = function () { _d(); var df = NS('defs', {}, svg); df.innerHTML = defs; svg.insertBefore(df, svg.firstChild); };
+    function at(e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W; var p = (x - X0) / BW * 100; return Math.max(0, Math.min(100, Math.ceil(p / STEP - 1e-6) * STEP)); }
+    function drop(p) {
+      if (STAT || st.done) return false; hold = null; st.p = p; ST[key] = st; save();
+      if (p === TO) { st.done = 1; ST[key] = st; save(); host.classList.add('done', 'g-beam'); draw();
+        say('ok', host.getAttribute('data-done') || (PART ? p + '% is ' + PART + ', so 10% is ' + PART + ' ÷ ' + (p / 10) + ' = ' + fmt(val(10)) + ', and 100% is 10 × ' + fmt(val(10)) + ' = ' + fmt(val(100)) + '.' : '10% of ' + Q + ' is ' + fmt(TEN) + ', so ' + p + '% is ' + secs(p) + ': ' + fmt(val(p)) + '.'));
+        host.dispatchEvent(new CustomEvent('bd-done', { bubbles: true })); return true; }
+      draw();
+      say('bad', 'The bracket covers ' + (p ? secs(p) + ': ' + p + '%' : 'nothing yet') + '. ' + (TO ? 'You need ' + TO + '%: ' + secs(TO) + '. ' + (p < TO ? 'Drag further along the beam.' : 'Drag back a little.') : ''));
+      document.dispatchEvent(new CustomEvent('bd-check')); return false;
+    }
+    if (!STAT) {
+      var drag = false;
+      svg.addEventListener('pointerdown', function (e) { if (st.done) return; drag = true; hold = at(e); e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {} host.classList.add('held'); draw(); });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; var p = at(e); if (p !== hold) { hold = p; draw(); } });
+      var end = function () { if (!drag) return; drag = false; host.classList.remove('held'); drop(hold); };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      svg.addEventListener('keydown', function (e) { if (st.done) return; var p = hold === null ? st.p : hold, m = { ArrowRight: STEP, ArrowLeft: -STEP, ArrowUp: STEP, ArrowDown: -STEP }[e.key];
+        if (m) { e.preventDefault(); hold = Math.max(0, Math.min(100, p + m)); draw(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(p); } });
+    }
+    host._bm = { st: st, drop: drop, W: W, H: H, X0: X0, BW: BW, BY: BY, BH: BH, x: px };
+    draw();
+    if (STAT) return;
+    if (st.done) { host.classList.add('done', 'g-beam'); say('ok', host.getAttribute('data-done') || (st.p + '% = ' + fmt(val(st.p)) + '.')); }
+    else say('', host.getAttribute('data-start') || ('Drag from the left end along the beam to cover ' + (TO ? TO + '%' : 'the percent') + '. Each section is 10%' + (HALF ? '; a half section is 5%' : '') + '.'));
+  }
+
   /* ── the cover cloth (5.13.04, standing rule 4): compare any two quantities of a three-part ratio.
        <div class="bd-ratio" id="C1" data-rows="Blue|Red|Ochre" data-n="4,9,11" data-cover="1" [data-unit="jars"] [data-name] [data-done]></div>
        The rows stand full of jars. A folded cloth waits beside them: drag it onto a row and it covers that row; the readout
@@ -4842,7 +4926,7 @@ window.OAOFrame = window.OAOFrame || (function () {
 
   window.BD = { Level: Level, LPlot: LPlot, Coord: Coord, MICH: MICH, Hund: Hund, Museum: Museum, helper: helper, Win: Win, Zoom: Zoom, Block: Block, drawSite: drawSite, HEMI: HEMI, VESP: VESP, GUIDES: GUIDES, SITES: SITES, guide: G, site: S, Discs: Discs, Shift: Shift, Point: Point, Prot: Prot, GALI: GALI };
   document.addEventListener('DOMContentLoaded', function () {
-    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-rate').forEach(Rate); $$('.bd-pct').forEach(Pct); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
+    shell(); book(); lightbox(); site(); teach(); Build($('#build')); $$('.bd-discs').forEach(Discs); $$('.bd-cmp').forEach(Cmp); $$('.bd-nl').forEach(NLine); $$('.bd-rnd').forEach(Rnd); $$('.bd-shift').forEach(Shift); $$('.bd-point').forEach(Point); $$('.bd-prot').forEach(Prot); $$('.bd-tri').forEach(Tri); $$('.bd-tear').forEach(Tear); $$('.bd-quad').forEach(Quad); $$('.bd-diag').forEach(Diag); $$('.bd-kite').forEach(Kite); $$('.bd-draw').forEach(Draw); $$('.bd-level').forEach(Level); $$('.bd-lplot').forEach(LPlot); $$('.bd-coord').forEach(Coord); $$('.bd-ratio').forEach(Ratio); $$('.bd-rate').forEach(Rate); $$('.bd-pct').forEach(Pct); $$('.bd-beam').forEach(Beam); $$('.bd-sort').forEach(Sort); answers(); selects(); rulers(); stations(); gather(); predictionBack();
     (window.BD_INIT || []).forEach(function (f) { f(); });
     steps(); progress(); ['bd-check'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }); }); ['click', 'change', 'input', 'bd-done'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(progress, 50); }, true); });
   });
@@ -4917,7 +5001,7 @@ window.OAOFrame = window.OAOFrame || (function () {
     /* torn corners (5.11.04): the corner to move or turn now carries .cue */
     if (host && host.classList.contains('bd-tear')) { var ce = $('.cue', host); if (ce && shown(ce)) return ce; }
     /* the four-sided stone and the family sort (5.11.05): the tool or card to use now carries .cue */
-    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio') || host.classList.contains('bd-rate') || host.classList.contains('bd-pct'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
+    if (host && (host.classList.contains('bd-quad') || host.classList.contains('bd-sort') || host.classList.contains('bd-diag') || host.classList.contains('bd-kite') || host.classList.contains('bd-draw') || host.classList.contains('bd-level') || host.classList.contains('bd-lplot') || host.classList.contains('bd-coord') || host.classList.contains('bd-ratio') || host.classList.contains('bd-rate') || host.classList.contains('bd-pct') || host.classList.contains('bd-beam'))) { var cz = $('.cue', host); if (cz && shown(cz)) return cz; }
     /* a take-away chart: the smallest place that is still wrong. Short → Break on the nearest place to its left
        that has a disc (renaming across a zero starts at the left); too many → − in that place (5.10.02). */
     if (host && host.hasAttribute('data-sub') && host._c && host._T && host._T.length === 4) {
@@ -4947,7 +5031,7 @@ window.OAOFrame = window.OAOFrame || (function () {
   function place(h) {
     var m = h.parentNode, t = h._t; if (!m || !t || !t.isConnected || !shown(t)) { h.hidden = true; return; }
     var mr = m.getBoundingClientRect(), r = t.getBoundingClientRect(), wide = r.width > 160;
-    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
+    if (t.closest && t.closest('.bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct, .bd-beam')) wide = false;      // a turned ruler's box is mostly empty: point at its middle (5.11.03)
     h.hidden = false; h.style.left = (r.left - mr.left + (wide ? Math.min(60, r.width * .1) : r.width / 2) - 6) + 'px'; h.style.top = (r.top - mr.top + r.height * .45) + 'px';
   }
   function cue() {
@@ -4955,7 +5039,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var st = $('.bd-step.now', g), old = $('.bd-hand', g);
       if (!st || !shown(st)) { if (old) old.remove(); return; }
       /* Place the point: the thing to press moves as the student works, so follow the piece's .cue (5.10.04) */
-      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
+      if (old && old._st === st && old._t && old._t.closest('.bd-point, .bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct, .bd-beam') && !old._t.classList.contains('cue')) { old.remove(); old = null; }
       if (old && old._t && !old._t.isConnected) { old.remove(); old = null; }     // the piece redrew its .cue (5.13.05's bracket knob, a deal tray): point at the new one
       if (old && old._st === st) { place(old); return; }
       if (old) old.remove();
@@ -4965,7 +5049,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       var h = el('span', 'bd-hand' + (DRAG.test(st.getAttribute('data-t') || '') ? ' drag' : ''), HAND); h.setAttribute('aria-hidden', 'true');
       h._t = t; h._st = st; g.appendChild(h); place(h);
       /* a sharing chart takes several presses in one step: keep the hand on its .cue instead of hiding it after the first touch (5.10.05) */
-      function gone() { if (!t.isConnected || t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
+      function gone() { if (!t.isConnected || t.closest('.bd-share, .bd-prot[data-place], .bd-tri, .bd-tear, .bd-quad, .bd-sort, .bd-diag, .bd-kite, .bd-draw, .bd-level, .bd-lplot, .bd-coord, .bd-ratio, .bd-rate, .bd-pct, .bd-beam')) return; st._bdTouched = true; h.remove(); st.removeEventListener('pointerdown', gone, true); st.removeEventListener('keydown', gone, true); }
       st.addEventListener('pointerdown', gone, true); st.addEventListener('keydown', gone, true);
     });
   }

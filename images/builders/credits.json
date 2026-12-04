@@ -722,5 +722,23 @@
   "credit": "Cornell University Library, A. D. White Architectural Photographs, 15/5/3090.00050",
   "page": "https://digital.library.cornell.edu/catalog/ss:3875077",
   "note": "Wide crop of the top of g5d-cornell-suleymaniye-interior.jpg: the great dome's ring of windows and the half domes (5.15.04)"
+ },
+ "g5d-rijks-suleymaniye-minarets.jpg": {
+  "title": "S\u00fcleymaniye-moskee in Istanboel (Moschee Suleiman's)",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "anonymous; E. Linde & Co. (Sophus Williams), publisher",
+  "date": "1873 - 1890",
+  "credit": "Rijksmuseum, RP-F-F13211",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F13211",
+  "note": "Albumen stereograph; the left half (IIIF iiif.micr.io/tpViZ, pct:7.8,6,41.8,88), two scale-1 screenshots stitched (5.15.05); licence checked on the object page 4 Dec 2026"
+ },
+ "g5d-rijks-suleymaniye-minarets-wide.jpg": {
+  "title": "S\u00fcleymaniye-moskee in Istanboel (Moschee Suleiman's)",
+  "license": "Public domain (object page: Public Domain Mark 1.0)",
+  "artist": "anonymous; E. Linde & Co. (Sophus Williams), publisher",
+  "date": "1873 - 1890",
+  "credit": "Rijksmuseum, RP-F-F13211",
+  "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F13211",
+  "note": "Wide crop: the minarets and domes above the Golden Horn (5.15.05)"
  }
 }

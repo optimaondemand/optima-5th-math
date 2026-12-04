@@ -1,0 +1,30 @@
+// 5.15.05 playthrough on tlib.js: windows, the benchmark beam with real drags (short, long, a reload between, the right percent),
+// the keyboard path on J2, statics with half-sections and the part left, strips, selects, writing, payback, hands, 7 of 7, site day 5, reload
+const T=require('./tlib.js');
+(async()=>{const t=await T.open('5-15-05'),{p}=t;
+await t.window('win1');
+await t.hand('j1');
+t.log('F1 start',await t.fb('F1'),'|',await t.read('F1'));
+t.log('F1 short 40',await t.beam('F1',40));
+t.log('F1 long 90',await t.beam('F1',90));
+await t.reload();
+t.log('F1 after reload',await p.evaluate(()=>JSON.stringify(document.getElementById('F1')._bm.st)),'|',await t.read('F1'));
+t.log('F1 right 70',await t.beam('F1',70),'|',await t.read('F1'),'|',await t.cls('F1'));
+await t.hand('j1 step2');await t.fill('[data-id="s1"]',[43,301]);
+t.log('payback',await p.evaluate(()=>document.getElementById('bd-predict-back').textContent.slice(0,240)),await t.prog());
+await t.tab('learn');
+await t.hand('j2');t.log('F2 start',await t.fb('F2'));
+await t.keys('#F2 .bd-bmsvg',['ArrowRight','ArrowRight','ArrowRight','ArrowRight','ArrowRight','Enter']);t.log('F2 keys 50',await t.fb('F2'));
+await t.keys('#F2 .bd-bmsvg',['ArrowRight','Enter']);t.log('F2 keys 60',await t.fb('F2'),'|',await t.read('F2'),'|',await t.cls('F2'));
+await t.hand('j2 step2');await t.fill('[data-id="s2"]',[53,318]);t.log('J2',await t.prog());
+await t.station(2);
+await t.hand('j3');await t.sel('[data-id="s3"]',['10% of 610']);await t.hand('j3 step2');await t.fill('[data-id="s3"]',[488]);t.log('J3',await t.prog());
+await t.hand('j4');await t.sel('[data-id="s4"]',['half of a 10% section']);await t.hand('j4 step2');await t.fill('[data-id="s4"]',[46,23,437]);t.log('J4',await t.prog());
+await t.station(3);
+await t.hand('j5');await t.fill('[data-id="s5"]',[279,140,705]);t.log('J5',await t.prog());
+await t.hand('j6');await t.fill('[data-id="s7"]',[236,235]);await t.sel('[data-id="s7"]',['the east crew']);await t.hand('j6 b');await t.write('why05','The amounts are different, so a smaller percent of a bigger amount can be more.');t.log('J6',await t.prog());
+await t.swyk([148,33],'10','No. 61 is only 10% of 610, one section. 80% is 8 sections: 8 x 61 = 488.');
+await t.window('win3',5);
+await t.site();
+await t.end(['F1','F2'],['EQ','RU','KM','EL','OP']);
+})();

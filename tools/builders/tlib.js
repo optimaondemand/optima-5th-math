@@ -37,6 +37,9 @@ exports.open=async(id)=>{
   // .bd-pct data-dec (5.15.03): drag the decimal point chip into gap g of the place board (0 before the ones … 3 after the hundredths)
   t.point=async(id,g)=>{const q=await p.evaluate(([id,g])=>{const r=document.getElementById(id)._pc;return {a:r.chip(),c:r.gap(g)};},[id,g]);
     await t.mv(await t.S(id,q.a[0],q.a[1]),await t.S(id,q.c[0],q.c[1]));return t.fb(id);};
+  // .bd-beam (5.15.05): drag from the left end of the beam until the bracket covers p% (p = 0 drags back off the left end)
+  t.beam=async(id,p)=>{const q=await p0(id,p);await t.mv(await t.S(id,q.a[0],q.a[1]),await t.S(id,q.b[0],q.b[1]));return t.fb(id);};
+  const p0=(id,pc)=>p.evaluate(([id,pc])=>{const r=document.getElementById(id)._bm,y=r.BY+r.BH/2;return {a:[r.X0+3,y],b:[pc>0?r.x(pc)-3:r.X0-6,y]};},[id,pc]);
   // keyboard path: focus a selector, press keys
   t.keys=async(sel,keys)=>{await p.focus(sel);for(const k of keys)await p.keyboard.press(k);await p.waitForTimeout(200);};
   // windows: play to the end (tap hot spots, close close-ups, pick the 2nd hook option)

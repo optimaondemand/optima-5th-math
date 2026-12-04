@@ -842,3 +842,6 @@ html.bd-gutter .wrap{margin-left:max(8px,calc(100vw - 980px - 150px));margin-rig
 .bd-pct .bd-pcsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.bd-pct.held .bd-pcsvg{cursor:grabbing}.bd-pct.done .bd-pcsvg{cursor:default}
 .bd-pct .bd-pcsvg:focus-visible{outline:3px solid #c9952e;outline-offset:2px}
 .bd-step.past[data-keep]>.bd-pct{align-self:stretch}
+.bd-beam .bd-bmsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}.bd-beam.held .bd-bmsvg{cursor:grabbing}.bd-beam.done .bd-bmsvg{cursor:default}
+.bd-beam .bd-bmsvg:focus-visible{outline:3px solid #c9952e;outline-offset:2px}
+.bd-step.past[data-keep]>.bd-beam{align-self:stretch}

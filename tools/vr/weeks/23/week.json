@@ -1,0 +1,781 @@
+{
+ "id": "g5math-vr-23",
+ "week": 23,
+ "lesson": "5.11.06",
+ "lessonTitle": "Angles of Quadrilaterals, Part 1",
+ "title": "Tiles Round a Point",
+ "emoji": "🔷",
+ "canvasName": "5.11.06 VR · Tiles Round a Point",
+ "scope": "lesson",
+ "guide": {
+  "key": "galileo",
+  "name": "Galileo",
+  "role": "Scientist of Pisa",
+  "alt": "Galileo, scientist of Pisa (illustration)"
+ },
+ "standards": [
+  "MA.5.GR.1.1"
+ ],
+ "details": [
+  "📅 Unit 11 · Angles and shapes",
+  "📖 Week 23 · goes with Lesson 5.11.06",
+  "🔢 MA.5.GR.1.1",
+  "⏱ VR about 12 to 15 minutes · Drafting Table about 15 to 18 minutes"
+ ],
+ "map": "Medieval Town (Sunny)",
+ "mapWord": "Sunny",
+ "story": "Masons are mending a floor in Pisa with blue rhombus tiles. Four tiles meet at one point with no gap and no overlap. Galileo asks why the corners fit so well.",
+ "hook": {
+  "head": "Work Order 23 · Tiles Round a Point",
+  "sub": "From the desk of Galileo",
+  "rows": [
+   [
+    "Site",
+    "Pisa, Italy"
+   ],
+   [
+    "Job",
+    "Tiles Round a Point"
+   ],
+   [
+    "Tools",
+    "Rhombus tiles, a counter, a protractor, marble"
+   ]
+  ],
+  "q": "Why do four corners of a rhombus fill the space around one point?",
+  "history": "Pisa’s cathedral floor is a pattern of colored marble shapes."
+ },
+ "say": {
+  "brief": "Look at this mended floor. Four tiles meet at one point and fit with no gap. Build it and show me why the corners fit.",
+  "drafting": "No headset today? Then come to my drafting table. Fit the corners here, then write me a report."
+ },
+ "voice": {
+  "brief": "Look at this mended floor. Four tiles meet at one point and fit with no gap. Build it and show me why the corners fit.",
+  "drafting": "No headset today? Then come to my drafting table. Fit the corners here, then write me a report.",
+  "build1": "Bring out the marble floor and put one counter in the middle. That counter is the point where the tiles meet.",
+  "build2": "Fit four rhombus tiles round the counter. Use a sharp corner, then a wide corner, then sharp, then wide.",
+  "build3": "Put a fifth tile beside the others. Hold the protractor on its sharp corner to measure it.",
+  "photo": "Step back so all the tiles and the protractor fit. Take a photo, or a short video. Then send it to Canvas."
+ },
+ "mark": {
+  "name": "Rhombus Tile",
+  "line": "Pisa’s cathedral floor is a pattern of colored marble shapes. This mark is only for builders who went On Site."
+ },
+ "seal": "Architect’s seal · Tiles Round a Point",
+ "vr": {
+  "today": "Today you will fit four rhombus tiles round one point, and your photo will show that four corners make a full turn.",
+  "doneWhen": [
+   "4 rhombus tiles meeting at 1 point with no gap",
+   "2 sharp corners and 2 wide corners at the point",
+   "1 more tile beside them, with the protractor on a corner",
+   "1 counter on the point and 1 Marble Floor"
+  ],
+  "look": "This rhombus has 2 sharp corners of 60° and 2 wide corners of 120°. Around a point, its four corners make a full turn of 360°.",
+  "groups": [
+   {
+    "title": "🔷 The tiles",
+    "models": [
+     {
+      "name": "Manipulative - Rhombus",
+      "word": "Rhombus",
+      "say": "Rhombus tile",
+      "count": 5,
+      "draw": {
+       "pb": "rhom"
+      }
+     },
+     {
+      "name": "Marble Floor",
+      "word": "Marble Floor",
+      "say": "Marble Floor",
+      "count": 1,
+      "draw": {
+       "obj": "marble"
+      }
+     }
+    ]
+   },
+   {
+    "title": "📐 The checkers",
+    "models": [
+     {
+      "name": "Two Color Counter",
+      "word": "Two Color",
+      "say": "Counter for the point",
+      "count": 1,
+      "draw": {
+       "cube": 1
+      }
+     },
+     {
+      "name": "Protractor Optima Domi",
+      "word": "Protractor",
+      "say": "Protractor",
+      "count": 1,
+      "draw": {
+       "protractor": 1
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the floor",
+    "clip": "build1",
+    "lines": [
+     "Type <b>Marble Floor</b> and bring out the floor.",
+     "Type <b>Two Color</b> and put 1 counter in the middle."
+    ]
+   },
+   {
+    "title": "Fit four tiles round the point",
+    "clip": "build2",
+    "lines": [
+     "Type <b>Rhombus</b>.",
+     "Put a sharp corner of a tile on the counter.",
+     "Put a wide corner of the next tile on the counter.",
+     "Add a sharp corner, then a wide corner."
+    ]
+   },
+   {
+    "title": "Check one tile’s corners",
+    "clip": "build3",
+    "lines": [
+     "Put the fifth tile beside the others.",
+     "Type <b>Protractor</b> and hold it on the sharp corner."
+    ]
+   }
+  ],
+  "photoFit": "the four tiles, the fifth tile and the protractor",
+  "allowVideo": true
+ },
+ "drafting": {
+  "title": "Fit the corners on paper",
+  "look": "Each piece below is one corner of a tile. Its angle is in the label.",
+  "model": {
+   "type": "zones",
+   "check": "count",
+   "do": "Put the four corners of each tile round its point.",
+   "pieces": [
+    {
+     "id": "s",
+     "name": "Sharp corner (60°)",
+     "draw": {
+      "fc": 6
+     }
+    },
+    {
+     "id": "w",
+     "name": "Wide corner (120°)",
+     "draw": {
+      "fc": 3
+     }
+    },
+    {
+     "id": "q",
+     "name": "Square corner (90°)",
+     "draw": {
+      "fc": 4
+     }
+    }
+   ],
+   "zones": [
+    {
+     "label": "The 4 corners of one rhombus tile",
+     "want": {
+      "s": "2",
+      "w": "2"
+     },
+     "hint": "A rhombus has 2 sharp corners and 2 wide corners."
+    },
+    {
+     "label": "The 4 corners of one square tile",
+     "want": {
+      "q": "4"
+     },
+     "hint": "Every corner of a square is a square corner."
+    }
+   ],
+   "sum": "Rhombus: 60° + 120° + 60° + 120° = 360°. Square: 90° + 90° + 90° + 90° = 360°."
+  },
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "do": "Three cards on each board can be the angles of a quadrilateral. Find the one that cannot.",
+   "fmt": "deg",
+   "cards": [
+    {
+     "q": "Which set cannot be the angles of a quadrilateral?",
+     "hint": "Add all four angles. They must make 360°.",
+     "tiles": [
+      {
+       "t": "90°, 90°, 90°, 90°",
+       "calc": "90+90+90+90"
+      },
+      {
+       "t": "100°, 80°, 110°, 70°",
+       "calc": "100+80+110+70"
+      },
+      {
+       "t": "120°, 60°, 120°, 60°",
+       "calc": "120+60+120+60"
+      },
+      {
+       "t": "95°, 85°, 90°, 80°",
+       "calc": "95+85+90+80"
+      }
+     ]
+    },
+    {
+     "q": "Which set cannot be the angles of a quadrilateral?",
+     "hint": "180° is a triangle’s total, not a quadrilateral’s.",
+     "tiles": [
+      {
+       "t": "70°, 50°, 30°, 30°",
+       "calc": "70+50+30+30"
+      },
+      {
+       "t": "110°, 70°, 110°, 70°",
+       "calc": "110+70+110+70"
+      },
+      {
+       "t": "90°, 90°, 100°, 80°",
+       "calc": "90+90+100+80"
+      },
+      {
+       "t": "75°, 105°, 95°, 85°",
+       "calc": "75+105+95+85"
+      }
+     ]
+    },
+    {
+     "q": "Which set cannot be the angles of a quadrilateral?",
+     "hint": "Four corners make a full turn.",
+     "tiles": [
+      {
+       "t": "130°, 50°, 130°, 50°",
+       "calc": "130+50+130+50"
+      },
+      {
+       "t": "60°, 90°, 120°, 90°",
+       "calc": "60+90+120+90"
+      },
+      {
+       "t": "100°, 100°, 80°, 70°",
+       "calc": "100+100+80+70"
+      },
+      {
+       "t": "85°, 95°, 85°, 95°",
+       "calc": "85+95+85+95"
+      }
+     ]
+    },
+    {
+     "q": "Which set cannot be the angles of a quadrilateral?",
+     "hint": "Add all four, not just two.",
+     "tiles": [
+      {
+       "t": "45°, 135°, 45°, 135°",
+       "calc": "45+135+45+135"
+      },
+      {
+       "t": "90°, 90°, 45°, 45°",
+       "calc": "90+90+45+45"
+      },
+      {
+       "t": "70°, 110°, 90°, 90°",
+       "calc": "70+110+90+90"
+      },
+      {
+       "t": "120°, 120°, 60°, 60°",
+       "calc": "120+120+60+60"
+      }
+     ]
+    },
+    {
+     "q": "Which set cannot be the angles of a quadrilateral?",
+     "hint": "Check that the total is 360°.",
+     "tiles": [
+      {
+       "t": "100°, 100°, 100°, 60°",
+       "calc": "100+100+100+60"
+      },
+      {
+       "t": "80°, 80°, 80°, 80°",
+       "calc": "80+80+80+80"
+      },
+      {
+       "t": "50°, 130°, 90°, 90°",
+       "calc": "50+130+90+90"
+      },
+      {
+       "t": "140°, 40°, 140°, 40°",
+       "calc": "140+40+140+40"
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "prompt": "Write a report for Galileo. Use the 5 parts below, one sentence for each.",
+   "parts": [
+    "Say what the four angles of a quadrilateral add up to.",
+    "Tell how you fit the tiles round the point.",
+    "Explain why four corners of one tile fill the space around a point.",
+    "Give your evidence: a number from your model and what it shows.",
+    "Name a mix-up someone might make, and say why it is wrong."
+   ],
+   "starters": [
+    "The four angles add up to ___.",
+    "I put ___ round the point.",
+    "The corners fit because ___.",
+    "My model shows ___ because ___.",
+    "Someone might think ___, but ___."
+   ],
+   "words": [
+    "angle",
+    "angles",
+    "degrees",
+    "corner",
+    "corners",
+    "full turn",
+    "rhombus",
+    "quadrilateral",
+    "sum"
+   ],
+   "nums": [
+    {
+     "calc": "360",
+     "fmt": "int"
+    },
+    {
+     "calc": "60",
+     "fmt": "int"
+    },
+    {
+     "calc": "120",
+     "fmt": "int"
+    }
+   ]
+  }
+ },
+ "lessonMechanics": [
+  "deck"
+ ],
+ "mathWords": [
+  "tile",
+  "tiles",
+  "sharp",
+  "wide"
+ ],
+ "bannedNumbers": [
+  "0 1",
+  "0 10",
+  "0 118",
+  "0 121",
+  "0 127",
+  "0 135",
+  "0 14",
+  "0 149",
+  "0 154",
+  "0 16",
+  "0 17",
+  "0 180",
+  "0 2",
+  "0 22",
+  "0 24",
+  "0 27",
+  "0 34",
+  "0 39",
+  "0 49",
+  "0 5",
+  "0 56",
+  "0 6.4",
+  "0 6.9",
+  "0 63",
+  "0 64",
+  "0 65",
+  "0 69",
+  "0 7.4",
+  "0 76",
+  "0 79",
+  "0 8",
+  "0 87",
+  "0 90",
+  "0 99",
+  "1 11",
+  "1 123",
+  "1 180",
+  "1 2",
+  "1 7.9",
+  "1 71",
+  "1 8",
+  "10 73",
+  "102 129",
+  "116 195",
+  "119 129",
+  "121 180",
+  "121 242",
+  "14 166",
+  "146 180",
+  "180 360",
+  "1851 1900",
+  "2 11",
+  "2 180",
+  "2 252",
+  "2 3",
+  "2 360",
+  "2 4",
+  "2 8",
+  "2 90",
+  "2.3 2.9",
+  "25 76",
+  "29 180",
+  "29 90",
+  "3 11",
+  "3 3.3",
+  "3 8",
+  "3.4 4.1",
+  "3.6 4.7",
+  "31 86",
+  "36 144",
+  "36 93",
+  "360 540",
+  "360 720",
+  "39 141",
+  "4 10",
+  "4 11",
+  "4 180",
+  "4 63",
+  "4 8",
+  "4 90",
+  "4.6 8.1",
+  "4.9 6.9",
+  "41 180",
+  "41 62",
+  "41 90",
+  "42 87",
+  "45 90",
+  "46 134",
+  "47 81",
+  "48 65",
+  "49 131",
+  "49 180",
+  "49 5.3",
+  "5 11",
+  "5 180",
+  "5 2025",
+  "5 8",
+  "5 90",
+  "50 70",
+  "50 90",
+  "51 102",
+  "54 1831",
+  "55 75",
+  "56 129",
+  "57 64",
+  "58 122",
+  "59 360",
+  "6 11",
+  "6 8",
+  "61 90",
+  "62 118",
+  "62 180",
+  "64 103",
+  "64 180",
+  "65 115",
+  "66 83",
+  "7 11",
+  "7 12",
+  "7 60",
+  "7 8",
+  "7.5 8.7",
+  "71 107",
+  "71 109",
+  "72 108",
+  "79 180",
+  "79 80",
+  "8 11",
+  "80 120",
+  "80 1860",
+  "89 123",
+  "90 180",
+  "90 360",
+  "90 92",
+  "90 93",
+  "99 100",
+  "0 18 91",
+  "0 2 31",
+  "0 21 76",
+  "0 24 64",
+  "0 34 87",
+  "0 5 10",
+  "0 64 116",
+  "0 76 118",
+  "0 90 180",
+  "1 120 121",
+  "1 2 3",
+  "1 4.9 6.9",
+  "1 5 11",
+  "1 6.9 7.9",
+  "1 90 180",
+  "1 90 360",
+  "10 63 73",
+  "15 27 42",
+  "18 91 109",
+  "2 109 218",
+  "2 126 252",
+  "2 180 360",
+  "2 2.4 4.1",
+  "2 3 60",
+  "2 5 11",
+  "2 57 114",
+  "2 62 124",
+  "2 90 180",
+  "2.3 2.9 5.2",
+  "2.3 2.9 5.4",
+  "24 64 92",
+  "25 335 360",
+  "25 61 7.8",
+  "25 76 180",
+  "26 98 6.1",
+  "27 102 129",
+  "27 57 96",
+  "29 61 90",
+  "3 180 540",
+  "3 4 3.4",
+  "3 4 7",
+  "3 4 9",
+  "3 5 11",
+  "3 7 3.7",
+  "3 90 180",
+  "3.4 4.1 7.5",
+  "3.4 4.1 8.7",
+  "3.5 8.4 9.1",
+  "3.6 4.7 6.8",
+  "3.6 4.7 8.3",
+  "30 60 90",
+  "31 63 86",
+  "31 86 117",
+  "32 58 90",
+  "34 146 180",
+  "34 62 5.7",
+  "35 55 90",
+  "36 42 102",
+  "36 54 90",
+  "36 57 93",
+  "38 142 180",
+  "39 141 180",
+  "4 10 14",
+  "4 180 720",
+  "4 20 24",
+  "4 5 11",
+  "4 6 6.4",
+  "4 6 70",
+  "4 90 360",
+  "41 110 118",
+  "41 139 180",
+  "41 49 90",
+  "42 87 7.9",
+  "43 52 95",
+  "45 90 180",
+  "46 134 180",
+  "46 63 6.3",
+  "46 63 71",
+  "47 133 180",
+  "49 131 180",
+  "49 90 180",
+  "5 6 11",
+  "5 7 11",
+  "5 8 11",
+  "5.8 6.1 6.7",
+  "50 65 180",
+  "51 102 129",
+  "51 129 180",
+  "54 99 6.6",
+  "56 124 180",
+  "56 62 180",
+  "57 64 121",
+  "58 122 180",
+  "59 121 180",
+  "59 121 360",
+  "6 10 16",
+  "6 50 300",
+  "6 50 56",
+  "61 99 113",
+  "62 118 180",
+  "63 117 180",
+  "63 117 360",
+  "64 116 180",
+  "65 115 180",
+  "66 114 180",
+  "66 99 116",
+  "68 112 180",
+  "7 120 127",
+  "7 80 87",
+  "71 109 180",
+  "71 218 360",
+  "71 92 111",
+  "72 108 180",
+  "72 88 105",
+  "76 94 107",
+  "79 101 180",
+  "79 116 195",
+  "80 120 360",
+  "80 90 115",
+  "82 97 104",
+  "84 96 180",
+  "84 96 360",
+  "85 90 95",
+  "85 95 110",
+  "86 274 360",
+  "87 273 360",
+  "9 140 149",
+  "9 60 69",
+  "0 10 63 73",
+  "0 41 139 180",
+  "0 49 50 5.3",
+  "0 5 7 5.7",
+  "0 90 93 118",
+  "1 5 6 11",
+  "1564 1589 1590 1592",
+  "2 10 20 22",
+  "2 3 60 360",
+  "2 4 10 28",
+  "2 5 7 11",
+  "2 63 234 360",
+  "2 66 114 180",
+  "2 89 123 335",
+  "21 76 159 180",
+  "21 76 83 180",
+  "24 64 116 180",
+  "24 64 92 180",
+  "24 84 126 360",
+  "24 84 276 360",
+  "25 61 155 180",
+  "25 76 259 360",
+  "25 89 123 360",
+  "29 90 151 180",
+  "3 4 7 9",
+  "3 5 11 5.5",
+  "31 63 86 180",
+  "34 62 146 180",
+  "34 63 117 180",
+  "34 87 146 180",
+  "34 90 146 360",
+  "36 54 90 180",
+  "37 53 90 180",
+  "4 63 126 252",
+  "41 49 90 180",
+  "41 62 118 139",
+  "46 63 134 180",
+  "47 52 81 180",
+  "48 60 72 180",
+  "48 65 67 180",
+  "49 79 101 131",
+  "49 90 131 360",
+  "5 9 5.9 6.3",
+  "50 55 75 180",
+  "50 60 100 150",
+  "50 60 70 180",
+  "50 90 180 190",
+  "51 102 129 180",
+  "54 99 126 180",
+  "56 119 129 360",
+  "56 129 314 360",
+  "57 59 64 180",
+  "59 242 301 360",
+  "61 99 113 273",
+  "64 83 106 107",
+  "66 79 99 116",
+  "66 99 195 360",
+  "69 87 98 114",
+  "69 93 96 102",
+  "71 86 92 111",
+  "71 92 111 274",
+  "73 76 93 118",
+  "84 89 91 96",
+  "85 90 95 360",
+  "0 9 10 20 120",
+  "1 4 5 11 4.7",
+  "1 5 8 44 68",
+  "2 3 48 72 120",
+  "2 4 5 11 4.7",
+  "2 40 70 140 180",
+  "2 42 138 276 360",
+  "21 76 83 159 180",
+  "23 59 98 157 180",
+  "24 64 92 116 180",
+  "24 84 252 276 360",
+  "25 61 94 155 180",
+  "26 56 98 154 180",
+  "27 51 102 129 180",
+  "27 54 99 126 180",
+  "27 57 96 153 180",
+  "31 63 86 94 180",
+  "31 66 83 114 180",
+  "33 43 52 95 180",
+  "34 59 87 146 180",
+  "34 62 84 146 180",
+  "34 63 83 117 180",
+  "36 42 102 144 180",
+  "39 54 87 141 180",
+  "41 49 90 131 180",
+  "41 62 124 165 206",
+  "43 52 95 180 190",
+  "46 63 71 109 180",
+  "46 63 71 134 180",
+  "54 80 1831 1860 1910",
+  "57 59 64 123 180",
+  "61 87 99 113 360",
+  "7 10 17 163 180",
+  "70 85 95 110 360",
+  "71 86 92 111 360",
+  "72 88 95 105 360",
+  "75 80 90 115 360",
+  "77 82 97 104 360",
+  "0 4 10 20 30 34",
+  "1 2 5 7 2.7 5.1",
+  "1 2 7 2.1 7.2 7.5",
+  "2 5 6 8 2.6 5.8",
+  "2 6 8 10 37 53",
+  "2 63 117 234 297 360",
+  "23 26 71 73 83 84",
+  "25 76 79 155 180 360",
+  "25 89 123 148 271 360",
+  "41 101 124 218 319 360",
+  "41 62 118 139 180 360",
+  "46 56 129 185 314 360",
+  "49 79 101 131 180 360",
+  "49 90 131 180 270 360",
+  "5 7 12 19 1/2 47.5",
+  "54 80 1636 1831 1860 1910",
+  "64 83 106 107 147 253",
+  "64 90 103 167 270 360",
+  "66 99 116 195 261 360",
+  "69 93 96 102 195 264",
+  "76 93 118 166 284 360",
+  "76 94 107 177 253 360",
+  "84 89 91 96 173 269",
+  "0 1 10 20 30 40 41",
+  "0 1 40 41 100 101 124",
+  "0 9 10 20 30 39 141",
+  "1 3 4 6 3.1 4.3 6.6",
+  "41 94 101 124 218 319 360",
+  "61 87 99 113 186 299 360",
+  "66 79 99 116 165 281 360",
+  "66 79 99 116 195 261 360",
+  "69 93 96 102 195 264 360",
+  "71 86 92 111 157 268 360",
+  "73 76 93 118 166 284 360",
+  "73 76 93 118 194 287 360",
+  "76 83 94 107 177 253 360",
+  "0 2 20 22 69 89 158 180",
+  "0 6 10 20 30 40 50 60 66",
+  "23 26 71 73 83 84 109 157 180",
+  "1 83 84 89 90 91 96 173 269 360",
+  "4 60 64 83 106 107 143 147 253 360",
+  "0 4 50 54 61 110 113 132 193 306 360"
+ ]
+}

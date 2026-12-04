@@ -1,0 +1,747 @@
+{
+ "id": "g5math-vr-22",
+ "week": 22,
+ "lesson": "5.11.03",
+ "lessonTitle": "Classifying Triangles",
+ "title": "Three Roof Trusses",
+ "emoji": "📐",
+ "canvasName": "5.11.03 VR · Three Roof Trusses",
+ "scope": "lesson",
+ "guide": {
+  "key": "galileo",
+  "name": "Galileo",
+  "role": "Scientist of Pisa",
+  "alt": "Galileo, scientist of Pisa (illustration)"
+ },
+ "standards": [
+  "MA.5.GR.1.1"
+ ],
+ "details": [
+  "📅 Unit 11 · Angles and shapes",
+  "📖 Week 22 · goes with Lesson 5.11.03",
+  "🔢 MA.5.GR.1.1",
+  "⏱ VR about 12 to 15 minutes · Drafting Table about 15 to 18 minutes"
+ ],
+ "map": "Medieval Town (Sunny)",
+ "mapWord": "Sunny",
+ "story": "A new roof in Pisa needs wooden trusses. Each truss is a triangle made of three beams. Galileo wants a name for each truss, by its sides and by its biggest angle.",
+ "hook": {
+  "head": "Work Order 22 · Three Roof Trusses",
+  "sub": "From the desk of Galileo",
+  "rows": [
+   [
+    "Site",
+    "Pisa, Italy"
+   ],
+   [
+    "Job",
+    "Three Roof Trusses"
+   ],
+   [
+    "Tools",
+    "Cuisenaire rods, a protractor"
+   ]
+  ],
+  "q": "What are the two names of each truss?",
+  "history": "Galileo was born in Pisa in 1564 and taught mathematics there."
+ },
+ "say": {
+  "brief": "The carpenters made three roof trusses. Each one is a triangle of beams. Build them, then name each one by its sides and its biggest angle.",
+  "drafting": "No headset today? Then come to my drafting table. Build the trusses here, then write me a report."
+ },
+ "voice": {
+  "brief": "The carpenters made three roof trusses. Each one is a triangle of beams. Build them, then name each one by its sides and its biggest angle.",
+  "drafting": "No headset today? Then come to my drafting table. Build the trusses here, then write me a report.",
+  "build1": "Build Truss A from the light green, purple and yellow rods. Hold the protractor in its corner. It is a square corner.",
+  "build2": "Build Truss B from three purple rods. All three sides match.",
+  "build3": "Build Truss C from two yellow rods and the brown rod. Find its wide corner, then line up all three trusses.",
+  "photo": "Step back so all three trusses and the protractor fit. Take a photo, or a short video. Then send it to Canvas."
+ },
+ "mark": {
+  "name": "Roof Truss",
+  "line": "Builders use triangles in roofs because a triangle keeps its shape. This mark is only for builders who went On Site."
+ },
+ "seal": "Architect’s seal · Three Roof Trusses",
+ "vr": {
+  "today": "Today you will build three roof trusses from rods, and your photo will show the sides and the biggest angle of each.",
+  "doneWhen": [
+   "Truss A: 1 light green, 1 purple and 1 yellow rod",
+   "Truss B: 3 purple rods",
+   "Truss C: 2 yellow rods and 1 brown rod",
+   "1 protractor in the square corner of Truss A"
+  ],
+  "look": "The rod lengths are the sides. Equal rods make equal sides. The biggest corner tells you if a triangle is right, acute or obtuse.",
+  "key": "Rod lengths: light green 3, purple 4, yellow 5 and brown 8.",
+  "groups": [
+   {
+    "title": "📏 Rods: the beams",
+    "models": [
+     {
+      "name": "Cuisenaire Rod – Light Green",
+      "word": "Cuisenaire",
+      "say": "Light green rod (3 long)",
+      "count": 1,
+      "draw": {
+       "cuis": "Light Green"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Purple",
+      "word": "Cuisenaire",
+      "say": "Purple rod (4 long)",
+      "count": 4,
+      "draw": {
+       "cuis": "Purple"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Yellow",
+      "word": "Cuisenaire",
+      "say": "Yellow rod (5 long)",
+      "count": 3,
+      "draw": {
+       "cuis": "Yellow"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Brown",
+      "word": "Cuisenaire",
+      "say": "Brown rod (8 long)",
+      "count": 1,
+      "draw": {
+       "cuis": "Brown"
+      }
+     }
+    ]
+   },
+   {
+    "title": "📐 The angle checker",
+    "models": [
+     {
+      "name": "Protractor Optima Domi",
+      "word": "Protractor",
+      "say": "Protractor",
+      "count": 1,
+      "draw": {
+       "protractor": 1
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build Truss A",
+    "clip": "build1",
+    "lines": [
+     "Type <b>Cuisenaire</b>.",
+     "Make a triangle from the light green, purple and yellow rods.",
+     "Type <b>Protractor</b> and hold it in the square corner."
+    ]
+   },
+   {
+    "title": "Build Truss B",
+    "clip": "build2",
+    "lines": [
+     "Make a triangle from 3 purple rods.",
+     "Check that all three sides match."
+    ]
+   },
+   {
+    "title": "Build Truss C",
+    "clip": "build3",
+    "lines": [
+     "Make a triangle from 2 yellow rods and the brown rod.",
+     "Find its wide corner.",
+     "Line up the three trusses in a row."
+    ]
+   }
+  ],
+  "photoFit": "all three trusses and the protractor",
+  "allowVideo": true
+ },
+ "drafting": {
+  "title": "Build the trusses on paper",
+  "look": "Each rod is a beam. Its length is in the label, the same as in VR.",
+  "model": {
+   "type": "zones",
+   "check": "count",
+   "do": "Build each truss from rods with the side lengths shown.",
+   "pieces": [
+    {
+     "id": "r2",
+     "name": "Red rod (2)",
+     "draw": {
+      "cuis": "Red"
+     }
+    },
+    {
+     "id": "r3",
+     "name": "Light green rod (3)",
+     "draw": {
+      "cuis": "Light Green"
+     }
+    },
+    {
+     "id": "r4",
+     "name": "Purple rod (4)",
+     "draw": {
+      "cuis": "Purple"
+     }
+    },
+    {
+     "id": "r5",
+     "name": "Yellow rod (5)",
+     "draw": {
+      "cuis": "Yellow"
+     }
+    },
+    {
+     "id": "r8",
+     "name": "Brown rod (8)",
+     "draw": {
+      "cuis": "Brown"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "label": "Truss A: sides 3, 4 and 5",
+     "want": {
+      "r3": "1",
+      "r4": "1",
+      "r5": "1"
+     },
+     "hint": "Match each side to the rod with that length."
+    },
+    {
+     "label": "Truss B: sides 4, 4 and 4",
+     "want": {
+      "r4": "3"
+     },
+     "hint": "All three sides are the same length."
+    },
+    {
+     "label": "Truss C: sides 5, 5 and 8",
+     "want": {
+      "r5": "2",
+      "r8": "1"
+     },
+     "hint": "Two sides match and one is longer."
+    }
+   ],
+   "sum": "Truss A (3, 4, 5): right and scalene. Truss B (4, 4, 4): acute and equilateral. Truss C (5, 5, 8): obtuse and isosceles."
+  },
+  "game": {
+   "type": "sort",
+   "title": "Obtuse or acute?",
+   "do": "Each card gives a triangle’s three angles. Pick the side, then pick why.",
+   "bins": [
+    "Obtuse triangle",
+    "Acute triangle"
+   ],
+   "reasons": {
+    "a": "One angle is greater than 90°.",
+    "b": "All three angles are less than 90°.",
+    "x": "It has an angle less than 90°."
+   },
+   "cards": [
+    {
+     "t": "Angles 100°, 45° and 35°",
+     "calc": "(100 > 90) + (45 > 90) + (35 > 90) > 0",
+     "hint": "Look for the biggest angle first."
+    },
+    {
+     "t": "Angles 75°, 60° and 45°",
+     "calc": "(75 > 90) + (60 > 90) + (45 > 90) > 0",
+     "hint": "Is any angle wider than a square corner?"
+    },
+    {
+     "t": "Angles 120°, 30° and 30°",
+     "calc": "(120 > 90) + (30 > 90) + (30 > 90) > 0",
+     "hint": "The biggest angle decides the name."
+    },
+    {
+     "t": "Angles 80°, 80° and 20°",
+     "calc": "(80 > 90) + (80 > 90) + (20 > 90) > 0",
+     "hint": "Every triangle has angles less than 90°. Check the biggest one."
+    },
+    {
+     "t": "Angles 95°, 50° and 35°",
+     "calc": "(95 > 90) + (50 > 90) + (35 > 90) > 0",
+     "hint": "Compare the biggest angle with 90°."
+    },
+    {
+     "t": "Angles 60°, 60° and 60°",
+     "calc": "(60 > 90) + (60 > 90) + (60 > 90) > 0",
+     "hint": "Is any angle greater than 90°?"
+    }
+   ]
+  },
+  "report": {
+   "prompt": "Write a report for Galileo. Use the 5 parts below, one sentence for each.",
+   "parts": [
+    "Give both names for one of the trusses.",
+    "Tell how you built that truss from rods.",
+    "Explain how you chose its name from its biggest angle.",
+    "Give your evidence: a number from your model and what it shows.",
+    "Name a mix-up someone might make, and say why it is wrong."
+   ],
+   "starters": [
+    "Truss ___ is ___ and ___.",
+    "I built it from ___.",
+    "Its biggest angle is ___, so ___.",
+    "My model shows ___ because ___.",
+    "Someone might think ___, but ___."
+   ],
+   "words": [
+    "equilateral",
+    "isosceles",
+    "scalene",
+    "acute",
+    "obtuse",
+    "right",
+    "angle",
+    "sides",
+    "triangle"
+   ],
+   "nums": [
+    {
+     "calc": "3",
+     "fmt": "int"
+    },
+    {
+     "calc": "4",
+     "fmt": "int"
+    },
+    {
+     "calc": "5",
+     "fmt": "int"
+    },
+    {
+     "calc": "8",
+     "fmt": "int"
+    }
+   ]
+  }
+ },
+ "lessonMechanics": [
+  "deck"
+ ],
+ "mathWords": [
+  "truss",
+  "trusses",
+  "beam",
+  "beams",
+  "rod"
+ ],
+ "bannedNumbers": [
+  "0 1",
+  "0 10",
+  "0 118",
+  "0 121",
+  "0 127",
+  "0 135",
+  "0 14",
+  "0 149",
+  "0 154",
+  "0 16",
+  "0 17",
+  "0 180",
+  "0 2",
+  "0 22",
+  "0 24",
+  "0 27",
+  "0 34",
+  "0 39",
+  "0 49",
+  "0 5",
+  "0 56",
+  "0 6.4",
+  "0 6.9",
+  "0 63",
+  "0 64",
+  "0 65",
+  "0 69",
+  "0 7.4",
+  "0 76",
+  "0 79",
+  "0 8",
+  "0 87",
+  "0 90",
+  "0 99",
+  "1 11",
+  "1 123",
+  "1 180",
+  "1 2",
+  "1 7.9",
+  "1 71",
+  "1 8",
+  "10 73",
+  "102 129",
+  "116 195",
+  "119 129",
+  "121 180",
+  "121 242",
+  "14 166",
+  "146 180",
+  "180 360",
+  "1851 1900",
+  "2 11",
+  "2 180",
+  "2 252",
+  "2 3",
+  "2 360",
+  "2 4",
+  "2 8",
+  "2 90",
+  "2.3 2.9",
+  "25 76",
+  "29 180",
+  "29 90",
+  "3 11",
+  "3 3.3",
+  "3 8",
+  "3.4 4.1",
+  "3.6 4.7",
+  "31 86",
+  "36 144",
+  "36 93",
+  "360 540",
+  "360 720",
+  "39 141",
+  "4 10",
+  "4 11",
+  "4 180",
+  "4 63",
+  "4 8",
+  "4 90",
+  "4.6 8.1",
+  "4.9 6.9",
+  "41 180",
+  "41 62",
+  "41 90",
+  "42 87",
+  "45 90",
+  "46 134",
+  "47 81",
+  "48 65",
+  "49 131",
+  "49 180",
+  "49 5.3",
+  "5 11",
+  "5 180",
+  "5 2025",
+  "5 8",
+  "5 90",
+  "50 70",
+  "50 90",
+  "51 102",
+  "54 1831",
+  "55 75",
+  "56 129",
+  "57 64",
+  "58 122",
+  "59 360",
+  "6 11",
+  "6 8",
+  "61 90",
+  "62 118",
+  "62 180",
+  "64 103",
+  "64 180",
+  "65 115",
+  "66 83",
+  "7 11",
+  "7 12",
+  "7 60",
+  "7 8",
+  "7.5 8.7",
+  "71 107",
+  "71 109",
+  "72 108",
+  "79 180",
+  "79 80",
+  "8 11",
+  "80 120",
+  "80 1860",
+  "89 123",
+  "90 180",
+  "90 360",
+  "90 92",
+  "90 93",
+  "99 100",
+  "0 18 91",
+  "0 2 31",
+  "0 21 76",
+  "0 24 64",
+  "0 34 87",
+  "0 5 10",
+  "0 64 116",
+  "0 76 118",
+  "0 90 180",
+  "1 120 121",
+  "1 2 3",
+  "1 4.9 6.9",
+  "1 5 11",
+  "1 6.9 7.9",
+  "1 90 180",
+  "1 90 360",
+  "10 63 73",
+  "15 27 42",
+  "18 91 109",
+  "2 109 218",
+  "2 126 252",
+  "2 180 360",
+  "2 2.4 4.1",
+  "2 3 60",
+  "2 5 11",
+  "2 57 114",
+  "2 62 124",
+  "2 90 180",
+  "2.3 2.9 5.2",
+  "2.3 2.9 5.4",
+  "24 64 92",
+  "25 335 360",
+  "25 61 7.8",
+  "25 76 180",
+  "26 98 6.1",
+  "27 102 129",
+  "27 57 96",
+  "29 61 90",
+  "3 180 540",
+  "3 4 3.4",
+  "3 4 7",
+  "3 4 9",
+  "3 5 11",
+  "3 7 3.7",
+  "3 90 180",
+  "3.4 4.1 7.5",
+  "3.4 4.1 8.7",
+  "3.5 8.4 9.1",
+  "3.6 4.7 6.8",
+  "3.6 4.7 8.3",
+  "30 60 90",
+  "31 63 86",
+  "31 86 117",
+  "32 58 90",
+  "34 146 180",
+  "34 62 5.7",
+  "35 55 90",
+  "36 42 102",
+  "36 54 90",
+  "36 57 93",
+  "38 142 180",
+  "39 141 180",
+  "4 10 14",
+  "4 180 720",
+  "4 20 24",
+  "4 5 11",
+  "4 6 6.4",
+  "4 6 70",
+  "4 90 360",
+  "41 110 118",
+  "41 139 180",
+  "41 49 90",
+  "42 87 7.9",
+  "43 52 95",
+  "45 90 180",
+  "46 134 180",
+  "46 63 6.3",
+  "46 63 71",
+  "47 133 180",
+  "49 131 180",
+  "49 90 180",
+  "5 6 11",
+  "5 7 11",
+  "5 8 11",
+  "5.8 6.1 6.7",
+  "50 65 180",
+  "51 102 129",
+  "51 129 180",
+  "54 99 6.6",
+  "56 124 180",
+  "56 62 180",
+  "57 64 121",
+  "58 122 180",
+  "59 121 180",
+  "59 121 360",
+  "6 10 16",
+  "6 50 300",
+  "6 50 56",
+  "61 99 113",
+  "62 118 180",
+  "63 117 180",
+  "63 117 360",
+  "64 116 180",
+  "65 115 180",
+  "66 114 180",
+  "66 99 116",
+  "68 112 180",
+  "7 120 127",
+  "7 80 87",
+  "71 109 180",
+  "71 218 360",
+  "71 92 111",
+  "72 108 180",
+  "72 88 105",
+  "76 94 107",
+  "79 101 180",
+  "79 116 195",
+  "80 120 360",
+  "80 90 115",
+  "82 97 104",
+  "84 96 180",
+  "84 96 360",
+  "85 90 95",
+  "85 95 110",
+  "86 274 360",
+  "87 273 360",
+  "9 140 149",
+  "9 60 69",
+  "0 10 63 73",
+  "0 41 139 180",
+  "0 49 50 5.3",
+  "0 5 7 5.7",
+  "0 90 93 118",
+  "1 5 6 11",
+  "1564 1589 1590 1592",
+  "2 10 20 22",
+  "2 3 60 360",
+  "2 4 10 28",
+  "2 5 7 11",
+  "2 63 234 360",
+  "2 66 114 180",
+  "2 89 123 335",
+  "21 76 159 180",
+  "21 76 83 180",
+  "24 64 116 180",
+  "24 64 92 180",
+  "24 84 126 360",
+  "24 84 276 360",
+  "25 61 155 180",
+  "25 76 259 360",
+  "25 89 123 360",
+  "29 90 151 180",
+  "3 4 7 9",
+  "3 5 11 5.5",
+  "31 63 86 180",
+  "34 62 146 180",
+  "34 63 117 180",
+  "34 87 146 180",
+  "34 90 146 360",
+  "36 54 90 180",
+  "37 53 90 180",
+  "4 63 126 252",
+  "41 49 90 180",
+  "41 62 118 139",
+  "46 63 134 180",
+  "47 52 81 180",
+  "48 60 72 180",
+  "48 65 67 180",
+  "49 79 101 131",
+  "49 90 131 360",
+  "5 9 5.9 6.3",
+  "50 55 75 180",
+  "50 60 100 150",
+  "50 60 70 180",
+  "50 90 180 190",
+  "51 102 129 180",
+  "54 99 126 180",
+  "56 119 129 360",
+  "56 129 314 360",
+  "57 59 64 180",
+  "59 242 301 360",
+  "61 99 113 273",
+  "64 83 106 107",
+  "66 79 99 116",
+  "66 99 195 360",
+  "69 87 98 114",
+  "69 93 96 102",
+  "71 86 92 111",
+  "71 92 111 274",
+  "73 76 93 118",
+  "84 89 91 96",
+  "85 90 95 360",
+  "0 9 10 20 120",
+  "1 4 5 11 4.7",
+  "1 5 8 44 68",
+  "2 3 48 72 120",
+  "2 4 5 11 4.7",
+  "2 40 70 140 180",
+  "2 42 138 276 360",
+  "21 76 83 159 180",
+  "23 59 98 157 180",
+  "24 64 92 116 180",
+  "24 84 252 276 360",
+  "25 61 94 155 180",
+  "26 56 98 154 180",
+  "27 51 102 129 180",
+  "27 54 99 126 180",
+  "27 57 96 153 180",
+  "31 63 86 94 180",
+  "31 66 83 114 180",
+  "33 43 52 95 180",
+  "34 59 87 146 180",
+  "34 62 84 146 180",
+  "34 63 83 117 180",
+  "36 42 102 144 180",
+  "39 54 87 141 180",
+  "41 49 90 131 180",
+  "41 62 124 165 206",
+  "43 52 95 180 190",
+  "46 63 71 109 180",
+  "46 63 71 134 180",
+  "54 80 1831 1860 1910",
+  "57 59 64 123 180",
+  "61 87 99 113 360",
+  "7 10 17 163 180",
+  "70 85 95 110 360",
+  "71 86 92 111 360",
+  "72 88 95 105 360",
+  "75 80 90 115 360",
+  "77 82 97 104 360",
+  "0 4 10 20 30 34",
+  "1 2 5 7 2.7 5.1",
+  "1 2 7 2.1 7.2 7.5",
+  "2 5 6 8 2.6 5.8",
+  "2 6 8 10 37 53",
+  "2 63 117 234 297 360",
+  "23 26 71 73 83 84",
+  "25 76 79 155 180 360",
+  "25 89 123 148 271 360",
+  "41 101 124 218 319 360",
+  "41 62 118 139 180 360",
+  "46 56 129 185 314 360",
+  "49 79 101 131 180 360",
+  "49 90 131 180 270 360",
+  "5 7 12 19 1/2 47.5",
+  "54 80 1636 1831 1860 1910",
+  "64 83 106 107 147 253",
+  "64 90 103 167 270 360",
+  "66 99 116 195 261 360",
+  "69 93 96 102 195 264",
+  "76 93 118 166 284 360",
+  "76 94 107 177 253 360",
+  "84 89 91 96 173 269",
+  "0 1 10 20 30 40 41",
+  "0 1 40 41 100 101 124",
+  "0 9 10 20 30 39 141",
+  "1 3 4 6 3.1 4.3 6.6",
+  "41 94 101 124 218 319 360",
+  "61 87 99 113 186 299 360",
+  "66 79 99 116 165 281 360",
+  "66 79 99 116 195 261 360",
+  "69 93 96 102 195 264 360",
+  "71 86 92 111 157 268 360",
+  "73 76 93 118 166 284 360",
+  "73 76 93 118 194 287 360",
+  "76 83 94 107 177 253 360",
+  "0 2 20 22 69 89 158 180",
+  "0 6 10 20 30 40 50 60 66",
+  "23 26 71 73 83 84 109 157 180",
+  "1 83 84 89 90 91 96 173 269 360",
+  "4 60 64 83 106 107 143 147 253 360",
+  "0 4 50 54 61 110 113 132 193 306 360"
+ ]
+}

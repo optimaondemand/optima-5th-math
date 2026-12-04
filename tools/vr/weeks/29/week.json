@@ -1,0 +1,725 @@
+{
+ "id": "g5math-vr-29",
+ "week": 29,
+ "lesson": "5.15.01",
+ "lessonTitle": "Meaning of Percentage",
+ "title": "A Day’s Pay",
+ "emoji": "🪙",
+ "canvasName": "5.15.01 VR · A Day’s Pay",
+ "scope": "lesson",
+ "guide": {
+  "key": "sinan",
+  "name": "Sinan",
+  "role": "Architect of the Süleymaniye Mosque",
+  "alt": "Sinan, architect of the Süleymaniye Mosque (illustration)"
+ },
+ "standards": [
+  "MA.6.AR.3.4"
+ ],
+ "details": [
+  "📅 Unit 15 · Percentages",
+  "📖 Week 29 · goes with Lesson 5.15.01",
+  "🔢 MA.6.AR.3.4",
+  "⏱ VR about 12 to 15 minutes · Drafting Table about 15 to 18 minutes"
+ ],
+ "map": "Arabia (Day)",
+ "mapWord": "Arabia",
+ "story": "A stonecutter on Sinan’s mosque is paid 100 akça. He spends 35 akça on bread and saves the rest. What percent of his pay goes to bread, and what percent does he save?",
+ "hook": {
+  "head": "Work Order 29 · A Day’s Pay",
+  "sub": "From the desk of Sinan",
+  "rows": [
+   [
+    "Site",
+    "The Süleymaniye Mosque, Istanbul"
+   ],
+   [
+    "Job",
+    "A Day’s Pay"
+   ],
+   [
+    "Tools",
+    "Coins, a pay bag, a bread sack"
+   ]
+  ],
+  "q": "What percent of the pay goes to bread? What percent is saved?",
+  "history": "Sinan’s account books list the pay of every worker in akça, small silver coins."
+ },
+ "say": {
+  "brief": "One of my stonecutters is paid 100 akça. He spends 35 on bread and saves the rest. Show me both parts of his pay as percents.",
+  "drafting": "No headset today? Then come to my drafting table. Split the pay here, then write me a report."
+ },
+ "voice": {
+  "brief": "One of my stonecutters is paid 100 akça. He spends 35 on bread and saves the rest. Show me both parts of his pay as percents.",
+  "drafting": "No headset today? Then come to my drafting table. Split the pay here, then write me a report.",
+  "build1": "Bring out the pay bag and put the hundred coin on it. That coin is the whole pay: one hundred akça.",
+  "build2": "Bring out the bread sack. Put coins worth thirty five beside it.",
+  "build3": "Put coins worth sixty five by the pay bag. Check that the two piles make one hundred.",
+  "photo": "Step back so both sacks and every coin fit. Take a photo, or a short video. Then send it to Canvas."
+ },
+ "mark": {
+  "name": "Silver Akça",
+  "line": "Sinan’s account books list the pay of every worker in akça, small silver coins. This mark is only for builders who went On Site."
+ },
+ "seal": "Architect’s seal · A Day’s Pay",
+ "vr": {
+  "today": "Today you will split 100 akça into bread and savings, and your photo will show each part out of 100.",
+  "doneWhen": [
+   "1 hundred coin on the pay bag",
+   "35 in coins by the bread: 1 twenty five and 1 ten",
+   "65 in coins saved: 2 twenty fives, 1 ten and 1 five",
+   "2 sacks"
+  ],
+  "look": "Percent means out of 100. When the whole is 100, the part is the percent: 35 out of 100 is 35%. The two parts make 100%.",
+  "key": "In this build, the number on each coin is akça. The <b>Hundred Cent</b> coin stands for the whole pay of 100 akça.",
+  "groups": [
+   {
+    "title": "🪙 The coins",
+    "models": [
+     {
+      "name": "Optima Domi Hundred Cent",
+      "word": "Hundred Cent",
+      "say": "Hundred coin (the whole pay)",
+      "count": 1,
+      "draw": {
+       "coin": "100"
+      }
+     },
+     {
+      "name": "Optima Domi Twenty Five Cent",
+      "word": "Twenty Five",
+      "say": "Twenty five coin",
+      "count": 3,
+      "draw": {
+       "coin": "25"
+      }
+     },
+     {
+      "name": "Optima Domi Ten Cent",
+      "word": "Ten Cent",
+      "say": "Ten coin",
+      "count": 2,
+      "draw": {
+       "coin": "10"
+      }
+     },
+     {
+      "name": "Optima Domi Five Cent",
+      "word": "Five Cent",
+      "say": "Five coin",
+      "count": 1,
+      "draw": {
+       "coin": "5"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🛍️ The sacks",
+    "models": [
+     {
+      "name": "Empty Sack",
+      "word": "Empty Sack",
+      "say": "Pay bag",
+      "count": 1,
+      "draw": {
+       "obj": "sack"
+      }
+     },
+     {
+      "name": "Flour Sack",
+      "word": "Flour Sack",
+      "say": "Bread sack",
+      "count": 1,
+      "draw": {
+       "obj": "sack"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Show the whole pay",
+    "clip": "build1",
+    "lines": [
+     "Type <b>Empty Sack</b> and bring out the pay bag.",
+     "Type <b>Hundred Cent</b> and put that coin on the bag."
+    ]
+   },
+   {
+    "title": "Show the bread",
+    "clip": "build2",
+    "lines": [
+     "Type <b>Flour Sack</b> and bring out the bread sack.",
+     "Put coins worth 35 by it: 1 twenty five and 1 ten."
+    ]
+   },
+   {
+    "title": "Show what he saves",
+    "clip": "build3",
+    "lines": [
+     "Put coins worth 65 by the pay bag: 2 twenty fives, 1 ten and 1 five.",
+     "Check that the two piles make 100."
+    ]
+   }
+  ],
+  "photoFit": "both sacks and every coin",
+  "allowVideo": true
+ },
+ "drafting": {
+  "title": "Split the pay on paper",
+  "look": "Each coin shows its value in akça. Each box shows its total. The whole pay is 100 akça.",
+  "model": {
+   "type": "zones",
+   "check": "value",
+   "do": "Put coins in each box to show the bread and the savings.",
+   "pieces": [
+    {
+     "id": "c25",
+     "name": "25 akça",
+     "value": "25",
+     "draw": {
+      "coin": "25"
+     }
+    },
+    {
+     "id": "c10",
+     "name": "10 akça",
+     "value": "10",
+     "draw": {
+      "coin": "10"
+     }
+    },
+    {
+     "id": "c5",
+     "name": "5 akça",
+     "value": "5",
+     "draw": {
+      "coin": "5"
+     }
+    },
+    {
+     "id": "c1",
+     "name": "1 akça",
+     "value": "1",
+     "draw": {
+      "coin": "1"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "label": "Bread",
+     "value": "35",
+     "fmt": "int",
+     "hint": "Read the story: how much goes to bread?"
+    },
+    {
+     "label": "Saved",
+     "value": "100-35",
+     "fmt": "int",
+     "hint": "What is left of the 100 after the bread?"
+    }
+   ],
+   "sum": "Bread: 35 out of 100 = 35%. Saved: 65 out of 100 = 65%. Together: 100%."
+  },
+  "game": {
+   "type": "sort",
+   "title": "Does it make 100%?",
+   "do": "Each card splits a worker’s pay into a part and the rest. Pick the side, then pick why.",
+   "bins": [
+    "Makes 100%",
+    "Does not make 100%"
+   ],
+   "reasons": {
+    "a": "The part and the rest together are 100 out of 100.",
+    "b": "The part and the rest do not add up to 100.",
+    "x": "Percent means out of 10."
+   },
+   "cards": [
+    {
+     "t": "Spends 60%, saves 40%",
+     "calc": "60+40 == 100",
+     "hint": "Add the two percents."
+    },
+    {
+     "t": "Spends 30%, saves 30%",
+     "calc": "30+30 == 100",
+     "hint": "The rest is what is left out of 100, not the same number."
+    },
+    {
+     "t": "Spends 45%, saves 55%",
+     "calc": "45+55 == 100",
+     "hint": "Add the two percents."
+    },
+    {
+     "t": "Spends 25%, saves 65%",
+     "calc": "25+65 == 100",
+     "hint": "Count on from 25 to 100."
+    },
+    {
+     "t": "Spends 90%, saves 10%",
+     "calc": "90+10 == 100",
+     "hint": "The whole pay is 100%."
+    },
+    {
+     "t": "Spends 15%, saves 75%",
+     "calc": "15+75 == 100",
+     "hint": "What is 100 minus 15?"
+    }
+   ]
+  },
+  "report": {
+   "prompt": "Write a report for Sinan. Use the 5 parts below, one sentence for each.",
+   "parts": [
+    "Say what percent goes to bread and what percent is saved.",
+    "Tell how you showed the pay with coins.",
+    "Explain why 35 akça out of 100 is 35%.",
+    "Give your evidence: a number from your model and what it shows.",
+    "Name a mix-up someone might make, and say why it is wrong."
+   ],
+   "starters": [
+    "Bread is ___ and savings are ___.",
+    "I showed the pay with ___.",
+    "It is 35% because ___.",
+    "My model shows ___ because ___.",
+    "Someone might think ___, but ___."
+   ],
+   "words": [
+    "percent",
+    "out of",
+    "hundred",
+    "whole",
+    "part",
+    "rest",
+    "total",
+    "equal"
+   ],
+   "nums": [
+    {
+     "calc": "35",
+     "fmt": "int"
+    },
+    {
+     "calc": "100-35",
+     "fmt": "int"
+    }
+   ]
+  }
+ },
+ "lessonMechanics": [
+  "deck"
+ ],
+ "mathWords": [
+  "akça",
+  "pay",
+  "coin",
+  "coins",
+  "bread",
+  "saves",
+  "saved"
+ ],
+ "bannedNumbers": [
+  "0 51",
+  "0 53",
+  "0 7",
+  "0 83",
+  "0 91",
+  "1 10",
+  "1 100",
+  "1 15",
+  "1 3/4",
+  "1 6",
+  "1 7",
+  "1/4 25/100",
+  "10 100",
+  "10 261",
+  "10 290",
+  "10 430",
+  "10 46",
+  "10 460",
+  "10 57",
+  "10 60",
+  "10 61",
+  "10 610",
+  "10 66",
+  "10 88",
+  "100 11/50",
+  "100 110",
+  "100 330",
+  "100 430",
+  "15/5 3090.00050",
+  "1550 1557",
+  "1830 1900",
+  "1854 1867",
+  "1861 1870",
+  "1865 1888",
+  "1873 1890",
+  "1888 1900",
+  "2 0.0",
+  "2 0.94",
+  "2 15",
+  "2 22/25",
+  "2 25",
+  "2 6",
+  "2 86/100",
+  "2 88",
+  "2 92",
+  "20 200",
+  "20 25",
+  "20 50",
+  "20 530",
+  "20 60",
+  "20 670",
+  "20 690",
+  "20 740",
+  "200 0.30",
+  "21 100",
+  "22 22/100",
+  "22 25",
+  "23 100",
+  "23 77",
+  "25 100",
+  "25 2/5",
+  "25 30",
+  "25 40",
+  "25 560",
+  "29 100",
+  "29 87",
+  "3 0.3",
+  "3 10",
+  "3 15",
+  "3 360",
+  "3 4",
+  "3 6",
+  "3 8",
+  "3/5 60/100",
+  "30 100",
+  "30 150",
+  "30 200",
+  "30 290",
+  "30 570",
+  "30 70",
+  "30 93",
+  "31 100",
+  "33 100",
+  "33 67",
+  "34 3/4",
+  "35 200",
+  "35 80",
+  "36 36/100",
+  "36 40",
+  "36 48",
+  "37 100",
+  "37/50 74/100",
+  "38 62",
+  "39 100",
+  "4 100",
+  "4 15",
+  "4 5",
+  "4 56",
+  "4 6",
+  "40 148",
+  "40 590",
+  "40 60",
+  "41 100",
+  "42 50",
+  "45 0.45",
+  "45 100",
+  "45 160",
+  "46 460",
+  "46 50",
+  "47 100",
+  "5 10",
+  "5 100",
+  "5 15",
+  "5 2025",
+  "5 55",
+  "5 6",
+  "5 660",
+  "50 470",
+  "51 0.51",
+  "552 690",
+  "56 100",
+  "56 14/25",
+  "56 56/100",
+  "57 100",
+  "6 15",
+  "6 9",
+  "60 410",
+  "60 530",
+  "60 60/100",
+  "61 100",
+  "62 100",
+  "66 66/10",
+  "68 17/25",
+  "7 0.7",
+  "7 75",
+  "70 230",
+  "70 231",
+  "74 74/100",
+  "75 940",
+  "78 0.78",
+  "8 0.08",
+  "8 0.8",
+  "8 10",
+  "8 100",
+  "8 60",
+  "8 8/25",
+  "80 610",
+  "83 0.83",
+  "86 86/100",
+  "88 100",
+  "9 10",
+  "9 90",
+  "9/25 36/100",
+  "90 310",
+  "91 9.1",
+  "93 0.93",
+  "95 19/20",
+  "95 460",
+  "98 98/100",
+  "99 0.99",
+  "0 3 0.0",
+  "0.40 2000 5000",
+  "1 10 100",
+  "1 100 0.01",
+  "1 14 25",
+  "1 2 50",
+  "1 23 25",
+  "1 3 0.03",
+  "1 4 25",
+  "1 5 15",
+  "1/20 19/20 20/20",
+  "10 15 360",
+  "10 20 30",
+  "10 23 46",
+  "10 36 360",
+  "10 43 430",
+  "100 175 1.75",
+  "100 32.5 0.325",
+  "100 37.5 0.375",
+  "100 37/50 74/100",
+  "106 530 636",
+  "13 100 13/100",
+  "138 552 690",
+  "14 25 14/25",
+  "1550 1557 3500",
+  "17 25 17/25",
+  "18 102 120",
+  "18 120 0.15",
+  "2 14/25 28/50",
+  "2 23 46",
+  "2 28/50 56/100",
+  "2 5 15",
+  "2 60 530",
+  "2 66 33/50",
+  "2 69 138",
+  "2 74 37/50",
+  "2 86 43/50",
+  "2 92 46/50",
+  "2 94 47/50",
+  "2 98 49/50",
+  "20 1/5 5/25",
+  "20 138 690",
+  "20 60 80",
+  "20 80 0.25",
+  "21 79 100",
+  "23 100 23/100",
+  "23 77 100",
+  "24 40 0.60",
+  "25 0.30 7.50",
+  "25 1/4 2/5",
+  "25 100 17/25",
+  "28 80 0.35",
+  "3 30 0.3",
+  "3 5 15",
+  "3 8 0.375",
+  "30 129 301",
+  "30 99 330",
+  "33 67 100",
+  "34 75 3/4",
+  "35 0.10 3.50",
+  "35 3.50 38.50",
+  "360 0.08 28.80",
+  "37 63 100",
+  "39 61 100",
+  "4 10 100",
+  "4 14/25 56/100",
+  "4 17 68",
+  "4 17/25 68/100",
+  "4 25 100",
+  "4 25 68",
+  "4 36 100",
+  "4 5 15",
+  "4 8 8/25",
+  "4 9 0.94",
+  "40 160 200",
+  "40 2/5 40/100",
+  "40 200 0.20",
+  "40 50 75",
+  "41 100 41/100",
+  "43 387 430",
+  "43 57 100",
+  "45 0.08 3.60",
+  "45 105 150",
+  "45 150 0.30",
+  "45 3.60 48.60",
+  "45 9/20 45/100",
+  "46 23/50 46/100",
+  "46 414 460",
+  "5 1/20 5/100",
+  "5 18 360",
+  "5 430 21.5",
+  "5 6 15",
+  "5 7 10",
+  "5 7 15",
+  "50 235 470",
+  "500 0.25 2000",
+  "56 100 56/100",
+  "6 41 246",
+  "6 66 66/10",
+  "60 200 0.30",
+  "60 3/5 60/100",
+  "66 100 66/100",
+  "68 100 68/100",
+  "68 17/25 68/100",
+  "69 0.69 69/100",
+  "69 100 0.69",
+  "70 130 200",
+  "70 200 0.35",
+  "70 301 430",
+  "70 7/10 70/100",
+  "72 160 0.45",
+  "74 100 74/100",
+  "75 14/25 89/100",
+  "75 3/4 0.75",
+  "75 3/4 36/48",
+  "8 25 8/25",
+  "8 69 552",
+  "80 0.8 0.80",
+  "80 4/5 20/25",
+  "80 488 610",
+  "83 0.83 83/100",
+  "84 42/50 84/100",
+  "85 0.18 15.30",
+  "85 15.30 100.30",
+  "87 0.3 290",
+  "9 10 100",
+  "90 0.9 36/40",
+  "90 9/10 90/100",
+  "92 46/50 92/100",
+  "94 100 0.94",
+  "0 2 10 0.02",
+  "0 80 0.8 0.80",
+  "0.5 0.09 0.25 0.35",
+  "0.5 0.6 0.48 0.55",
+  "1 10 0.1 100",
+  "1 10 43 430",
+  "1 12 60 0.20",
+  "1 19 20 19/20",
+  "1 3/4 7/4 1.75",
+  "1 37 50 37/50",
+  "1 5 15 5.3",
+  "1/5 2/5 9/20 11/25",
+  "10 20 60 80",
+  "10 30 99 330",
+  "10 61 80 610",
+  "12 30 40 100",
+  "13 87 100 13/100",
+  "15 18 36 54",
+  "2 22 100 11/50",
+  "2 23 46 50",
+  "2 46 23/50 46/100",
+  "2 5 15 5.3",
+  "2 51 0.02 0.51",
+  "2 53 106 530",
+  "2 6 10 12",
+  "2 67 536 670",
+  "3 10 93 310",
+  "3 5 15 5.2",
+  "3 57 399 570",
+  "3 8 83 0.83",
+  "30 90 3/4 0.65",
+  "35 0.5 1/4 0.09",
+  "35 1/4 0.25 0.35",
+  "4 10 37 148",
+  "4 5 15 5.3",
+  "4 92 100 23/25",
+  "41 59 100 41/100",
+  "46 90 414 460",
+  "5 1.3 120 0.06",
+  "5 10 33 660",
+  "5 100 19/20 95/100",
+  "5 6 15 5.4",
+  "5 7 15 5.4",
+  "55 0.5 3/5 0.48",
+  "55 0.6 3/5 0.55",
+  "597 1830 1900 1950",
+  "7 0.7 0.07 7/100",
+  "7 43 70 301",
+  "8 10 0.8 0.80",
+  "8 61 80 610",
+  "80 106 424 530",
+  "80 138 552 690",
+  "89 1854 1867 2011",
+  "9 10 90 100",
+  "0 1 3 8 83",
+  "1 33 50 33/50 66/100",
+  "13 41 59 87 100",
+  "2 20 74 148 740",
+  "2 23 46 50 100",
+  "2 25 56 140 560",
+  "2 3 10 20 23",
+  "2 33 50 66 100",
+  "2 46 50 92 46/50",
+  "2 53 106 424 530",
+  "2 7 43 70 301",
+  "23 95 414 437 460",
+  "3 10 29 87 290",
+  "30 50 87 145 290",
+  "4 10 37 148 370",
+  "4 14 25 100 14/25",
+  "4 14 25 56 100",
+  "4 17 25 17/25 68/100",
+  "4 17 68 17/25 68/100",
+  "4 22 25 100 22/25",
+  "4 22 25 88 100",
+  "4 25 56 14/25 56/100",
+  "4 40 59 236 590",
+  "4 8 32 100 8/25",
+  "5 10 23 95 414",
+  "5 19 20 95 100",
+  "5 9 46 414 419",
+  "6 10 53 60 530",
+  "7 10 43 70 430",
+  "7 23 70 161 230",
+  "7 43 70 301 430",
+  "7 75 94 705 940",
+  "75 89 100 14/25 89/100",
+  "8 61 80 488 610",
+  "9 31 90 279 310",
+  "14 25 75 89 100 14/25",
+  "2 11 22 50 100 22/100",
+  "2 37 50 74 100 74/100",
+  "2 43 50 86 100 86/100",
+  "2 49 50 98 100 98/100",
+  "3 5 20 60 100 60/100",
+  "4 14 25 56 100 14/25",
+  "4 17 25 68 100 17/25",
+  "4 22 25 88 100 22/25",
+  "4 8 25 32 8/25 32/100",
+  "40 50 75 1/2 2/5 3/4",
+  "6 10 53 60 318 530",
+  "7 10 43 70 301 430",
+  "8 10 80 0.8 100 0.80",
+  "23 25 46 50 92 46/50 92/100",
+  "3 10 30 33 99 231 330",
+  "10 20 60 80 1/5 3/5 4/5 1/10",
+  "20 40 44 45 1/5 2/5 9/20 11/25",
+  "30 65 75 90 0.9 3/4 0.65 3/10",
+  "5 6 1.2 1.3 120 130 0.05 0.06",
+  "5 9 10 23 46 95 414 437 460"
+ ]
+}

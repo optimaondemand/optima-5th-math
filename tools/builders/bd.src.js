@@ -2772,6 +2772,11 @@ window.OAOFrame = window.OAOFrame || (function () {
        <div class="bd-draw" id="d2" data-sss="8.7,3.4,4.1"></div>
          Can it close? A base with two paper strips pinned at its ends (left strip, right strip). Turn each strip by its tip;
          the tips snap together if they can meet. If they can't, laying both flat along the base shows the gap.
+       <div class="bd-draw" id="d6" data-quad="6.2,72,3.9" [data-name] [data-done]></div>
+         A parallelogram ABCD from its plan: base AB (cm), the angle at A, side AD (cm). 1 base AB as above; 2 the angle at A;
+         3 side AD: ruler from A through the mark, pencil slid to the length (millimetres, like the base): its end is D;
+         4 the angle at B, 180 minus the angle at A (marked on the scale that starts at 0 on the base); 5 side BC, the same
+         length as AD: its end is C; 6 join D to C: ruler with its 0 on D along to C, pencil slid to the base's length.
        State: ST['draw-'+id]. ── */
   function Draw(host) {
     var id = host.id, key = 'draw-' + id, st = ST[key] || {};
@@ -2841,15 +2846,18 @@ window.OAOFrame = window.OAOFrame || (function () {
       return;
     }
 
-    /* ── the drawing board: a triangle from its base and the angle at each end ── */
-    var P = (host.getAttribute('data-plan') || '6,50,60').split(',').map(Number), BL = P[0], AA = P[1], AB = P[2];
-    var TA = Math.tan(rad(AA)), TB = Math.tan(rad(AB)), hx = BL * TB / (TA + TB), hy = hx * TA;      // the top corner, in cm, from A
-    var TOP = 150, Yb = TOP + hy * K + 20, H = Math.round(Yb + 300), Ax = (W - BL * K) / 2 - 20, A = [Ax, Yb], B = [Ax + BL * K, Yb], C = [Ax + hx * K, Yb - hy * K];
+    /* ── the drawing board: a triangle from its base and the angle at each end (or, with data-quad, a parallelogram
+         from its base, the angle at A and the side AD) ── */
+    var QD = !!host.getAttribute('data-quad');
+    var P = (host.getAttribute('data-quad') || host.getAttribute('data-plan') || '6,50,60').split(',').map(Number), BL = P[0], AA = P[1], AB = QD ? 180 - AA : P[2], SL = QD ? P[2] : 0;
+    var TA = Math.tan(rad(AA)), TB = Math.tan(rad(AB)), hx = QD ? SL * Math.cos(rad(AA)) : BL * TB / (TA + TB), hy = QD ? SL * Math.sin(rad(AA)) : hx * TA;      // the top corner (D for a parallelogram), in cm, from A
+    var TOP = 150, Yb = TOP + hy * K + 20, H = Math.round(Yb + 300), Ax = (W - (BL + (QD ? Math.max(0, hx) : 0)) * K) / 2 - 20 - (QD ? Math.min(0, hx) * K : 0), A = [Ax, Yb], B = [Ax + BL * K, Yb], C = [Ax + hx * K, Yb - hy * K];
+    var D = C; if (QD) C = [B[0] + hx * K, Yb - hy * K];               // a parallelogram: D above A, C above B
     var RL = 10.5 * K, RHt = 36, HU = 2.4 * K, HV = RHt + 22, RP = 2.7 * K, TRAYY = Yb + 60;
     function home() { st.r = { x: 34, y: TRAYY + 16, th: 0 }; st.p = { x: W - 130, y: H - 24 }; st.q = { x: W - 330, y: H - 12, th: 0 }; st.on = null; }
     if (!st.r) { home(); st.ph = 0; st.len = 0; st.mk = {}; }
     var svg = NS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'bd-rsvg bd-tsvg bd-dwsvg', role: 'application', tabindex: 0,
-      'aria-label': nm + ': a sheet of paper with a start point A and a faint guide line, a ruler, a pencil and a protractor. Draw the base with the ruler and pencil, put the protractor on each end to mark the angle, then draw each side along the ruler through its mark. ' +
+      'aria-label': nm + ': a sheet of paper with a start point A and a faint guide line, a ruler, a pencil and a protractor. ' + (QD ? 'Draw the base AB with the ruler and pencil, mark the angle at A with the protractor and draw side AD to its length through the mark, do the same at B for side BC, then join D to C. ' : 'Draw the base with the ruler and pencil, put the protractor on each end to mark the angle, then draw each side along the ruler through its mark. ') +
         'Keyboard: Tab to a tool and use the arrow keys to move it; Tab to a round handle and use the arrow keys to turn it. On the ruler’s edge the pencil’s arrow keys slide it a millimetre at a time.' }, host);
     NS('rect', { x: 0, y: 0, width: W, height: TRAYY - 4, rx: 14, fill: '#fffdf6' }, svg);
     NS('rect', { x: 0, y: TRAYY - 4, width: W, height: H - TRAYY + 4, rx: 14, fill: '#f3eee2' }, svg);
@@ -2888,13 +2896,17 @@ window.OAOFrame = window.OAOFrame || (function () {
     NS('rect', { x: -6, y: -40, width: 150, height: 80, fill: 'transparent' }, pg);
     fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
     var V = [A, B];
-    function vtx() { return st.ph < 3 ? A : B; }                       // the corner the current step works at
+    function vtx() { return st.ph < 3 ? A : QD && st.ph >= 5 ? D : B; }   // the corner the current step works at
+    function vnm() { return st.ph < 3 ? 'A' : QD && st.ph >= 5 ? 'D' : 'B'; }
+    function isLen() { return st.ph === 0 || QD && (st.ph === 2 || st.ph === 4 || st.ph === 5); }     // a step that stops at a length
+    function wantL() { return st.ph === 0 || st.ph === 5 ? BL : SL; }
     function want() { return st.ph < 3 ? AA : 180 - AB; }              // the mark's direction from the base, measured from A's side
     function at(p, q, tol) { return Math.hypot(p.x - q[0], p.y - q[1]) < (tol || 0.5); }
     function rulerOK() {                                                // the ruler lies where this step needs it
       if (st.ph === 0) return at(st.r, A) && Math.abs(dif(st.r.th, 0)) < 0.3;
       if (st.ph === 2) return at(st.r, A) && Math.abs(dif(st.r.th, AA)) < 0.3;
       if (st.ph === 4) return at(st.r, B) && Math.abs(dif(st.r.th, 180 - AB)) < 0.3;
+      if (QD && st.ph === 5) return at(st.r, D) && Math.abs(dif(st.r.th, 0)) < 0.3;
       return false;
     }
     function protOK() { return (st.ph === 1 || st.ph === 3) && at(st.q, vtx()) && Math.abs(dif(st.q.th, 0)) < 0.3; }
@@ -2910,29 +2922,44 @@ window.OAOFrame = window.OAOFrame || (function () {
       Object.keys(st.mk).forEach(function (k) { var v = k === 'A' ? A : B, a = st.mk[k], q = [v[0] + Math.cos(rad(a)) * (RP + 3), v[1] - Math.sin(rad(a)) * (RP + 3)];
         NS('path', { d: 'M' + (q[0] - 5) + ' ' + (q[1] - 5) + ' L' + (q[0] + 5) + ' ' + (q[1] + 5) + ' M' + (q[0] + 5) + ' ' + (q[1] - 5) + ' L' + (q[0] - 5) + ' ' + (q[1] + 5), stroke: '#b03a2e', 'stroke-width': 3, 'stroke-linecap': 'round' }, inkG); });
       function side(v, a, t) { var w = u(a); NS('path', { d: 'M' + f(v) + ' L' + f([v[0] + w[0] * t, v[1] + w[1] * t]), stroke: '#1f3f8f', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, inkG); }
-      if (st.ph >= 3) side(A, AA, st.sa); else if (st.ph === 2 && st.on) side(A, AA, st.on.t);
+      if (st.ph >= 3) side(A, AA, QD ? SL * K : st.sa); else if (st.ph === 2 && st.on) side(A, AA, st.on.t);
       if (st.ph >= 5) side(B, 180 - AB, Math.hypot(C[0] - B[0], C[1] - B[1])); else if (st.ph === 4 && st.on) side(B, 180 - AB, st.on.t);
-      if (st.done) { NS('path', { d: 'M' + f(A) + ' L' + f(B) + ' L' + f(C) + 'Z', fill: 'rgba(243,215,122,.45)', stroke: '#14213D', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, inkG);
+      if (QD) {
+        if (st.ph >= 3) { NS('circle', { cx: D[0], cy: D[1], r: 5, fill: '#14213D' }, inkG); NS('text', { x: D[0] - 8, y: D[1] - 12, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: 'D' }, inkG); }
+        if (st.ph >= 5) { NS('circle', { cx: C[0], cy: C[1], r: 5, fill: '#14213D' }, inkG); NS('text', { x: C[0] + 10, y: C[1] - 12, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: 'C' }, inkG); }
+        if (st.done) side(D, 0, BL * K); else if (st.ph === 5 && st.on) side(D, 0, st.on.t);
+      }
+      if (st.done && QD) { NS('path', { d: 'M' + f(A) + ' L' + f(B) + ' L' + f(C) + ' L' + f(D) + 'Z', fill: 'rgba(243,215,122,.45)', stroke: '#14213D', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, inkG);
+        var qa = [A[0] + Math.cos(rad(AA / 2)) * 42, A[1] - Math.sin(rad(AA / 2)) * 42 + 5], qb = [B[0] + Math.cos(rad(180 - AB / 2)) * 40, B[1] - Math.sin(rad(180 - AB / 2)) * 40 + 5];
+        NS('text', { x: qa[0], y: qa[1], 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: AA + '°' }, inkG);
+        NS('text', { x: qb[0], y: qb[1], 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: AB + '°' }, inkG);
+        NS('text', { x: (A[0] + B[0]) / 2, y: Yb + 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: BL + ' cm' }, inkG);
+        NS('text', { x: (A[0] + D[0]) / 2 - 12, y: (A[1] + D[1]) / 2, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: SL + ' cm' }, inkG);
+        NS('text', { x: (D[0] + C[0]) / 2, y: D[1] - 12, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#b03a2e', text: '?' }, inkG);
+        var yq = [D[1] - 40, Yb + 40]; svg.setAttribute('viewBox', '0 ' + Math.max(0, yq[0]).toFixed(0) + ' ' + W + ' ' + (yq[1] - Math.max(0, yq[0])).toFixed(0)); }
+      else if (st.done) { NS('path', { d: 'M' + f(A) + ' L' + f(B) + ' L' + f(C) + 'Z', fill: 'rgba(243,215,122,.45)', stroke: '#14213D', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, inkG);
         [[A, AA + '°', AA / 2], [B, AB + '°', 180 - AB / 2]].forEach(function (x) { var q = [x[0][0] + Math.cos(rad(x[2])) * 42, x[0][1] - Math.sin(rad(x[2])) * 42 + 5]; NS('text', { x: q[0], y: q[1], 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: x[1] }, inkG); });
         NS('text', { x: C[0], y: C[1] + 40, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#b03a2e', text: '?' }, inkG);
         NS('text', { x: (A[0] + B[0]) / 2, y: Yb + 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#14213D', text: BL + ' cm' }, inkG);
         NS('text', { x: C[0], y: C[1] - 12, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#14213D', text: 'C' }, inkG);
         var ys = [C[1] - 40, Yb + 40]; svg.setAttribute('viewBox', '0 ' + Math.max(0, ys[0]).toFixed(0) + ' ' + W + ' ' + (ys[1] - Math.max(0, ys[0])).toFixed(0)); }
-      var hv = st.ph === 0 || st.ph === 1 || st.ph === 2 ? A : B;
+      var hv = vtx();
       if (!st.done) NS('circle', { cx: hv[0], cy: hv[1], r: 18, fill: 'rgba(242,183,5,.25)', stroke: '#F2B705', 'stroke-width': 4, 'stroke-dasharray': '7 5' }, hiG);
       var cue = null;
       if (!st.done) { if (st.ph === 1 || st.ph === 3) cue = protOK() ? pbody : at(st.q, vtx()) ? qh : qbody; else cue = st.on || rulerOK() ? pbody : at(st.r, vtx()) ? rh : rbody; }
       cueOn(cue);
     }
     function status() {
-      if (st.done) return; var nmv = st.ph < 3 ? 'A' : 'B';
+      if (st.done) return; var nmv = vnm();
+      if (QD && (st.ph === 2 || st.ph === 4)) { var sn = st.ph === 2 ? 'AD' : 'BC'; say('', st.on ? 'Slide the pencil along the ruler’s edge and stop at ' + SL + ' cm.' : rulerOK() ? 'Put the pencil’s tip on the ruler’s edge at ' + nmv + ' and slide it along to ' + SL + ' cm.' : at(st.r, vtx()) ? 'Turn the ruler until its edge runs from ' + nmv + ' through the red mark.' : 'Draw side ' + sn + ': drag the ruler so its 0 sits on ' + nmv + '.'); return; }
+      if (QD && st.ph === 5) { say('', st.on ? 'Slide the pencil along the ruler’s edge from D to C. It should stop at ' + BL + ' cm.' : rulerOK() ? 'Put the pencil’s tip on the ruler’s edge at D and slide it along to C.' : at(st.r, D) ? 'Turn the ruler with its round handle until its edge runs from D through C.' : 'Close the shape: drag the ruler so its 0 sits on D.'); return; }
       if (st.ph === 0) say('', st.on ? 'Slide the pencil along the ruler’s edge and stop at ' + BL + ' cm.' : rulerOK() ? 'Now put the pencil’s tip on the ruler’s edge at A and slide it along to ' + BL + ' cm.' : at(st.r, A) ? 'Turn the ruler with its round handle until its edge lies along the dashed guide line.' : 'Draw the base first: drag the ruler so its 0 sits on A.');
       else if (st.ph === 1 || st.ph === 3) say('', protOK() ? 'Now drag the pencil to the curved edge of the protractor and make a mark at ' + (st.ph === 1 ? AA : AB) + '°, on the scale that starts at 0 on the base.' : at(st.q, vtx()) ? 'Turn the protractor with its round handle until its straight edge lies along the base, curved edge up.' : 'Now the angle at ' + nmv + ': drag the protractor so its centre hole sits on ' + nmv + '.');
       else say('', st.on ? 'Keep drawing along the ruler’s edge, out past where the other side will cross.' : rulerOK() ? 'Put the pencil’s tip on the ruler’s edge at ' + nmv + ' and draw along it.' : at(st.r, vtx()) ? 'Turn the ruler until its edge runs from ' + nmv + ' through the red mark.' : 'Draw the side from ' + nmv + ': drag the ruler so its 0 sits on ' + nmv + '.');
     }
     function store() { ST[key] = st; save(); }
     function clamp(t) { t.x = Math.max(8, Math.min(W - 8, t.x)); t.y = Math.max(8, Math.min(H - 8, t.y)); }
-    function snapR(tol) { var v = vtx(); [A, B].forEach(function (q) { if (Math.hypot(st.r.x - q[0], st.r.y - q[1]) < 18) { st.r.x = q[0]; st.r.y = q[1]; } });
+    function snapR(tol) { var v = vtx(); (QD ? [A, B, D] : [A, B]).forEach(function (q) { if (Math.hypot(st.r.x - q[0], st.r.y - q[1]) < 18) { st.r.x = q[0]; st.r.y = q[1]; } });
       var dirs = [0, 180]; Object.keys(st.mk).forEach(function (k) { dirs.push(st.mk[k]); }); dirs.forEach(function (d) { if (Math.abs(dif(st.r.th, d)) < (tol || 5)) st.r.th = d; }); }
     function moveR(x, y) { st.on = null; st.r.x = x; st.r.y = y; clamp(st.r); snapR(); store(); draw(); status(); }
     function turnR(th, kb) { st.on = null; st.r.th = nrm(th); snapR(kb ? 1 : 5); store(); draw(); status(); }
@@ -2943,9 +2970,17 @@ window.OAOFrame = window.OAOFrame || (function () {
     function moveP(x, y, up) {
       var v = vtx();
       if (st.on) {          /* on the ruler's edge: slide only along it */
-        var w = u(st.on.th), t = (x - v[0]) * w[0] + (y - v[1]) * w[1], max = st.ph === 0 ? RL : st.ph === 2 ? RL : Math.hypot(C[0] - B[0], C[1] - B[1]);
-        t = Math.max(0, Math.min(max, t)); if (st.ph === 0) t = Math.round(t / MM) * MM;
+        var w = u(st.on.th), t = (x - v[0]) * w[0] + (y - v[1]) * w[1], max = st.ph === 0 || st.ph === 2 || QD ? RL : Math.hypot(C[0] - B[0], C[1] - B[1]);
+        t = Math.max(0, Math.min(max, t)); if (isLen()) t = Math.round(t / MM) * MM;
         st.on.t = t; st.p.x = v[0] + w[0] * t; st.p.y = v[1] + w[1] * t;
+        if (QD && st.ph > 0) {
+          if (!up) { store(); draw(); return; }
+          var mq = Math.round(t / MM), wq = Math.round(wantL() * 10), sq = st.ph === 2 ? 'AD' : st.ph === 4 ? 'BC' : 'DC';
+          if (mq === wq) { st.on = null;
+            if (st.ph === 5) { st.ph = 6; store(); draw(); finish(host.getAttribute('data-done') || 'DC is ' + BL + ' cm, the same as AB. The four sides close: ABCD is drawn from its plan.'); draw(); return 'next'; }
+            st.ph++; home(); store(); draw(); say('ok', st.ph === 3 ? 'AD is ' + SL + ' cm. Its end is D. Now the angle at B.' : 'BC is ' + SL + ' cm. Its end is C. Now join D to C.'); return 'next'; }
+          store(); draw(); if (mq > 0) say('bad', 'The line is ' + (mq / 10) + ' cm. ' + sq + ' must be ' + wantL() + ' cm: slide the pencil ' + (mq < wq ? 'farther' : 'back') + ' along the edge and let go at ' + wantL() + '.'); return;
+        }
         if (st.ph === 2 && t >= Math.hypot(C[0] - A[0], C[1] - A[1]) + 14) { st.sa = t; st.on = null; st.ph = 3; home(); store(); draw(); say('ok', 'The side from A is drawn, long enough to reach the top corner. Now the angle at B.'); return 'next'; }
         if (st.ph === 4 && t >= max - 3) { st.on = null; st.ph = 5; store(); draw(); finish(host.getAttribute('data-done') || 'The two sides cross: that point is the top corner, C. The triangle is drawn from its plan.'); draw(); return 'next'; }
         if (st.ph === 0 && up) {
@@ -2965,7 +3000,7 @@ window.OAOFrame = window.OAOFrame || (function () {
         }
       }
       if (rulerOK() && Math.hypot(st.p.x - v[0], st.p.y - v[1]) < 20) { st.on = { th: st.r.th, t: 0 }; st.p.x = v[0]; st.p.y = v[1]; }
-      else if (Math.hypot(st.p.x - v[0], st.p.y - v[1]) < 20 && (st.ph === 0 || st.ph === 2 || st.ph === 4) && up) { store(); draw(); say('bad', 'Lay the ruler first. The pencil follows the ruler’s edge, so the line comes out straight and in the right direction.'); return; }
+      else if (Math.hypot(st.p.x - v[0], st.p.y - v[1]) < 20 && (st.ph === 0 || st.ph === 2 || st.ph === 4 || QD && st.ph === 5) && up) { store(); draw(); say('bad', 'Lay the ruler first. The pencil follows the ruler’s edge, so the line comes out straight and in the right direction.'); return; }
       store(); draw(); if (up) status();
     }
     var drag = null;
@@ -2987,14 +3022,14 @@ window.OAOFrame = window.OAOFrame || (function () {
     keys(qbody, function (e) { return mv(st.q, moveQ, e); }); keys(qh, function (e) { return tn(st.q, turnQ, e); });
     keys(pbody, function (e) {
       var k = e.key;
-      if (st.on) { var v = vtx(), w = u(st.on.th), s = e.shiftKey ? MM * 10 : st.ph === 0 ? MM : 12, t = st.on.t + ((k === 'ArrowRight' || k === 'ArrowUp') ? s : (k === 'ArrowLeft' || k === 'ArrowDown') ? -s : NaN);
+      if (st.on) { var v = vtx(), w = u(st.on.th), s = e.shiftKey ? MM * 10 : isLen() ? MM : 12, t = st.on.t + ((k === 'ArrowRight' || k === 'ArrowUp') ? s : (k === 'ArrowLeft' || k === 'ArrowDown') ? -s : NaN);
         if (k === 'Enter' || k === ' ') { moveP(st.p.x, st.p.y, true); return true; }
-        if (isNaN(t)) return false; moveP(v[0] + w[0] * t, v[1] + w[1] * t, st.ph !== 0); return true; }
+        if (isNaN(t)) return false; moveP(v[0] + w[0] * t, v[1] + w[1] * t, !isLen()); return true; }
       if (k === 'Enter' || k === ' ') { moveP(st.p.x, st.p.y, true); return true; }
       return mv(st.p, function (x, y) { moveP(x, y, false); }, e);
     });
-    host._draw = { A: A, B: B, C: C, K: K, W: W, H: H, RP: RP, HU: HU, HV: HV, st: st, moveR: moveR, turnR: turnR, moveQ: moveQ, turnQ: turnQ, moveP: moveP, vtx: vtx, want: want, rulerOK: rulerOK, protOK: protOK };
-    if (st.done) host.classList.add('done'); draw(); if (st.done) say('ok', host.getAttribute('data-done') || 'The triangle is drawn from its plan.'); else status();
+    host._draw = { A: A, B: B, C: C, D: QD ? D : null, QD: QD, BL: BL, SL: SL, AA: AA, AB: AB, K: K, W: W, H: H, RP: RP, HU: HU, HV: HV, st: st, moveR: moveR, turnR: turnR, moveQ: moveQ, turnQ: turnQ, moveP: moveP, vtx: vtx, want: want, rulerOK: rulerOK, protOK: protOK };
+    if (st.done) host.classList.add('done'); draw(); if (st.done) say('ok', host.getAttribute('data-done') || (QD ? 'The parallelogram is drawn from its plan.' : 'The triangle is drawn from its plan.')); else status();
   }
 
   /* ── the ratio rows (5.13.01, standing rule 4): marble blocks in labeled rows, one block for each thing counted.

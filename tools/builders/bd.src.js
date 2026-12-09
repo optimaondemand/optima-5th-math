@@ -1662,6 +1662,9 @@ window.OAOFrame = window.OAOFrame || (function () {
     var fb = el('p', 'bd-fb'); fb.setAttribute('role', 'status'); host.appendChild(fb);
     var DONE = Q ? 'All four corners fit round the point with no gap and no overlap: together they go all the way round, a full turn. The four angles of the stone make 360°.'
       : 'All three corners fit with no gap and no overlap, and together they fill the straight line exactly. The three angles of the triangle make 180°.';
+    /* data-quiet: the next step asks what the corners make, so the done message and label must not give it away (5.11.04 / 5.11.06 Job 1) */
+    var quiet = host.hasAttribute('data-quiet');
+    if (quiet) DONE = Q ? 'All four corners fit round the point with no gap and no overlap. Look at the green ring they make.' : 'All three corners fit with no gap and no overlap. Look at the green arc over them.';
     function say(c, s) { fb.className = 'bd-fb' + (c ? ' ' + c : ''); fb.textContent = s; }
     function at(i) { return Math.abs(st.p[i].x - P[0]) < 0.5 && Math.abs(st.p[i].y - P[1]) < 0.5; }
     function next() { for (var i = 0; i < n; i++) if (!st.p[i].ok) return i; return -1; }
@@ -1673,7 +1676,7 @@ window.OAOFrame = window.OAOFrame || (function () {
       if (st.done) { var r = Q ? 112 : 96;
         arcDone.setAttribute('d', Q ? 'M' + (P[0] + r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 1 0 ' + (P[0] - r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 1 0 ' + (P[0] + r) + ' ' + P[1]
           : 'M' + (P[0] + r) + ' ' + P[1] + ' A' + r + ' ' + r + ' 0 0 0 ' + (P[0] - r) + ' ' + P[1]);
-        labDone.textContent = Q ? '360°: a full turn' : '180°: a straight line'; host.classList.add('done'); cueOn(null); return; }
+        labDone.textContent = quiet ? '' : Q ? '360°: a full turn' : '180°: a straight line'; host.classList.add('done'); cueOn(null); return; }
       var onP = IX.filter(function (i) { return !st.p[i].ok && at(i); })[0], m = next();
       cueOn(onP != null ? knob[onP] : m < 0 ? null : body[m]);
     }
